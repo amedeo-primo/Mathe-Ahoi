@@ -25,6 +25,9 @@
 .dark{position:absolute;inset:0;pointer-events:none;transition:opacity .8s}
 .boat{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-75%);transition:left 1.4s ease-in-out,top 1.4s ease-in-out;image-rendering:pixelated;pointer-events:none}
 .enemy{position:absolute;width:20%;aspect-ratio:60/40;animation:bob 3s ease-in-out infinite;clip-path:inset(0 0 14% 0);image-rendering:pixelated;pointer-events:none;transition:transform 1.6s ease-in,opacity 1.6s}
+.tbeam{animation:tpulse 2.6s ease-in-out infinite}.tglow{animation:tpulse 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tpulse{50%{opacity:.12}}
+@media (prefers-reduced-motion:reduce){.tbeam,.tglow{animation:none}}
 .enemy.sink{animation:none;transform:translateY(45%) rotate(18deg);opacity:0}
 .splash{position:absolute;width:10%;aspect-ratio:1;transform:translate(-50%,-85%) scale(.2);pointer-events:none;background:radial-gradient(circle at 50% 100%,#fff 0 18%,#e6f6ff 19% 32%,#8fd0f2 33% 44%,transparent 45%);animation:splash .8s ease-out forwards}
 @keyframes splash{60%{transform:translate(-50%,-85%) scale(1.1);opacity:1}to{transform:translate(-50%,-60%) scale(1.3);opacity:0}}
@@ -542,6 +545,15 @@ function schedule(){
     MUS.step++;
   }
 }
+// Geräusche (nur wenn Musik an ist)
+function sfx(kind){if(!MUS.on||!MUS.ctx)return;const c=MUS.ctx,t=c.currentTime;
+  const nb=c.createBuffer(1,c.sampleRate*1.2,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const out=c.createGain();out.gain.value=kind==='splash'?.35:.6;out.connect(c.destination);
+  const n=c.createBufferSource();n.buffer=nb;const f=c.createBiquadFilter(),g=c.createGain();n.connect(f).connect(g).connect(out);
+  if(kind==='splash'){f.type='bandpass';f.frequency.setValueAtTime(1800,t);f.frequency.exponentialRampToValueAtTime(500,t+.5);f.Q.value=.7;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.8,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.6)}
+  else{f.type='lowpass';f.frequency.setValueAtTime(kind==='boom'?1400:900,t);f.frequency.exponentialRampToValueAtTime(120,t+.8);g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.0001,t+(kind==='boom'?.9:.7));
+    const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.setValueAtTime(kind==='boom'?110:80,t);o.frequency.exponentialRampToValueAtTime(38,t+.35);og.gain.setValueAtTime(.9,t);og.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(og).connect(out);o.start(t);o.stop(t+.5)}
+  n.start(t);n.stop(t+1.1)}
 function musicPlay(sc){
   if(!MUS.on||!MUS.ctx)return;const T=TRACKS[sc];if(MUS.cur===sc)return;MUS.cur=sc;
   const c=MUS.ctx,old=MUS.master;if(old){old.gain.setTargetAtTime(0,c.currentTime,.15);setTimeout(()=>old.disconnect(),900)}
@@ -765,14 +777,14 @@ function shoot(hit,long){
   const st=$('stage').getBoundingClientRect();if(st.bottom<innerHeight*0.6||st.top<-st.height*0.3)$('stage').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
   const at=(cls,x,y)=>{const d=document.createElement('div');d.className=cls;d.style.left=x/3.2+'%';d.style.top=y/1.8+'%';layer.appendChild(d);return d};
   const x1=hit?256:(long?300:236),y1=hit?70:(long?77:90);
-  const land=()=>{if(hit){const b2=at('boom',x1,y1);setTimeout(()=>b2.remove(),700);en.classList.add('sink');setTimeout(enemyArrive,RM?300:2400)}
+  const land=()=>{sfx(hit?'hit':'splash');if(hit){const b2=at('boom',x1,y1);setTimeout(()=>b2.remove(),700);en.classList.add('sink');setTimeout(enemyArrive,RM?300:2400)}
     else if(!RM){const sp=at('splash',x1,y1);setTimeout(()=>sp.remove(),900);for(let i=0;i<3;i++)setTimeout(()=>{const r=at('ripple',x1,y1+1);setTimeout(()=>r.remove(),1900)},150+i*350)}};
   if(RM){land();return}
   cb.classList.add('aim');
   setTimeout(()=>{
     cb.classList.remove('recoil');void cb.offsetWidth;cb.classList.add('recoil');
     const tx=210+34*Math.cos(18*Math.PI/180),ty=141-34*Math.sin(18*Math.PI/180);
-    const b1=at('boom',tx+4,ty);b1.style.width='6%';setTimeout(()=>b1.remove(),700);
+    const b1=at('boom',tx+4,ty);b1.style.width='6%';setTimeout(()=>b1.remove(),700);sfx('boom');
     for(let i=0;i<4;i++)setTimeout(()=>{const p=at('puff',tx+2+i*3,ty-2-i*2);setTimeout(()=>p.remove(),1400)},i*90);
     const ball=at('ball',tx,ty),t0=performance.now(),T=hit||long?750:600,arc=hit?90:(long?110:55);
     const fly=t=>{const k=Math.min(1,(t-t0)/T),x=tx+(x1-tx)*k,y=ty+(y1-ty)*k-arc*k*(1-k);ball.style.left=x/3.2+'%';ball.style.top=y/1.8+'%';
@@ -937,6 +949,46 @@ function sketch(q){ // A unten links (α), C unten rechts (rechter Winkel), B ob
    <text x="${Ax+44}" y="${Ay-10}" font-family="STIX Two Text,serif" font-size="18" fill="#2b1d0e">${alv}</text>
    ${lab('AC',(Ax+Cx)/2,Ay+24)}${lab('BC',Cx+10,(Cy+By)/2+6,'start')}${lab('AB',(Ax+Bx)/2-14,(Ay+By)/2-8,'end')}</svg>`;
 }
+// Skizze für Jakobs Aufgaben: Leuchtturm in Pixel-Art, Lichtstrahl/Sichtlinie als Hypotenuse
+function sketchTurm(q){
+  const a=Math.max(14,Math.min(70,q.A))*deg,w=280,h0=Math.tan(a)*w,sc=Math.min(1,150/h0),Wd=w*sc,Hd=h0*sc;
+  const Ay=196,Ax=Math.max(48,Math.min(130,(440-Wd-150)/2+40)),Cx=Ax+Wd,Cy=Ay,Bx=Cx,By=Ay-Hd,narrow=Wd<130;
+  const bw=Math.round(Math.max(16,Math.min(34,Hd*0.2))),tw=Math.round(bw*0.72),inset=(bw-tw)/2,F='STIX Two Text,serif',ink='#2b1d0e',red='#c0242c';
+  const val=k=>q.ask===k?`<tspan font-style="italic" fill="${red}">${q.lab} = ?</tspan>`:(q.g[k]||'');
+  const halo='stroke="#fbf3df" stroke-width="4" paint-order="stroke" stroke-linejoin="round"';
+  const role=(k,x,y,anc,name)=>`<text x="${x}" y="${y}" text-anchor="${anc}" font-family="${F}" font-size="13" font-style="italic" fill="#5a4a36" ${halo}>${name}</text><text x="${x}" y="${y+19}" text-anchor="${anc}" font-family="${F}" font-size="19" fill="${ink}" ${halo}>${val(k)}</text>`;
+  // Turm: Streifen rot/weiss, nach oben schmaler
+  let tower='';const top=q.mid?Math.max(34,By-Math.min(60,Hd*0.35)):By+8,band=12;
+  for(let y=Ay,i=0;y>top;y-=band,i++){const y2=Math.max(top,y-band),k1=(Ay-y)/(Ay-top),k2=(Ay-y2)/(Ay-top),l1=Cx+inset*k1,l2=Cx+inset*k2,r1=Cx+bw-inset*k1,r2=Cx+bw-inset*k2;
+    tower+=`<path d="M${l1} ${y}L${l2} ${y2}L${r2} ${y2}L${r1} ${y}Z" fill="${i%2?'#f4ecd8':'#c8343c'}"/>`}
+  const lx=Cx+inset-3,lw=tw+6;
+  tower+=`<rect x="${lx-2}" y="${top-2}" width="${lw+4}" height="4" fill="#3a2414"/><rect x="${lx}" y="${top-16}" width="${lw}" height="14" fill="#3a2414"/>
+    <rect x="${lx+2}" y="${top-14}" width="${lw-4}" height="10" fill="#ffd34d"/><path d="M${lx-3} ${top-16}L${lx+lw/2} ${top-27}L${lx+lw+3} ${top-16}Z" fill="#7a1e1a"/>`;
+  const Ly=top-9; // Lampe
+  let waves='';for(let i=0;i<14;i++){const x=8+i*29%(Cx-30),y=Ay+12+(i*13)%34;if(x<Cx-28)waves+=`<rect x="${x}" y="${y}" width="${8+i%3*4}" height="2" fill="#bfe6fa"/>`}
+  const beam=!q.beam?'':`<path class="tbeam" d="M${Bx+3} ${q.beam?Ly:By}L${Ax-2} ${Ay-13}L${Ax+4} ${Ay+3}Z" fill="#ffd34d" opacity=".42"/>`;
+  const arc=`<path d="M${Ax+36} ${Ay} A36 36 0 0 0 ${Ax+36*Math.cos(a)} ${Ay-36*Math.sin(a)}" fill="none" stroke="${ink}" stroke-width="1.6"/>`;
+  const alv=q.ask==='al'?`<tspan font-style="italic" fill="${red}">α = ?</tspan>`:(q.g.al?`α = ${q.g.al}`:'<tspan font-style="italic">α</tspan>');
+  const mx=(Ax+Bx)/2,my=(Ay+By)/2,nx=-Math.sin(a),ny=-Math.cos(a);
+  return `<svg class="sketch" viewBox="0 0 440 250" role="img" aria-label="${_`Skizze: Leuchtturm mit rechtwinkligem Dreieck`}">
+   <defs><linearGradient id="tsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7c4"/><stop offset="1" stop-color="#fbf3df"/></linearGradient></defs>
+   <rect width="440" height="${Ay}" fill="url(#tsky)"/>
+   <rect x="0" y="${Ay}" width="${Cx-6}" height="${250-Ay}" fill="#4a9fd8"/>${waves}
+   <path d="M${Cx-14} ${Ay}Q${Cx-6} ${Ay-6} ${Cx+bw/2} ${Ay-4}Q${Cx+bw+18} ${Ay-6} ${Cx+bw+40} ${Ay}V250H${Cx-14}Z" fill="#8a7a64"/>
+   <g shape-rendering="crispEdges">${tower}</g>
+   <circle class="tglow" cx="${Cx+bw/2}" cy="${Ly}" r="12" fill="#ffe680" opacity=".55"/>
+   ${beam}
+   <path d="M${Ax} ${Ay}L${Cx} ${Cy}L${Bx} ${By}" fill="none" stroke="${ink}" stroke-width="1.4" stroke-dasharray="5 4"/>
+   <path d="M${Ax} ${Ay}L${Bx} ${By}" stroke="${q.ask==='AB'?red:(q.beam?ink:'#7a4a1e')}" stroke-width="${q.beam?2.6:3.2}"/>
+   <path d="M${Ax} ${Ay}L${Cx} ${Cy}" stroke="${q.ask==='AC'?red:ink}" stroke-width="2.6"/>
+   <path d="M${Cx} ${Cy}L${Bx} ${By}" stroke="${q.ask==='BC'?red:ink}" stroke-width="2.6"/>
+   <path d="M${Cx-13} ${Cy}V${Cy-13}H${Cx}" fill="none" stroke="${ink}" stroke-width="1.6"/>${arc}
+   <circle cx="${Ax}" cy="${Ay}" r="3.5" fill="${ink}"/><circle cx="${Bx}" cy="${By}" r="3.5" fill="${ink}"/>
+   <text x="${narrow?Ax-8:Ax+44}" y="${Ay-9}" text-anchor="${narrow?'end':'start'}" font-family="${F}" font-size="18" fill="${ink}" ${halo}>${alv}</text>
+   ${role('AC',narrow?Ax-6:(Ax+Cx)/2,Ay+20,narrow?'end':'middle',_`Ankathete`)}
+   ${role('BC',Cx+bw+8,(Cy+By)/2-4,'start',_`Gegenkathete`)}
+   ${role('AB',Math.max(88,mx+nx*26),my+ny*26-8,'end',_`Hypotenuse`)}</svg>`;
+}
 let TQ=null;const TURM_ZIEL=4;
 function genTurm(slot){
   const T=[
@@ -951,9 +1003,10 @@ function genTurm(slot){
    ()=>{const h=ri(25,45),a=ri(15,40);return{ctx:_`Vom Ufer aus siehst du die ${h} m hohe Lampe unter dem Höhenwinkel ${a}°. Wie weit <i>d</i> bist du vom Fuss des Leuchtturms entfernt?`,g:{BC:h+' m',al:a+'°'},ask:'AC',lab:'d',ans:h/Math.tan(a*deg),u:'m',sol:_`Ankathete = ${fr(_`Gegenkathete`,_`tan α`)}<br><i>d</i> = ${fr(h,'tan '+a+'°')} ≈ ${f1(h/Math.tan(a*deg))} m`,A:a}},
    ()=>{const h=ri(20,35),a=ri(35,70);return{ctx:_`Ein Rettungsseil hängt straff von der ${h} m hohen Galerie bis zum Boden und bildet mit dem Boden einen Winkel von ${a}°. Wie lang <i>s</i> ist das Seil?`,g:{BC:h+' m',al:a+'°'},ask:'AB',lab:'s',ans:h/Math.sin(a*deg),u:'m',sol:_`Hypotenuse = ${fr(_`Gegenkathete`,_`sin α`)}<br><i>s</i> = ${fr(h,'sin '+a+'°')} ≈ ${f1(h/Math.sin(a*deg))} m`,A:a}},
   ];
+  const BEAM=[0,1,4,7,8];
   // 4 Pflichtaufgaben: A Seite direkt (sin/cos/tan), B Unbekannte im Nenner (d = h / tan α), D Hypotenuse aus Höhe und Winkel, C Winkel (arc)
   const SL={A:[0,2,3,6],B:[1,8],C:[4,5],D:[7,9]};
-  return T[pick(SL[slot]||Object.values(SL).flat())]();
+  const idx=pick(SL[slot]||Object.values(SL).flat()),q=T[idx]();q.beam=BEAM.includes(idx);q.mid=[5,6,9].includes(idx);return q;
 }
 const TURM_ORDER=['A','B','D','C'];
 function useLamp(){const s=S();if(!P()){openWho();return}
@@ -971,11 +1024,11 @@ function talkJakob(){
   else say(_`Der alte Wärter Jakob`,found()?_`Die Schatzkarte ist komplett! Die <b>Schatzhöhle</b> liegt im Nordosten der Insel. Nimm die Laterne mit!`:_`Danke für deine Hilfe! Jede weitere Aufgabe bringt eine Dublone.`,[[_`Weiter üben`,startTurm],[_`Zur Karte`,()=>go('karte')]]);
 }
 function trigPanel(q,head,onSubmit){const t=$('task');t.classList.add('show');
-  t.innerHTML=`<div class="panel">${sketch(q)}</div><div class="panel order"><p class="goal">${head}</p><p>${q.ctx}</p><p style="font-size:14px;color:var(--mut)">${_`Runde auf eine Stelle nach dem Punkt.`}</p>
+  t.innerHTML=`<div class="panel">${q.turm?sketchTurm(q):sketch(q)}</div><div class="panel order"><p class="goal">${head}</p><p>${q.ctx}</p><p style="font-size:14px;color:var(--mut)">${_`Runde auf eine Stelle nach dem Punkt.`}</p>
    <form class="ans" id="aF"><span class="unit"><i>${q.lab}</i> =</span><input id="aIn" inputmode="decimal" autocomplete="off" aria-label="${_`Antwort`}"><span class="unit">${q.u}</span><button class="main">${_`Prüfen`}</button></form><div id="gRes"></div></div>`;
   $('aF').onsubmit=e=>{e.preventDefault();if(q.done)return;const v=parseNum($('aIn').value);if(!isFinite(v)){$('gRes').innerHTML=_`<p class="verdict no">Gib eine Zahl ein.</p>`;return}q.done=true;onSubmit(Math.abs(v-q.ans)<=Math.max(0.06,0.01*Math.abs(q.ans)))};
   $('aIn').focus({preventScroll:true});t.scrollIntoView({behavior:'smooth',block:'nearest'})}
-function startTurm(keep){keep=keep===true;const s=S(),n=s.turm||0,seed=newSeed(keep);TQ=seeded(seed,()=>genTurm(!s.laterne&&n<TURM_ORDER.length?TURM_ORDER[n]:null));CUR={f:startTurm,seed};
+function startTurm(keep){keep=keep===true;const s=S(),n=s.turm||0,seed=newSeed(keep);TQ=seeded(seed,()=>genTurm(!s.laterne&&n<TURM_ORDER.length?TURM_ORDER[n]:null));TQ.turm=true;CUR={f:startTurm,seed};
   trigPanel(TQ,(s.laterne?_`FREIES ÜBEN`:_`AUFGABE ${n+1} VON ${TURM_ZIEL}`)+' · '+_`Rechtwinkliges Dreieck`,ok=>{
     const p=P();let extra='';stat('turm',ok);
     if(ok){p.t+=1;p.score=(p.score||0)+1;if(!s.laterne){s.turm=(s.turm||0)+1;if(s.turm>=TURM_ZIEL){s.laterne=true;s.karte2=true;p.t+=10;extra=_` Du bekommst die <b>Laterne</b>, das zweite <b>Kartenteil</b> und 10 Dublonen!`}}
