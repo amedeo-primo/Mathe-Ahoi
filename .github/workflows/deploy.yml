@@ -1,0 +1,50 @@
+name: Deploy
+# Baut die Seite und veröffentlicht sie auf GitHub Pages.
+# Benötigt unter Settings > Secrets and variables > Actions > Variables:
+#   SUPABASE_URL       z. B. https://xxxx.supabase.co
+#   SUPABASE_ANON_KEY  der öffentliche Schlüssel (publishable/anon), NIE den secret/service_role-Schlüssel
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['.github/keepalive.txt', 'docs/**', '*.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Übersetzungen prüfen
+        run: python3 tools/i18n_check.py
+      - name: Bauen
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::Variablen SUPABASE_URL und SUPABASE_ANON_KEY fehlen (Settings > Secrets and variables > Actions > Variables)."; exit 1; fi
+          python3 build.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

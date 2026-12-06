@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pirateninsel · Lehrpersonen</title>
+{{FONTS}}
+<style>
+:root{--bg:#f6efe0;--card:#fffaf0;--ink:#2a1a0c;--mut:#6b5a44;--line:#d9c7a4;--acc:#7a3b12;--ok:#2f7a3a;--bad:#a8302a;--warn:#ffd34d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "STIX Two Text",Georgia,serif}
+header{background:#3a2210;color:#ffe8c0;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{margin:0;font-size:22px;font-weight:600}header .sp{flex:1}header button{background:#ffe8c0;color:#3a2210}
+main{max-width:1200px;margin:0 auto;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 18px;box-shadow:0 1px 2px #0001}
+h2{margin:0 0 12px;font-size:20px}h3{margin:0 0 8px;font-size:17px}
+button,.btn{font:inherit;font-size:15px;padding:6px 12px;border-radius:7px;border:1px solid #b89a6a;background:#fff;color:var(--ink);cursor:pointer;min-height:36px}
+button:hover{background:#f3e6c8}button.main{background:var(--acc);color:#fff;border-color:var(--acc)}button.main:hover{background:#5e2c0c}
+button.danger{color:var(--bad);border-color:#d8a19c}button.danger:hover{background:#fbe9e7}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2a6ad0;outline-offset:2px}
+input,select{font:inherit;padding:7px 10px;border:1px solid #b89a6a;border-radius:7px;background:#fff;min-height:38px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;background:#f3e6c8;position:sticky;top:0}td.num,th.num{text-align:right}
+.tw{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px}
+.code{font:600 22px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.15em;background:#fff3cf;border:1px dashed #b89a6a;border-radius:6px;padding:4px 8px;display:inline-block}
+.muted{color:var(--mut)}.small{font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:13px;background:#eee2c6}.pill.ok{background:#d9efd9;color:var(--ok)}.pill.arch{background:#e6e0ef}.pill.lock{background:#fbe0dd;color:var(--bad)}
+.bar{height:6px;background:#eadcbc;border-radius:3px;overflow:hidden;margin-top:3px;min-width:60px}.bar i{display:block;height:100%;background:var(--ok)}
+#ban{display:none;background:#6a1e1a;color:#ffe8c8;padding:12px 20px}#ban.show{display:block}#ban a{color:#ffe08a}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2a1a0c;color:#fff;padding:10px 16px;border-radius:8px;display:none;z-index:9;max-width:90vw}#msg.show{display:block}
+.hide{display:none!important}
+dialog{border:1px solid var(--line);border-radius:10px;padding:18px;max-width:520px;width:92vw;background:var(--card)}dialog::backdrop{background:#0006}
+@media print{header,#ban,.noprint,button{display:none!important}body{background:#fff}.card{border:none;box-shadow:none}}
+.printcard{text-align:center;padding:30px;border:3px dashed #000;border-radius:14px}.printcard .code{font-size:48px;padding:10px 18px}
+</style>
+</head>
+<body>
+<div id="ban" role="alert"></div>
+<header><h1>Pirateninsel · Lehrpersonen</h1><span class="sp"></span><span id="who" class="small"></span><button id="logout" class="hide">Abmelden</button></header>
+<main>
+  <!-- Anmeldung -->
+  <section id="vLogin" class="card hide" style="max-width:440px;margin:30px auto">
+    <h2>Anmelden</h2>
+    <form id="fLogin"><label for="em">E-Mail</label><input id="em" type="email" autocomplete="username" required style="width:100%">
+      <label for="pw">Passwort</label><input id="pw" type="password" autocomplete="current-password" required style="width:100%">
+      <p id="lErr" class="small" style="color:var(--bad);min-height:1.2em" role="alert"></p>
+      <div class="row"><button class="main">Anmelden</button><button type="button" id="forgot">Passwort vergessen?</button></div></form>
+    <p class="small muted">Nur für Lehrpersonen. Konten werden in Supabase unter Authentication angelegt (siehe Anleitung). Schülerinnen und Schüler melden sich direkt im Spiel mit dem Klassencode an.</p>
+  </section>
+  <section id="vNewPw" class="card hide" style="max-width:440px;margin:30px auto">
+    <h2>Neues Passwort setzen</h2>
+    <form id="fNewPw"><label for="npw">Neues Passwort (mind. 10 Zeichen)</label><input id="npw" type="password" minlength="10" autocomplete="new-password" required style="width:100%">
+      <p id="nErr" class="small" style="color:var(--bad)" role="alert"></p><button class="main">Speichern</button></form>
+  </section>
+
+  <!-- Übersicht -->
+  <section id="vHome" class="hide">
+    <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Meine Klassen</h2>
+      <form id="fNew" class="row"><input id="newName" placeholder="Name der Klasse, z. B. 4c" maxlength="60" required aria-label="Name der neuen Klasse"><button class="main">Klasse erstellen</button></form></div>
+      <div class="tw" style="margin-top:12px"><table><thead><tr><th>Klasse</th><th>Code</th><th class="num">Schüler/innen</th><th class="num">Aufgaben</th><th class="num">Richtig</th><th>Letzte Aktivität</th><th>Status</th><th>Aktionen</th></tr></thead><tbody id="tClasses"></tbody></table></div>
+      <p class="small muted" style="margin-bottom:0">Archivierte Klassen sind gesperrt und werden nach der eingestellten Frist automatisch gelöscht. «Löschen» entfernt eine Klasse mit allen Daten sofort.</p>
+    </div>
+    <div class="card"><h3>Einstellungen und Datenschutz</h3>
+      <form id="fSet" class="row"><label for="pm" style="margin:0">Archivierte Klassen löschen nach</label><select id="pm"></select><span>Monaten</span><button>Speichern</button></form>
+      <p class="small muted">Gespeichert werden nur Pseudonym, PIN (als Hash) und Spielfortschritt. Der kostenlose Supabase-Plan macht keine Backups: Exportiere wichtige Klassen ab und zu als CSV.</p>
+    </div>
+  </section>
+
+  <!-- Klasse -->
+  <section id="vClass" class="hide">
+    <div class="card"><div class="row" style="justify-content:space-between">
+      <div><button id="back" class="noprint">← Alle Klassen</button> <h2 id="cName" style="display:inline-block;margin:0 0 0 8px"></h2> <span id="cCode"></span></div>
+      <div class="row noprint"><button id="reload">Aktualisieren</button><button id="csv">CSV exportieren</button><button id="cardBtn">Code-Karte drucken</button></div></div>
+      <p class="small muted" id="cInfo"></p>
+      <div class="tw"><table><thead id="hStudents"></thead><tbody id="tStudents"></tbody></table></div>
+    </div>
+  </section>
+  <section id="vCard" class="hide"><div class="card printcard"><h2>Pirateninsel</h2><p>1. Öffne: <b id="pcUrl"></b></p><p>2. Klassencode:</p><p><span class="code" id="pcCode"></span></p>
+    <p>3. Wähle einen <b>erfundenen</b> Piratennamen und einen PIN aus 4 Ziffern. Merke dir beides!</p><p class="noprint"><button onclick="print()">Drucken</button> <button id="cardBack">Zurück</button></p></div></section>
+</main>
+<dialog id="dlg"><form method="dialog" id="dForm"><h3 id="dT"></h3><div id="dB"></div><p id="dE" class="small" style="color:var(--bad)"></p><div class="row" style="justify-content:flex-end"><button value="cancel" formnovalidate>Abbrechen</button><button class="main" id="dOk" value="ok">OK</button></div></form></dialog>
+<div id="msg" role="status" aria-live="polite"></div>
+<script>
+const CONFIG={{CONFIG}};
+{{NET}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CHAP={jo:'K1 Geraden',mara:'K2 Parabeln',turm:'K3 Trigonometrie',ben:'K4 Schlussprüfung'};
+const rank=s=>Math.min(5,Math.floor((s||0)/6));
+const fmt=d=>d?new Date(d).toLocaleString('de-CH',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'–';
+const pct=(r,f)=>r+f?Math.round(100*r/(r+f))+' %':'–';
+let A=null,curClass=null,students=[];
+function toast(t){const m=$('msg');m.textContent=t;m.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>m.classList.remove('show'),3500)}
+function view(v){['vLogin','vNewPw','vHome','vClass','vCard'].forEach(x=>$(x).classList.toggle('hide',x!==v));$('logout').classList.toggle('hide',!A)}
+
+// ---------- Serverstatus ----------
+const DOWN_HTML=`<b>Der Server antwortet nicht.</b> Wahrscheinlich hat Supabase das Projekt nach 7 Tagen ohne Nutzung pausiert.
+ So weckst du es: <a href="https://supabase.com/dashboard/projects" target="_blank" rel="noopener">supabase.com/dashboard</a> öffnen, Projekt wählen, «Restore project» bzw. «Resume project» klicken und 2 bis 5 Minuten warten. Daten bleiben erhalten.
+ Danach diese Seite neu laden. Schülerinnen und Schüler können in der Zwischenzeit weiterspielen; ihr Fortschritt wird später übertragen.`;
+async function checkServer(){try{await rpc('ping',{});$('ban').classList.remove('show');return true}catch(e){if(e.offline){$('ban').innerHTML=DOWN_HTML;$('ban').classList.add('show')}return false}}
+
+// ---------- Anmeldung (Supabase Auth / GoTrue, nur Lehrpersonen) ----------
+async function authCall(path,body,bearer,method='POST'){
+  const r=await fetch(NET.auth+path,{method,headers:authHeaders(bearer),body:body?JSON.stringify(body):undefined});
+  const t=await r.text();let j={};try{j=t?JSON.parse(t):{}}catch(e){}
+  if(r.status>=500){const e=new Error('offline');e.offline=true;throw e}
+  if(!r.ok)throw new Error(j.error_description||j.msg||j.message||('HTTP '+r.status));return j}
+function setAuth(j){A={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,email:(j.user&&j.user.email)||(A&&A.email)};try{localStorage.setItem('insel_lehrer',JSON.stringify(A))}catch(e){}$('who').textContent=A.email||''}
+async function token(){if(!A)throw new Error('auth');if(Date.now()>A.exp-60000){try{setAuth(await authCall('/token?grant_type=refresh_token',{refresh_token:A.rt}))}catch(e){if(!e.offline){logout();throw e}}}return A.at}
+async function trpc(fn,args){try{return await rpc(fn,args,await token())}catch(e){if(e.offline){checkServer()}throw e}}
+function logout(){if(A)authCall('/logout',null,A.at).catch(()=>{});A=null;try{localStorage.removeItem('insel_lehrer')}catch(e){}$('who').textContent='';view('vLogin')}
+$('logout').onclick=logout;
+$('fLogin').onsubmit=async e=>{e.preventDefault();$('lErr').textContent='';
+  try{setAuth(await authCall('/token?grant_type=password',{email:$('em').value.trim(),password:$('pw').value}));$('pw').value='';home()}
+  catch(err){$('lErr').textContent=err.offline?'Server nicht erreichbar (siehe Hinweis oben).':(/Invalid login/.test(err.message)?'E-Mail oder Passwort falsch.':err.message);if(err.offline)checkServer()}};
+$('forgot').onclick=async()=>{const em=$('em').value.trim();if(!em){$('lErr').textContent='Zuerst die E-Mail eingeben.';return}
+  try{await authCall('/recover',{email:em});$('lErr').textContent='';toast('Falls das Konto existiert, kommt eine E-Mail mit einem Link.')}catch(e){$('lErr').textContent=e.message}};
+$('fNewPw').onsubmit=async e=>{e.preventDefault();try{await authCall('/user',{password:$('npw').value},A.at,'PUT');toast('Passwort gespeichert.');home()}catch(err){$('nErr').textContent=err.message}};
+
+// ---------- Dialog ----------
+function ask(title,body,check){return new Promise(res=>{$('dT').textContent=title;$('dB').innerHTML=body;$('dE').textContent='';const d=$('dlg');
+  d.onclose=()=>{if(d.returnValue==='ok'){const v=check?check():true;if(v===false){d.showModal();return}res(v)}else res(null)};d.returnValue='';d.showModal();const i=d.querySelector('#dB input');if(i)setTimeout(()=>i.focus(),30)})}
+
+// ---------- Klassen ----------
+async function home(){view('vHome');curClass=null;await loadClasses();loadSettings()}
+async function loadClasses(){let cs;try{cs=await trpc('t_classes',{})}catch(e){$('tClasses').innerHTML=`<tr><td colspan="8">${esc(e.offline?'Server nicht erreichbar.':e.message)}</td></tr>`;return}
+  $('tClasses').innerHTML=cs.length?cs.map(c=>`<tr data-id="${c.id}">
+    <td><a href="#" data-a="open">${esc(c.name)}</a></td>
+    <td>${c.code?`<span class="code" style="font-size:16px">${c.code}</span>`:'<span class="muted">deaktiviert</span>'}</td>
+    <td class="num">${c.students}</td><td class="num">${c.r+c.f}</td><td class="num">${pct(c.r,c.f)}</td><td>${fmt(c.last_seen)}</td>
+    <td>${c.archived_at?`<span class="pill arch">archiviert</span><div class="small muted">Löschung ab ${new Date(c.purge_at).toLocaleDateString('de-CH')}</div>`:'<span class="pill ok">aktiv</span>'}</td>
+    <td class="row">${c.archived_at?'<button data-a="unarchive">Reaktivieren</button>':`<button data-a="rename">Umbenennen</button><button data-a="new_code">Neuer Code</button>${c.code?'<button data-a="disable_code">Code aus</button>':''}<button data-a="archive">Archivieren</button>`}<button class="danger" data-a="delete">Löschen</button></td></tr>`).join('')
+   :'<tr><td colspan="8" class="muted">Noch keine Klasse. Erstelle oben die erste.</td></tr>';
+  $('tClasses')._cs=cs}
+$('tClasses').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();const id=b.closest('tr').dataset.id,a=b.dataset.a,c=$('tClasses')._cs.find(x=>x.id===id);
+  if(a==='open')return openClass(c);
+  let name=null;
+  if(a==='rename'){name=await ask('Klasse umbenennen',`<input id="dIn" value="${esc(c.name)}" maxlength="60" style="width:100%" aria-label="Neuer Name">`,()=>$('dIn').value.trim()||false);if(!name)return}
+  if(a==='new_code'&&!await ask('Neuer Klassencode?','Der alte Code funktioniert danach nicht mehr. Bereits angemeldete Geräte bleiben angemeldet.'))return;
+  if(a==='archive'&&!await ask('Klasse archivieren?',`<p><b>${esc(c.name)}</b> wird gesperrt, alle Geräte werden abgemeldet. Die Daten werden nach der eingestellten Frist automatisch gelöscht. Bis dahin kannst du die Klasse reaktivieren.</p>`))return;
+  if(a==='delete'&&!await ask('Klasse endgültig löschen?',`<p>Alle Profile und Fortschritte von <b>${esc(c.name)}</b> werden sofort gelöscht. Das kann nicht rückgängig gemacht werden.</p><label for="dIn">Zur Bestätigung den Klassennamen eingeben</label><input id="dIn" autocomplete="off" style="width:100%">`,()=>{if($('dIn').value.trim()!==c.name){$('dE').textContent='Der Name stimmt nicht.';return false}return true}))return;
+  try{await trpc('t_update_class',{p_id:id,p_action:a,p_name:name});toast('Erledigt.');loadClasses()}catch(err){toast('Fehler: '+err.message)}};
+$('fNew').onsubmit=async e=>{e.preventDefault();try{const c=await trpc('t_create_class',{p_name:$('newName').value.trim()});$('newName').value='';toast('Klasse erstellt. Code: '+c.code);loadClasses()}catch(err){toast('Fehler: '+err.message)}};
+async function loadSettings(){$('pm').innerHTML=[1,2,3,6,9,12,18,24,36].map(m=>`<option>${m}</option>`).join('');try{const s=await trpc('t_settings',{});$('pm').value=String(s.purge_months)}catch(e){}}
+$('fSet').onsubmit=async e=>{e.preventDefault();try{await trpc('t_settings',{p_purge_months:+$('pm').value});toast('Gespeichert.');loadClasses()}catch(err){toast('Fehler: '+err.message)}};
+
+// ---------- Schülerinnen und Schüler einer Klasse ----------
+async function openClass(c){curClass=c;view('vClass');$('cName').textContent=c.name;$('cCode').innerHTML=c.code?`<span class="code">${c.code}</span>`:'<span class="muted">(Code deaktiviert)</span>';
+  $('cardBtn').disabled=!c.code;await loadStudents()}
+function chapIds(){const ids=new Set(Object.keys(CHAP));students.forEach(s=>Object.keys(s.chapters||{}).forEach(k=>ids.add(k)));return[...ids]}
+async function loadStudents(){try{students=await trpc('t_students',{p_class:curClass.id})}catch(e){$('tStudents').innerHTML=`<tr><td>${esc(e.message)}</td></tr>`;return}
+  const ids=chapIds();
+  $('hStudents').innerHTML=`<tr><th>Pseudonym</th><th>Letzter Zugriff</th><th class="num">Dublonen</th><th class="num">Rang</th><th class="num">Aufgaben</th><th class="num">Orte</th>${ids.map(k=>`<th>${esc(CHAP[k]||k)}<div class="small muted">Fortschritt · richtig</div></th>`).join('')}<th class="noprint">Aktionen</th></tr>`;
+  $('tStudents').innerHTML=students.length?students.map(s=>{const ch=s.chapters||{},open=Object.values(ch).filter(x=>x.open).length;
+    return `<tr data-id="${s.id}"><td><b>${esc(s.name)}</b>${s.locked_until&&new Date(s.locked_until)>new Date()?' <span class="pill lock">gesperrt</span>':''}</td><td>${fmt(s.last_seen)}</td>
+    <td class="num">${s.dublonen}</td><td class="num">${rank(s.score)}</td><td class="num">${s.score}</td><td class="num">${open}</td>
+    ${ids.map(k=>{const x=ch[k];if(!x||!x.open)return'<td class="muted">–</td>';return`<td>${x.n}/${x.z} ${x.done?'✓':''}<div class="bar"><i style="width:${x.z?Math.min(100,100*x.n/x.z):0}%"></i></div><span class="small">${x.r} r · ${x.f} f · ${pct(x.r,x.f)}</span></td>`}).join('')}
+    <td class="row noprint"><button data-a="reset_pin">PIN neu</button>${s.locked_until?'<button data-a="unlock">Entsperren</button>':''}<button data-a="reset_progress">Zurücksetzen</button><button class="danger" data-a="delete">Löschen</button></td></tr>`}).join('')
+    :`<tr><td colspan="${7+ids.length}" class="muted">Noch niemand angemeldet. Gib der Klasse den Code ${esc(curClass.code||'')} (Code-Karte drucken).</td></tr>`;
+  const tot=students.reduce((a,s)=>{Object.values(s.chapters||{}).forEach(x=>{a.r+=x.r;a.f+=x.f});return a},{r:0,f:0});
+  $('cInfo').textContent=`${students.length} Profile · ${tot.r+tot.f} beantwortete Aufgaben · ${pct(tot.r,tot.f)} richtig · Stand ${fmt(new Date())}`}
+$('tStudents').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('tr').dataset.id,s=students.find(x=>x.id===id),a=b.dataset.a;let pin=null;
+  if(a==='reset_pin'){pin=await ask('PIN zurücksetzen',`<p>Neuer PIN für <b>${esc(s.name)}</b> (4 Ziffern). Teile ihn persönlich mit.</p><input id="dIn" inputmode="numeric" maxlength="4" value="${String(Math.floor(Math.random()*10000)).padStart(4,'0')}" aria-label="Neuer PIN">`,()=>/^\d{4}$/.test($('dIn').value)?$('dIn').value:($('dE').textContent='Genau 4 Ziffern.',false));if(!pin)return}
+  if(a==='reset_progress'&&!await ask('Fortschritt zurücksetzen?',`<p>Dublonen, Gegenstände, Käufe und alle Kapitel von <b>${esc(s.name)}</b> beginnen von vorn. Name, PIN und Gratis-Figur bleiben.</p>`))return;
+  if(a==='delete'&&!await ask('Profil löschen?',`<p>Das Profil <b>${esc(s.name)}</b> und alle seine Daten werden sofort gelöscht.</p>`))return;
+  try{await trpc('t_student_action',{p_id:id,p_action:a,p_pin:pin});toast(a==='reset_pin'?`Neuer PIN für ${s.name}: ${pin}`:'Erledigt.');loadStudents()}catch(err){toast('Fehler: '+err.message)}};
+$('back').onclick=home;$('reload').onclick=loadStudents;
+$('csv').onclick=()=>{const ids=chapIds(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const head=['Pseudonym','Letzter Zugriff','Dublonen','Rang','Aufgaben','Orte',...ids.flatMap(k=>[(CHAP[k]||k)+' geschafft',(CHAP[k]||k)+' Ziel',(CHAP[k]||k)+' erledigt',(CHAP[k]||k)+' richtig',(CHAP[k]||k)+' falsch'])];
+  const rows=students.map(s=>{const ch=s.chapters||{};return[s.name,s.last_seen?new Date(s.last_seen).toISOString():'',s.dublonen,rank(s.score),s.score,Object.values(ch).filter(x=>x.open).length,
+    ...ids.flatMap(k=>{const x=ch[k]||{};return[x.n??'',x.z??'',x.done?'ja':'nein',x.r??'',x.f??'']})]});
+  const csv='﻿'+[head,...rows].map(r=>r.map(q).join(';')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`pirateninsel_${curClass.name.replace(/[^\w-]+/g,'_')}_${new Date().toISOString().slice(0,10)}.csv`;a.click()};
+$('cardBtn').onclick=()=>{$('pcCode').textContent=curClass.code;$('pcUrl').textContent=location.href.replace(/lehrer\.html.*$/,'');view('vCard')};
+$('cardBack').onclick=()=>view('vClass');
+
+// ---------- Start ----------
+(async()=>{
+  if(!NET.rest){document.querySelector('main').innerHTML='<div class="card">Diese Seite ist nicht mit einem Server verbunden (SUPABASE_URL fehlt beim Build).</div>';return}
+  const h=new URLSearchParams(location.hash.slice(1));
+  if(h.get('access_token')){setAuth({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600});history.replaceState(null,'',location.pathname);
+    if(h.get('type')==='recovery'){view('vNewPw');return}}
+  else{try{A=JSON.parse(localStorage.getItem('insel_lehrer'))}catch(e){}if(A)$('who').textContent=A.email||''}
+  await checkServer();
+  if(A){try{await token();home()}catch(e){view('vLogin')}}else view('vLogin');
+})();
+</script>
+</body>
+</html>

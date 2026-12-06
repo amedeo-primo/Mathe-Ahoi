@@ -1,0 +1,2210 @@
+{
+"Abendrot": [
+"Sunset",
+"Tramonto"
+],
+"Admiralshut": [
+"Admiral's hat",
+"Cappello da ammiraglio"
+],
+"Afro": [
+"Afro",
+"Afro"
+],
+"Amulett": [
+"Amulet",
+"Amuleto"
+],
+"Augenklappe": [
+"Eye patch",
+"Benda"
+],
+"Augenklappe links": [
+"Eye patch left",
+"Benda sinistra"
+],
+"Augenklappe rechts": [
+"Eye patch right",
+"Benda destra"
+],
+"Augenklappe rot": [
+"Red eye patch",
+"Benda rossa"
+],
+"Barfuss": [
+"Barefoot",
+"Scalzo"
+],
+"Bart": [
+"Beard",
+"Barba"
+],
+"Blau": [
+"Blue",
+"Blu"
+],
+"Blond": [
+"Blond",
+"Biondo"
+],
+"Bob": [
+"Bob",
+"Caschetto"
+],
+"Braun": [
+"Brown",
+"Marrone"
+],
+"Cornrows": [
+"Cornrows",
+"Treccine"
+],
+"Degen": [
+"Rapier",
+"Stocco"
+],
+"Dolch": [
+"Dagger",
+"Pugnale"
+],
+"Doppelgürtel": [
+"Double belt",
+"Doppia cintura"
+],
+"Dreads kurz": [
+"Short dreads",
+"Dread corti"
+],
+"Dreads lang": [
+"Long dreads",
+"Dread lunghi"
+],
+"Dreispitz": [
+"Tricorne",
+"Tricorno"
+],
+"Dreispitz braun": [
+"Brown tricorne",
+"Tricorno marrone"
+],
+"Dunkel": [
+"Dark",
+"Scuro"
+],
+"Dunkelbraun": [
+"Dark brown",
+"Castano scuro"
+],
+"Dutt": [
+"Bun",
+"Chignon"
+],
+"Enteraxt": [
+"Boarding axe",
+"Ascia d'arrembaggio"
+],
+"Entermesser": [
+"Cutlass",
+"Sciabola d'arrembaggio"
+],
+"Epauletten gold": [
+"Gold epaulettes",
+"Spalline dorate"
+],
+"Epauletten rot": [
+"Red epaulettes",
+"Spalline rosse"
+],
+"Erdbeerblond": [
+"Strawberry blond",
+"Biondo fragola"
+],
+"Farbe": [
+"Colour",
+"Colore"
+],
+"Federhut": [
+"Feathered hat",
+"Cappello piumato"
+],
+"Figur": [
+"Body",
+"Figura"
+],
+"Figur A": [
+"Body A",
+"Figura A"
+],
+"Figur B": [
+"Body B",
+"Figura B"
+],
+"Figur C": [
+"Body C",
+"Figura C"
+],
+"Flat Top": [
+"Flat top",
+"Flat top"
+],
+"Frisur": [
+"Hairstyle",
+"Acconciatura"
+],
+"Geisterschiff": [
+"Ghost ship",
+"Nave fantasma"
+],
+"Gelb": [
+"Yellow",
+"Giallo"
+],
+"Gestreift": [
+"Striped",
+"A righe"
+],
+"Goldkette": [
+"Gold chain",
+"Catena d'oro"
+],
+"Goldmünzen": [
+"Gold coins",
+"Monete d'oro"
+],
+"Goldring links": [
+"Gold ring left",
+"Anello d'oro sinistro"
+],
+"Goldring rechts": [
+"Gold ring right",
+"Anello d'oro destro"
+],
+"Goldstern": [
+"Gold star",
+"Stella d'oro"
+],
+"Goldsäbel": [
+"Golden sabre",
+"Sciabola d'oro"
+],
+"Grau": [
+"Grey",
+"Grigio"
+],
+"Grün": [
+"Green",
+"Verde"
+],
+"Gürtel": [
+"Belt",
+"Cintura"
+],
+"Haarfarbe": [
+"Hair colour",
+"Colore capelli"
+],
+"Hafen": [
+"Harbour",
+"Porto"
+],
+"Hals & Schmuck": [
+"Neck & jewellery",
+"Collo e gioielli"
+],
+"Halsbinde": [
+"Cravat",
+"Cravatta"
+],
+"Halstuch": [
+"Neckerchief",
+"Fazzoletto"
+],
+"Harpune": [
+"Harpoon",
+"Arpione"
+],
+"Haut": [
+"Skin",
+"Pelle"
+],
+"Hellbraun": [
+"Light brown",
+"Castano chiaro"
+],
+"Hemd": [
+"Shirt",
+"Camicia"
+],
+"Herzen": [
+"Hearts",
+"Cuori"
+],
+"Himmelblau": [
+"Sky blue",
+"Azzurro"
+],
+"Hintergrund": [
+"Background",
+"Sfondo"
+],
+"Hoher Zopf": [
+"High ponytail",
+"Coda alta"
+],
+"Hose": [
+"Trousers",
+"Pantaloni"
+],
+"Hut & Tuch": [
+"Hat & scarf",
+"Cappello e foulard"
+],
+"Häuschen": [
+"Grid paper",
+"Quadretti"
+],
+"Insel": [
+"Island",
+"Isola"
+],
+"Irokese": [
+"Mohawk",
+"Cresta"
+],
+"Jabot": [
+"Jabot",
+"Jabot"
+],
+"Kajüte": [
+"Cabin",
+"Cabina"
+],
+"Kapitänshut": [
+"Captain's hat",
+"Cappello da capitano"
+],
+"Kapitänsmantel": [
+"Captain's cloak",
+"Mantello da capitano"
+],
+"Karotte": [
+"Carrot",
+"Carota"
+],
+"Kastanie": [
+"Chestnut",
+"Castano"
+],
+"Kleine Klappe": [
+"Small patch",
+"Benda piccola"
+],
+"Kopftuch blau": [
+"Blue headscarf",
+"Foulard blu"
+],
+"Kopftuch gelb": [
+"Yellow headscarf",
+"Foulard giallo"
+],
+"Kopftuch rot": [
+"Red headscarf",
+"Foulard rosso"
+],
+"Krummsäbel": [
+"Scimitar",
+"Scimitarra"
+],
+"Kurz": [
+"Short",
+"Corti"
+],
+"Kurzbart": [
+"Short beard",
+"Barba corta"
+],
+"Kurze Hose": [
+"Shorts",
+"Pantaloncini"
+],
+"Lang": [
+"Long",
+"Lunghi"
+],
+"Lang glatt": [
+"Long straight",
+"Lunghi lisci"
+],
+"Langarm": [
+"Long sleeve",
+"Maniche lunghe"
+],
+"Langbart": [
+"Long beard",
+"Barba lunga"
+],
+"Langschwert": [
+"Longsword",
+"Spada lunga"
+],
+"Lavendel": [
+"Lavender",
+"Lavanda"
+],
+"Leder": [
+"Leather",
+"Cuoio"
+],
+"Ledergürtel": [
+"Leather belt",
+"Cintura di cuoio"
+],
+"Leinen": [
+"Linen",
+"Lino"
+],
+"Leutnantshut": [
+"Lieutenant's hat",
+"Cappello da tenente"
+],
+"Lila": [
+"Purple",
+"Viola"
+],
+"Locken kurz": [
+"Short curls",
+"Ricci corti"
+],
+"Locken lang": [
+"Long curls",
+"Ricci lunghi"
+],
+"Marine": [
+"Navy",
+"Blu marino"
+],
+"Mint": [
+"Mint",
+"Menta"
+],
+"Mittelscheitel": [
+"Centre parting",
+"Riga in mezzo"
+],
+"Mondnacht": [
+"Moonlit night",
+"Notte di luna"
+],
+"Mondsicheln": [
+"Crescent moons",
+"Lune crescenti"
+],
+"Monokel": [
+"Monocle",
+"Monocolo"
+],
+"Natural": [
+"Natural",
+"Naturali"
+],
+"Oberteil": [
+"Top",
+"Maglia"
+],
+"Ohne": [
+"None",
+"Nessuno"
+],
+"Ohrringe": [
+"Earrings",
+"Orecchini"
+],
+"Orange": [
+"Orange",
+"Arancione"
+],
+"Parabel-Aura": [
+"Parabola aura",
+"Aura parabolica"
+],
+"Perlenkette": [
+"Pearl necklace",
+"Collana di perle"
+],
+"Pferdeschwanz": [
+"Ponytail",
+"Coda di cavallo"
+],
+"Pink": [
+"Pink",
+"Rosa acceso"
+],
+"Piratenkrone": [
+"Pirate crown",
+"Corona pirata"
+],
+"Piratentuch": [
+"Pirate bandana",
+"Bandana pirata"
+],
+"Pixie": [
+"Pixie",
+"Pixie"
+],
+"Platin": [
+"Platinum",
+"Platino"
+],
+"Pluderhose": [
+"Pantaloons",
+"Pantaloni alla zuava"
+],
+"Pluderhose rot": [
+"Red pantaloons",
+"Pantaloni alla zuava rossi"
+],
+"Pony": [
+"Fringe",
+"Frangia"
+],
+"Rabe": [
+"Raven",
+"Corvino"
+],
+"Raspel": [
+"Buzz cut",
+"Rasati"
+],
+"Rauschebart": [
+"Bushy beard",
+"Barbone"
+],
+"Rock": [
+"Skirt",
+"Gonna"
+],
+"Rosa": [
+"Rose",
+"Rosa"
+],
+"Rot": [
+"Red",
+"Rosso"
+],
+"Rotbraun": [
+"Ginger",
+"Rossiccio"
+],
+"Rubin": [
+"Ruby",
+"Rubino"
+],
+"Sandalen": [
+"Sandals",
+"Sandali"
+],
+"Schatzhöhle": [
+"Treasure cave",
+"Grotta del tesoro"
+],
+"Schatzkarte": [
+"Treasure map",
+"Mappa del tesoro"
+],
+"Schiffsdeck": [
+"Ship's deck",
+"Ponte della nave"
+],
+"Schnauz": [
+"Moustache",
+"Baffi"
+],
+"Schuhe": [
+"Shoes",
+"Scarpe"
+],
+"Schultern": [
+"Shoulders",
+"Spalle"
+],
+"Schwarz": [
+"Black",
+"Nero"
+],
+"Schärpe blau": [
+"Blue sash",
+"Fusciacca blu"
+],
+"Schärpe gold": [
+"Gold sash",
+"Fusciacca dorata"
+],
+"Schärpe rot": [
+"Red sash",
+"Fusciacca rossa"
+],
+"Schärpe schwarz": [
+"Black sash",
+"Fusciacca nera"
+],
+"Seemannsmütze": [
+"Sailor's cap",
+"Berretto da marinaio"
+],
+"Seestiefel": [
+"Sea boots",
+"Stivali da mare"
+],
+"Segeltuch": [
+"Sailcloth",
+"Tela da vela"
+],
+"Sehr lang": [
+"Very long",
+"Lunghissimi"
+],
+"Silberringe": [
+"Silver rings",
+"Anelli d'argento"
+],
+"Skelett": [
+"Skeleton",
+"Scheletro"
+],
+"Smaragd": [
+"Emerald",
+"Smeraldo"
+],
+"Smaragde": [
+"Emeralds",
+"Smeraldi"
+],
+"Spezial": [
+"Special",
+"Speciale"
+],
+"Spitzenmanschetten": [
+"Lace cuffs",
+"Polsini di pizzo"
+],
+"Stachelig": [
+"Spiky",
+"A punta"
+],
+"Sterne": [
+"Stars",
+"Stelle"
+],
+"Stiefel": [
+"Boots",
+"Stivali"
+],
+"Stirnband": [
+"Headband",
+"Fascia"
+],
+"Stoppeln": [
+"Stubble",
+"Barba incolta"
+],
+"Strickjacke": [
+"Cardigan",
+"Cardigan"
+],
+"Strubbelig": [
+"Messy",
+"Spettinati"
+],
+"Stulpenstiefel": [
+"Cuffed boots",
+"Stivali con risvolto"
+],
+"Sturm": [
+"Storm",
+"Tempesta"
+],
+"T-Shirt": [
+"T-shirt",
+"Maglietta"
+],
+"Ton 1": [
+"Tone 1",
+"Tono 1"
+],
+"Ton 2": [
+"Tone 2",
+"Tono 2"
+],
+"Ton 3": [
+"Tone 3",
+"Tono 3"
+],
+"Ton 4": [
+"Tone 4",
+"Tono 4"
+],
+"Ton 5": [
+"Tone 5",
+"Tono 5"
+],
+"Ton 6": [
+"Tone 6",
+"Tono 6"
+],
+"Ton 7": [
+"Tone 7",
+"Tono 7"
+],
+"Totenkopfhut": [
+"Skull hat",
+"Cappello con teschio"
+],
+"Totenkopftuch": [
+"Skull bandana",
+"Bandana con teschio"
+],
+"Twists": [
+"Twists",
+"Twist"
+],
+"Türkis": [
+"Turquoise",
+"Turchese"
+],
+"Umhang": [
+"Cloak",
+"Mantello"
+],
+"V-Ausschnitt": [
+"V-neck",
+"Scollo a V"
+],
+"Violett": [
+"Violet",
+"Violetto"
+],
+"Vollbart": [
+"Full beard",
+"Barba folta"
+],
+"Waffe": [
+"Weapon",
+"Arma"
+],
+"Waldgrün": [
+"Forest green",
+"Verde bosco"
+],
+"Walross": [
+"Walrus",
+"Tricheco"
+],
+"Wandtafel": [
+"Blackboard",
+"Lavagna"
+],
+"Weinrot": [
+"Burgundy",
+"Bordeaux"
+],
+"Weiss": [
+"White",
+"Bianco"
+],
+"Weiter Kragen": [
+"Wide collar",
+"Collo largo"
+],
+"Wellig": [
+"Wavy",
+"Mossi"
+],
+"Weste": [
+"Waistcoat",
+"Gilet"
+],
+"Wild": [
+"Wild",
+"Selvaggi"
+],
+"Wuschel": [
+"Tousled",
+"Arruffati"
+],
+"Zerfetzt": [
+"Tattered",
+"Strappato"
+],
+"Zerzaust": [
+"Dishevelled",
+"Scompigliati"
+],
+"Zombie": [
+"Zombie",
+"Zombie"
+],
+"Zopf": [
+"Braid",
+"Treccia"
+],
+"Zwei Goldringe": [
+"Two gold rings",
+"Due anelli d'oro"
+],
+"Zwirbel": [
+"Handlebar",
+"Baffi a manubrio"
+],
+"Zöpfe": [
+"Pigtails",
+"Codini"
+],
+"Ärmellos": [
+"Sleeveless",
+"Senza maniche"
+],
+"π-Schein": [
+"π halo",
+"Aureola π"
+],
+"Knochen-Ben": [
+"Bony Ben",
+"Ben l'Ossuto"
+],
+" Das Schloss springt auf: <b>20 Dublonen</b> und ein <b>Goldkompass</b>!": [
+" The lock springs open: <b>20 doubloons</b> and a <b>golden compass</b>!",
+" Il lucchetto si apre: <b>20 dobloni</b> e una <b>bussola d'oro</b>!"
+],
+" Du bekommst das <b>Fernrohr</b> und 3 Dublonen dazu!": [
+" You get the <b>spyglass</b> and 3 extra doubloons!",
+" Ricevi il <b>cannocchiale</b> e 3 dobloni in più!"
+],
+" Du bekommst die <b>Fackel</b>, ein <b>Stück einer Schatzkarte</b> und 5 Dublonen dazu!": [
+" You get the <b>torch</b>, a <b>piece of a treasure map</b> and 5 extra doubloons!",
+" Ricevi la <b>fiaccola</b>, un <b>pezzo di mappa del tesoro</b> e 5 dobloni in più!"
+],
+" Du bekommst die <b>Laterne</b>, das zweite <b>Kartenteil</b> und 10 Dublonen!": [
+" You get the <b>lantern</b>, the second <b>map piece</b> and 10 doubloons!",
+" Ricevi la <b>lanterna</b>, il secondo <b>pezzo di mappa</b> e 10 dobloni!"
+],
+" Noch {0} bis zum Fernrohr.": [
+" {0} more for the spyglass.",
+" Ancora {0} per il cannocchiale."
+],
+" Noch {0} bis zur Fackel.": [
+" {0} more for the torch.",
+" Ancora {0} per la fiaccola."
+],
+" Noch {0} bis zur Laterne.": [
+" {0} more for the lantern.",
+" Ancora {0} per la lanterna."
+],
+" · Maximum!": [
+" · Maximum!",
+" · Massimo!"
+],
+" · noch {0} richtige Aufgabe(n) bis Rang {1}": [
+" · {0} more correct task(s) to rank {1}",
+" · ancora {0} risposte giuste per il grado {1}"
+],
+". Lizenzen: ": [
+". Licences: ",
+". Licenze: "
+],
+". Quelle: github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator und opengameart.org.": [
+". Source: github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator and opengameart.org.",
+". Fonte: github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator e opengameart.org."
+],
+"<b>Auftrag:</b> Bestimme im Hafen mit Jo {0} Kurse ({1}/{2}). Belohnung: Fernrohr": [
+"<b>Quest:</b> Plot {0} courses with Jo in the harbour ({1}/{2}). Reward: spyglass",
+"<b>Missione:</b> traccia {0} rotte con Jo al porto ({1}/{2}). Premio: cannocchiale"
+],
+"<b>Auftrag:</b> Bring die Fackel zum alten Wärter im Leuchtturm": [
+"<b>Quest:</b> Bring the torch to the old keeper at the lighthouse",
+"<b>Missione:</b> porta la fiaccola al vecchio guardiano del faro"
+],
+"<b>Auftrag:</b> Die Schatzkarte ist komplett! Öffne die Truhe in der Schatzhöhle ({0}/3)": [
+"<b>Quest:</b> The treasure map is complete! Open the chest in the treasure cave ({0}/3)",
+"<b>Missione:</b> la mappa del tesoro è completa! Apri il forziere nella grotta del tesoro ({0}/3)"
+],
+"<b>Auftrag:</b> Hilf dem Wärter im Leuchtturm ({0}/{1}). Belohnung: Laterne und Kartenteil": [
+"<b>Quest:</b> Help the lighthouse keeper ({0}/{1}). Reward: lantern and map piece",
+"<b>Missione:</b> aiuta il guardiano del faro ({0}/{1}). Premio: lanterna e pezzo di mappa"
+],
+"<b>Auftrag:</b> Versenke im Hafen {0} Schiffe ({1}/{2}). Belohnung: Fackel": [
+"<b>Quest:</b> Sink {0} ships from the harbour ({1}/{2}). Reward: torch",
+"<b>Missione:</b> affonda {0} navi dal porto ({1}/{2}). Premio: fiaccola"
+],
+"<b>Fackel erhalten!</b> Bring sie zum alten Wärter im Leuchtturm.": [
+"<b>Torch received!</b> Bring it to the old lighthouse keeper.",
+"<b>Fiaccola ricevuta!</b> Portala al vecchio guardiano del faro."
+],
+"<b>Fernrohr erhalten!</b> Jetzt sieht Mara das feindliche Schiff.": [
+"<b>Spyglass received!</b> Now Mara can see the enemy ship.",
+"<b>Cannocchiale ricevuto!</b> Ora Mara vede la nave nemica."
+],
+"<b>Geschafft!</b> Weitere Orte öffnen sich bald.": [
+"<b>Done!</b> More places will open soon.",
+"<b>Fatto!</b> Presto si apriranno altri luoghi."
+],
+"<button data-n=\"{0}\"><span>{1}</span><span>{2} Dublonen</span></button>": [
+"<button data-n=\"{0}\"><span>{1}</span><span>{2} doubloons</span></button>",
+"<button data-n=\"{0}\"><span>{1}</span><span>{2} dobloni</span></button>"
+],
+"<p class=\"goal\">{0} · Gerade</p>": [
+"<p class=\"goal\">{0} · Straight line</p>",
+"<p class=\"goal\">{0} · Retta</p>"
+],
+"<p class=\"hint\">Noch niemand an Bord auf diesem Gerät.</p>": [
+"<p class=\"hint\">Nobody on board on this device yet.</p>",
+"<p class=\"hint\">Ancora nessuno a bordo su questo dispositivo.</p>"
+],
+"<p class=\"verdict no\">Daneben! Die Kugel platscht ins Wasser.</p>": [
+"<p class=\"verdict no\">Missed! The ball splashes into the water.</p>",
+"<p class=\"verdict no\">Mancato! La palla finisce in acqua.</p>"
+],
+"<p class=\"verdict no\">Gib auch die Gleichung an: je eine Zahl für m und q.</p>": [
+"<p class=\"verdict no\">Also give the equation: one number each for m and q.</p>",
+"<p class=\"verdict no\">Scrivi anche l'equazione: un numero per m e uno per q.</p>"
+],
+"<p class=\"verdict no\">Gib eine Zahl ein.</p>": [
+"<p class=\"verdict no\">Enter a number.</p>",
+"<p class=\"verdict no\">Inserisci un numero.</p>"
+],
+"<p class=\"verdict no\">Gib für m und q je eine Zahl ein.</p>": [
+"<p class=\"verdict no\">Enter one number each for m and q.</p>",
+"<p class=\"verdict no\">Inserisci un numero per m e uno per q.</p>"
+],
+"<p class=\"verdict no\">Zeichne zuerst den Kurs.</p>": [
+"<p class=\"verdict no\">Draw the course first.</p>",
+"<p class=\"verdict no\">Prima disegna la rotta.</p>"
+],
+"<p class=\"verdict no\">Zeichne zuerst die Flugbahn.</p>": [
+"<p class=\"verdict no\">Draw the trajectory first.</p>",
+"<p class=\"verdict no\">Prima disegna la traiettoria.</p>"
+],
+"<p class=\"verdict no\">Zeichne zuerst die Parabel.</p>": [
+"<p class=\"verdict no\">Draw the parabola first.</p>",
+"<p class=\"verdict no\">Prima disegna la parabola.</p>"
+],
+"<p class=\"verdict ok\">Volltreffer! Das Schiff sinkt. +1 Dublone.{0}</p>": [
+"<p class=\"verdict ok\">Direct hit! The ship sinks. +1 doubloon.{0}</p>",
+"<p class=\"verdict ok\">Centro! La nave affonda. +1 doblone.{0}</p>"
+],
+"<p>Es fehlen Teile der Flugbahn.</p>": [
+"<p>Parts of the trajectory are missing.</p>",
+"<p>Mancano parti della traiettoria.</p>"
+],
+"<p>Es fehlen Teile des Kurses.</p>": [
+"<p>Parts of the course are missing.</p>",
+"<p>Mancano parti della rotta.</p>"
+],
+"<p>Teile deiner Zeichnung liegen neben dem Kurs.</p>": [
+"<p>Parts of your drawing are off the course.</p>",
+"<p>Parti del tuo disegno sono fuori rotta.</p>"
+],
+"<p>Teile deiner Zeichnung liegen neben der Flugbahn.</p>": [
+"<p>Parts of your drawing are off the trajectory.</p>",
+"<p>Parti del tuo disegno sono fuori dalla traiettoria.</p>"
+],
+"<span>Beutel</span>": [
+"<span>Bag</span>",
+"<span>Sacca</span>"
+],
+"AUFGABE {0} VON {1}": [
+"TASK {0} OF {1}",
+"ESERCIZIO {0} DI {1}"
+],
+"Abbrechen": [
+"Cancel",
+"Annulla"
+],
+"Ach, endlich Besuch! Der Sturm hat mein Leuchtfeuer ausgeblasen, und ohne Licht zerschellen die Schiffe an den Felsen. Bring mir <b>Feuer</b>! Kanonierin Mara im Hafen hat eine Fackel, aber die gibt sie nur guten Schützen.": [
+"Ah, a visitor at last! The storm blew out my beacon, and without light the ships will smash on the rocks. Bring me <b>fire</b>! Gunner Mara in the harbour has a torch, but she only gives it to good shots.",
+"Ah, finalmente una visita! La tempesta ha spento il mio faro e senza luce le navi si schiantano sugli scogli. Portami del <b>fuoco</b>! La cannoniera Mara al porto ha una fiaccola, ma la dà solo a chi mira bene."
+],
+"Achsenabschnitt q": [
+"Intercept q",
+"Ordinata all'origine q"
+],
+"Achtung, Felsen! Vergleiche mit dem roten Kurs.": [
+"Watch out, rocks! Compare with the red course.",
+"Attenzione, scogli! Confronta con la rotta rossa."
+],
+"Ahoi! Da draussen lauert ein feindliches Schiff. <b>Dein Auftrag:</b> Zeichne die Flugbahn der Kanonenkugel richtig ein, dann trifft die Kanone. Versenkst du <b>{0} Schiffe</b>, schenke ich dir meine <b>Fackel</b>. Ohne Fackel ist die Schatzhöhle stockdunkel!": [
+"Ahoy! An enemy ship is lurking out there. <b>Your quest:</b> draw the cannonball's trajectory correctly and the cannon will hit. Sink <b>{0} ships</b> and I'll give you my <b>torch</b>.",
+"Ahoi! Là fuori c'è una nave nemica in agguato. <b>La tua missione:</b> disegna bene la traiettoria della palla di cannone e il cannone colpirà. Affonda <b>{0} navi</b> e ti regalo la mia <b>fiaccola</b>."
+],
+"Ahoi! Ich bin Jo und halte das Steuerrad. Bevor wir angreifen können, muss unser Schiff sicher zwischen den Felsen durch. <b>Dein Auftrag:</b> Bestimme <b>{0} Kurse</b> auf der Seekarte. Jeder Kurs ist eine <b>Gerade</b>. Dann bekommst du mein <b>Fernrohr</b>, und Mara kann das feindliche Schiff sehen.": [
+"Ahoy! I'm Jo and I steer the ship. Before we can attack, our ship has to get safely through the rocks. <b>Your quest:</b> plot <b>{0} courses</b> on the sea chart. Every course is a <b>straight line</b>. Then you get my <b>spyglass</b> and Mara can see the enemy ship.",
+"Ahoi! Sono Jo e tengo il timone. Prima di attaccare, la nave deve passare sicura tra gli scogli. <b>La tua missione:</b> traccia <b>{0} rotte</b> sulla carta nautica. Ogni rotta è una <b>retta</b>. Poi avrai il mio <b>cannocchiale</b> e Mara potrà vedere la nave nemica."
+],
+"Ahoi! Wer bist du? Wähle zuerst deinen Namen.": [
+"Ahoy! Who are you? Choose your name first.",
+"Ahoi! Chi sei? Scegli prima il tuo nome."
+],
+"Ahoi! Wie heisst du denn?": [
+"Ahoy! What's your name?",
+"Ahoi! Come ti chiami?"
+],
+"Ahoi! Wie heisst du?": [
+"Ahoy! What's your name?",
+"Ahoi! Come ti chiami?"
+],
+"Ahoi, wer bist du?": [
+"Ahoy, who are you?",
+"Ahoi, chi sei?"
+],
+"Ahoi, {0}! Wähle auf der Karte, wohin du segeln willst.": [
+"Ahoy, {0}! Choose on the map where you want to sail.",
+"Ahoi, {0}! Scegli sulla mappa dove vuoi navigare."
+],
+"Alle Fortschritte von <b>{0}</b> gehen verloren: Aufträge, Gegenstände, Dublonen, Rang und gekaufte Sachen. Der Name und die Gratis-Figur bleiben. Du startest wieder mit {1} Dublonen.": [
+"All progress of <b>{0}</b> will be lost: quests, items, doubloons, rank and purchases. The name and the free character stay. You start again with {1} doubloons.",
+"Tutti i progressi di <b>{0}</b> andranno persi: missioni, oggetti, dobloni, grado e acquisti. Il nome e la figura gratuita restano. Riparti con {1} dobloni."
+],
+"Alles hier ist gratis. Wähle Figur, Haut, Frisur, Haarfarbe und Bart.": [
+"Everything here is free. Choose body, skin, hairstyle, hair colour and beard.",
+"Qui è tutto gratis. Scegli figura, pelle, acconciatura, colore dei capelli e barba."
+],
+"Angezogen": [
+"Wearing",
+"Indossato"
+],
+"Ankathete": [
+"Adjacent",
+"Cateto adiacente"
+],
+"Ankathete = Hypotenuse · cos α<br><i>d</i> = {0} · cos {1}° ≈ {2} m": [
+"Adjacent = Hypotenuse · cos α<br><i>d</i> = {0} · cos {1}° ≈ {2} m",
+"Cateto adiacente = Ipotenusa · cos α<br><i>d</i> = {0} · cos {1}° ≈ {2} m"
+],
+"Ankathete = {0}<br><i>d</i> = {1} ≈ {2} m": [
+"Adjacent = {0}<br><i>d</i> = {1} ≈ {2} m",
+"Cateto adiacente = {0}<br><i>d</i> = {1} ≈ {2} m"
+],
+"Antwort": [
+"Answer",
+"Risposta"
+],
+"Anziehen": [
+"Wear",
+"Indossa"
+],
+"Arrr, sauber gezielt!": [
+"Arrr, well aimed!",
+"Arrr, bella mira!"
+],
+"Aufgabe": [
+"Task",
+"Esercizio"
+],
+"Aufgabe lösen": [
+"Solve a task",
+"Risolvi un esercizio"
+],
+"Aufgaben": [
+"Tasks",
+"Esercizi"
+],
+"Ausgezeichnet! Hier ist meine <b>Laterne</b>, sie geht auch im kältesten Wind nicht aus. Und dieses alte <b>Kartenstück</b>... Halte es neben deines: Die Karte ist komplett! Das X zeigt eine <b>Höhle im Nordosten</b>!": [
+"Excellent! Here is my <b>lantern</b>, it never goes out, even in the coldest wind. And this old <b>map piece</b>... Hold it next to yours: the map is complete! The X marks a <b>cave in the northeast</b>!",
+"Eccellente! Ecco la mia <b>lanterna</b>: non si spegne nemmeno con il vento più freddo. E questo vecchio <b>pezzo di mappa</b>... Mettilo accanto al tuo: la mappa è completa! La X indica una <b>grotta a nord-est</b>!"
+],
+"Autor: Amedeo Primo, Kantonsschule Wiedikon · erstellt mit Claude (Anthropic)": [
+"Author: Amedeo Primo, Kantonsschule Wiedikon · made with Claude (Anthropic)",
+"Autore: Amedeo Primo, Kantonsschule Wiedikon · realizzato con Claude (Anthropic)"
+],
+"Bahn abgedeckt": [
+"Trajectory covered",
+"Traiettoria coperta"
+],
+"Beeil dich, es wird bald dunkel.": [
+"Hurry, it will be dark soon.",
+"Sbrigati, presto farà buio."
+],
+"Bei allen Möwen, das Licht brennt wieder! Danke! Nun brauche ich aber noch deinen Kopf: Meine Augen sind schwach, und die Schiffe müssen sicher geleitet werden.": [
+"By all the seagulls, the light is burning again! Thank you! But now I need your brains too: my eyes are weak, and the ships must be guided safely.",
+"Per tutti i gabbiani, la luce è di nuovo accesa! Grazie! Ma ora mi serve anche la tua testa: i miei occhi sono deboli e le navi vanno guidate al sicuro."
+],
+"Bei einer Bruch-Steigung: so viele nach rechts wie der Nenner, so viele nach oben wie der Zähler.": [
+"With a fractional slope: go right by the denominator, up by the numerator.",
+"Con una pendenza frazionaria: a destra quanto il denominatore, in su quanto il numeratore."
+],
+"Belohnung nach {0} Kursen: <b>Fernrohr</b>": [
+"Reward after {0} courses: <b>spyglass</b>",
+"Premio dopo {0} rotte: <b>cannocchiale</b>"
+],
+"Belohnung nach {0} Treffern: <b>Fackel</b>": [
+"Reward after {0} hits: <b>torch</b>",
+"Premio dopo {0} colpi: <b>fiaccola</b>"
+],
+"Ben hat einen Kurs in die Höhlenwand geritzt. Bestimme seine Gleichung <i>y</i> = <i>m</i><i>x</i> + <i>q</i>.": [
+"Ben has scratched a course into the cave wall. Find its equation <i>y</i> = <i>m</i><i>x</i> + <i>q</i>.",
+"Ben ha inciso una rotta nella parete della grotta. Trova la sua equazione <i>y</i> = <i>m</i><i>x</i> + <i>q</i>."
+],
+"Benutze die Kanone": [
+"Use the cannon",
+"Usa il cannone"
+],
+"Bravo!": [
+"Bravo!",
+"Bravo!"
+],
+"Bring die Fackel zum alten Wärter im <b>Leuchtturm</b>. Für jedes weitere versenkte Schiff gibt es eine Dublone.": [
+"Bring the torch to the old keeper at the <b>lighthouse</b>. Every extra ship you sink earns a doubloon.",
+"Porta la fiaccola al vecchio guardiano del <b>faro</b>. Ogni altra nave affondata vale un doblone."
+],
+"Brüche wie 2/3 oder −1/2 sind erlaubt.": [
+"Fractions like 2/3 or −1/2 are allowed.",
+"Sono ammesse frazioni come 2/3 o −1/2."
+],
+"Dank dir fahren wir sicher. Mit dem Fernrohr sieht Mara jetzt das feindliche Schiff: Rede mit ihr! Oder übe weiter Kurse, jeder bringt eine Dublone.": [
+"Thanks to you we sail safely. With the spyglass Mara can now see the enemy ship: talk to her! Or keep practising courses, each one earns a doubloon.",
+"Grazie a te navighiamo sicuri. Con il cannocchiale Mara ora vede la nave nemica: parla con lei! Oppure esercitati ancora con le rotte, ognuna vale un doblone."
+],
+"Danke für deine Hilfe! Jede weitere Aufgabe bringt eine Dublone.": [
+"Thanks for your help! Every further task earns a doubloon.",
+"Grazie per l'aiuto! Ogni altro esercizio vale un doblone."
+],
+"Das Leuchtfeuer brennt!": [
+"The beacon is burning!",
+"Il faro è acceso!"
+],
+"Das Licht wartet auf dich.": [
+"The light is waiting for you.",
+"La luce ti aspetta."
+],
+"Das sitzt!": [
+"Spot on!",
+"Colpito!"
+],
+"Das war knapp daneben. Schau dir Steigung und Achsenabschnitt nochmals an.": [
+"Just missed. Have another look at the slope and the intercept.",
+"Per poco. Ricontrolla pendenza e ordinata all'origine."
+],
+"Deine Figur (gratis)": [
+"Your character (free)",
+"La tua figura (gratis)"
+],
+"Deine Figur gestalten": [
+"Customise your character",
+"Personalizza la tua figura"
+],
+"Der Lichtstrahl der {0} m hohen Lampe trifft {1} m vom Turm entfernt auf das Wasser. Unter welchem Winkel <i>α</i> trifft er auf?": [
+"The beam of the lamp, {0} m high, hits the water {1} m from the tower. At what angle <i>α</i> does it hit?",
+"Il raggio della lampada, alta {0} m, colpisce l'acqua a {1} m dalla torre. Con quale angolo <i>α</i> la colpisce?"
+],
+"Der alte Wärter Jakob": [
+"Old Keeper Jakob",
+"Il vecchio guardiano Jakob"
+],
+"Dichter Nebel. Was sich wohl dahinter verbirgt? Dieses Gebiet ist noch nicht erforscht.": [
+"Thick fog. What might be hiding behind it? This area has not been explored yet.",
+"Nebbia fitta. Cosa si nasconderà là dietro? Questa zona non è ancora stata esplorata."
+],
+"Die Kanone wartet auf dich.": [
+"The cannon is waiting for you.",
+"Il cannone ti aspetta."
+],
+"Die Lampe brennt hell. Ihr Licht leitet die Schiffe sicher an den Felsen vorbei.": [
+"The lamp is burning brightly. Its light guides the ships safely past the rocks.",
+"La lampada brilla. La sua luce guida le navi al sicuro oltre gli scogli."
+],
+"Die Lampe des Leuchtturms": [
+"The lighthouse lamp",
+"La lampada del faro"
+],
+"Die Lampe ist erloschen. Ohne Feuer lässt sie sich nicht anzünden.": [
+"The lamp has gone out. Without fire it cannot be lit.",
+"La lampada è spenta. Senza fuoco non si può accendere."
+],
+"Die Schatzkarte ist komplett! Die <b>Schatzhöhle</b> liegt im Nordosten der Insel. Nimm die Laterne mit!": [
+"The treasure map is complete! The <b>treasure cave</b> lies in the northeast of the island. Take the lantern with you!",
+"La mappa del tesoro è completa! La <b>grotta del tesoro</b> è a nord-est dell'isola. Porta con te la lanterna!"
+],
+"Die Seekarte liegt bereit.": [
+"The sea chart is ready.",
+"La carta nautica è pronta."
+],
+"Die Truhe ist leer. Den Schatz hast du schon.": [
+"The chest is empty. You already have the treasure.",
+"Il forziere è vuoto. Il tesoro ce l'hai già."
+],
+"Die Tür des Leuchtturms": [
+"The lighthouse door",
+"La porta del faro"
+],
+"Dreieck": [
+"Triangle",
+"Triangolo"
+],
+"Du hast eine Fackel! Schnell, steig hinauf und zünde die <b>Lampe</b> an!": [
+"You have a torch! Quick, climb up and light the <b>lamp</b>!",
+"Hai una fiaccola! Presto, sali e accendi la <b>lampada</b>!"
+],
+"Du stehst {0} m vom Fuss des Leuchtturms entfernt und siehst die Lampe unter dem Höhenwinkel {1}°. Wie hoch <i>h</i> liegt die Lampe?": [
+"You stand {0} m from the foot of the lighthouse and see the lamp at an angle of elevation of {1}°. How high <i>h</i> is the lamp?",
+"Sei a {0} m dalla base del faro e vedi la lampada con un angolo di elevazione di {1}°. A che altezza <i>h</i> si trova la lampada?"
+],
+"Du stehst {0} m von der Höhlenwand entfernt und siehst ein glitzerndes Juwel unter dem Höhenwinkel {1}°. Wie hoch <i>h</i> über deinen Augen sitzt es?": [
+"You stand {0} m from the cave wall and see a sparkling jewel at an angle of elevation of {1}°. How high <i>h</i> above your eyes is it?",
+"Sei a {0} m dalla parete della grotta e vedi un gioiello scintillante con un angolo di elevazione di {1}°. A che altezza <i>h</i> sopra i tuoi occhi si trova?"
+],
+"Dublonen": [
+"Doubloons",
+"Dobloni"
+],
+"Ein Kurs, in den Fels geritzt. Wie lautet seine Gleichung?": [
+"A course scratched into the rock. What is its equation?",
+"Una rotta incisa nella roccia. Qual è la sua equazione?"
+],
+"Ein Rettungsseil von {0} m hängt straff von der {1} m hohen Galerie bis zum Boden. Welchen Winkel <i>α</i> bildet es mit dem Boden?": [
+"A {0} m rescue rope runs taut from the gallery, {1} m high, to the ground. What angle <i>α</i> does it make with the ground?",
+"Una fune di salvataggio di {0} m è tesa dalla balconata, alta {1} m, fino a terra. Che angolo <i>α</i> forma con il suolo?"
+],
+"Ein Schacht ist {0} m tief. Ein Seil soll vom Boden des Schachts unter {1}° zum oberen Rand führen. Wie lang <i>s</i> muss das Seil sein?": [
+"A shaft is {0} m deep. A rope should run from the bottom of the shaft at {1}° to the upper edge. How long <i>s</i> must the rope be?",
+"Un pozzo è profondo {0} m. Una corda deve andare dal fondo del pozzo, inclinata di {1}°, fino al bordo superiore. Quanto deve essere lunga <i>s</i> la corda?"
+],
+"Ein Schloss mit drei Feldern. {0} von 3 leuchten schon. Knochen-Ben weiss mehr.": [
+"A lock with three slots. {0} of 3 are already glowing. Bony Ben knows more.",
+"Un lucchetto con tre caselle. {0} su 3 sono già accese. Ben l'Ossuto ne sa di più."
+],
+"Ein Seil von {0} m führt straff von der Turmspitze zu einem Boot. Es bildet mit der Wasseroberfläche einen Winkel von {1}°. Wie hoch <i>h</i> ist der Turm?": [
+"A {0} m rope runs taut from the top of the tower to a boat. It makes an angle of {1}° with the water surface. How high <i>h</i> is the tower?",
+"Una corda di {0} m è tesa dalla cima della torre a una barca. Forma con la superficie dell'acqua un angolo di {1}°. Quanto è alta <i>h</i> la torre?"
+],
+"Ein Seil von {0} m ist straff von einem {1} m hohen Felsvorsprung zum Boden gespannt. Welchen Winkel <i>α</i> bildet es mit dem Boden?": [
+"A {0} m rope is stretched taut from a ledge {1} m high to the ground. What angle <i>α</i> does it make with the ground?",
+"Una corda di {0} m è tesa da una sporgenza alta {1} m fino a terra. Che angolo <i>α</i> forma con il suolo?"
+],
+"Ein Stalaktit hängt {0} m über dem Boden. Du siehst seine Spitze unter dem Höhenwinkel {1}°. Wie weit <i>d</i> stehst du von ihm entfernt?": [
+"A stalactite hangs {0} m above the ground. You see its tip at an angle of elevation of {1}°. How far away <i>d</i> are you standing?",
+"Una stalattite pende a {0} m dal suolo. Vedi la sua punta con un angolo di elevazione di {1}°. A che distanza <i>d</i> ti trovi?"
+],
+"Ein Tunnel führt {0} m lang mit einem Gefälle von {1}° in die Tiefe. Wie viele Meter <i>t</i> liegt sein Ende tiefer als der Eingang?": [
+"A tunnel runs {0} m down at a slope of {1}°. How many metres <i>t</i> lower than the entrance is its end?",
+"Un tunnel scende per {0} m con una pendenza di {1}°. Di quanti metri <i>t</i> la sua fine è più in basso dell'ingresso?"
+],
+"Ein Tunnel ist {0} m lang und fällt mit {1}° ab. Wie weit <i>d</i> kommst du dabei waagrecht voran?": [
+"A tunnel is {0} m long and slopes down at {1}°. How far <i>d</i> do you get horizontally?",
+"Un tunnel è lungo {0} m e scende di {1}°. Quanto <i>d</i> avanzi in orizzontale?"
+],
+"Ein {0} m langes Seil ist von der Turmspitze zu einer Boje gespannt und bildet mit dem Wasser einen Winkel von {1}°. Wie weit <i>d</i> ist die Boje vom Turm entfernt?": [
+"A {0} m rope is stretched from the top of the tower to a buoy and makes an angle of {1}° with the water. How far <i>d</i> is the buoy from the tower?",
+"Una corda lunga {0} m è tesa dalla cima della torre a una boa e forma con l'acqua un angolo di {1}°. A che distanza <i>d</i> dalla torre si trova la boa?"
+],
+"Ein Sturm hat dein kleines Boot an eine geheimnisvolle Insel getrieben. Im Hafen erzählt man sich von einem <b>Schatz</b> tief in einer Höhle. Doch die Crew lässt dich nur mitsuchen, wenn du rechnen kannst wie ein echter Navigator.": [
+"A storm has driven your little boat to a mysterious island. In the harbour, people tell of a <b>treasure</b> deep in a cave. But the crew only lets you join the search if you can calculate like a real navigator.",
+"Una tempesta ha spinto la tua barchetta su un'isola misteriosa. Al porto si racconta di un <b>tesoro</b> nascosto in fondo a una grotta. Ma la ciurma ti fa cercare solo se sai calcolare come un vero navigatore."
+],
+"Eine Flugbahn! Zeichne sie, aber genau!": [
+"A trajectory! Draw it, and draw it precisely!",
+"Una traiettoria! Disegnala, ma con precisione!"
+],
+"Eine Hängebrücke ist {0} m lang. Ihr unteres Ende liegt waagrecht {1} m vom Fuss der Felswand entfernt. Wie steil <i>α</i> ist die Brücke?": [
+"A rope bridge is {0} m long. Its lower end lies {1} m horizontally from the foot of the cliff. How steep <i>α</i> is the bridge?",
+"Un ponte sospeso è lungo {0} m. La sua estremità inferiore dista in orizzontale {1} m dalla base della parete. Quanto è ripido <i>α</i> il ponte?"
+],
+"Eine Leiter von {0} m lehnt an der Felswand. Sie bildet mit dem Boden einen Winkel von {1}°. In welcher Höhe <i>h</i> berührt sie die Wand?": [
+"A {0} m ladder leans against the rock wall. It makes an angle of {1}° with the ground. At what height <i>h</i> does it touch the wall?",
+"Una scala di {0} m è appoggiata alla parete di roccia. Forma con il suolo un angolo di {1}°. A che altezza <i>h</i> tocca la parete?"
+],
+"Eine Rampe überwindet {0} m Höhe auf {1} m waagrechter Länge. Unter welchem Winkel <i>α</i> steigt sie an?": [
+"A ramp rises {0} m over a horizontal length of {1} m. At what angle <i>α</i> does it rise?",
+"Una rampa sale di {0} m su una lunghezza orizzontale di {1} m. Con quale angolo <i>α</i> sale?"
+],
+"Eine gerade Bahn! Starte beim y-Achsenabschnitt und zeichne mit dem Steigungsdreieck weiter.": [
+"A straight path! Start at the y-intercept and continue with the slope triangle.",
+"Un percorso dritto! Parti dall'ordinata all'origine e prosegui con il triangolo della pendenza."
+],
+"Erzähler": [
+"Narrator",
+"Narratore"
+],
+"FREIE PRÜFUNG": [
+"FREE TEST",
+"PROVA LIBERA"
+],
+"FREIES ZIELEN": [
+"FREE AIMING",
+"MIRA LIBERA"
+],
+"FREIES ÜBEN": [
+"FREE PRACTICE",
+"ESERCIZIO LIBERO"
+],
+"Fackel": [
+"Torch",
+"Fiaccola"
+],
+"Falsch, aber Kopf hoch. Ich habe meinen schon lange verloren.": [
+"Wrong, but keep your head up. I lost mine long ago.",
+"Sbagliato, ma su con la testa. Io la mia l'ho persa da tempo."
+],
+"Fernrohr": [
+"Spyglass",
+"Cannocchiale"
+],
+"Fertig": [
+"Done",
+"Fatto"
+],
+"Feuer!": [
+"Fire!",
+"Fuoco!"
+],
+"Figuren: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Autorinnen und Autoren": [
+"Characters: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Authors",
+"Personaggi: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Autrici e autori"
+],
+"Gegenkathete": [
+"Opposite",
+"Cateto opposto"
+],
+"Gegenkathete = Ankathete · tan α<br><i>h</i> = {0} · tan {1}° ≈ {2} m": [
+"Opposite = Adjacent · tan α<br><i>h</i> = {0} · tan {1}° ≈ {2} m",
+"Cateto opposto = Cateto adiacente · tan α<br><i>h</i> = {0} · tan {1}° ≈ {2} m"
+],
+"Gegenkathete = Hypotenuse · sin α<br><i>h</i> = {0} · sin {1}° ≈ {2} m": [
+"Opposite = Hypotenuse · sin α<br><i>h</i> = {0} · sin {1}° ≈ {2} m",
+"Cateto opposto = Ipotenusa · sin α<br><i>h</i> = {0} · sin {1}° ≈ {2} m"
+],
+"Gegenkathete = Hypotenuse · sin α<br><i>t</i> = {0} · sin {1}° ≈ {2} m": [
+"Opposite = Hypotenuse · sin α<br><i>t</i> = {0} · sin {1}° ≈ {2} m",
+"Cateto opposto = Ipotenusa · sin α<br><i>t</i> = {0} · sin {1}° ≈ {2} m"
+],
+"Genau auf Kurs!": [
+"Right on course!",
+"Esattamente in rotta!"
+],
+"Genau so! Ein weiteres Feld leuchtet.": [
+"Exactly! Another slot lights up.",
+"Esatto! Si accende un'altra casella."
+],
+"Genau so, mein Kind.": [
+"Exactly, my child.",
+"Proprio così, ragazzo mio."
+],
+"Gerade": [
+"Straight line",
+"Retta"
+],
+"Gerade durch <i>A</i>({0} | {1}) und <i>B</i>({2} | {3})": [
+"Line through <i>A</i>({0} | {1}) and <i>B</i>({2} | {3})",
+"Retta per <i>A</i>({0} | {1}) e <i>B</i>({2} | {3})"
+],
+"Geschafft": [
+"Done",
+"Fatto"
+],
+"Gestalte zuerst deine Figur: Figur, Haut, Frisur, Haarfarbe und Bart sind gratis.": [
+"First design your character: body, skin, hairstyle, hair colour and beard are free.",
+"Prima crea la tua figura: figura, pelle, acconciatura, colore dei capelli e barba sono gratis."
+],
+"Gewählt": [
+"Selected",
+"Scelto"
+],
+"Goldkompass": [
+"Golden compass",
+"Bussola d'oro"
+],
+"Goldkompass und 20 Dublonen": [
+"Golden compass and 20 doubloons",
+"Bussola d'oro e 20 dobloni"
+],
+"Hervorragend! Hier, meine <b>Fackel</b>. Und das hier habe ich in einer Flasche gefunden: ein <b>Stück einer alten Schatzkarte</b>! Der alte Wärter im <b>Leuchtturm</b> braucht dringend Feuer. Bring ihm die Fackel!": [
+"Outstanding! Here, my <b>torch</b>. And I found this in a bottle: a <b>piece of an old treasure map</b>! The old keeper at the <b>lighthouse</b> urgently needs fire. Bring him the torch!",
+"Fantastico! Ecco la mia <b>fiaccola</b>. E questo l'ho trovato in una bottiglia: un <b>pezzo di una vecchia mappa del tesoro</b>! Il vecchio guardiano del <b>faro</b> ha bisogno urgente di fuoco. Portagli la fiaccola!"
+],
+"Hm, das stimmt nicht ganz. Welche Seite liegt dem Winkel gegenüber?": [
+"Hmm, not quite. Which side is opposite the angle?",
+"Mm, non proprio. Quale lato sta di fronte all'angolo?"
+],
+"Huch, Besuch mit Laterne! Ich bewache diese Truhe seit 300 Jahren. Das Schloss hat drei Felder: Für einen <b>Kurs</b> (Gerade), eine <b>Flugbahn</b> (Parabel) und ein <b>Dreieck</b>. Zeig mir, was du auf der Insel gelernt hast!": [
+"Oh, a visitor with a lantern! I have guarded this chest for 300 years. The lock has three slots: one for a <b>course</b> (straight line), one for a <b>trajectory</b> (parabola) and one for a <b>triangle</b>. Show me what you have learned on the island!",
+"Oh, una visita con la lanterna! Custodisco questo forziere da 300 anni. Il lucchetto ha tre caselle: una per una <b>rotta</b> (retta), una per una <b>traiettoria</b> (parabola) e una per un <b>triangolo</b>. Mostrami cosa hai imparato sull'isola!"
+],
+"Hypotenuse": [
+"Hypotenuse",
+"Ipotenusa"
+],
+"Hypotenuse = {0}<br><i>s</i> = {1} ≈ {2} m": [
+"Hypotenuse = {0}<br><i>s</i> = {1} ≈ {2} m",
+"Ipotenusa = {0}<br><i>s</i> = {1} ≈ {2} m"
+],
+"Ich laufe nicht weg. Haha.": [
+"I'm not going anywhere. Haha.",
+"Non scappo mica. Ahah."
+],
+"Ich sehe das feindliche Schiff nicht! Ohne <b>Fernrohr</b> schiesse ich nicht ins Blaue. Hol dir zuerst das Fernrohr von <b>Jo am Steuerrad</b>.": [
+"I can't see the enemy ship! Without a <b>spyglass</b> I won't fire blindly. First get the spyglass from <b>Jo at the helm</b>.",
+"Non vedo la nave nemica! Senza <b>cannocchiale</b> non sparo alla cieca. Prima prendi il cannocchiale da <b>Jo al timone</b>."
+],
+"Im Fass klimpert etwas: <b>2 Dublonen</b>! Wer hat die wohl vergessen?": [
+"Something jingles in the barrel: <b>2 doubloons</b>! Who could have forgotten them?",
+"Nel barile tintinna qualcosa: <b>2 dobloni</b>! Chi li avrà dimenticati?"
+],
+"Inventar": [
+"Inventory",
+"Inventario"
+],
+"Ja, alles zurücksetzen": [
+"Yes, reset everything",
+"Sì, azzera tutto"
+],
+"Jakob stellt eine {0} m lange Leiter an den Turm. Sie bildet mit dem Boden einen Winkel von {1}°. Wie weit <i>d</i> steht ihr Fuss vom Turm weg?": [
+"Jakob leans a {0} m ladder against the tower. It makes an angle of {1}° with the ground. How far <i>d</i> is its foot from the tower?",
+"Jakob appoggia alla torre una scala lunga {0} m. Forma con il suolo un angolo di {1}°. A che distanza <i>d</i> dalla torre si trova il suo piede?"
+],
+"Jeder Name hat eigene Dublonen, eine eigene Figur und eigene Fortschritte auf der Insel. Alles bleibt auf diesem Gerät gespeichert.": [
+"Each name has its own doubloons, its own character and its own progress on the island. Everything is saved on this device.",
+"Ogni nome ha i suoi dobloni, la sua figura e i suoi progressi sull'isola. Tutto resta salvato su questo dispositivo."
+],
+"Jo hat einen Kurs eingezeichnet. Lies die Steigung <i>m</i> und den y-Achsenabschnitt <i>q</i> ab: <i>y</i> = <i>m</i><i>x</i> + <i>q</i>.": [
+"Jo has drawn a course. Read off the slope <i>m</i> and the y-intercept <i>q</i>: <i>y</i> = <i>m</i><i>x</i> + <i>q</i>.",
+"Jo ha tracciato una rotta. Leggi la pendenza <i>m</i> e l'ordinata all'origine <i>q</i>: <i>y</i> = <i>m</i><i>x</i> + <i>q</i>."
+],
+"Jo vom Steuerrad": [
+"Jo at the Helm",
+"Jo del timone"
+],
+"KURS {0} VON {1}": [
+"COURSE {0} OF {1}",
+"ROTTA {0} DI {1}"
+],
+"Kanonierin Mara": [
+"Gunner Mara",
+"Cannoniera Mara"
+],
+"Klack! Die Truhe ist offen. Der Schatz gehört dir!": [
+"Click! The chest is open. The treasure is yours!",
+"Clac! Il forziere è aperto. Il tesoro è tuo!"
+],
+"Klapper, klapper! Der Schatz gehört dir. Willst du trotzdem weiter rätseln? Jede Prüfung bringt eine Dublone.": [
+"Rattle, rattle! The treasure is yours. Want to keep puzzling anyway? Every test earns a doubloon.",
+"Clic, clac! Il tesoro è tuo. Vuoi continuare a risolvere enigmi? Ogni prova vale un doblone."
+],
+"Klicke auf Personen und Gegenstände, löse ihre Aufträge, sammle Dublonen und Ausrüstung. Im Nebel warten weitere Orte.": [
+"Click on people and objects, solve their quests, collect doubloons and equipment. More places are waiting in the fog.",
+"Clicca su persone e oggetti, risolvi le loro missioni, raccogli dobloni ed equipaggiamento. Nella nebbia ti aspettano altri luoghi."
+],
+"Knapp daneben. Vergleiche mit der roten Bahn.": [
+"Just missed. Compare with the red trajectory.",
+"Per poco. Confronta con la traiettoria rossa."
+],
+"Kurs abgedeckt": [
+"Course covered",
+"Rotta coperta"
+],
+"Kurs setzen": [
+"Set course",
+"Imposta la rotta"
+],
+"Laden": [
+"Shop",
+"Negozio"
+],
+"Lampe anzünden": [
+"Light the lamp",
+"Accendi la lampada"
+],
+"Laterne": [
+"Lantern",
+"Lanterna"
+],
+"Laterne und Kartenteil": [
+"Lantern and map piece",
+"Lanterna e pezzo di mappa"
+],
+"Leider daneben.": [
+"Sorry, missed.",
+"Peccato, mancato."
+],
+"Leider falsch.": [
+"Sorry, wrong.",
+"Purtroppo sbagliato."
+],
+"Leider nicht. Versuch es mit einer neuen Prüfung.": [
+"Not this time. Try a new test.",
+"Purtroppo no. Prova con una nuova prova."
+],
+"Leinen los!": [
+"Cast off!",
+"Mollate gli ormeggi!"
+],
+"Leuchtturm": [
+"Lighthouse",
+"Faro"
+],
+"Los": [
+"Go",
+"Via"
+],
+"Löschen": [
+"Clear",
+"Cancella"
+],
+"Mit Ben reden": [
+"Talk to Ben",
+"Parla con Ben"
+],
+"Mit Jakob reden": [
+"Talk to Jakob",
+"Parla con Jakob"
+],
+"Mit Sinus, Cosinus und Tangens berechnen wir Höhen, Entfernungen und Winkel. Löse <b>{0} Aufgaben</b> im rechtwinkligen Dreieck, dann schenke ich dir meine <b>Laterne</b> und ein <b>Stück einer alten Schatzkarte</b>.": [
+"With sine, cosine and tangent we calculate heights, distances and angles. Solve <b>{0} tasks</b> in the right triangle and I'll give you my <b>lantern</b> and a <b>piece of an old treasure map</b>.",
+"Con seno, coseno e tangente calcoliamo altezze, distanze e angoli. Risolvi <b>{0} esercizi</b> sul triangolo rettangolo e ti regalo la mia <b>lanterna</b> e un <b>pezzo di una vecchia mappa del tesoro</b>."
+],
+"Musik ein oder aus": [
+"Music on or off",
+"Musica sì o no"
+],
+"Name wählen": [
+"Choose name",
+"Scegli il nome"
+],
+"Neu starten?": [
+"Start again?",
+"Ricominciare?"
+],
+"Neue Gegenstände": [
+"New items",
+"Nuovi oggetti"
+],
+"Neuer Gegenstand": [
+"New item",
+"Nuovo oggetto"
+],
+"Neuer Name": [
+"New name",
+"Nuovo nome"
+],
+"Neuer Ort: Schatzhöhle": [
+"New place: treasure cave",
+"Nuovo luogo: grotta del tesoro"
+],
+"Neustart": [
+"Restart",
+"Ricomincia"
+],
+"Noch nicht. Schau dir die Skizze nochmals an.": [
+"Not yet. Have another look at the sketch.",
+"Non ancora. Guarda di nuovo lo schizzo."
+],
+"Nochmal! Schau dir Scheitelpunkt und Öffnung an.": [
+"Again! Look at the vertex and the opening.",
+"Ancora! Guarda il vertice e l'apertura."
+],
+"Normalform": [
+"Standard form",
+"Forma generale"
+],
+"Normalform: Bestimme zuerst den Scheitelpunkt oder die Nullstellen. Dann zielen!": [
+"Standard form: first find the vertex or the zeros. Then aim!",
+"Forma generale: trova prima il vertice o gli zeri. Poi mira!"
+],
+"Nullstellenform": [
+"Factored form",
+"Forma fattorizzata"
+],
+"Nullstellenform: Die Nullstellen kannst du ablesen. Der Scheitel liegt genau in der Mitte dazwischen.": [
+"Factored form: you can read off the zeros. The vertex lies exactly halfway between them.",
+"Forma fattorizzata: gli zeri si leggono direttamente. Il vertice sta esattamente a metà tra loro."
+],
+"Nur Stift zeichnet: an": [
+"Pen only: on",
+"Solo penna: sì"
+],
+"Nur Stift zeichnet: aus": [
+"Pen only: off",
+"Solo penna: no"
+],
+"Nur noch Orangensaft. Gut gegen Skorbut.": [
+"Only orange juice left. Good against scurvy.",
+"Solo succo d'arancia. Ottimo contro lo scorbuto."
+],
+"Nächste Aufgabe": [
+"Next task",
+"Prossimo esercizio"
+],
+"Nächster Kurs": [
+"Next course",
+"Prossima rotta"
+],
+"Nächstes Ziel": [
+"Next target",
+"Prossimo bersaglio"
+],
+"PRÜFUNG {0} VON 3": [
+"TEST {0} OF 3",
+"PROVA {0} DI 3"
+],
+"Parabel": [
+"Parabola",
+"Parabola"
+],
+"Perfekt navigiert! Hier, mein <b>Fernrohr</b>. Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>.": [
+"Perfect navigation! Here, my <b>spyglass</b>. Look: there's the enemy ship out there! Now <b>Mara at the cannon</b> needs you.",
+"Navigazione perfetta! Ecco il mio <b>cannocchiale</b>. Guarda: là fuori c'è la nave nemica! Ora ha bisogno di te <b>Mara al cannone</b>."
+],
+"Pirateninsel": [
+"Pirate Island",
+"Isola dei Pirati"
+],
+"Piratenladen": [
+"Pirate shop",
+"Negozio dei pirati"
+],
+"Prüfen": [
+"Check",
+"Controlla"
+],
+"Prüfung": [
+"Test",
+"Prova"
+],
+"Prüfung ablegen": [
+"Take the test",
+"Affronta la prova"
+],
+"Radierer": [
+"Eraser",
+"Gomma"
+],
+"Rang ": [
+"Rank ",
+"Grado "
+],
+"Rang <b>{0}</b>": [
+"Rank <b>{0}</b>",
+"Grado <b>{0}</b>"
+],
+"Rechtwinkliges Dreieck": [
+"Right triangle",
+"Triangolo rettangolo"
+],
+"Rede mit Jo vom Steuerrad": [
+"Talk to Jo at the helm",
+"Parla con Jo del timone"
+],
+"Rede mit Kanonierin Mara": [
+"Talk to Gunner Mara",
+"Parla con la cannoniera Mara"
+],
+"Rede mit Knochen-Ben": [
+"Talk to Bony Ben",
+"Parla con Ben l'Ossuto"
+],
+"Rede mit dem alten Wärter Jakob": [
+"Talk to old keeper Jakob",
+"Parla con il vecchio guardiano Jakob"
+],
+"Richtig! +1 Dublone.": [
+"Correct! +1 doubloon.",
+"Giusto! +1 doblone."
+],
+"Richtig! Das Schiff fährt sicher vorbei.": [
+"Correct! The ship sails safely past.",
+"Giusto! La nave passa al sicuro."
+],
+"Richtig! Mir klappern die Knochen vor Freude.": [
+"Correct! My bones are rattling with joy.",
+"Giusto! Mi tremano le ossa dalla gioia."
+],
+"Runde auf eine Stelle nach dem Punkt.": [
+"Round to one decimal place.",
+"Arrotonda a una cifra decimale."
+],
+"Rückgängig": [
+"Undo",
+"Annulla"
+],
+"Sauber navigiert!": [
+"Neatly navigated!",
+"Navigato alla perfezione!"
+],
+"Schatz gefunden": [
+"Treasure found",
+"Tesoro trovato"
+],
+"Schatzhöhle · Laterne nötig": [
+"Treasure cave · lantern needed",
+"Grotta del tesoro · serve la lanterna"
+],
+"Schatzkarte komplett!": [
+"Treasure map complete!",
+"Mappa del tesoro completa!"
+],
+"Schatzkarte: {0} von 2 Teilen": [
+"Treasure map: {0} of 2 pieces",
+"Mappa del tesoro: {0} pezzi su 2"
+],
+"Scheitelpunktform": [
+"Vertex form",
+"Forma del vertice"
+],
+"Scheitelpunktform: Setze zuerst den Scheitelpunkt, dann achte auf Öffnung und Streckung.": [
+"Vertex form: first place the vertex, then watch the opening and the stretch.",
+"Forma del vertice: segna prima il vertice, poi fai attenzione all'apertura e alla dilatazione."
+],
+"Schon {0} von 3 Feldern leuchten. Weiter geht's!": [
+"{0} of 3 slots are already glowing. Keep going!",
+"{0} caselle su 3 sono già accese. Avanti!"
+],
+"Schon {0} von {1} Aufgaben gelöst. Weiter so!": [
+"{0} of {1} tasks solved already. Keep it up!",
+"Già {0} esercizi su {1} risolti. Continua così!"
+],
+"Schon {0} von {1} Kursen bestimmt. Noch {2}, dann gehört das <b>Fernrohr</b> dir!": [
+"{0} of {1} courses plotted already. {2} more and the <b>spyglass</b> is yours!",
+"Già {0} rotte su {1} tracciate. Ancora {2} e il <b>cannocchiale</b> è tuo!"
+],
+"Schon {0} von {1} Schiffen versenkt. Noch {2}, dann gehört die <b>Fackel</b> dir!": [
+"{0} of {1} ships sunk already. {2} more and the <b>torch</b> is yours!",
+"Già {0} navi su {1} affondate. Ancora {2} e la <b>fiaccola</b> è tua!"
+],
+"So kommen wir sicher durch!": [
+"That way we'll get through safely!",
+"Così passiamo al sicuro!"
+],
+"Spieler wechseln": [
+"Switch player",
+"Cambia giocatore"
+],
+"Spieler wählen": [
+"Choose player",
+"Scegli giocatore"
+],
+"Später": [
+"Later",
+"Più tardi"
+],
+"Starte beim y-Achsenabschnitt und zeichne mit dem Steigungsdreieck weiter.": [
+"Start at the y-intercept and continue with the slope triangle.",
+"Parti dall'ordinata all'origine e prosegui con il triangolo della pendenza."
+],
+"Steigung m": [
+"Slope m",
+"Pendenza m"
+],
+"Stift": [
+"Pen",
+"Penna"
+],
+"Stimmt! Du hast ein gutes Auge.": [
+"Right! You have a good eye.",
+"Giusto! Hai un buon occhio."
+],
+"Stockdunkel und eiskalt! Eine Fackel würde hier sofort ausgehen. Du brauchst eine <b>Laterne</b>. Der alte Wärter im <b>Leuchtturm</b> hat eine.": [
+"Pitch dark and ice cold! A torch would go out at once in here. You need a <b>lantern</b>. The old keeper at the <b>lighthouse</b> has one.",
+"Buio pesto e freddo gelido! Qui una fiaccola si spegnerebbe subito. Ti serve una <b>lanterna</b>. Il vecchio guardiano del <b>faro</b> ne ha una."
+],
+"Tippe auf ein Teil für eine Vorschau.": [
+"Tap an item for a preview.",
+"Tocca un oggetto per l'anteprima."
+],
+"Trage die beiden Punkte ein und verbinde sie über das ganze Koordinatensystem. Die Steigung bekommst du aus dem Steigungsdreieck zwischen A und B, dann fehlt noch q.": [
+"Plot both points and join them across the whole coordinate system. You get the slope from the slope triangle between A and B, then q is all that is missing.",
+"Segna i due punti e uniscili su tutto il sistema di coordinate. La pendenza la ricavi dal triangolo della pendenza tra A e B, poi manca solo q."
+],
+"Unerforschtes Gebiet": [
+"Unexplored area",
+"Zona inesplorata"
+],
+"Untersuche die Fässer": [
+"Examine the barrels",
+"Esamina i barili"
+],
+"Untersuche die Truhe": [
+"Examine the chest",
+"Esamina il forziere"
+],
+"Viel Glück, ": [
+"Good luck, ",
+"Buona fortuna, "
+],
+"Volltreffer!": [
+"Direct hit!",
+"Centro!"
+],
+"Vom Boot aus sieht man die {0} m hohe Lampe unter dem Höhenwinkel {1}°. Wie lang ist die Sichtlinie <i>s</i> vom Boot zur Lampe?": [
+"From the boat you see the lamp, {0} m high, at an angle of elevation of {1}°. How long is the line of sight <i>s</i> from the boat to the lamp?",
+"Dalla barca si vede la lampada, alta {0} m, con un angolo di elevazione di {1}°. Quanto è lunga la linea di vista <i>s</i> dalla barca alla lampada?"
+],
+"Von der {0} m hohen Lampe aus sieht Jakob ein Schiff unter dem Tiefenwinkel {1}°. Wie weit <i>d</i> ist das Schiff vom Fuss des Turms entfernt? (Der Tiefenwinkel von oben ist gleich gross wie der Höhenwinkel vom Schiff aus.)": [
+"From the lamp, {0} m high, Jakob sees a ship at an angle of depression of {1}°. How far <i>d</i> is the ship from the foot of the tower? (The angle of depression from above equals the angle of elevation from the ship.)",
+"Dalla lampada, alta {0} m, Jakob vede una nave con un angolo di depressione di {1}°. A che distanza <i>d</i> dalla base della torre si trova la nave? (L'angolo di depressione dall'alto è uguale all'angolo di elevazione dalla nave.)"
+],
+"Vorschau: {0}. Nochmals tippen, um für {1} Dublonen zu kaufen.": [
+"Preview: {0}. Tap again to buy for {1} doubloons.",
+"Anteprima: {0}. Tocca di nuovo per comprare a {1} dobloni."
+],
+"Was soll ich tun?": [
+"What should I do?",
+"Cosa devo fare?"
+],
+"Weiter": [
+"Continue",
+"Avanti"
+],
+"Weiter Kurse üben": [
+"Keep practising courses",
+"Continua con le rotte"
+],
+"Weiter üben": [
+"Keep practising",
+"Continua a esercitarti"
+],
+"Weitere Prüfung": [
+"Another test",
+"Un'altra prova"
+],
+"Wer ist an Bord?": [
+"Who is on board?",
+"Chi è a bordo?"
+],
+"Wo schneidet der Kurs die y-Achse? Und wie steil ist er? Zeichne dir ein Steigungsdreieck.": [
+"Where does the course cross the y-axis? And how steep is it? Draw a slope triangle.",
+"Dove taglia l'asse y la rotta? E quanto è ripida? Disegna un triangolo della pendenza."
+],
+"Wählen": [
+"Select",
+"Scegli"
+],
+"ZIEL {0} VON {1}": [
+"TARGET {0} OF {1}",
+"BERSAGLIO {0} DI {1}"
+],
+"Zeichne den Kurs ins Koordinatensystem <b>und</b> bestimme seine Gleichung <i>y</i> = <i>m</i><i>x</i> + <i>q</i>:": [
+"Draw the course in the coordinate system <b>and</b> find its equation <i>y</i> = <i>m</i><i>x</i> + <i>q</i>:",
+"Disegna la rotta nel sistema di coordinate <b>e</b> trova la sua equazione <i>y</i> = <i>m</i><i>x</i> + <i>q</i>:"
+],
+"Zeichne den Kurs ins Koordinatensystem:": [
+"Draw the course in the coordinate system:",
+"Disegna la rotta nel sistema di coordinate:"
+],
+"Zeichne die Flugbahn der Kugel ins Koordinatensystem:": [
+"Draw the trajectory of the ball in the coordinate system:",
+"Disegna la traiettoria della palla nel sistema di coordinate:"
+],
+"Zeichne die Flugbahn ins Koordinatensystem:": [
+"Draw the trajectory in the coordinate system:",
+"Disegna la traiettoria nel sistema di coordinate:"
+],
+"Zeichnung genau": [
+"Drawing precise",
+"Disegno preciso"
+],
+"Zu Jo": [
+"To Jo",
+"Da Jo"
+],
+"Zu Mara": [
+"To Mara",
+"Da Mara"
+],
+"Zu wenig Dublonen: {0} kostet {1}.": [
+"Not enough doubloons: {0} costs {1}.",
+"Dobloni insufficienti: {0} costa {1}."
+],
+"Zum Hafen": [
+"To the harbour",
+"Al porto"
+],
+"Zum Hafen segeln": [
+"Sail to the harbour",
+"Naviga verso il porto"
+],
+"Zum Leuchtturm": [
+"To the lighthouse",
+"Al faro"
+],
+"Zum Leuchtturm segeln": [
+"Sail to the lighthouse",
+"Naviga verso il faro"
+],
+"Zur Kanone": [
+"To the cannon",
+"Al cannone"
+],
+"Zur Karte": [
+"To the map",
+"Alla mappa"
+],
+"Zur Schatzhöhle": [
+"To the treasure cave",
+"Alla grotta del tesoro"
+],
+"Zur Schatzhöhle segeln": [
+"Sail to the treasure cave",
+"Naviga verso la grotta del tesoro"
+],
+"Zur Seekarte": [
+"To the sea chart",
+"Alla carta nautica"
+],
+"Zurück zur Karte": [
+"Back to the map",
+"Torna alla mappa"
+],
+"ab Rang {0}": [
+"from rank {0}",
+"dal grado {0}"
+],
+"cos α = {0}<br>cos α = {1}<br><i>α</i> = arccos({2}) ≈ {3}°": [
+"cos α = {0}<br>cos α = {1}<br><i>α</i> = arccos({2}) ≈ {3}°",
+"cos α = {0}<br>cos α = {1}<br><i>α</i> = arccos({2}) ≈ {3}°"
+],
+"leer": [
+"empty",
+"vuota"
+],
+"lineare Funktion": [
+"linear function",
+"funzione lineare"
+],
+"z. B. 2/3": [
+"e.g. 2/3",
+"p. es. 2/3"
+],
+"{0} angezogen.": [
+"{0} put on.",
+"{0} indossato."
+],
+"{0} gekauft und angezogen!": [
+"{0} bought and put on!",
+"{0} comprato e indossato!"
+],
+"{0} gewählt.": [
+"{0} selected.",
+"{0} scelto."
+],
+"{0} gibt es ab Rang {1}. Löse mehr Aufgaben auf der Insel.": [
+"{0} is available from rank {1}. Solve more tasks on the island.",
+"{0} è disponibile dal grado {1}. Risolvi altri esercizi sull'isola."
+],
+"← Karte": [
+"← Map",
+"← Mappa"
+],
+"♪ an": [
+"♪ on",
+"♪ sì"
+],
+"♪ aus": [
+"♪ off",
+"♪ no"
+],
+"Gleichung richtig.": [
+"Equation correct.",
+"Equazione giusta."
+],
+"Gleichung falsch.": [
+"Equation wrong.",
+"Equazione sbagliata."
+],
+"Ausguck Jo": [
+"Jo the Lookout",
+"Jo la vedetta"
+],
+"Rede mit Ausguck Jo": [
+"Talk to Jo the Lookout",
+"Parla con Jo la vedetta"
+],
+"Ich sehe das feindliche Schiff nicht! Ohne <b>Fernrohr</b> schiesse ich nicht ins Blaue. Hol dir zuerst das Fernrohr von <b>Ausguck Jo</b>.": [
+"I can't see the enemy ship! Without a <b>spyglass</b> I won't fire blindly. First get the spyglass from <b>Jo the Lookout</b>.",
+"Non vedo la nave nemica! Senza <b>cannocchiale</b> non sparo alla cieca. Prima prendi il cannocchiale da <b>Jo la vedetta</b>."
+],
+"Ahoi! Ich bin Jo, der Ausguck dieses Hafens. Mit meinem Fernrohr beobachte ich jedes Schiff, das vorbeifährt, und trage seinen Kurs in die Seekarte ein. Jeder Kurs ist eine <b>Gerade</b>. <b>Dein Auftrag:</b> Bestimme mit mir <b>{0} Kurse</b>. Schaffst du das, leihe ich dir mein <b>Fernrohr</b>, und Mara kann das feindliche Schiff sehen.": [
+"Ahoy! I'm Jo, the lookout of this harbour. With my spyglass I watch every ship that passes and mark its course on the sea chart. Every course is a <b>straight line</b>. <b>Your quest:</b> work out <b>{0} courses</b> with me. If you manage, I'll lend you my <b>spyglass</b> and Mara can see the enemy ship.",
+"Ahoi! Sono Jo, la vedetta di questo porto. Con il mio cannocchiale osservo ogni nave che passa e segno la sua rotta sulla carta nautica. Ogni rotta è una <b>retta</b>. <b>La tua missione:</b> trova con me <b>{0} rotte</b>. Se ce la fai, ti presto il mio <b>cannocchiale</b> e Mara potrà vedere la nave nemica."
+],
+"Danke für deine scharfen Augen! Mit dem Fernrohr sieht Mara jetzt das feindliche Schiff: Rede mit ihr! Oder bestimme weitere Kurse, jeder bringt eine Dublone.": [
+"Thanks for your sharp eyes! With the spyglass Mara can now see the enemy ship: talk to her! Or work out more courses, each one earns a doubloon.",
+"Grazie per i tuoi occhi attenti! Con il cannocchiale Mara ora vede la nave nemica: parla con lei! Oppure trova altre rotte, ognuna vale un doblone."
+],
+"Perfekt beobachtet! Hier, ich leihe dir mein <b>Fernrohr</b>. Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>.": [
+"Perfectly observed! Here, I'll lend you my <b>spyglass</b>. Look: there's the enemy ship out there! Now <b>Mara at the cannon</b> needs you.",
+"Osservato alla perfezione! Ecco, ti presto il mio <b>cannocchiale</b>. Guarda: là fuori c'è la nave nemica! Ora ha bisogno di te <b>Mara al cannone</b>."
+],
+"Gut beobachtet!": [
+"Well spotted!",
+"Ben osservato!"
+],
+"Genau so fährt das Schiff!": [
+"That is exactly how the ship sails!",
+"La nave naviga proprio così!"
+],
+"Das Schiff fährt anders! Vergleiche mit dem roten Kurs.": [
+"The ship is sailing differently! Compare with the red course.",
+"La nave va in un'altra direzione! Confronta con la rotta rossa."
+],
+"<p class=\"goal\">{0} · Schnittpunkt</p>": [
+"<p class=\"goal\">{0} · Intersection point</p>",
+"<p class=\"goal\">{0} · Punto d'intersezione</p>"
+],
+"Zwei Schiffe fahren auf diesen Kursen. Berechne, wo sich ihre Kurse kreuzen. Gib den Schnittpunkt <i>S</i> an:": [
+"Two ships are sailing on these courses. Calculate where their courses cross. Give the intersection point <i>S</i>:",
+"Due navi navigano su queste rotte. Calcola dove si incrociano le loro rotte. Indica il punto d'intersezione <i>S</i>:"
+],
+"x-Koordinate von S": [
+"x-coordinate of S",
+"coordinata x di S"
+],
+"y-Koordinate von S": [
+"y-coordinate of S",
+"coordinata y di S"
+],
+"Setze die beiden Terme gleich. Brüche wie 4/3 sind erlaubt.": [
+"Set the two expressions equal. Fractions like 4/3 are allowed.",
+"Uguaglia le due espressioni. Sono ammesse frazioni come 4/3."
+],
+"Zwei Schiffe auf Kollisionskurs! Wo kreuzen sich ihre Kurse? Rechne es aus, eingezeichnet ist noch nichts.": [
+"Two ships on a collision course! Where do their courses cross? Work it out, nothing is drawn yet.",
+"Due navi in rotta di collisione! Dove si incrociano le loro rotte? Calcolalo, non c'è ancora niente disegnato."
+],
+"<p class=\"verdict no\">Gib für x und y je eine Zahl ein.</p>": [
+"<p class=\"verdict no\">Enter one number each for x and y.</p>",
+"<p class=\"verdict no\">Inserisci un numero per x e uno per y.</p>"
+],
+"Logbuch": [
+"Logbook",
+"Diario"
+],
+"Logbuch des Kapitäns": [
+"Captain's Logbook",
+"Diario di bordo del capitano"
+],
+"Schliessen": [
+"Close",
+"Chiudi"
+],
+"Kapitel 1 · Hafen: Ausguck Jo": [
+"Chapter 1 · Harbour: Jo the Lookout",
+"Capitolo 1 · Porto: Jo la vedetta"
+],
+"Geraden und Schnittpunkte": [
+"Straight lines and intersection points",
+"Rette e punti d'intersezione"
+],
+"Kapitel 2 · Hafen: Kanonierin Mara": [
+"Chapter 2 · Harbour: Gunner Mara",
+"Capitolo 2 · Porto: la cannoniera Mara"
+],
+"Parabeln": [
+"Parabolas",
+"Parabole"
+],
+"Fackel und Kartenteil": [
+"Torch and map piece",
+"Fiaccola e pezzo di mappa"
+],
+"Kapitel 3 · Leuchtturm: Wärter Jakob": [
+"Chapter 3 · Lighthouse: Keeper Jakob",
+"Capitolo 3 · Faro: il guardiano Jakob"
+],
+"Trigonometrie im rechtwinkligen Dreieck": [
+"Trigonometry in the right triangle",
+"Trigonometria nel triangolo rettangolo"
+],
+"Zuerst die Lampe mit der Fackel anzünden.": [
+"First light the lamp with the torch.",
+"Prima accendi la lampada con la fiaccola."
+],
+"Kapitel 4 · Schatzhöhle: Knochen-Ben": [
+"Chapter 4 · Treasure cave: Bony Ben",
+"Capitolo 4 · Grotta del tesoro: Ben l'Ossuto"
+],
+"Kapitel 4 · ???": [
+"Chapter 4 · ???",
+"Capitolo 4 · ???"
+],
+"Schlussprüfung: Gerade, Parabel, Dreieck": [
+"Final test: straight line, parabola, triangle",
+"Prova finale: retta, parabola, triangolo"
+],
+"Noch nicht entdeckt. Vervollständige die Schatzkarte.": [
+"Not discovered yet. Complete the treasure map.",
+"Non ancora scoperto. Completa la mappa del tesoro."
+],
+"erledigt": [
+"done",
+"completato"
+],
+"{0} von {1} geschafft": [
+"{0} of {1} done",
+"{0} su {1} completati"
+],
+"Belohnung": [
+"Reward",
+"Premio"
+],
+"Richtig: {0} · Falsch: {1}": [
+"Correct: {0} · Wrong: {1}",
+"Giusti: {0} · Sbagliati: {1}"
+],
+"Du kannst jederzeit zurückkehren und weiter üben: Jede richtige Aufgabe bringt 1 Dublone.": [
+"You can come back any time and keep practising: every correct task earns 1 doubloon.",
+"Puoi tornare quando vuoi e continuare a esercitarti: ogni esercizio giusto vale 1 doblone."
+],
+"Hinsegeln": [
+"Sail there",
+"Naviga fin lì"
+],
+"Noch gesperrt. Schliesse zuerst das vorherige Kapitel ab.": [
+"Still locked. First finish the previous chapter.",
+"Ancora bloccato. Prima completa il capitolo precedente."
+],
+"Gelöste Aufgaben insgesamt": [
+"Tasks solved in total",
+"Esercizi risolti in totale"
+],
+"Ahoi! Da draussen lauert ein feindliches Schiff. <b>Dein Auftrag:</b> Zeichne die Flugbahn der Kanonenkugel richtig ein, dann trifft die Kanone. Versenkst du <b>{0} Schiffe</b>, schenke ich dir meine <b>Fackel</b>.": [
+"Ahoy! An enemy ship is lurking out there. <b>Your quest:</b> draw the cannonball's trajectory correctly and the cannon will hit. Sink <b>{0} ships</b> and I'll give you my <b>torch</b>.",
+"Ahoi! Là fuori c'è una nave nemica in agguato. <b>La tua missione:</b> disegna bene la traiettoria della palla di cannone e il cannone colpirà. Affonda <b>{0} navi</b> e ti regalo la mia <b>fiaccola</b>."
+],
+"tan α = {0}<br>tan α = {1}<br><i>α</i> = arctan({2}) ≈ {3}°": [
+"tan α = {0}<br>tan α = {1}<br><i>α</i> = arctan({2}) ≈ {3}°",
+"tan α = {0}<br>tan α = {1}<br><i>α</i> = arctan({2}) ≈ {3}°"
+],
+"sin α = {0}<br>sin α = {1}<br><i>α</i> = arcsin({2}) ≈ {3}°": [
+"sin α = {0}<br>sin α = {1}<br><i>α</i> = arcsin({2}) ≈ {3}°",
+"sin α = {0}<br>sin α = {1}<br><i>α</i> = arcsin({2}) ≈ {3}°"
+],
+"<b>Der Server antwortet gerade nicht.</b> Du kannst weiterspielen: Dein Fortschritt bleibt auf diesem Gerät und wird übertragen, sobald der Server wieder da ist. Dauert es länger, sag deiner Lehrperson Bescheid.": [
+"<b>The server is not responding right now.</b> You can keep playing: your progress stays on this device and will be sent as soon as the server is back. If it takes long, tell your teacher.",
+"<b>Il server non risponde in questo momento.</b> Puoi continuare a giocare: i tuoi progressi restano su questo dispositivo e verranno inviati appena il server torna. Se dura a lungo, avvisa il tuo insegnante."
+],
+"Diesen Klassencode gibt es nicht. Prüfe ihn bei deiner Lehrperson.": [
+"This class code does not exist. Check it with your teacher.",
+"Questo codice classe non esiste. Verificalo con il tuo insegnante."
+],
+"Der Name braucht 2 bis 20 Zeichen: Buchstaben, Zahlen, Leerzeichen, Punkt, Binde- oder Unterstrich.": [
+"The name needs 2 to 20 characters: letters, digits, spaces, dot, hyphen or underscore.",
+"Il nome deve avere da 2 a 20 caratteri: lettere, cifre, spazi, punto, trattino o trattino basso."
+],
+"Der PIN besteht aus genau 4 Ziffern.": [
+"The PIN has exactly 4 digits.",
+"Il PIN ha esattamente 4 cifre."
+],
+"Falscher PIN. Ist der Name schon vergeben? Noch {0} Versuch(e), dann wird das Profil kurz gesperrt.": [
+"Wrong PIN. Is the name already taken? {0} more attempt(s), then the profile is locked for a while.",
+"PIN sbagliato. Il nome è già usato da qualcun altro? Ancora {0} tentativo/i, poi il profilo viene bloccato per un po'."
+],
+"Zu viele falsche PINs: Dieses Profil ist für {0} Minuten gesperrt. Deine Lehrperson kann es entsperren.": [
+"Too many wrong PINs: this profile is locked for {0} minutes. Your teacher can unlock it.",
+"Troppi PIN sbagliati: questo profilo è bloccato per {0} minuti. Il tuo insegnante può sbloccarlo."
+],
+"Zu viele falsche Klassencodes. Warte 15 Minuten.": [
+"Too many wrong class codes. Wait 15 minutes.",
+"Troppi codici classe sbagliati. Aspetta 15 minuti."
+],
+"Diese Klasse ist voll.": [
+"This class is full.",
+"Questa classe è piena."
+],
+"Unbekannter Fehler.": [
+"Unknown error.",
+"Errore sconosciuto."
+],
+"An Bord gehen": [
+"Come aboard",
+"Sali a bordo"
+],
+"Klassencode": [
+"Class code",
+"Codice classe"
+],
+"Piratenname": [
+"Pirate name",
+"Nome da pirata"
+],
+"PIN (4 Ziffern)": [
+"PIN (4 digits)",
+"PIN (4 cifre)"
+],
+"Verwende einen erfundenen Namen, nicht deinen echten Namen.": [
+"Use a made-up name, not your real name.",
+"Usa un nome inventato, non il tuo nome vero."
+],
+"Beim ersten Mal wird dein Profil erstellt. Merke dir Name und PIN: Damit spielst du auf jedem Gerät weiter.": [
+"The first time, your profile is created. Remember your name and PIN: with them you can continue on any device.",
+"La prima volta il tuo profilo viene creato. Ricorda nome e PIN: con questi continui su qualsiasi dispositivo."
+],
+"An Bord": [
+"Aboard",
+"A bordo"
+],
+"Datenschutz": [
+"Privacy",
+"Privacy"
+],
+"Bitte Klassencode, Namen und einen 4-stelligen PIN eingeben.": [
+"Please enter the class code, a name and a 4-digit PIN.",
+"Inserisci codice classe, nome e un PIN di 4 cifre."
+],
+"Verbinde…": [
+"Connecting…",
+"Connessione…"
+],
+"Der Server ist nicht erreichbar. Vielleicht schläft er (nach einer Woche ohne Nutzung). Bitte deine Lehrperson, ihn zu wecken, und versuche es dann nochmals.": [
+"The server cannot be reached. Maybe it is asleep (after a week without use). Ask your teacher to wake it up and then try again.",
+"Il server non è raggiungibile. Forse dorme (dopo una settimana senza uso). Chiedi al tuo insegnante di riattivarlo e poi riprova."
+],
+"Willkommen zurück": [
+"Welcome back",
+"Bentornato"
+],
+"Spielstand geladen": [
+"Progress loaded",
+"Progressi caricati"
+],
+"Auf einem anderen Gerät warst du schon weiter. Dieser Stand gilt jetzt.": [
+"You had got further on another device. That progress now applies.",
+"Su un altro dispositivo eri già più avanti. Ora vale quello."
+],
+"Deine Anmeldung ist abgelaufen oder wurde von der Lehrperson beendet. Bitte melde dich wieder an.": [
+"Your session has expired or was ended by your teacher. Please sign in again.",
+"La tua sessione è scaduta o è stata chiusa dall'insegnante. Accedi di nuovo."
+],
+"Ein Teil deines Fortschritts ist noch nicht auf dem Server. Trotzdem abmelden? Dann geht er verloren.": [
+"Part of your progress is not on the server yet. Sign out anyway? It will be lost.",
+"Una parte dei tuoi progressi non è ancora sul server. Vuoi uscire lo stesso? Andrà persa."
+],
+"Alter Spielstand gefunden": [
+"Old save found",
+"Trovato un vecchio salvataggio"
+],
+"Auf diesem Gerät gibt es noch Spielstände aus der Zeit vor der Anmeldung. Willst du einen davon in dein Profil übernehmen?": [
+"This device still has saves from before sign-in existed. Do you want to move one of them into your profile?",
+"Su questo dispositivo ci sono salvataggi di prima dell'accesso con profilo. Vuoi trasferirne uno nel tuo profilo?"
+],
+"Achtung: Dein jetziger Fortschritt wird dabei ersetzt.": [
+"Careful: your current progress will be replaced.",
+"Attenzione: i tuoi progressi attuali verranno sostituiti."
+],
+"{0} Dublonen": [
+"{0} doubloons",
+"{0} dobloni"
+],
+"Nein, danke": [
+"No, thanks",
+"No, grazie"
+],
+"Übernommen": [
+"Transferred",
+"Trasferito"
+],
+"Abmelden": [
+"Sign out",
+"Esci"
+],
+"Anmelden": [
+"Sign in",
+"Accedi"
+]
+}
