@@ -26,6 +26,10 @@
 .boat{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-75%);transition:left 1.4s ease-in-out,top 1.4s ease-in-out;image-rendering:pixelated;pointer-events:none}
 .enemy{position:absolute;width:20%;aspect-ratio:60/40;animation:bob 3s ease-in-out infinite;clip-path:inset(0 0 14% 0);image-rendering:pixelated;pointer-events:none;transition:transform 1.6s ease-in,opacity 1.6s}
 .enemy.sink{animation:none;transform:translateY(45%) rotate(18deg);opacity:0}
+.splash{position:absolute;width:10%;aspect-ratio:1;transform:translate(-50%,-85%) scale(.2);pointer-events:none;background:radial-gradient(circle at 50% 100%,#fff 0 18%,#e6f6ff 19% 32%,#8fd0f2 33% 44%,transparent 45%);animation:splash .8s ease-out forwards}
+@keyframes splash{60%{transform:translate(-50%,-85%) scale(1.1);opacity:1}to{transform:translate(-50%,-60%) scale(1.3);opacity:0}}
+.ripple{position:absolute;width:3%;aspect-ratio:3/1;border:2px solid #ffffffee;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;animation:ripple 1.8s ease-out forwards}
+@keyframes ripple{to{width:20%;opacity:0}}
 .flash{position:absolute;width:4%;aspect-ratio:1;border-radius:2px;background:#fff3b0;box-shadow:0 0 0 4px #ffb347,0 0 0 8px #e0343c88;opacity:0;pointer-events:none}
 .flash.on{animation:fl .5s}
 @keyframes bob{50%{translate:0 2px}}
@@ -674,8 +678,7 @@ function seeded(seed,f){const R0=Math.random;let a=seed>>>0;Math.random=()=>{a=a
 const newSeed=keep=>keep&&CUR?CUR.seed:(Math.random()*4294967296)>>>0;
 let H={cur:null,strokes:[],live:null,checked:false,tool:'pen',palm:true,pen:false};
 function maraComes(){const m=$('mara'),en=$('enemy');if(!m||scene!=='hafen')return;$('stage').scrollIntoView({behavior:'smooth',block:'start'});
-  if(en){en.style.transition='none';en.style.opacity=0;en.style.left='95%';delete en.dataset.hidden;
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{en.style.transition='left 3.2s ease-out,opacity 1.8s';en.style.left='70%';en.style.opacity=1}));setTimeout(()=>{en.style.transition=''},3400)}
+  if(en)enemyArrive();
   const e=Object.assign({},DEF,NPC.mara.eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];
   const front=m.style.backgroundImage;if(LPC.okR){m.style.backgroundImage=`url(${stripR(e)})`;m.classList.add('walk')}
   m.style.transform='translateX(-50%) scaleX(-1)';m.style.transition='left 2.4s linear';m.style.left=(176/3.2)+'%';
@@ -697,7 +700,7 @@ function startHafen(keep){keep=keep===true;
   const s=S(),h=s.hafen||0,seed=newSeed(keep),kind=seeded(seed,()=>h<ORDER.length?ORDER[h]:pick(['sp','nf','nor']));
   H.cur=seeded(seed+1,()=>genFun(kind));if(!keep){H.strokes=[];H.live=null;H.checked=false;H.show=false}CUR={f:startHafen,seed};
   const t=$('task');t.classList.add('show');
-  t.innerHTML=`<div class="panel"><div class="figcan" id="fig"><canvas id="cg"></canvas><canvas id="cs"></canvas><canvas id="ci"></canvas></div>
+  t.innerHTML=`<div class="panel"><div class="figcan chart" id="fig"><canvas id="cg"></canvas><canvas id="cs"></canvas><canvas id="ci"></canvas></div>
    <div class="tools" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button id="tPen" class="on">${_`Stift`}</button><button id="tEra">${_`Radierer`}</button><button id="tUndo">${_`Rückgängig`}</button><button id="tClr">${_`Löschen`}</button><button id="tPalm">${_`Nur Stift zeichnet: an`}</button></div></div>
    <div class="panel order"><p class="goal">${h<HAFEN_ZIEL?_`ZIEL ${h+1} VON ${HAFEN_ZIEL}`:_`FREIES ZIELEN`} · ${H.cur.name}</p>
    <p>${_`Zeichne die Flugbahn der Kugel ins Koordinatensystem:`}</p><div class="term">${H.cur.t}</div>
@@ -744,7 +747,7 @@ function grade(ink){const lim=U-0.15,cv=[];for(const seg of curve(4000,lim)){let
   const near=(x,y,arr)=>arr.some(q=>{const dx=(q.x??q[0])-x,dy=(q.y??q[1])-y;return dx*dx+dy*dy<TOL*TOL});
   const prec=ink.filter(q=>near(q.x,q.y,cv)).length/ink.length,cov=cv.filter(c=>near(c[0],c[1],ink)).length/Math.max(1,cv.length);return{prec,cov,ok:prec>=NEED_PREC&&cov>=NEED_COV}}
 const bar=(l,v,n)=>`<div class="bar"><span>${l}</span><span class="t"><i class="${v<n?'lo':''}" style="width:${Math.round(v*100)}%"></i></span><b>${Math.round(v*100)}%</b></div>`;
-function ballFly(){if(!$('cs'))return;const c=$('cs').getContext('2d'),segs=curve(300,U);const pts=segs.flat();let k=0;const step=()=>{if(!$('cs'))return;sol();if(k<pts.length){const [x,y]=pts[k];c.fillStyle='#140a04';c.beginPath();c.arc(X(x),Y(y),7,0,7);c.fill();k+=4;requestAnimationFrame(step)}};step()}
+function ballFly(){if(!$('cs'))return;const c=$('cs').getContext('2d');const st=H.strokes.filter(x=>!x.era&&x.p.length>4).sort((a,b)=>b.p.length-a.p.length)[0];let pts=st?st.p.map(toU):curve(300,U).flat();if(st&&pts[0][0]>pts[pts.length-1][0])pts=pts.slice().reverse();let k=0;const step=()=>{if(!$('cs'))return;sol();if(k<pts.length){const [x,y]=pts[k];c.fillStyle='#140a04';c.beginPath();c.arc(X(x),Y(y),7,0,7);c.fill();k+=4;requestAnimationFrame(step)}};step()}
 function shipSail(){if(!$('cs'))return;const c=$('cs').getContext('2d'),pts=curve(300,U).flat();if(pts.length<2)return;let k=0;
   const boat=(x,y,ang,bob)=>{c.save();c.translate(x,y+bob);c.rotate(Math.max(-.3,Math.min(.3,ang*.3)));c.scale(1.5,1.5);c.translate(0,-3);c.strokeStyle='#5e3a1a';c.lineWidth=.8;c.fillStyle='#5e3a1a';c.beginPath();c.moveTo(-13,0);c.lineTo(13,0);c.lineTo(9,6);c.lineTo(-10,6);c.closePath();c.fill();c.fillStyle='#a8703a';c.fillRect(-12,0,24,2);
     c.fillStyle='#3a2414';c.fillRect(-1,-20,2,20);c.fillStyle='#fffaf0';c.beginPath();c.moveTo(1,-19);c.quadraticCurveTo(11,-11,1,-3);c.closePath();c.fill();c.stroke();c.beginPath();c.moveTo(-1,-17);c.quadraticCurveTo(-9,-10,-1,-4);c.closePath();c.fill();c.stroke();
@@ -753,20 +756,27 @@ function shipSail(){if(!$('cs'))return;const c=$('cs').getContext('2d'),pts=curv
     c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=3;c.setLineDash([4,5]);c.beginPath();pts.slice(Math.max(0,i-40),i).forEach((q,n)=>n?c.lineTo(X(q[0]),Y(q[1])):c.moveTo(X(q[0]),Y(q[1])));c.stroke();c.setLineDash([]);
     boat(X(x),Y(y),Math.atan2(Y(y1)-Y(y0),X(x1)-X(x0)),Math.sin(k/6)*1.2);k+=1.2;requestAnimationFrame(step)}else sol()};step()}
 // Kanone hebt das Rohr, feuert mit Rückstoss, Mündungsfeuer und Rauch; die Kugel fliegt zum Schiff
-function shoot(){
+function enemyArrive(){const en=$('enemy');if(!en)return;en.classList.remove('sink');delete en.dataset.hidden;en.style.transition='none';en.style.opacity=0;en.style.left='95%';
+  if(RM){en.style.left='70%';en.style.opacity=1;en.style.transition='';return}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{en.style.transition='left 3.2s ease-out,opacity 1.8s';en.style.left='70%';en.style.opacity=1}));setTimeout(()=>{en.style.transition=''},3400)}
+// Kanone feuert immer: Treffer = Schiff sinkt, neues Schiff kommt; Fehlschuss = Kugel fällt (zu kurz oder zu weit) ins Wasser
+function shoot(hit,long){
   const cb=$('cbar'),en=$('enemy');if(!cb||!en)return;
-  const st=$('stage').getBoundingClientRect();if(st.bottom<innerHeight*0.6||st.top<-st.height*0.3)$('stage').scrollIntoView({behavior:'smooth',block:'start'});
+  const st=$('stage').getBoundingClientRect();if(st.bottom<innerHeight*0.6||st.top<-st.height*0.3)$('stage').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
   const at=(cls,x,y)=>{const d=document.createElement('div');d.className=cls;d.style.left=x/3.2+'%';d.style.top=y/1.8+'%';layer.appendChild(d);return d};
+  const x1=hit?256:(long?300:236),y1=hit?70:(long?77:90);
+  const land=()=>{if(hit){const b2=at('boom',x1,y1);setTimeout(()=>b2.remove(),700);en.classList.add('sink');setTimeout(enemyArrive,RM?300:2400)}
+    else if(!RM){const sp=at('splash',x1,y1);setTimeout(()=>sp.remove(),900);for(let i=0;i<3;i++)setTimeout(()=>{const r=at('ripple',x1,y1+1);setTimeout(()=>r.remove(),1900)},150+i*350)}};
+  if(RM){land();return}
   cb.classList.add('aim');
   setTimeout(()=>{
     cb.classList.remove('recoil');void cb.offsetWidth;cb.classList.add('recoil');
     const tx=210+34*Math.cos(18*Math.PI/180),ty=141-34*Math.sin(18*Math.PI/180);
     const b1=at('boom',tx+4,ty);b1.style.width='6%';setTimeout(()=>b1.remove(),700);
     for(let i=0;i<4;i++)setTimeout(()=>{const p=at('puff',tx+2+i*3,ty-2-i*2);setTimeout(()=>p.remove(),1400)},i*90);
-    const ball=at('ball',tx,ty),x1=256,y1=70,t0=performance.now(),T=750;
-    const fly=t=>{const k=Math.min(1,(t-t0)/T),x=tx+(x1-tx)*k,y=ty+(y1-ty)*k-90*k*(1-k);ball.style.left=x/3.2+'%';ball.style.top=y/1.8+'%';
-      if(k<1)requestAnimationFrame(fly);else{ball.remove();const b2=at('boom',x1,y1);setTimeout(()=>b2.remove(),700);en.classList.add('sink');
-        setTimeout(()=>{en.classList.remove('sink');en.style.transition='none';en.style.opacity=0;setTimeout(()=>{en.style.transition='';en.style.opacity=1},50)},2400)}};
+    const ball=at('ball',tx,ty),t0=performance.now(),T=hit||long?750:600,arc=hit?90:(long?110:55);
+    const fly=t=>{const k=Math.min(1,(t-t0)/T),x=tx+(x1-tx)*k,y=ty+(y1-ty)*k-arc*k*(1-k);ball.style.left=x/3.2+'%';ball.style.top=y/1.8+'%';
+      if(k<1)requestAnimationFrame(fly);else{ball.remove();land()}};
     requestAnimationFrame(fly);
     setTimeout(()=>cb.classList.remove('aim'),1600);
   },700);
@@ -777,7 +787,8 @@ function fire(){
   H.checked=true;$('fire').disabled=true;sol();
   const g=grade(ink),s=S(),p=P();
   let txt;stat('mara',g.ok);
-  if(g.ok){ballFly();shoot();
+  {const sd=ink.reduce((a,q)=>a+Math.max(-9,Math.min(9,q.y-H.cur.f(q.x))),0)/Math.max(1,ink.length);ballFly();shoot(g.ok,sd>0)}
+  if(g.ok){
     p.t+=1;p.score=(p.score||0)+1;s.hafen=(s.hafen||0)+1;let extra='';
     if(s.hafen===HAFEN_ZIEL&&!s.fackel){s.fackel=true;s.karte1=true;p.t+=5;extra=_` Du bekommst die <b>Fackel</b>, ein <b>Stück einer Schatzkarte</b> und 5 Dublonen dazu!`}
     save();hud();document.querySelectorAll('.prog i').forEach((b,i)=>b.classList.toggle('on',i<Math.min(s.hafen,HAFEN_ZIEL)));txt=_`<p class="verdict ok">Volltreffer! Das Schiff sinkt. +1 Dublone.${extra}</p>`;
