@@ -927,7 +927,7 @@ function sketch(q){ // A unten links (α), C unten rechts (rechter Winkel), B ob
    ${lab('AC',(Ax+Cx)/2,Ay+24)}${lab('BC',Cx+10,(Cy+By)/2+6,'start')}${lab('AB',(Ax+Bx)/2-14,(Ay+By)/2-8,'end')}</svg>`;
 }
 let TQ=null;const TURM_ZIEL=4;
-function genTurm(){
+function genTurm(slot){
   const T=[
    ()=>{const d=ri(20,60),a=ri(25,60);return{ctx:_`Du stehst ${d} m vom Fuss des Leuchtturms entfernt und siehst die Lampe unter dem Höhenwinkel ${a}°. Wie hoch <i>h</i> liegt die Lampe?`,g:{AC:d+' m',al:a+'°'},ask:'BC',lab:'h',ans:d*Math.tan(a*deg),u:'m',sol:_`Gegenkathete = Ankathete · tan α<br><i>h</i> = ${d} · tan ${a}° ≈ ${f1(d*Math.tan(a*deg))} m`,A:a}},
    ()=>{const h=ri(25,45),a=ri(8,30);return{ctx:_`Von der ${h} m hohen Lampe aus sieht Jakob ein Schiff unter dem Tiefenwinkel ${a}°. Wie weit <i>d</i> ist das Schiff vom Fuss des Turms entfernt? (Der Tiefenwinkel von oben ist gleich gross wie der Höhenwinkel vom Schiff aus.)`,g:{BC:h+' m',al:a+'°'},ask:'AC',lab:'d',ans:h/Math.tan(a*deg),u:'m',sol:_`Ankathete = ${fr(_`Gegenkathete`,_`tan α`)}<br><i>d</i> = ${fr(h,'tan '+a+'°')} ≈ ${f1(h/Math.tan(a*deg))} m`,A:a}},
@@ -937,8 +937,14 @@ function genTurm(){
    ()=>{const L=ri(30,60),h=ri(20,L-6);const a=Math.asin(h/L)/deg;return{ctx:_`Ein Rettungsseil von ${L} m hängt straff von der ${h} m hohen Galerie bis zum Boden. Welchen Winkel <i>α</i> bildet es mit dem Boden?`,g:{AB:L+' m',BC:h+' m'},ask:'al',lab:'α',ans:a,u:'°',sol:_`sin α = ${fr(_`Gegenkathete`,_`Hypotenuse`)}<br>sin α = ${fr(h,L)}<br><i>α</i> = arcsin(${fr(h,L)}) ≈ ${f1(a)}°`,A:a}},
    ()=>{const L=ri(6,10),a=ri(60,78);return{ctx:_`Jakob stellt eine ${L} m lange Leiter an den Turm. Sie bildet mit dem Boden einen Winkel von ${a}°. Wie weit <i>d</i> steht ihr Fuss vom Turm weg?`,g:{AB:L+' m',al:a+'°'},ask:'AC',lab:'d',ans:L*Math.cos(a*deg),u:'m',sol:_`Ankathete = Hypotenuse · cos α<br><i>d</i> = ${L} · cos ${a}° ≈ ${f1(L*Math.cos(a*deg))} m`,A:a}},
    ()=>{const h=ri(25,45),a=ri(10,35);return{ctx:_`Vom Boot aus sieht man die ${h} m hohe Lampe unter dem Höhenwinkel ${a}°. Wie lang ist die Sichtlinie <i>s</i> vom Boot zur Lampe?`,g:{BC:h+' m',al:a+'°'},ask:'AB',lab:'s',ans:h/Math.sin(a*deg),u:'m',sol:_`Hypotenuse = ${fr(_`Gegenkathete`,_`sin α`)}<br><i>s</i> = ${fr(h,'sin '+a+'°')} ≈ ${f1(h/Math.sin(a*deg))} m`,A:a}},
-  ];return pick(T)();
+   ()=>{const h=ri(25,45),a=ri(15,40);return{ctx:_`Vom Ufer aus siehst du die ${h} m hohe Lampe unter dem Höhenwinkel ${a}°. Wie weit <i>d</i> bist du vom Fuss des Leuchtturms entfernt?`,g:{BC:h+' m',al:a+'°'},ask:'AC',lab:'d',ans:h/Math.tan(a*deg),u:'m',sol:_`Ankathete = ${fr(_`Gegenkathete`,_`tan α`)}<br><i>d</i> = ${fr(h,'tan '+a+'°')} ≈ ${f1(h/Math.tan(a*deg))} m`,A:a}},
+   ()=>{const h=ri(20,35),a=ri(35,70);return{ctx:_`Ein Rettungsseil hängt straff von der ${h} m hohen Galerie bis zum Boden und bildet mit dem Boden einen Winkel von ${a}°. Wie lang <i>s</i> ist das Seil?`,g:{BC:h+' m',al:a+'°'},ask:'AB',lab:'s',ans:h/Math.sin(a*deg),u:'m',sol:_`Hypotenuse = ${fr(_`Gegenkathete`,_`sin α`)}<br><i>s</i> = ${fr(h,'sin '+a+'°')} ≈ ${f1(h/Math.sin(a*deg))} m`,A:a}},
+  ];
+  // 4 Pflichtaufgaben: A Seite direkt (sin/cos/tan), B Unbekannte im Nenner (d = h / tan α), D Hypotenuse aus Höhe und Winkel, C Winkel (arc)
+  const SL={A:[0,2,3,6],B:[1,8],C:[4,5],D:[7,9]};
+  return T[pick(SL[slot]||Object.values(SL).flat())]();
 }
+const TURM_ORDER=['A','B','D','C'];
 function useLamp(){const s=S();if(!P()){openWho();return}
   if(s.licht){say(_`Erzähler`,_`Die Lampe brennt hell. Ihr Licht leitet die Schiffe sicher an den Felsen vorbei.`);return}
   if(!s.fackel){say(_`Erzähler`,_`Die Lampe ist erloschen. Ohne Feuer lässt sie sich nicht anzünden.`,[[_`Mit Jakob reden`,talkJakob]]);return}
@@ -958,7 +964,7 @@ function trigPanel(q,head,onSubmit){const t=$('task');t.classList.add('show');
    <form class="ans" id="aF"><span class="unit"><i>${q.lab}</i> =</span><input id="aIn" inputmode="decimal" autocomplete="off" aria-label="${_`Antwort`}"><span class="unit">${q.u}</span><button class="main">${_`Prüfen`}</button></form><div id="gRes"></div></div>`;
   $('aF').onsubmit=e=>{e.preventDefault();if(q.done)return;const v=parseNum($('aIn').value);if(!isFinite(v)){$('gRes').innerHTML=_`<p class="verdict no">Gib eine Zahl ein.</p>`;return}q.done=true;onSubmit(Math.abs(v-q.ans)<=Math.max(0.06,0.01*Math.abs(q.ans)))};
   $('aIn').focus({preventScroll:true});t.scrollIntoView({behavior:'smooth',block:'nearest'})}
-function startTurm(keep){keep=keep===true;const s=S(),n=s.turm||0,seed=newSeed(keep);TQ=seeded(seed,genTurm);CUR={f:startTurm,seed};
+function startTurm(keep){keep=keep===true;const s=S(),n=s.turm||0,seed=newSeed(keep);TQ=seeded(seed,()=>genTurm(!s.laterne&&n<TURM_ORDER.length?TURM_ORDER[n]:null));CUR={f:startTurm,seed};
   trigPanel(TQ,(s.laterne?_`FREIES ÜBEN`:_`AUFGABE ${n+1} VON ${TURM_ZIEL}`)+' · '+_`Rechtwinkliges Dreieck`,ok=>{
     const p=P();let extra='';stat('turm',ok);
     if(ok){p.t+=1;p.score=(p.score||0)+1;if(!s.laterne){s.turm=(s.turm||0)+1;if(s.turm>=TURM_ZIEL){s.laterne=true;s.karte2=true;p.t+=10;extra=_` Du bekommst die <b>Laterne</b>, das zweite <b>Kartenteil</b> und 10 Dublonen!`}}

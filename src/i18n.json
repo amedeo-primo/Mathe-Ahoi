@@ -2206,5 +2206,13 @@
 "Anmelden": [
 "Sign in",
 "Accedi"
+],
+"Vom Ufer aus siehst du die {0} m hohe Lampe unter dem Höhenwinkel {1}°. Wie weit <i>d</i> bist du vom Fuss des Leuchtturms entfernt?": [
+"From the shore you see the lamp, {0} m high, at an angle of elevation of {1}°. How far <i>d</i> are you from the foot of the lighthouse?",
+"Dalla riva vedi la lampada, alta {0} m, con un angolo di elevazione di {1}°. A che distanza <i>d</i> sei dalla base del faro?"
+],
+"Ein Rettungsseil hängt straff von der {0} m hohen Galerie bis zum Boden und bildet mit dem Boden einen Winkel von {1}°. Wie lang <i>s</i> ist das Seil?": [
+"A rescue rope runs taut from the gallery, {0} m high, to the ground and makes an angle of {1}° with the ground. How long <i>s</i> is the rope?",
+"Una fune di salvataggio è tesa dalla balconata, alta {0} m, fino a terra e forma con il suolo un angolo di {1}°. Quanto è lunga <i>s</i> la fune?"
 ]
 }
