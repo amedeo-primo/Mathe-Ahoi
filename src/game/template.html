@@ -791,6 +791,7 @@ function fire(){
 // =============== HAFEN: Jo vom Steuerrad, Geraden ===============
 const JO_ZIEL=5,JO_ORDER=['lin','zwei','bruch','rev','schnitt'];
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const mVal=(n,d)=>d===1?(n<0?'−':'')+Math.abs(n):mTerm(n,d);
 const mTerm=(n,d,first=true)=>{const sg=n<0?'−':'',an=Math.abs(n);return sg+(d===1?(an===1?'':an):fr(an,d))};
 function genLin(kind){
   for(let t=0;t<200;t++){
@@ -841,7 +842,7 @@ function startJo(keep){keep=keep===true;
   say(_`Ausguck Jo`,{schnitt:_`Zwei Schiffe auf Kollisionskurs! Wo kreuzen sich ihre Kurse? Rechne es aus, eingezeichnet ist noch nichts.`,lin:_`Starte beim y-Achsenabschnitt und zeichne mit dem Steigungsdreieck weiter.`,zwei:_`Trage die beiden Punkte ein und verbinde sie über das ganze Koordinatensystem. Die Steigung bekommst du aus dem Steigungsdreieck zwischen A und B, dann fehlt noch q.`,bruch:_`Bei einer Bruch-Steigung: so viele nach rechts wie der Nenner, so viele nach oben wie der Zähler.`,rev:_`Wo schneidet der Kurs die y-Achse? Und wie steil ist er? Zeichne dir ein Steigungsdreieck.`}[kind]);
   t.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-const parseNum=v=>{v=String(v).trim().replace(/−/g,'-').replace(',','.');if(!v)return NaN;if(v.includes('/')){const [a,b]=v.split('/');return parseFloat(a)/parseFloat(b)}return parseFloat(v)};
+const parseNum=v=>{v=String(v).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(',','.');if(!v)return NaN;if(v.includes('/')){const [a,b]=v.split('/');return parseFloat(a)/parseFloat(b)}return parseFloat(v)};
 function joWin(ok,extraTxt){
   const s=S(),p=P();let extra='';stat('jo',ok);
   if(ok){p.t+=1;p.score=(p.score||0)+1;s.jo=(s.jo||0)+1;
@@ -859,7 +860,7 @@ function fireJo(){
   if(ink.length<5){$('jRes').innerHTML=_`<p class="verdict no">Zeichne zuerst den Kurs.</p>`;return}
   let eqOk=true,eqTxt='';
   if(JQ.kind==='zwei'){const m=parseNum($('jm').value),q=parseNum($('jq').value);if(!isFinite(m)||!isFinite(q)){$('jRes').innerHTML=_`<p class="verdict no">Gib auch die Gleichung an: je eine Zahl für m und q.</p>`;return}
-    eqOk=Math.abs(m-JQ.m)<0.011&&Math.abs(q-JQ.q)<0.011;eqTxt=`<p class="verdict ${eqOk?'ok':'no'}">${eqOk?_`Gleichung richtig.`:_`Gleichung falsch.`}</p><div class="sol"><i>m</i> = ${mTerm(JQ.n,JQ.d)||'1'}<br><i>q</i> = ${JQ.q<0?'−':''}${Math.abs(JQ.q)}<br>${JQ.eqT}</div>`;$('jm').disabled=$('jq').disabled=true}
+    eqOk=Math.abs(m-JQ.m)<0.011&&Math.abs(q-JQ.q)<0.011;eqTxt=`<p class="verdict ${eqOk?'ok':'no'}">${eqOk?_`Gleichung richtig.`:_`Gleichung falsch.`}</p><div class="sol"><i>m</i> = ${mVal(JQ.n,JQ.d)}<br><i>q</i> = ${JQ.q<0?'−':''}${Math.abs(JQ.q)}<br>${JQ.eqT}</div>`;$('jm').disabled=$('jq').disabled=true}
   H.checked=true;$('fireJ').disabled=true;sol();const g=grade(ink);const ok=g.ok&&eqOk;if(ok)shipSail();
   $('jRes').innerHTML=joWin(ok,(g.ok?'':(g.cov<NEED_COV?_`<p>Es fehlen Teile des Kurses.</p>`:'')+(g.prec<NEED_PREC?_`<p>Teile deiner Zeichnung liegen neben dem Kurs.</p>`:''))+bar(_`Kurs abgedeckt`,g.cov,NEED_COV)+bar(_`Zeichnung genau`,g.prec,NEED_PREC)+eqTxt)+`<p style="margin-top:12px"><button class="main" id="nextJ">${_`Nächster Kurs`}</button> <button id="toMapJ">${_`Zur Karte`}</button></p>`;
   $('nextJ').onclick=startJo;$('toMapJ').onclick=()=>go('karte');
@@ -868,7 +869,7 @@ function checkJoRev(){
   if(JQ.done)return;const m=parseNum($('jm').value),q=parseNum($('jq').value);
   if(!isFinite(m)||!isFinite(q)){$('jRes').innerHTML=_`<p class="verdict no">Gib für m und q je eine Zahl ein.</p>`;return}
   JQ.done=true;const ok=Math.abs(m-JQ.m)<0.011&&Math.abs(q-JQ.q)<0.011;
-  $('jRes').innerHTML=joWin(ok,`<div class="sol"><i>m</i> = ${mTerm(JQ.n,JQ.d)||'1'}<br><i>q</i> = ${JQ.q<0?'−':''}${Math.abs(JQ.q)}<br>${JQ.t}</div>`)+`<p style="margin-top:12px"><button class="main" id="nextJ">${_`Nächster Kurs`}</button> <button id="toMapJ">${_`Zur Karte`}</button></p>`;
+  $('jRes').innerHTML=joWin(ok,`<div class="sol"><i>m</i> = ${mVal(JQ.n,JQ.d)}<br><i>q</i> = ${JQ.q<0?'−':''}${Math.abs(JQ.q)}<br>${JQ.t}</div>`)+`<p style="margin-top:12px"><button class="main" id="nextJ">${_`Nächster Kurs`}</button> <button id="toMapJ">${_`Zur Karte`}</button></p>`;
   $('nextJ').onclick=startJo;$('toMapJ').onclick=()=>go('karte');
 }
 const ratH=(p,q)=>{if(q<0){p=-p;q=-q}const g=gcd(Math.round(Math.abs(p)),Math.round(q))||1;p=Math.round(p)/g;q=Math.round(q)/g;return(p<0?'−':'')+(q===1?Math.abs(p):fr(Math.abs(p),q))};
@@ -993,7 +994,7 @@ function startFinal(i,keep){keep=keep===true;
      <div class="panel order"><p class="goal">${head} · ${_`Gerade`}</p><p>${_`Ben hat einen Kurs in die Höhlenwand geritzt. Bestimme seine Gleichung <i>y</i> = <i>m</i><i>x</i> + <i>q</i>.`}</p>
      <form class="ans" id="fF"><span class="unit"><i>m</i> =</span><input id="jm" autocomplete="off" aria-label="${_`Steigung m`}" placeholder="${_`z. B. 2/3`}"><span class="unit"><i>q</i> =</span><input id="jq" autocomplete="off" aria-label="${_`Achsenabschnitt q`}"><button class="main">${_`Prüfen`}</button></form><div id="fRes"></div></div>`;
     setupFig();$('fF').onsubmit=e=>{e.preventDefault();if(JQ.done)return;const m=parseNum($('jm').value),q=parseNum($('jq').value);if(!isFinite(m)||!isFinite(q)){$('fRes').innerHTML=_`<p class="verdict no">Gib für m und q je eine Zahl ein.</p>`;return}
-      JQ.done=true;const ok=Math.abs(m-JQ.m)<0.011&&Math.abs(q-JQ.q)<0.011;$('fRes').innerHTML=finalDone(ok,`<div class="sol"><i>m</i> = ${mTerm(JQ.n,JQ.d)||'1'}<br><i>q</i> = ${JQ.q<0?'−':''}${Math.abs(JQ.q)}<br>${JQ.t}</div>`)};
+      JQ.done=true;const ok=Math.abs(m-JQ.m)<0.011&&Math.abs(q-JQ.q)<0.011;$('fRes').innerHTML=finalDone(ok,`<div class="sol"><i>m</i> = ${mVal(JQ.n,JQ.d)}<br><i>q</i> = ${JQ.q<0?'−':''}${Math.abs(JQ.q)}<br>${JQ.t}</div>`)};
   }else{H.cur=seeded(seed,()=>genFun(pick(['sp','nf','nor'])));if(!keep){H.strokes=[];H.live=null;H.checked=false;H.show=false}
     t.innerHTML=`<div class="panel"><div class="figcan" id="fig"><canvas id="cg"></canvas><canvas id="cs"></canvas><canvas id="ci"></canvas></div>
      <div class="tools" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button id="tPen" class="on">${_`Stift`}</button><button id="tEra">${_`Radierer`}</button><button id="tUndo">${_`Rückgängig`}</button><button id="tClr">${_`Löschen`}</button><button id="tPalm">${_`Nur Stift zeichnet: an`}</button></div></div>
