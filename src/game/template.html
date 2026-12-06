@@ -956,7 +956,7 @@ function sketchTurm(q){
   const bw=Math.round(Math.max(16,Math.min(34,Hd*0.2))),tw=Math.round(bw*0.72),inset=(bw-tw)/2,F='STIX Two Text,serif',ink='#2b1d0e',red='#c0242c';
   const val=k=>q.ask===k?`<tspan font-style="italic" fill="${red}">${q.lab} = ?</tspan>`:(q.g[k]||'');
   const halo='stroke="#fbf3df" stroke-width="4" paint-order="stroke" stroke-linejoin="round"';
-  const role=(k,x,y,anc,name)=>`<text x="${x}" y="${y}" text-anchor="${anc}" font-family="${F}" font-size="13" font-style="italic" fill="#5a4a36" ${halo}>${name}</text><text x="${x}" y="${y+19}" text-anchor="${anc}" font-family="${F}" font-size="19" fill="${ink}" ${halo}>${val(k)}</text>`;
+  const role=(k,x,y,anc,name)=>`<text x="${x}" y="${y+19}" text-anchor="${anc}" font-family="${F}" font-size="19" fill="${ink}" ${halo}>${val(k)}</text>`;
   // Turm: Streifen rot/weiss, nach oben schmaler
   let tower='';const top=q.mid?Math.max(34,By-Math.min(60,Hd*0.35)):By+8,band=12;
   for(let y=Ay,i=0;y>top;y-=band,i++){const y2=Math.max(top,y-band),k1=(Ay-y)/(Ay-top),k2=(Ay-y2)/(Ay-top),l1=Cx+inset*k1,l2=Cx+inset*k2,r1=Cx+bw-inset*k1,r2=Cx+bw-inset*k2;
