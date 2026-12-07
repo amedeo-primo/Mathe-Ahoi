@@ -139,7 +139,7 @@ function ask(title,body,check){return new Promise(res=>{$('dT').textContent=titl
 async function home(){view('vHome');curClass=null;await loadClasses();loadSettings()}
 async function loadClasses(){let cs;try{cs=await trpc('t_classes',{})}catch(e){$('tClasses').innerHTML=`<tr><td colspan="8">${esc(e.offline?'Server nicht erreichbar.':e.message)}</td></tr>`;return}
   $('tClasses').innerHTML=cs.length?cs.map(c=>`<tr data-id="${c.id}">
-    <td><a href="#" data-a="open">${esc(c.name)}</a>${c.unread?` <span class="pill lock" title="ungelesene Nachrichten">✉ ${c.unread}</span>`:''}</td>
+    <td><a href="#" data-a="open">${esc(c.name)}</a>${c.unread?` <button class="pill lock" data-a="chat" title="Ungelesene Nachrichten öffnen">✉ ${c.unread} neu</button>`:''}</td>
     <td>${c.code?`<span class="code" style="font-size:16px">${c.code}</span>`:'<span class="muted">deaktiviert</span>'}</td>
     <td class="num">${c.students}</td><td class="num">${c.r+c.f}</td><td class="num">${pct(c.r,c.f)}</td><td>${fmt(c.last_seen)}</td>
     <td>${c.archived_at?`<span class="pill arch">archiviert</span><div class="small muted">Löschung ab ${new Date(c.purge_at).toLocaleDateString('de-CH')}</div>`:'<span class="pill ok">aktiv</span>'}</td>
@@ -148,6 +148,7 @@ async function loadClasses(){let cs;try{cs=await trpc('t_classes',{})}catch(e){$
   $('tClasses')._cs=cs}
 $('tClasses').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();const id=b.closest('tr').dataset.id,a=b.dataset.a,c=$('tClasses')._cs.find(x=>x.id===id);
   if(a==='open')return openClass(c);
+  if(a==='chat')return openClass(c,true);
   let name=null;
   if(a==='rename'){name=await ask('Klasse umbenennen',`<input id="dIn" value="${esc(c.name)}" maxlength="60" style="width:100%" aria-label="Neuer Name">`,()=>$('dIn').value.trim()||false);if(!name)return}
   if(a==='new_code'&&!await ask('Neuer Klassencode?','Der alte Code funktioniert danach nicht mehr. Bereits angemeldete Geräte bleiben angemeldet.'))return;
@@ -159,8 +160,10 @@ async function loadSettings(){$('pm').innerHTML=[1,2,3,6,9,12,18,24,36].map(m=>`
 $('fSet').onsubmit=async e=>{e.preventDefault();try{await trpc('t_settings',{p_purge_months:+$('pm').value});toast('Gespeichert.');loadClasses()}catch(err){toast('Fehler: '+err.message)}};
 
 // ---------- Schülerinnen und Schüler einer Klasse ----------
-async function openClass(c){curClass=c;view('vClass');$('cName').textContent=c.name;$('cCode').innerHTML=c.code?`<span class="code">${c.code}</span>`:'<span class="muted">(Code deaktiviert)</span>';
-  $('cardBtn').disabled=!c.code;thSel=null;await loadStudents();loadChat()}
+async function openClass(c,toChat){curClass=c;view('vClass');$('cName').textContent=c.name;$('cCode').innerHTML=c.code?`<span class="code">${c.code}</span>`:'<span class="muted">(Code deaktiviert)</span>';
+  $('cardBtn').disabled=!c.code;thSel=null;await loadStudents();
+  if(toChat){try{const th=await trpc('t_chat_threads',{p_class:c.id});const u=th.find(t=>t.unread>0);if(u)thSel=u.id}catch(e){}}
+  await loadChat();if(toChat)$('chatCard').scrollIntoView({behavior:'smooth',block:'start'})}
 function chapIds(){const ids=new Set(Object.keys(CHAP));students.forEach(s=>Object.keys(s.chapters||{}).forEach(k=>ids.add(k)));return[...ids]}
 async function loadStudents(){try{students=await trpc('t_students',{p_class:curClass.id})}catch(e){$('tStudents').innerHTML=`<tr><td>${esc(e.message)}</td></tr>`;return}
   const ids=chapIds();
@@ -169,11 +172,12 @@ async function loadStudents(){try{students=await trpc('t_students',{p_class:curC
     return `<tr data-id="${s.id}"><td><b>${esc(s.name)}</b>${s.locked_until&&new Date(s.locked_until)>new Date()?' <span class="pill lock">gesperrt</span>':''}</td><td>${fmt(s.last_seen)}</td>
     <td class="num">${s.dublonen}</td><td class="num">${rank(s.score)}</td><td class="num">${s.score}</td><td class="num">${open}</td>
     ${ids.map(k=>{const x=ch[k];if(!x||!x.open)return'<td class="muted">–</td>';return`<td>${x.n}/${x.z} ${x.done?'✓':''}<div class="bar"><i style="width:${x.z?Math.min(100,100*x.n/x.z):0}%"></i></div><span class="small">${x.r} r · ${x.f} f · ${pct(x.r,x.f)}</span></td>`}).join('')}
-    <td class="row noprint"><button data-a="reset_pin">PIN neu</button>${s.locked_until?'<button data-a="unlock">Entsperren</button>':''}<button data-a="reset_progress">Zurücksetzen</button><button class="danger" data-a="delete">Löschen</button></td></tr>`}).join('')
+    <td class="row noprint"><button data-a="msg">✉</button><button data-a="reset_pin">PIN neu</button>${s.locked_until?'<button data-a="unlock">Entsperren</button>':''}<button data-a="reset_progress">Zurücksetzen</button><button class="danger" data-a="delete">Löschen</button></td></tr>`}).join('')
     :`<tr><td colspan="${7+ids.length}" class="muted">Noch niemand angemeldet. Gib der Klasse den Code ${esc(curClass.code||'')} (Code-Karte drucken).</td></tr>`;
   const tot=students.reduce((a,s)=>{Object.values(s.chapters||{}).forEach(x=>{a.r+=x.r;a.f+=x.f});return a},{r:0,f:0});
   $('cInfo').textContent=`${students.length} Profile · ${tot.r+tot.f} beantwortete Aufgaben · ${pct(tot.r,tot.f)} richtig · Stand ${fmt(new Date())}`}
 $('tStudents').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('tr').dataset.id,s=students.find(x=>x.id===id),a=b.dataset.a;let pin=null;
+  if(a==='msg'){thSel=id;await loadChat();$('chatCard').scrollIntoView({behavior:'smooth',block:'start'});$('cmTxt').focus({preventScroll:true});return}
   if(a==='reset_pin'){pin=await ask('PIN zurücksetzen',`<p>Neuer PIN für <b>${esc(s.name)}</b> (4 Ziffern). Teile ihn persönlich mit.</p><input id="dIn" inputmode="numeric" maxlength="4" value="${String(Math.floor(Math.random()*10000)).padStart(4,'0')}" aria-label="Neuer PIN">`,()=>/^\d{4}$/.test($('dIn').value)?$('dIn').value:($('dE').textContent='Genau 4 Ziffern.',false));if(!pin)return}
   if(a==='reset_progress'&&!await ask('Fortschritt zurücksetzen?',`<p>Dublonen, Gegenstände, Käufe und alle Kapitel von <b>${esc(s.name)}</b> beginnen von vorn. Name, PIN und Gratis-Figur bleiben.</p>`))return;
   if(a==='delete'&&!await ask('Profil löschen?',`<p>Das Profil <b>${esc(s.name)}</b> und alle seine Daten werden sofort gelöscht.</p>`))return;
