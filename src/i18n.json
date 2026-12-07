@@ -2218,5 +2218,169 @@
 "Skizze: Leuchtturm mit rechtwinkligem Dreieck": [
 "Sketch: lighthouse with a right triangle",
 "Schizzo: faro con triangolo rettangolo"
+],
+"Navigatorin Ada": [
+"Navigator Ada",
+"La navigatrice Ada"
+],
+"<b>Auftrag:</b> Hilf dem Wärter im Leuchtturm ({0}/{1}). Belohnung: Laterne": [
+"<b>Quest:</b> Help the lighthouse keeper ({0}/{1}). Reward: lantern",
+"<b>Missione:</b> aiuta il guardiano del faro ({0}/{1}). Premio: lanterna"
+],
+"<b>Auftrag:</b> Hilf Navigatorin Ada auf der Galerie des Leuchtturms ({0}/{1}). Belohnung: Sextant und Kartenteil": [
+"<b>Quest:</b> Help Navigator Ada on the lighthouse gallery ({0}/{1}). Reward: sextant and map piece",
+"<b>Missione:</b> aiuta la navigatrice Ada sulla balconata del faro ({0}/{1}). Premio: sestante e pezzo di mappa"
+],
+"↑ Galerie": [
+"↑ Gallery",
+"↑ Balconata"
+],
+"↓ Leuchtturm": [
+"↓ Lighthouse",
+"↓ Faro"
+],
+"Mit Sinus, Cosinus und Tangens berechnen wir Höhen, Entfernungen und Winkel. Löse <b>{0} Aufgaben</b> im rechtwinkligen Dreieck, dann schenke ich dir meine <b>Laterne</b>.": [
+"With sine, cosine and tangent we calculate heights, distances and angles. Solve <b>{0} tasks</b> in the right triangle and I'll give you my <b>lantern</b>.",
+"Con seno, coseno e tangente calcoliamo altezze, distanze e angoli. Risolvi <b>{0} esercizi</b> sul triangolo rettangolo e ti regalo la mia <b>lanterna</b>."
+],
+"Navigatorin Ada wartet oben auf der <b>Galerie</b>. Nimm die Treppe!": [
+"Navigator Ada is waiting up on the <b>gallery</b>. Take the stairs!",
+"La navigatrice Ada ti aspetta su, sulla <b>balconata</b>. Prendi le scale!"
+],
+"Zur Galerie hinauf": [
+"Up to the gallery",
+"Sali alla balconata"
+],
+" Du bekommst die <b>Laterne</b> und 10 Dublonen!": [
+" You get the <b>lantern</b> and 10 doubloons!",
+" Ricevi la <b>lanterna</b> e 10 dobloni!"
+],
+"Ausgezeichnet! Hier ist meine <b>Laterne</b>, sie geht auch im kältesten Wind nicht aus. Steig jetzt die Treppe hinauf zur <b>Galerie</b>: Dort oben beobachtet <b>Navigatorin Ada</b> die Schiffe. Sie hat etwas, das dich interessieren wird.": [
+"Excellent! Here is my <b>lantern</b>, it never goes out, even in the coldest wind. Now climb the stairs to the <b>gallery</b>: up there <b>Navigator Ada</b> watches the ships. She has something that will interest you.",
+"Eccellente! Ecco la mia <b>lanterna</b>: non si spegne nemmeno con il vento più freddo. Ora sali le scale fino alla <b>balconata</b>: lassù la <b>navigatrice Ada</b> osserva le navi. Ha qualcosa che ti interesserà."
+],
+"Wie bist du hier heraufgekommen? Hilf zuerst dem alten Jakob unten.": [
+"How did you get up here? First help old Jakob down below.",
+"Come sei arrivato quassù? Prima aiuta il vecchio Jakob, giù."
+],
+"Hinunter zum Leuchtturm": [
+"Down to the lighthouse",
+"Scendi al faro"
+],
+"Willkommen auf der Galerie! Von hier oben sehe ich jedes Schiff. Aber da draussen hat kaum ein Dreieck einen rechten Winkel: Dafür brauchen wir den <b>Sinussatz</b> und den <b>Kosinussatz</b>. Löse <b>{0} Aufgaben</b>, dann bekommst du meinen <b>Sextanten</b> und ein altes <b>Kartenstück</b>, das ich in der Lampe gefunden habe.": [
+"Welcome to the gallery! From up here I can see every ship. But out there hardly any triangle has a right angle: for that we need the <b>law of sines</b> and the <b>law of cosines</b>. Solve <b>{0} tasks</b> and you get my <b>sextant</b> and an old <b>map piece</b> I found in the lamp.",
+"Benvenuto sulla balconata! Da quassù vedo ogni nave. Ma là fuori quasi nessun triangolo ha un angolo retto: per questo servono il <b>teorema dei seni</b> e il <b>teorema del coseno</b>. Risolvi <b>{0} esercizi</b> e avrai il mio <b>sestante</b> e un vecchio <b>pezzo di mappa</b> che ho trovato nella lampada."
+],
+"Schon {0} von {1} Aufgaben gelöst. Die Schiffe danken es dir!": [
+"{0} of {1} tasks solved already. The ships thank you!",
+"Già {0} esercizi su {1} risolti. Le navi ti ringraziano!"
+],
+"Ich bleibe hier oben auf Wache.": [
+"I'll stay up here on watch.",
+"Io resto quassù di guardia."
+],
+"Die Schatzkarte ist komplett! Die <b>Schatzhöhle</b> liegt im Nordosten. Willst du noch weiter üben? Jede Aufgabe bringt eine Dublone.": [
+"The treasure map is complete! The <b>treasure cave</b> lies in the northeast. Want to keep practising? Every task earns a doubloon.",
+"La mappa del tesoro è completa! La <b>grotta del tesoro</b> è a nord-est. Vuoi esercitarti ancora? Ogni esercizio vale un doblone."
+],
+"Danke! Jede weitere Aufgabe bringt eine Dublone.": [
+"Thanks! Every further task earns a doubloon.",
+"Grazie! Ogni altro esercizio vale un doblone."
+],
+"Skizze: Lageplan mit Leuchtturm und Schiffen": [
+"Sketch: plan with lighthouse and ships",
+"Schizzo: pianta con faro e navi"
+],
+"Von der Galerie aus peilt Ada zwei Schiffe an. Schiff A ist {0} m entfernt, Schiff B {1} m. Zwischen den beiden Peilungen liegt ein Winkel von {2}°. Wie weit <i>d</i> sind die Schiffe voneinander entfernt?": [
+"From the gallery Ada takes bearings on two ships. Ship A is {0} m away, ship B {1} m. The angle between the two bearings is {2}°. How far apart <i>d</i> are the ships?",
+"Dalla balconata Ada rileva due navi. La nave A è a {0} m, la nave B a {1} m. Tra i due rilevamenti c'è un angolo di {2}°. Quanto distano <i>d</i> le due navi tra loro?"
+],
+"Zwei Schiffe fahren fast in entgegengesetzten Richtungen am Leuchtturm vorbei. Schiff A ist {0} m entfernt, Schiff B {1} m, und Ada misst zwischen ihnen einen Winkel von {2}°. Wie weit <i>d</i> sind die beiden Schiffe voneinander entfernt?": [
+"Two ships pass the lighthouse in almost opposite directions. Ship A is {0} m away, ship B {1} m, and Ada measures an angle of {2}° between them. How far apart <i>d</i> are the two ships?",
+"Due navi passano davanti al faro in direzioni quasi opposte. La nave A è a {0} m, la nave B a {1} m, e Ada misura tra loro un angolo di {2}°. Quanto distano <i>d</i> le due navi tra loro?"
+],
+"Der Leuchtturm L und der Hafenturm H stehen {0} m auseinander. Ein Schiff S wird von beiden Türmen angepeilt: Bei L misst Ada den Winkel zwischen Schiff und Hafenturm, {1}°, beim Hafenturm misst Jo {2}°. Wie weit <i>s</i> ist das Schiff vom Leuchtturm entfernt?": [
+"The lighthouse L and the harbour tower H are {0} m apart. A ship S is sighted from both towers: at L Ada measures the angle between ship and harbour tower, {1}°, at the harbour tower Jo measures {2}°. How far <i>s</i> is the ship from the lighthouse?",
+"Il faro L e la torre del porto H distano {0} m. Una nave S viene rilevata da entrambe le torri: in L Ada misura l'angolo tra nave e torre del porto, {1}°, alla torre del porto Jo misura {2}°. A che distanza <i>s</i> dal faro si trova la nave?"
+],
+"Winkel bei S": [
+"Angle at S",
+"Angolo in S"
+],
+"Ein Fischerboot fährt von der Boje B zur Klippe K. Laut Seekarte ist die Boje {0} m vom Leuchtturm entfernt, die Klippe {1} m, und die Strecke von der Boje zur Klippe misst {2} m. Unter welchem Winkel <i>γ</i> sieht Ada von der Galerie aus die Strecke BK?": [
+"A fishing boat sails from buoy B to cliff K. According to the chart, the buoy is {0} m from the lighthouse, the cliff {1} m, and the distance from the buoy to the cliff is {2} m. At what angle <i>γ</i> does Ada see the segment BK from the gallery?",
+"Un peschereccio va dalla boa B allo scoglio K. Secondo la carta, la boa dista {0} m dal faro, lo scoglio {1} m, e il tratto dalla boa allo scoglio misura {2} m. Sotto quale angolo <i>γ</i> Ada vede il tratto BK dalla balconata?"
+],
+"Ada sieht das Schiff S und die Boje B unter einem Winkel von {0}° auseinander. Die Boje ist {1} m vom Leuchtturm entfernt. Das Schiff meldet per Funk: «Wir sind {2} m von der Boje entfernt.» Unter welchem Winkel <i>β</i> sieht man vom Schiff aus den Leuchtturm und die Boje?": [
+"Ada sees ship S and buoy B {0}° apart. The buoy is {1} m from the lighthouse. The ship radios: \"We are {2} m from the buoy.\" At what angle <i>β</i> are the lighthouse and the buoy seen from the ship?",
+"Ada vede la nave S e la boa B separate da un angolo di {0}°. La boa dista {1} m dal faro. La nave comunica via radio: «Siamo a {2} m dalla boa.» Sotto quale angolo <i>β</i> si vedono il faro e la boa dalla nave?"
+],
+"Nur eine Lösung: {0} m < {1} m, also ist β kleiner als {2}°.": [
+"Only one solution: {0} m < {1} m, so β is smaller than {2}°.",
+"Una sola soluzione: {0} m < {1} m, quindi β è minore di {2}°."
+],
+"Allgemeines Dreieck": [
+"General triangle",
+"Triangolo qualsiasi"
+],
+" Du bekommst den <b>Sextanten</b>, das zweite <b>Kartenteil</b> und 10 Dublonen!": [
+" You get the <b>sextant</b>, the second <b>map piece</b> and 10 doubloons!",
+" Ricevi il <b>sestante</b>, il secondo <b>pezzo di mappa</b> e 10 dobloni!"
+],
+"Sextant und Kartenteil": [
+"Sextant and map piece",
+"Sestante e pezzo di mappa"
+],
+"Hervorragend gerechnet! Hier ist mein <b>Sextant</b>. Und dieses <b>Kartenstück</b> lag in der alten Lampe... Halte es neben deines: Die Karte ist komplett! Das X zeigt eine <b>Höhle im Nordosten</b>!": [
+"Brilliantly calculated! Here is my <b>sextant</b>. And this <b>map piece</b> was in the old lamp... Hold it next to yours: the map is complete! The X marks a <b>cave in the northeast</b>!",
+"Calcolato alla perfezione! Ecco il mio <b>sestante</b>. E questo <b>pezzo di mappa</b> era nella vecchia lampada... Mettilo accanto al tuo: la mappa è completa! La X indica una <b>grotta a nord-est</b>!"
+],
+"Genau! So sieht das ein echter Navigator.": [
+"Exactly! That's how a real navigator sees it.",
+"Esatto! Così ragiona un vero navigatore."
+],
+"Richtig, das Schiff ist sicher.": [
+"Correct, the ship is safe.",
+"Giusto, la nave è al sicuro."
+],
+"Stimmt! Kein rechter Winkel hält dich auf.": [
+"Right! No right angle can stop you.",
+"Giusto! Nessun angolo retto ti ferma."
+],
+" Noch {0} bis zum Sextanten.": [
+" {0} more for the sextant.",
+" Ancora {0} per il sestante."
+],
+"Nicht ganz. Kennst du zwei Seiten und den Winkel dazwischen? Dann hilft der Kosinussatz.": [
+"Not quite. Do you know two sides and the angle between them? Then the law of cosines helps.",
+"Non proprio. Conosci due lati e l'angolo compreso? Allora aiuta il teorema del coseno."
+],
+"Noch nicht. Welche Seite liegt welchem Winkel gegenüber?": [
+"Not yet. Which side is opposite which angle?",
+"Non ancora. Quale lato sta di fronte a quale angolo?"
+],
+"Kapitel 4 · Galerie: Navigatorin Ada": [
+"Chapter 4 · Gallery: Navigator Ada",
+"Capitolo 4 · Balconata: la navigatrice Ada"
+],
+"Sinussatz und Kosinussatz": [
+"Law of sines and law of cosines",
+"Teorema dei seni e del coseno"
+],
+"Kapitel 5 · Schatzhöhle: Knochen-Ben": [
+"Chapter 5 · Treasure cave: Bony Ben",
+"Capitolo 5 · Grotta del tesoro: Ben l'Ossuto"
+],
+"Kapitel 5 · ???": [
+"Chapter 5 · ???",
+"Capitolo 5 · ???"
+],
+"Rede mit Navigatorin Ada": [
+"Talk to Navigator Ada",
+"Parla con la navigatrice Ada"
+],
+"Sextant": [
+"Sextant",
+"Sestante"
 ]
 }
