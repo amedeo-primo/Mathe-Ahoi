@@ -27,7 +27,6 @@
 .enemy{position:absolute;width:20%;aspect-ratio:60/40;animation:bob 3s ease-in-out infinite;clip-path:inset(0 0 14% 0);image-rendering:pixelated;pointer-events:none;transition:transform 1.6s ease-in,opacity 1.6s}
 .tbeam{animation:tpulse 2.6s ease-in-out infinite}.tglow{animation:tpulse 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes tpulse{50%{opacity:.12}}
-@media (prefers-reduced-motion:reduce){.tbeam,.tglow{animation:none}}
 .enemy.sink{animation:none;transform:translateY(45%) rotate(18deg);opacity:0}
 .splash{position:absolute;width:10%;aspect-ratio:1;transform:translate(-50%,-85%) scale(.2);pointer-events:none;background:radial-gradient(circle at 50% 100%,#fff 0 18%,#e6f6ff 19% 32%,#8fd0f2 33% 44%,transparent 45%);animation:splash .8s ease-out forwards}
 @keyframes splash{60%{transform:translate(-50%,-85%) scale(1.1);opacity:1}to{transform:translate(-50%,-60%) scale(1.3);opacity:0}}
@@ -260,7 +259,7 @@ function ship(sx,sy,s,hull,sail,flag='#140a04'){R(sx,sy,28*s,6*s,hull);R(sx+2*s,
   R(sx+13*s,sy-24*s,2*s,24*s,'#3a2414');R(sx+4*s,sy-20*s,8*s,14*s,sail);R(sx+16*s,sy-22*s,9*s,16*s,sail);R(sx+13*s,sy-28*s,6*s,4*s,flag);R(sx+15*s,sy-27*s,2*s,2*s,'#fff')}
 function sea(y,h,a,b,c){R(0,y,320,h,a);for(let i=0;i<h*3;i++)R(rnd()*310,y+2+rnd()*(h-3),6+rnd()*6,1,rnd()<.5?b:c)}
 function planks(y,h,a,b){R(0,y,320,h,a);for(let yy=y+5;yy<y+h;yy+=6)R(0,yy,320,1,b);for(let i=0;i<40;i++)R(rnd()*316,y+rnd()*h,1,4,b);for(let i=0;i<30;i++)R(rnd()*316,y+rnd()*h,1,1,'#2a190c')}
-let hafenTimer=0,turmTimer=0,turmFG=null,galTimer=0,galFG=null;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let hafenTimer=0,turmTimer=0,turmFG=null,galTimer=0,galFG=null;const RM=false;
 const SCN={
  karte(){drawMap()},
  hafen(t){const first=t===undefined;t=t||0;sd=9;
