@@ -342,6 +342,8 @@ const SCN={
   // Abendhimmel mit Rasterübergängen
   const SK=['#2e2a6a','#3e3478','#5a3c80','#7a4280','#a44c74','#cc5c64','#ec7a56','#f8a050'];SK.forEach((c,i)=>{R(0,i*10,320,10,c);if(i)for(let x=0;x<320;x+=2)R(x+(i%2),i*10,1,1,SK[i-1])});
   for(let i=0;i<30;i++){const x=rnd()*320,y=rnd()*36;if((i*3+(t>>2))%11)R(x,y,1,1,'#ffffffaa')}
+  // rosa Abendwolken ziehen langsam
+  [[20,44,1],[150,30,.7],[250,52,.9]].forEach(([x0,y0,sc],i)=>{const cx=Math.round((x0+t*.03*(i+1))%380)-40;R(cx+12*sc,y0-3,14*sc,1,'#f8c8b8');R(cx+6*sc,y0-2,26*sc,1,'#f8c0b0');R(cx+2*sc,y0-1,34*sc,1,'#f4b0a8');R(cx,y0,40*sc,2,'#f0a0a0');R(cx+3*sc,y0+2,32*sc,1,'#d07a88');R(cx+10*sc,y0+3,18*sc,1,'#b06478')});
   for(let y=-12;y<=0;y++){const w=Math.round(Math.sqrt(144-y*y));R(60-w,80+y,2*w,1,y>-4?'#ffe08a':'#ffc860')}
   // Meer mit Abendlicht
   const SE=['#e89a6a','#b0707a','#7a5a8a','#4e4a84','#36407a','#2a356a'];SE.forEach((c,i)=>R(0,80+i*10,320,10,c));R(0,140,320,10,'#2a356a');
@@ -351,23 +353,47 @@ const SCN={
   const sh=(x,y)=>{R(x,y,14,3,'#2a1a2a');R(x+6,y-10,1,10,'#2a1a2a');R(x+2,y-8,4,6,'#e8d8c0');R(x+7,y-9,5,7,'#e8d8c0')};const bob=k=>Math.sin(t/9+k)>0?1:0;sh(Math.round((110+t*.1)%360)-20,96+bob(0));sh(Math.round((30+t*.06)%360)-20,112+bob(2));
   const lt=!!S().licht;if(!turmFG||turmFG.lt!==lt){const c=document.createElement('canvas');c.width=320;c.height=180;turmFG={c,lt};G=c.getContext('2d');
   // Felsklippe rechts
-  for(let x=150;x<320;x++){const top=Math.round(118-Math.max(0,(x-150))*.35+Math.sin(x/7)*2);for(let y=top;y<180;y++){const n=hsh(x,y);R(x,y,1,1,y<top+3?'#6a8a4a':(n<.15?'#5a5060':'#6a6070'))}}
+  const ctop=x=>Math.round(118-Math.max(0,(x-150))*.35+Math.sin(x/7)*2);
+  for(let x=150;x<320;x++){const top=ctop(x);for(let y=top;y<180;y++){const n=hsh(x,y),st=((y+Math.sin(x/9)*3+Math.sin(x/23)*4)|0)%9;let c=n<.15?'#5a5060':'#6a6070';if(st===0)c='#4e4656';else if(st===1&&n<.6)c='#7a7080';if(x<156)c=n<.5?'#4e4656':'#5a5060';if(y<top+2)c='#7aa056';else if(y<top+4)c=n<.5?'#5a7a42':'#4e6a3a';R(x,y,1,1,c)}}
+  for(let i=0;i<10;i++){let x=160+rnd()*150|0,y=ctop(x)+8+rnd()*20|0;for(let k=0;k<8;k++){R(x,y,1,1,'#3e3646');x+=rnd()<.5?1:0;y++}}
+  for(let x=158;x<316;x+=11+(hsh(x,1)*6|0)){const y=ctop(x)-2;R(x-3,y,8,3,'#3f6a32');R(x-2,y-2,6,2,'#4f8a3c');R(x-1,y-3,3,1,'#5fa048');if(hsh(x,2)<.5){R(x-1,y-1,1,1,'#f4f4f4');R(x+2,y,1,1,'#ffd34d')}else R(x+1,y-1,1,1,'#e86a9a')}
   // Wiese auf der Klippe mit Pfad
   R(0,148,320,32,'#5a7a42');for(let i=0;i<120;i++)R(rnd()*318,150+rnd()*28,2,1,rnd()<.5?'#6a9a4a':'#4a6a36');for(let x=0;x<320;x+=2)R(x,148,1,1,'#7aa056');
-  for(let k=0;k<12;k++)R(60+k*8,166+(k%2),6,3,'#a89070');
+  for(let i=0;i<40;i++){const x=rnd()*316,y=150+rnd()*28;R(x,y-2,1,3,'#7ab05a');R(x+1,y-3,1,4,'#5a8a46');R(x+2,y-1,1,2,'#7ab05a')}
+  for(let i=0;i<46;i++){const x=rnd()*318,y=151+rnd()*27,c=['#f4f4f4','#ffd34d','#e86a9a','#a88ae8'][rnd()*4|0];R(x,y,1,1,c);if(rnd()<.4){R(x-1,y,1,1,c);R(x+1,y,1,1,c);R(x,y-1,1,1,c);R(x,y,1,1,'#ffd34d')}}
+  for(let k=0;k<13;k++){const x=56+k*8+(hsh(k,3)*3|0),y=165+(k%2)+(hsh(k,4)*2|0),w=5+(hsh(k,5)*3|0);R(x,y+1,w,3,'#6a5a48');R(x,y,w,3,'#b8a080');R(x+1,y,w-2,1,'#d0b898');R(x+w-1,y+1,1,2,'#8a7660')}
   // Leuchtturm
   const tx=232;
   for(let y=30;y<148;y++){const w=Math.round(13+(y-30)*.09);const band=Math.floor((y-30)/16)%2;R(tx-w,y,2*w,1,band?'#e8e4dc':'#c8343c');R(tx-w,y,2,1,band?'#ffffff':'#e85058');R(tx+w-3,y,3,1,band?'#b8b0a8':'#8a2028')}
   R(tx-18,24,36,6,'#3a3a44');R(tx-20,22,40,2,'#5a5a66');for(let k=tx-18;k<tx+18;k+=4)R(k,18,1,6,'#3a3a44');R(tx-18,18,36,1,'#3a3a44');
   R(tx-9,6,18,13,lt?'#ffe066':'#3a3a50');R(tx-7,8,14,9,lt?'#fff6c8':'#4a4a62');R(tx-11,2,22,4,'#2a2a34');R(tx-2,-2,4,4,'#2a2a34');
-  R(tx-5,126,10,22,'#3a2414');R(tx-4,127,8,21,'#5e3a1a');R(tx+2,138,1,2,'#d9a441');
-  R(tx-4,70,6,8,lt?'#ffe066':'#2a2a3a');R(tx-4,100,6,8,lt?'#ffd060':'#2a2a3a');
+  for(let y=136;y<148;y++){const w=Math.round(13+(y-30)*.09)+2;R(tx-w,y,2*w,1,'#8a8494')}for(let r=0;r<3;r++){const y=136+r*4;R(tx-26,y,52,1,'#5a5462');for(let k=tx-26+(r%2)*5;k<tx+26;k+=10)R(k,y,1,4,'#5a5462')}R(tx-26,136,52,1,'#a8a2b0');R(tx-27,147,54,1,'#3a3444');
+  R(tx-7,123,14,25,'#9a94a4');R(tx-6,124,12,24,'#5a5462');R(tx-5,126,10,22,'#3a2414');R(tx-4,127,8,21,'#5e3a1a');R(tx-4,134,8,1,'#3a2414');R(tx,127,1,21,'#4a2c16');R(tx+2,138,1,2,'#d9a441');R(tx-8,147,16,1,'#a8a2b0');R(tx-9,148,18,2,'#7a7484');
+  R(tx+9,124,4,6,'#2a2a34');R(tx+10,125,2,4,lt?'#ffe066':'#4a4a62');R(tx+10,122,2,2,'#2a2a34');
+  for(const wy of [70,100]){R(tx-5,wy-1,8,10,'#f4f0e8');R(tx-4,wy,6,8,lt?(wy<90?'#ffe066':'#ffd060'):'#2a2a3a');R(tx-1,wy,1,8,'#7a6a5a');R(tx-4,wy+3,6,1,'#7a6a5a');R(tx-6,wy+9,10,1,'#b8b0a8')}
+  R(tx-1,-6,2,4,'#2a2a34');R(tx-4,-6,8,1,'#2a2a34');R(tx+4,-7,2,2,'#c8a050');
   // kleines Haus des Wärters
-  R(270,124,40,24,'#d8c8a8');for(let r=0;r<22;r++)R(268+r,123-r,44-2*r,1,r%3?'#6a4a8a':'#00000044');R(280,134,8,14,'#3a2414');R(294,130,8,8,lt?'#ffe9a8':'#4a4a62');R(270,147,40,2,'#00000033');
+  R(302,100,6,16,'#7a6a6a');R(301,99,8,2,'#4a4048');for(let k=0;k<4;k++)R(302,102+k*4,6,1,'#5a4a4a');
+  R(270,124,40,24,'#d8c8a8');for(let i=0;i<30;i++)R(271+rnd()*37,125+rnd()*21,2,1,'#c4b494');for(let r=0;r<22;r++){R(268+r,123-r,44-2*r,1,r%3?'#6a4a8a':'#00000044');if(r%3)for(let k=268+r+((r>>1)%2)*3;k<312-r;k+=6)R(k,123-r,1,1,'#5a3a7a')}
+  R(279,133,10,15,'#9a8a70');R(280,134,8,14,'#3a2414');R(281,135,6,12,'#5e3a1a');R(286,141,1,1,'#d9a441');R(278,147,12,2,'#9a94a4');
+  R(293,129,10,10,'#f4f0e8');R(294,130,8,8,lt?'#ffe9a8':'#4a4a62');R(297,130,1,8,'#7a6a5a');R(294,133,8,1,'#7a6a5a');R(292,139,12,2,'#7a4a24');R(293,138,2,1,'#e0343c');R(296,138,2,1,'#ffd34d');R(299,138,2,1,'#e86a9a');R(302,138,1,1,'#4caf50');
+  R(270,147,40,2,'#00000033');
+  // Holzstapel und Ruder an der Hauswand
+  for(let r=0;r<3;r++)for(let k=0;k<4-r;k++){const x=256+k*5+r*2,y=143-r*4;R(x,y,5,4,'#8a5a2b');R(x+1,y+1,3,2,'#c8a070');R(x+2,y+1,1,1,'#8a5a2b')}R(255,147,22,1,'#00000033');
+  R(312,112,2,34,'#a8703a');R(311,140,4,7,'#8a5a2b');R(316,116,2,30,'#a8703a');R(315,140,4,7,'#8a5a2b')
   // Netze, Anker, Fass
-  R(170,140,10,10,'#8a5a2b');R(170,142,10,1,'#454552');R(170,147,10,1,'#454552');
-  R(196,134,2,12,'#5a5a66');R(190,144,14,2,'#5a5a66');R(192,132,6,2,'#5a5a66');
+  R(171,138,10,12,'#8a5a2b');R(170,140,12,8,'#8a5a2b');R(172,138,3,12,'#a8703a');R(170,141,12,1,'#454552');R(170,146,12,1,'#454552');R(171,138,10,1,'#c08a50');R(179,139,2,10,'#6b4220');R(169,150,14,1,'#00000033');
+  R(196,128,1,18,'#3a3a44');R(197,128,1,18,'#5a5a66');R(193,132,8,1,'#3a3a44');R(195,124,4,1,'#3a3a44');R(194,125,1,3,'#3a3a44');R(199,125,1,3,'#3a3a44');R(195,127,4,1,'#3a3a44');
+  for(let k=0;k<6;k++){R(191+k,141+Math.round(k*k/6),1,2,'#3a3a44');R(202-k,141+Math.round(k*k/6),1,2,'#3a3a44')}R(190,140,2,2,'#5a5a66');R(202,140,2,2,'#5a5a66');R(189,148,16,1,'#00000033');
+  // Hummerkorb und Seilrolle
+  R(206,140,14,9,'#6b4220');for(let k=0;k<14;k+=3)R(206+k,140,1,9,'#c8a070');for(let y=141;y<149;y+=3)R(206,y,14,1,'#c8a070');R(206,139,14,1,'#8a5a2b');R(205,149,16,1,'#00000033');
+  for(let r=6;r>1;r-=2)for(let a=0;a<36;a++){const u=a/36*Math.PI*2;R(158+Math.round(Math.cos(u)*r*1.4),158+Math.round(Math.sin(u)*r*.6),1,1,r%4===2?'#c8a870':'#a88850')}
   G=g}g.drawImage(turmFG.c,0,0);
+  {const ph=t%24;for(let k=0;k<4;k++){const y=140+k*2,w=4+((ph+k*5)%12);R(152-w,y,w,1,(ph+k*3)%8<4?'#ffe8d8':'#c8b0c8')}if(ph<6){R(148,134+ph,2,1,'#ffffff');R(152,132+ph,1,1,'#ffffff');R(145,136+ph,1,1,'#ffe8d8')}}
+  for(let i=0;i<6;i++){const a=(t*.6+i*6)%36,al=Math.max(0,1-a/36);g.fillStyle=`rgba(220,214,232,${al.toFixed(2)})`;g.fillRect(Math.round(304+a*.5+Math.sin(a/4)*1.5),Math.round(97-a*1.1),2+(a/12|0),2)}
+  if(lt)for(let i=0;i<3;i++){const u=t/5+i*2.1;R(243+Math.round(Math.cos(u)*5),126+Math.round(Math.sin(u*1.3)*4),1,1,'#fff6c8')}
+  // Vögel über dem Meer
+  [[30,58,.5],[90,40,.35]].forEach(([x0,y0,sp],i)=>{const bx=Math.round((x0+t*sp)%340)-20,by=Math.round(y0+Math.sin(t/7+i)*2),up=((t+i)>>2)%2,c='#2a1a3a';R(bx+3,by,1,1,c);if(up){R(bx,by-2,1,1,c);R(bx+1,by-1,2,1,c);R(bx+4,by-1,2,1,c);R(bx+6,by-2,1,1,c)}else{R(bx,by,3,1,c);R(bx+4,by,3,1,c)}});
   if(first&&!RM){clearInterval(turmTimer);let k=0;turmTimer=setInterval(()=>{if(scene!=='turm'){clearInterval(turmTimer);return}SCN.turm(++k)},110)}
  },
  galerie(t){const first=t===undefined;t=t||0;sd=21;
