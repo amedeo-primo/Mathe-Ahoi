@@ -1,4 +1,4 @@
-# Pirateninsel
+# Mathe Ahoi!
 
 Gioco di matematica per le classi (rette, parabole, trigonometria) con accesso tramite **codice classe**, profili con **pseudonimo e PIN** e un'**area insegnante**.
 

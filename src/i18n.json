@@ -1551,10 +1551,6 @@
 "Perfect navigation! Here, my <b>spyglass</b>. Look: there's the enemy ship out there! Now <b>Mara at the cannon</b> needs you.",
 "Navigazione perfetta! Ecco il mio <b>cannocchiale</b>. Guarda: là fuori c'è la nave nemica! Ora ha bisogno di te <b>Mara al cannone</b>."
 ],
-"Pirateninsel": [
-"Pirate Island",
-"Isola dei Pirati"
-],
 "Piratenladen": [
 "Pirate shop",
 "Negozio dei pirati"
@@ -2566,5 +2562,9 @@
 "Seit du denken kannst, träumst du von der sagenhaften <b>Schatzinsel</b> hinter Nebel und Riffen. Für die Fahrt dorthin brauchst du eine <b>Mannschaft</b> und die vollständige <b>Schatzkarte</b>. Die Leute dieser Insel helfen dir aber nur, wenn du rechnen kannst wie ein echter Navigator.": [
 "For as long as you can remember, you have dreamed of the legendary <b>Treasure Island</b> beyond the fog and the reefs. For the voyage you need a <b>crew</b> and the complete <b>treasure map</b>. But the people of this island will only help you if you can calculate like a real navigator.",
 "Da sempre sogni la leggendaria <b>Isola del Tesoro</b>, oltre la nebbia e gli scogli. Per arrivarci ti servono un <b>equipaggio</b> e la <b>mappa del tesoro</b> completa. Ma la gente di quest'isola ti aiuta solo se sai calcolare come un vero navigatore."
+],
+"Mathe Ahoi!": [
+"Math Ahoy!",
+"Matematica ahoi!"
 ]
 }

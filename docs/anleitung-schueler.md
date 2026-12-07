@@ -1,4 +1,4 @@
-# Pirateninsel · Anleitung · Instructions · Istruzioni
+# Mathe Ahoi! · Anleitung · Instructions · Istruzioni
 
 ## Deutsch
 1. Öffne die Adresse, die deine Lehrperson dir gibt.

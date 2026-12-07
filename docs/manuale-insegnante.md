@@ -1,4 +1,4 @@
-# Pirateninsel · Manuale per l'insegnante
+# Mathe Ahoi! · Manuale per l'insegnante
 
 ## Accedere
 Apri `…/lehrer.html` e accedi con la tua email e la tua password. Se hai dimenticato la password, scrivi l'email e premi «Passwort vergessen?»: arriva un link per impostarne una nuova.
