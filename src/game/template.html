@@ -248,6 +248,7 @@ const ICON={
  fernrohr:pix(16,16,R=>{for(let k=0;k<12;k++){const w=k<4?5:k<8?4:3;R(2+k,11-k*0.7|0,2,w,k%4===3?'#f2c94c':'#7a4a24')}R(13,2,3,3,'#9ad4f4');R(1,10,3,5,'#d9a441');R(2,11,1,3,'#2a2a3a')}),
  laterne:pix(16,16,R=>{R(6,0,4,2,'#3a3a44');R(5,2,6,1,'#3a3a44');R(4,3,8,10,'#3a3a44');R(5,4,6,8,'#ffe066');R(6,5,4,6,'#fff6c8');R(7,6,2,3,'#ffb347');R(4,13,8,2,'#3a3a44');R(5,3,1,10,'#5a5a66')}),
  karte:pix(16,16,R=>{R(1,2,14,12,'#e9d6a6');R(1,2,14,1,'#c9ad72');R(1,13,14,1,'#c9ad72');R(4,5,5,4,'#9cc87a');R(9,8,3,1,'#7a3a2a');R(11,9,1,1,'#7a3a2a');R(11,10,2,2,'#c0242c');R(12,2,3,4,'#140a04')}),
+ zirkel:pix(16,16,R=>{R(7,0,2,2,'#d9a441');R(6,2,4,2,'#f2c94c');for(let k=0;k<11;k++){R(6-Math.round(k*.4),4+k,2,1,'#9aa4b0');R(9+Math.round(k*.4),4+k,2,1,'#c8d0d8')}R(2,15,1,1,'#3a3a44');R(13,15,1,1,'#3a3a44');R(5,9,6,1,'#7a8490')}),
  kompass:pix(16,16,R=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++){const d=Math.hypot(x-7.5,y-7.5);if(d<7.5)R(x,y,1,1,d>6.3?'#5a3a08':d>5.2?'#d9a441':'#fbf1d6')}R(7,3,2,5,'#c0242c');R(7,8,2,5,'#2a2a3a');R(7,7,2,2,'#f2c94c')}),
 };
 // ---------- Bühne ----------
@@ -408,7 +409,7 @@ const SCN={
    for(let i=0;i<70;i++){const y=74+rnd()*44,x0=rnd()*316;if((i*7+(t>>2))%9===0)continue;R((x0+t*(.05+(y-72)/400))%322-4,y+((t+i)%16<8?0:1),3+(y-72)/10,1,rnd()<.5?'#cfeaff':'#6aaee4')}
    // Möwen
    [[40,40,.5],[140,30,.35]].forEach(([x0,y0,sp],i)=>{const bx=Math.round((x0+t*sp)%340)-20,by=Math.round(y0+Math.sin(t/7+i)*2),up=((t+i)>>2)%2,c='#f8f8f8';R(bx+3,by,1,1,c);if(up){R(bx,by-2,1,1,c);R(bx+1,by-1,2,1,c);R(bx+4,by-1,2,1,c);R(bx+6,by-2,1,1,c)}else{R(bx,by,3,1,c);R(bx+4,by,3,1,c)}});
-   const lt=!!S().licht;if(!strandFG||strandFG.lt!==lt){const c=document.createElement('canvas');c.width=320;c.height=180;strandFG={c,lt};G=c.getContext('2d');
+   const lt=!!S().licht,zk=!!S().zirkel;if(!strandFG||strandFG.lt!==lt||strandFG.zk!==zk){const c=document.createElement('canvas');c.width=320;c.height=180;strandFG={c,lt,zk};G=c.getContext('2d');
     // Landzunge mit Leuchtturm rechts hinten
     for(let x=214;x<320;x++){const top=Math.round(64+Math.max(0,248-x)*.6+Math.sin(x/6)*1.5);for(let y=top;y<122;y++){const n=hsh(x,y),st=((y+Math.sin(x/8)*2)|0)%7;let c=n<.18?'#6a6070':'#7a7080';if(st===0)c='#5a5262';if(y<top+2)c='#7aa056';else if(y<top+4)c='#5a8a42';R(x,y,1,1,c)}}
     for(let x=214;x<320;x+=3)R(x,121,2,1,'#e8f6ff');
@@ -419,28 +420,46 @@ const SCN={
     for(let y=118;y<180;y++)for(let x=0;x<320;x++){const n=hsh(x,y);let c=y<124?(n<.5?'#c8a870':'#d4b47a'):(n<.1?'#e0c288':n>.95?'#fff0c8':'#f0d8a0');if(y>=124&&y<128&&n<.6)c='#e4c890';R(x,y,1,1,c)}
     for(let i=0;i<40;i++){const x=rnd()*318,y=130+rnd()*48;R(x,y,1,1,rnd()<.5?'#fff8e8':'#e8a898')}
     for(let k=0;k<9;k++){R(20+k*9,170-(k%2)*3,2,1,'#c8a870');R(21+k*9,171-(k%2)*3,1,1,'#b89060')}
-    // Palme links und rechts
-    const palm=(px,py,h)=>{for(let k=0;k<h;k++)R(px+Math.round(Math.sin(k/9)*4),py-k,4,1,k%4?'#8a5a2b':'#6b4220');const tp=py-h,ox=Math.round(Math.sin(h/9)*4);[[-16,2],[-12,-3],[2,-4],[8,1],[-10,4],[4,4]].forEach(([dx,dy])=>{R(px+ox+dx,tp+dy,12,3,'#2f8f3a');R(px+ox+dx+2,tp+dy+3,8,1,'#1f6b2a')});R(px+ox-1,tp,6,4,'#6b4220');R(px-6,py,18,2,'#00000022')};
-    palm(14,150,58);palm(300,168,46);
-    // Wrack
-    const top=x=>{const u=(x-118)/128;return Math.round(108-14*(1-u)**3+u*8)},bot=x=>{const u=(x-118)/128;return top(x)+Math.round(8+30*Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,u*1.02))),.55))};
-    for(let x=118;x<247;x++){const a=top(x),b=bot(x);for(let y=a;y<=b;y++){const band=((y-a)/5|0)%2,n=hsh(x,y);let c=band?'#6a3e1e':'#7a4a24';if((y-a)%5===0)c='#3a2414';if(n<.06)c='#5a3418';if(y>b-9&&y<b-5&&n<.06)c='#c8c8c0';R(x,y,1,1,c)}R(x,a,1,1,'#a8703a')}
-    for(let x=114;x<251;x++){const b=x<118||x>246?150:bot(x),h=3+Math.round(2*Math.sin(x/5)+hsh(x,11)*2);for(let y=b-h;y<=b+2;y++){const n=hsh(x,y);R(x,y,1,1,y===b-h?'#fff0c8':(n<.1?'#e0c288':'#f0d8a0'))}}
-    for(const [hx,hy,hw,hh] of [[150,124,10,8],[186,128,14,7],[214,122,8,10]]){for(let yy=0;yy<hh;yy++){const w=Math.round(hw*Math.sin(Math.PI*(yy+.5)/hh));R(hx+(hw-w)/2+(hsh(hx,yy)*2|0),hy+yy,w,1,'#1e120a')}R(hx-1,hy-1,2,1,'#a8703a');R(hx+hw-1,hy+hh,2,1,'#a8703a')}
-    for(let x=122;x<244;x+=8){const a=top(x);if(hsh(x,3)<.7)R(x,a-6,2,6,'#5e3a1a')}for(let x=122;x<244;x++){const a=top(x);if(!(x>170&&x<182)&&!(x>214&&x<220))R(x,a-6,1,1,'#7a4a24')}
-    R(226,top(226)-16,22,16,'#6a3e1e');R(226,top(226)-17,22,1,'#a8703a');R(229,top(226)-12,4,4,'#1e120a');R(236,top(226)-12,4,4,'#2a3a4a');R(237,top(226)-11,1,1,'#8ab0c8');R(243,top(226)-12,3,4,'#1e120a');
-    // gebrochener Mast mit zerrissenem Segel
-    for(let k=0;k<74;k++){const x=184+Math.round(k*.42),y=top(184)-k;R(x,y,3,1,k%6?'#6b4220':'#4a2c16')}
-    {const mx=184+31,my=top(184)-74;R(mx-1,my-3,3,4,'#4a2c16');R(198,top(184)-58,40,2,'#5e3a1a')}
-    for(let k=0;k<40;k++){R(118+k*1.6,top(118)-1-k*.9,1,1,'#c8a870')}
+    // grosse Palmen links und rechts
+    const palm=(px,py,h,lean)=>{const pts=[];for(let k=0;k<h;k++){const x=px+lean*Math.pow(k/h,1.6)*h*.35,w=Math.round(8-3*k/h);pts.push([x,py-k,w]);R(x-w/2,py-k,w,1,'#8a5a2b');R(x-w/2,py-k,2,1,'#b07a40');R(x+w/2-2,py-k,2,1,'#5e3a1a');if(k%5===0){R(x-w/2,py-k,w,1,'#6b4220');R(x-w/2+1,py-k-1,w-2,1,'#9a6a3a')}}
+      const [tx,ty]=pts[h-1];R(px-14,py,30,3,'#00000022');
+      const frond=(a,L,droop,c1,c2)=>{let lx=tx,ly=ty;for(let i=1;i<=L;i++){const u=i/L,x=tx+Math.cos(a)*i,y=ty+Math.sin(a)*i*.6+droop*u*u*L*.5;R(x,y,2,2,c1);const lf=Math.round(5*(1-u*.7));if(i%2===0)for(let k=1;k<=lf;k++){R(x-Math.sin(a)*k*.4,y+k,1,1,k%2?c1:c2);R(x+Math.sin(a)*k*.4+1,y+k*.9,1,1,c2)}lx=x;ly=y}};
+      [[Math.PI,26,1.1],[Math.PI*1.12,22,.7],[Math.PI*.88,24,1.3],[0,26,1.1],[-Math.PI*.12,22,.7],[Math.PI*.12,24,1.3],[-Math.PI*.5,12,-.2],[Math.PI*1.35,18,.4],[-Math.PI*.35,18,.4]].forEach(([a,L,d],i)=>frond(a,L,d,i%2?'#2f8f3a':'#3aa044','#1f6b2a'));
+      R(tx-4,ty-1,9,4,'#5e3a1a');R(tx-3,ty+2,3,3,'#6b4220');R(tx+1,ty+3,3,3,'#7a4a24');R(tx-2,ty+2,1,1,'#a8703a');R(tx+2,ty+3,1,1,'#a8703a')};
+    palm(16,160,86,1);palm(304,172,70,-1);
+    // Wrack: auf der Seite liegender Rumpf
+    const top=x=>{const u=(x-112)/136;return Math.round(104-16*Math.pow(1-u,3)+u*10)},bot=x=>{const u=(x-112)/136;return top(x)+Math.round(6+34*Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,u*1.02))),.5))};
+    for(let x=112;x<249;x++){const a=top(x),b=bot(x),hgt=b-a;for(let y=a;y<=b;y++){const f=(y-a)/Math.max(1,hgt),band=((y-a)/4|0)%2,n=hsh(x,y);
+        let c=f<.3?(band?'#8a5a2b':'#9a6a34'):f<.7?(band?'#6a3e1e':'#7a4a24'):(band?'#4e2e16':'#5a3418');if((y-a)%4===0)c='#3a2414';if(n<.05)c='#4a2c16';
+        if(Math.abs(f-.22)<.04||Math.abs(f-.5)<.035)c='#2e1a0c';if(f>.82&&n<.05)c='#c8c8c0';if(f>.86&&n>.93)c='#3f6a32';R(x,y,1,1,c)}
+      R(x,a,1,1,'#c08a50');R(x,a+1,1,1,'#a8703a');if(x%9===0)for(let y=a+2;y<b-2;y+=7)R(x,y,1,1,'#2a1a0a')}
+    // grosser Bruch mit Spanten
+    {const bx=160,by=118,bw=30,bh=18;for(let yy=0;yy<bh;yy++){const w=Math.round(bw*Math.sin(Math.PI*(yy+.5)/bh))+(hsh(yy,5)*4|0)-2;R(bx+(bw-w)/2,by+yy,w,1,'#140a04')}for(let k=0;k<5;k++){const x=bx+4+k*6;R(x,by+2,2,bh-4,'#6b4220');R(x,by+2,1,bh-4,'#9a6a34')}R(bx+2,by+bh/2,bw-4,1,'#4a2c16');
+     for(const [hx,hy,hw,hh] of [[126,112,8,6],[206,124,10,7],[226,114,6,8]])for(let yy=0;yy<hh;yy++){const w=Math.round(hw*Math.sin(Math.PI*(yy+.5)/hh));R(hx+(hw-w)/2,hy+yy,w,1,'#1e120a')}}
+    // Seetang am Rumpf
+    for(let x=118;x<246;x+=5+(hsh(x,4)*6|0)){const b=bot(x)-3;for(let k=0;k<4+(hsh(x,6)*4|0);k++)R(x+(k%2),b-k,1,1,k%2?'#3f6a32':'#2f5a2a')}
+    // Reling (teilweise gebrochen)
+    for(let x=116;x<230;x++){const a=top(x);if(x%7===0&&hsh(x,3)<.75)R(x,a-6,2,6,'#5e3a1a');if(!(x>150&&x<164)&&!(x>196&&x<204))R(x,a-6,1,1,'#7a4a24')}
+    // Bugspriet und Galionsfigur
+    for(let k=0;k<26;k++)R(112-k,top(112)-2-Math.round(k*.55),2,2,'#6b4220');R(108,top(112)+2,5,8,'#c8a050');R(107,top(112)+1,3,3,'#e0b860');R(109,top(112)+10,3,3,'#a88038');
+    // Achterkastell mit Galeriefenstern und Laterne
+    {const sx=220,sy=top(220)-20;R(sx,sy,30,20,'#6a3e1e');R(sx,sy,30,2,'#c08a50');R(sx,sy+19,30,1,'#3a2414');for(let k=0;k<4;k++){R(sx+3+k*7,sy+6,5,6,'#2a3a4a');R(sx+3+k*7,sy+6,5,1,'#c8a050');R(sx+5+k*7,sy+6,1,6,'#6a3e1e');if(k===1)R(sx+3+k*7,sy+8,5,4,'#140a04')}
+     for(let k=0;k<30;k+=4)R(sx+k,sy-4,2,4,'#5e3a1a');R(sx,sy-4,30,1,'#7a4a24');R(sx+26,sy-12,4,8,'#2a2a34');R(sx+27,sy-11,2,5,'#8a7a40');R(sx+27,sy-14,2,2,'#2a2a34')}
+    // gebrochener Grossmast und Fockmast
+    for(let k=0;k<78;k++){const x=184+Math.round(k*.42),y=top(184)-k;R(x,y,4,1,k%6?'#6b4220':'#4a2c16');R(x,y,1,1,'#9a6a34')}
+    {const mx=184+33,my=top(184)-78;R(mx-1,my-4,4,5,'#4a2c16');R(mx,my-6,2,2,'#c8a050');R(196,top(184)-60,44,3,'#5e3a1a');R(196,top(184)-60,44,1,'#8a5a2b')}
+    for(let k=0;k<30;k++){const x=140+Math.round(k*.2),y=top(140)-k;R(x,y,3,1,'#6b4220')}R(139,top(140)-33,4,4,'#d8c8a0');for(let k=0;k<6;k++)R(141+k,top(140)-31+k*2,1,2,'#4a2c16');
+    for(let k=0;k<44;k++)R(118+k*1.5,top(118)-1-k*.9,1,1,'#c8a870');for(let k=0;k<30;k++)R(200+k*.9,top(184)-58+k*1.8,1,1,'#c8a870');
     // angespülte Planken, Fass, Seil
     R(70,150,22,3,'#7a4a24');R(71,150,20,1,'#a8703a');R(76,146,3,8,'#6a3e1e');R(258,160,18,3,'#7a4a24');R(259,160,16,1,'#a8703a');R(98,164,14,2,'#6a3e1e');
     R(262,136,10,12,'#8a5a2b');R(261,138,12,8,'#8a5a2b');R(261,139,12,1,'#454552');R(261,144,12,1,'#454552');R(263,136,3,12,'#a8703a');R(260,148,14,1,'#00000033');
     for(let k=0;k<30;k++){const u=k/30*Math.PI*2;R(110+Math.round(Math.cos(u)*6),156+Math.round(Math.sin(u)*2),1,1,'#c8a870')}
     R(116,160,132,2,'#00000022');
+    if(!strandFG.zk){const zx=204,zy=166;R(zx+2,zy-9,3,2,'#d9a441');R(zx+3,zy-10,1,1,'#f2c94c');for(let k=0;k<8;k++){R(zx+2-Math.round(k*.5),zy-7+k,1,1,'#9aa4b0');R(zx+4+Math.round(k*.5),zy-7+k,1,1,'#d8e0e8')}R(zx-3,zy+1,12,1,'#00000022')}
     G=g}g.drawImage(strandFG.c,0,0);
+   if(!strandFG.zk){const ph=t%16;if(ph<6){const r=ph<3?ph:6-ph;R(207,154-r,1,2*r+1,'#ffffff');R(207-r,154,2*r+1,1,'#ffffff')}}
    // zerrissenes Segel flattert
-   {const sx=200,y0=54;for(let r=0;r<24;r++){const w=34-r*.4,off=Math.round(Math.sin(t/6+r/5)*1.5);for(let k=0;k<w;k++){if(hsh(k+r*3,r)<.08||(r>18&&hsh(k,r)<.4))continue;R(sx+k+off-Math.round(r*.15),y0+r,1,1,(k+r)%9===0?'#c8bca8':'#e8dcc4')}}}
+   {const sx=200,y0=54+1;for(let r=0;r<24;r++){const w=34-r*.4,off=Math.round(Math.sin(t/6+r/5)*1.5);for(let k=0;k<w;k++){if(hsh(k+r*3,r)<.08||(r>18&&hsh(k,r)<.4))continue;R(sx+k+off-Math.round(r*.15),y0+r,1,1,(k+r)%9===0?'#c8bca8':'#e8dcc4')}}}
    // Wellen am Ufer
    {const ph=t%40;for(let k=0;k<3;k++){const y=118+Math.round(((ph+k*13)%40)/40*8);for(let x=0;x<320;x++){if(x>116&&x<248&&y>110)continue;if(x>214&&y<122)continue;if(hsh(x,y+k)<.75)R(x,y,1,1,k===0?'#ffffff':'#e8f6ff')}}}
    if(lt&&(t>>2)%4!==3){g.fillStyle='rgba(255,240,150,.35)';g.beginPath();g.arc(272,15,9,0,7);g.fill()}
@@ -635,9 +654,9 @@ function sprite(eq,x,y,cls='',mood){ // x,y in Bühnen-Pixeln (Fussmitte)
 // ---------- Auftrag oben links und Meldungen ----------
 function quest(){let q=document.getElementById('quest');if(!q){q=document.createElement('div');q.className='quest';q.id='quest';$('stage').appendChild(q)}
   const p=P(),s=S();if(!p){q.style.display='none';return}q.style.display='';
-  if(!s.strand)q.innerHTML=`<img src="${ICON.kompass}" alt=""><span>${_`<b>Auftrag:</b> Schau dir das Wrack am Strand an.`}</span>`;
+  if(!s.strand)q.innerHTML=`<img src="${ICON.kompass}" alt=""><span>${_`<b>Auftrag:</b> Sieh dich am Strand um.`}</span>`;
   else if(!s.jakob)q.innerHTML=`<img src="${ICON.kompass}" alt=""><span>${_`<b>Auftrag:</b> Bitte im Leuchtturm um Hilfe.`}</span>`;
-  else if(!s.mara&&!s.fernrohr)q.innerHTML=`<img src="${ICON.fackel}" alt=""><span>${_`<b>Auftrag:</b> Der Wärter braucht Feuer. Suche im Hafen jemanden, der helfen kann.`}</span>`;
+  else if(!s.mara&&!s.fernrohr)q.innerHTML=`<img src="${ICON.fackel}" alt=""><span>${_`<b>Auftrag:</b> Der Wärter braucht Feuer. Wer auf der Insel könnte welches haben?`}</span>`;
   else if(!s.fernrohr)q.innerHTML=`<img src="${ICON.fernrohr}" alt=""><span>${_`<b>Auftrag:</b> Bestimme im Hafen mit Jo ${JO_ZIEL} Kurse (${s.jo||0}/${JO_ZIEL}). Belohnung: Jo kommt in deine Crew`}</span>`;
   else if(!s.fackel)q.innerHTML=`<img src="${ICON.fackel}" alt=""><span>${_`<b>Auftrag:</b> Versenke im Hafen ${HAFEN_ZIEL} Schiffe (${s.hafen||0}/${HAFEN_ZIEL}). Belohnung: Mara kommt in deine Crew`}</span>`;
   else if(!s.licht)q.innerHTML=`<img src="${ICON.fackel}" alt=""><span>${_`<b>Auftrag:</b> Bring die Fackel zum alten Wärter im Leuchtturm`}</span>`;
@@ -765,7 +784,7 @@ function hot(x,y,w,h,label,fn,locked){const b=document.createElement('button');b
 function tag(x,y,t,lock){const s=document.createElement('span');s.className='tag'+(lock?' lock':'');s.style.left=x/3.2+'%';s.style.top=y/1.8+'%';s.textContent=t;layer.appendChild(s)}
 function say(who,txt,opts=[]){$('dWho').textContent=who;$('dTxt').innerHTML=txt;$('dOpts').innerHTML='';for(const [l,fn] of opts){const b=document.createElement('button');b.textContent=l;b.onclick=fn;$('dOpts').appendChild(b)}}
 function hud(){quest();const p=P();if(p&&$('logBtn')&&typeof chaptersDone==='function')$('logBtn').classList.toggle('new',chaptersDone()>(p.logSeen||0));$('tokens').textContent=p?p.t:'–';$('lvlTxt').textContent=_`Rang `+(p?lvlOf(p):0);if(LPC.ok)$('avHeadImg').innerHTML=avatar(p?p.eq:{});$('who').textContent=(CONFIG.url||CONFIG.rest)?(p?_`Abmelden`:_`Anmelden`):(p?_`Spieler wechseln`:_`Spieler wählen`);$('pnm').textContent=p?db.cur:'–';
-  const s=S();$('inv').innerHTML=_`<span>Beutel</span>`+(s.fernrohr?`<img src="${ICON.fernrohr}" alt="${_`Fernrohr`}" title="${_`Fernrohr`}">`:'')+(s.fackel?`<img src="${ICON.fackel}" alt="${_`Fackel`}" title="${_`Fackel`}">`:'')+(s.laterne?`<img src="${ICON.laterne}" alt="${_`Laterne`}" title="${_`Laterne`}">`:'')+(mapPieces()?`<img src="${ICON.karte}" alt="${_`Schatzkarte`}" title="${_`Schatzkarte: ${mapPieces()} Teile`}"><small>${mapPieces()}</small>`:'')+(s.kompass?`<img src="${ICON.kompass}" alt="${_`Goldkompass`}" title="${_`Goldkompass`}">`:'')+(!s.fernrohr&&!s.fackel&&!s.kompass?'<small style="opacity:.7">'+_`leer`+'</small>':'')}
+  const s=S();$('inv').innerHTML=_`<span>Beutel</span>`+(s.zirkel?`<img src="${ICON.zirkel}" alt="${_`Zirkel`}" title="${_`Zirkel`}">`:'')+(s.fernrohr?`<img src="${ICON.fernrohr}" alt="${_`Fernrohr`}" title="${_`Fernrohr`}">`:'')+(s.fackel?`<img src="${ICON.fackel}" alt="${_`Fackel`}" title="${_`Fackel`}">`:'')+(s.laterne?`<img src="${ICON.laterne}" alt="${_`Laterne`}" title="${_`Laterne`}">`:'')+(mapPieces()?`<img src="${ICON.karte}" alt="${_`Schatzkarte`}" title="${_`Schatzkarte: ${mapPieces()} Teile`}"><small>${mapPieces()}</small>`:'')+(s.kompass?`<img src="${ICON.kompass}" alt="${_`Goldkompass`}" title="${_`Goldkompass`}">`:'')+(!s.zirkel&&!s.fernrohr&&!s.fackel&&!s.kompass?'<small style="opacity:.7">'+_`leer`+'</small>':'')}
 // Die Barke fährt nur über das Meer: auf einer Ellipse rund um die Insel
 const ORB={cx:160,cy:93,rx:148,ry:84},ANG={hafen:150,grotte:-50,turm:12};
 const SPOT={hafen:[60,121],turm:[262,117],strand:[247,137],grotte:[240,84]},TOHUB={hafen:[[60,121],[78,112],[104,104],[132,100],[160,98],[190,96],[218,98],[242,104]],turm:[[262,117],[252,110],[242,104]],strand:[[247,137],[244,120],[242,104]],grotte:[[240,84],[226,90],[218,98],[242,104]]};
@@ -797,29 +816,32 @@ const ENTER={
  },
  hafen(){
   const s=S();boatAt='hafen';
-  player(52,176);
-  layer.appendChild(sprite(NPC.jo.eq,112,170));
-  const mx=s.fernrohr?176:282,m=sprite(NPC.mara.eq,mx,170);m.id='mara';layer.appendChild(m);
+  const firstMara=!s.mara||s.fernrohr;PL=player(firstMara?MARA_STAND:JO_STAND,176);PL._x=firstMara?MARA_STAND:JO_STAND;
+  const jo=sprite(NPC.jo.eq,284,170);jo.style.transform='translateX(-50%) scaleX(-1)';layer.appendChild(jo);
+  const mx=150,m=sprite(NPC.mara.eq,mx,170);m.id='mara';layer.appendChild(m);
   const en=document.createElement('img');en.className='enemy';en.id='enemy';en.alt='';en.src=enemyImg;en.style.left='70%';en.style.top='26%';if(!s.fernrohr){en.style.opacity=0;en.dataset.hidden=1}layer.appendChild(en);
   const cc=document.createElement('img');cc.className='ccar';cc.src=carImg;cc.alt='';layer.appendChild(cc);
   const cb=document.createElement('img');cb.className='cbar';cb.id='cbar';cb.src=barrelImg;cb.alt='';layer.appendChild(cb);
-  hot(94,108,38,66,'Rede mit Ausguck Jo',talkJo);
-  hot(mx-20,108,40,66,'Rede mit Kanonierin Mara',talkMara).id='maraHs';
+  hot(266,108,40,66,'Rede mit Ausguck Jo',()=>walkTo(JO_STAND,talkJo));
+  hot(mx-20,108,40,66,'Rede mit Kanonierin Mara',()=>walkTo(MARA_STAND,talkMara)).id='maraHs';
   hot(196,128,50,30,'Benutze die Kanone',()=>{if(!P()){openWho();return}if(!S().fernrohr){talkMara();return}startHafen()});
   hot(14,128,36,24,'Untersuche die Fässer',()=>{const st=S();if(!P())return;if(!st.fass){st.fass=true;P().t+=2;save();hud();say(_`Erzähler`,_`Im Fass klimpert etwas: <b>2 Dublonen</b>! Wer hat die wohl vergessen?`)}else say(_`Erzähler`,_`Nur noch Orangensaft. Gut gegen Skorbut.`)});
   hot(0,40,60,64,'Zurück zur Karte',()=>go('karte'));tag(30,40,_`← Karte`);
-  (!s.mara||s.fernrohr)?talkMara():talkJo();
+  const go1=firstMara?talkMara:talkJo;if(LPC.ok&&LPC.okR&&P())setTimeout(()=>{if(scene==='hafen')go1()},1600);else go1();
  },
  strand(){
   const s=S();boatAt='strand';player(64,176);
   const me=()=>P()?esc(db.cur):_`Du`;
   const think=()=>say(me(),_`Ein altes Wrack! Der Rumpf hat Löcher, der Mast ist gebrochen, das Segel zerrissen. Aber das Holz ist gut... Wenn man es <b>reparieren</b> könnte, wäre das mein eigenes <b>Schiff</b>! Damit könnte ich zum Schatz segeln. Allein schaffe ich das aber nicht.`,[[_`Zum Leuchtturm gehen`,toTurm],[_`Weiter umsehen`,()=>say(me(),_`Dort hinten steht ein <b>Leuchtturm</b>. Vielleicht wohnt dort jemand, der mir helfen kann.`,[[_`Zum Leuchtturm gehen`,toTurm]])]]);
   const toTurm=()=>{if(!P()){openWho();return}S().strand=true;save();quest();go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zum Leuchtturm"]');b&&b.click()},200)};
-  hot(116,60,132,104,'Untersuche das Wrack',think);
+  const pick=()=>{if(!P()){openWho();return}const st=S();if(st.zirkel)return;st.zirkel=true;save();hud();zh.remove();toast(ICON.zirkel,_`Neuer Gegenstand`,_`Zirkel`);
+    say(me(),_`Ein <b>Zirkel</b>! Damit kann man Kreise zeichnen und Abstände auf Seekarten abmessen. Den nehme ich mit, der wird bestimmt noch nützlich. Und was ist das Grosse dort im Sand?`,[[_`Wrack ansehen`,think]])};
+  hot(106,40,146,108,'Untersuche das Wrack',think);
+  const zh=s.zirkel?{remove(){}}:hot(194,146,26,26,'Etwas glitzert im Sand',pick);
   hot(244,0,60,70,'Zum Leuchtturm',toTurm);tag(272,72,_`Leuchtturm →`);
   if(s.strand){hot(0,30,40,60,'Zurück zur Karte',()=>go('karte'));tag(20,30,_`← Karte`)}
   if(!P()){say(_`Erzähler`,_`Ahoi! Wer bist du? Wähle zuerst deinen Namen.`,[[_`Name wählen`,openWho]]);return}
-  if(!s.strand)say(_`Erzähler`,_`Ein heller Morgen am Strand. Zwischen Treibholz und Muscheln liegt etwas Grosses im Sand...`,[[_`Näher hingehen`,think]]);
+  if(!s.strand)say(_`Erzähler`,s.zirkel?_`Zwischen Treibholz und Muscheln liegt etwas Grosses im Sand...`:_`Ein heller Morgen am Strand. Neben dir <b>glitzert etwas im Sand</b>. <i>Tipp: Klicke auf Dinge, die dir auffallen, um sie zu untersuchen.</i>`,s.zirkel?[[_`Näher hingehen`,think]]:[]);
   else say(me(),_`Das Wrack liegt immer noch hier. Eines Tages wird es mein Schiff!`,[[_`Wrack ansehen`,think],[_`Zur Karte`,()=>go('karte')]]);
  },
  turm(){
@@ -905,7 +927,13 @@ let CUR=null;
 function seeded(seed,f){const R0=Math.random;let a=seed>>>0;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};try{return f()}finally{Math.random=R0}}
 const newSeed=keep=>keep&&CUR?CUR.seed:(Math.random()*4294967296)>>>0;
 let H={cur:null,strokes:[],live:null,checked:false,tool:'pen',palm:true,pen:false};
+let PL=null;const MARA_STAND=108,JO_STAND=256;
+function walkTo(x,fn){const d=PL;if(!d||scene!=='hafen'||!d.isConnected){fn&&fn();return}const x0=d._x??x;if(Math.abs(x-x0)<2||!LPC.ok||!LPC.okR||!P()){d.style.left=(x/3.2)+'%';d._x=x;fn&&fn();return}
+  const e=Object.assign({},DEF,P().eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];
+  const front=d.style.backgroundImage,T=Math.abs(x-x0)/80;d.style.backgroundImage=`url(${stripR(e)})`;d.classList.add('walk');d.style.transform=x<x0?'translateX(-50%) scaleX(-1)':'';d.style.transition=`left ${T}s linear`;d.style.left=(x/3.2)+'%';d._x=x;
+  setTimeout(()=>{d.classList.remove('walk');d.style.backgroundImage=front;d.style.backgroundPosition='0 0';d.style.transform='';d.style.transition='none';fn&&fn()},T*1000+60)}
 function maraComes(){const m=$('mara'),en=$('enemy');if(!m||scene!=='hafen')return;$('stage').scrollIntoView({behavior:'smooth',block:'start'});
+  if(en)enemyArrive();setTimeout(()=>{if(scene==='hafen')walkTo(MARA_STAND,talkMara)},1200);return;
   if(en)enemyArrive();
   const e=Object.assign({},DEF,NPC.mara.eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];
   const front=m.style.backgroundImage;if(LPC.okR){m.style.backgroundImage=`url(${stripR(e)})`;m.classList.add('walk')}
@@ -920,7 +948,7 @@ function jakobWalk(jk){const e=Object.assign({},DEF,NPC.jakob.eq);for(const [cat
 function talkMara(){
   const s=S(),h=s.hafen||0;
   if(!P()){say(_`Kanonierin Mara`,_`Ahoi! Wie heisst du denn?`,[[_`Name wählen`,openWho]]);return}
-  if(!s.fernrohr){const first=!s.mara;s.mara=true;save();quest();say(_`Kanonierin Mara`,first?_`Feuer brauchst du? Meine <b>Fackel</b> kannst du haben, wenn du mir hilfst, die feindlichen Schiffe da draussen zu versenken. Aber ohne <b>Fernrohr</b> sehe ich sie nicht! <b>Ausguck Jo</b> hat eins. Frag ihn.`:_`Ohne <b>Fernrohr</b> schiesse ich nicht ins Blaue. Hol es dir bei <b>Ausguck Jo</b>.`,[[_`Zu Jo`,talkJo]]);return}
+  if(!s.fernrohr){const first=!s.mara;s.mara=true;save();quest();say(_`Kanonierin Mara`,first?_`Feuer brauchst du? Meine <b>Fackel</b> kannst du haben, wenn du mir hilfst, die feindlichen Schiffe da draussen zu versenken. Aber ohne <b>Fernrohr</b> sehe ich sie nicht! <b>Ausguck Jo</b> hat eins. Frag ihn.`:_`Ohne <b>Fernrohr</b> schiesse ich nicht ins Blaue. Hol es dir bei <b>Ausguck Jo</b>.`,[[_`Zu Jo`,()=>walkTo(JO_STAND,talkJo)]]);return}
   if(h<HAFEN_ZIEL)say(_`Kanonierin Mara`,h===0?_`Ahoi! Da draussen lauert ein feindliches Schiff. <b>Dein Auftrag:</b> Zeichne die Flugbahn der Kanonenkugel richtig ein, dann trifft die Kanone. Versenkst du <b>${HAFEN_ZIEL} Schiffe</b>, schenke ich dir meine <b>Fackel</b>.`:_`Schon ${h} von ${HAFEN_ZIEL} Schiffen versenkt. Noch ${HAFEN_ZIEL-h}, dann gehört die <b>Fackel</b> dir!`,[[_`Zur Kanone`,startHafen],[_`Später`,()=>say(_`Kanonierin Mara`,_`Die Kanone wartet auf dich.`)]]);
   else say(_`Kanonierin Mara`,s.fackel?_`Bring die Fackel zum alten Wärter im <b>Leuchtturm</b>. Für jedes weitere versenkte Schiff gibt es eine Dublone.`:_`Bravo!`,[[_`Weiter üben`,startHafen],[_`Zur Karte`,()=>go('karte')]]);
 }
@@ -1051,7 +1079,7 @@ function talkJo(){
   const s=S(),j=s.jo||0;
   if(!P()){say(_`Ausguck Jo`,_`Ahoi! Wie heisst du?`,[[_`Name wählen`,openWho]]);return}
   if(!s.fernrohr)say(_`Ausguck Jo`,j===0?_`Ahoi! Ich bin Jo, der Ausguck dieses Hafens. Mara schickt dich? Mit meinem Fernrohr beobachte ich jedes Schiff, das vorbeifährt, und trage seinen Kurs in die Seekarte ein. Jeder Kurs ist eine <b>Gerade</b>. <b>Dein Auftrag:</b> Bestimme mit mir <b>${JO_ZIEL} Kurse</b>. Schaffst du das, leihe ich dir mein <b>Fernrohr</b>, und Mara kann das feindliche Schiff sehen.`:_`Schon ${j} von ${JO_ZIEL} Kursen bestimmt. Noch ${JO_ZIEL-j}, dann gehört das <b>Fernrohr</b> dir!`,[[_`Zur Seekarte`,startJo],[_`Später`,()=>say(_`Ausguck Jo`,_`Die Seekarte liegt bereit.`)]]);
-  else say(_`Ausguck Jo`,_`Danke für deine scharfen Augen! Mit dem Fernrohr sieht Mara jetzt das feindliche Schiff: Rede mit ihr! Oder bestimme weitere Kurse, jeder bringt eine Dublone.`,[[_`Zu Mara`,talkMara],[_`Weiter Kurse üben`,startJo]]);
+  else say(_`Ausguck Jo`,_`Danke für deine scharfen Augen! Mit dem Fernrohr sieht Mara jetzt das feindliche Schiff: Rede mit ihr! Oder bestimme weitere Kurse, jeder bringt eine Dublone.`,[[_`Zu Mara`,()=>walkTo(MARA_STAND,talkMara)],[_`Weiter Kurse üben`,startJo]]);
 }
 let JQ=null;
 function startJo(keep){keep=keep===true;
@@ -1088,7 +1116,7 @@ function joWin(ok,extraTxt){
     if(s.jo>=JO_ZIEL&&!s.fernrohr){s.fernrohr=true;p.t+=3;extra=_` Du bekommst das <b>Fernrohr</b> und 3 Dublonen dazu!`;
       setTimeout(maraComes,1800);const jg=$('jgoal');if(jg){jg.classList.remove('dim');jg.querySelector('span').innerHTML=_`<b>Fernrohr erhalten!</b> Jetzt sieht Mara das feindliche Schiff.`}
       setTimeout(()=>toast(ICON.fernrohr,_`Neuer Gegenstand`,_`Fernrohr`),900);setTimeout(()=>toast(ICON.karte,_`Jo kommt mit!`,_`Neu in deiner Crew, dazu ein Kartenteil`),3600);
-      say(_`Ausguck Jo`,_`Perfekt beobachtet! Hier, mein <b>Fernrohr</b>. Und weisst du was? Wenn du zur Schatzinsel segelst, komme ich als <b>Ausguck</b> mit! Dieses <b>Kartenstück</b> habe ich vom Mast aus gezeichnet. Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>.`,[[_`Zu Mara`,talkMara],[_`Weiter Kurse üben`,startJo]]);
+      say(_`Ausguck Jo`,_`Perfekt beobachtet! Hier, mein <b>Fernrohr</b>. Und weisst du was? Wenn du zur Schatzinsel segelst, komme ich als <b>Ausguck</b> mit! Dieses <b>Kartenstück</b> habe ich vom Mast aus gezeichnet. Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>.`,[[_`Zu Mara`,()=>walkTo(MARA_STAND,talkMara)],[_`Weiter Kurse üben`,startJo]]);
     }else say(_`Ausguck Jo`,pick([_`Genau auf Kurs!`,_`Gut beobachtet!`,_`Genau so fährt das Schiff!`])+(s.fernrohr?'':_` Noch ${JO_ZIEL-s.jo} bis zum Fernrohr.`));
     save();hud();document.querySelectorAll('.prog i').forEach((b,i)=>b.classList.toggle('on',i<Math.min(s.jo,JO_ZIEL)));
   }else say(_`Ausguck Jo`,pick([_`Das Schiff fährt anders! Vergleiche mit dem roten Kurs.`,_`Das war knapp daneben. Schau dir Steigung und Achsenabschnitt nochmals an.`]));
@@ -1234,7 +1262,7 @@ function useLamp(){const s=S();if(!P()){openWho();return}
 }
 function talkJakob(){
   const s=S(),n=s.turm||0;if(!P()){say(_`Der alte Wärter Jakob`,_`Ahoi, wer bist du?`,[[_`Name wählen`,openWho]]);return}
-  if(!s.fackel){const first=!s.jakob;s.jakob=true;save();quest();say(_`Der alte Wärter Jakob`,first?_`Ach, endlich Besuch! Das Wrack unten am Strand willst du reparieren? Mutig, mutig. Darüber reden wir später. Zuerst brauche ich <b>Feuer</b>, sonst geht hier gar nichts. Geh in den <b>Hafen</b>, dort findest du sicher jemanden, der dir hilft.`:_`Ich brauche immer noch <b>Feuer</b>. Im <b>Hafen</b> findest du sicher Hilfe.`,[[_`Zum Hafen gehen`,()=>{boatAt='turm';go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zum Hafen"]');b&&b.click()},200)}],[_`Später`,()=>say(_`Der alte Wärter Jakob`,_`Beeil dich, es wird bald dunkel.`)]]);return}
+  if(!s.fackel){const first=!s.jakob;s.jakob=true;save();quest();say(_`Der alte Wärter Jakob`,first?_`Ach, endlich Besuch! Das Wrack unten am Strand? Das arme Schiff ist in der Sturmnacht an den Felsen zerschellt, weil mein <b>Leuchtfeuer</b> erloschen war. Ohne <b>Feuer</b> bleibt der Leuchtturm dunkel, und das nächste Schiff endet genauso. Und wer ein Wrack reparieren will, braucht erst recht ein sicheres Licht. Bring mir <b>Feuer</b>!`:_`Ohne <b>Feuer</b> bleibt der Leuchtturm dunkel. Bring mir Feuer, bevor das nächste Schiff zerschellt!`,[[_`Ich suche Feuer`,()=>go('karte')],[_`Später`,()=>say(_`Der alte Wärter Jakob`,_`Beeil dich, es wird bald dunkel.`)]]);return}
   if(!s.licht){say(_`Der alte Wärter Jakob`,_`Du hast eine Fackel! Schnell, steig hinauf und zünde die <b>Lampe</b> an!`,[[_`Lampe anzünden`,useLamp]]);return}
   if(n<TURM_ZIEL)say(_`Der alte Wärter Jakob`,n===0?_`Mit Sinus, Cosinus und Tangens berechnen wir Höhen, Entfernungen und Winkel. Löse <b>${TURM_ZIEL} Aufgaben</b> im rechtwinkligen Dreieck, dann schenke ich dir meine <b>Laterne</b> und ein <b>Kartenstück</b>.`:_`Schon ${n} von ${TURM_ZIEL} Aufgaben gelöst. Weiter so!`,[[_`Aufgabe lösen`,startTurm],[_`Später`,()=>say(_`Der alte Wärter Jakob`,_`Das Licht wartet auf dich.`)]]);
   else if(!s.sextant)say(_`Der alte Wärter Jakob`,_`Komm mit hinauf auf die <b>Galerie</b>, dort oben brauche ich deine Augen!`,[[_`Zur Galerie hinauf`,()=>go('galerie')],[_`Weiter üben`,startTurm]]);

@@ -2662,5 +2662,45 @@
 "Ahoi! Ich bin Jo, der Ausguck dieses Hafens. Mara schickt dich? Mit meinem Fernrohr beobachte ich jedes Schiff, das vorbeifährt, und trage seinen Kurs in die Seekarte ein. Jeder Kurs ist eine <b>Gerade</b>. <b>Dein Auftrag:</b> Bestimme mit mir <b>{0} Kurse</b>. Schaffst du das, leihe ich dir mein <b>Fernrohr</b>, und Mara kann das feindliche Schiff sehen.": [
 "Ahoy! I'm Jo, the lookout of this harbour. Mara sent you? With my spyglass I watch every ship that passes and mark its course on the sea chart. Every course is a <b>straight line</b>. <b>Your quest:</b> work out <b>{0} courses</b> with me. If you manage, I'll lend you my <b>spyglass</b> and Mara can see the enemy ship.",
 "Ahoi! Sono Jo, la vedetta di questo porto. Ti manda Mara? Con il mio cannocchiale osservo ogni nave che passa e segno la sua rotta sulla carta nautica. Ogni rotta è una <b>retta</b>. <b>La tua missione:</b> trova con me <b>{0} rotte</b>. Se ce la fai, ti presto il mio <b>cannocchiale</b> e Mara potrà vedere la nave nemica."
+],
+"<b>Auftrag:</b> Sieh dich am Strand um.": [
+"<b>Quest:</b> Look around the beach.",
+"<b>Missione:</b> guardati intorno sulla spiaggia."
+],
+"<b>Auftrag:</b> Der Wärter braucht Feuer. Wer auf der Insel könnte welches haben?": [
+"<b>Quest:</b> The keeper needs fire. Who on the island might have some?",
+"<b>Missione:</b> il guardiano ha bisogno di fuoco. Chi sull'isola potrebbe averne?"
+],
+"Zirkel": [
+"Compasses",
+"Compasso"
+],
+"Ein <b>Zirkel</b>! Damit kann man Kreise zeichnen und Abstände auf Seekarten abmessen. Den nehme ich mit, der wird bestimmt noch nützlich. Und was ist das Grosse dort im Sand?": [
+"A pair of <b>compasses</b>! You can draw circles with it and measure distances on sea charts. I'll take it with me, it will surely come in handy. And what is that big thing in the sand?",
+"Un <b>compasso</b>! Serve a disegnare cerchi e a misurare distanze sulle carte nautiche. Lo prendo, sarà sicuramente utile. E cos'è quella cosa grande nella sabbia?"
+],
+"Zwischen Treibholz und Muscheln liegt etwas Grosses im Sand...": [
+"Between driftwood and shells, something big lies in the sand...",
+"Tra legni e conchiglie, qualcosa di grosso giace nella sabbia..."
+],
+"Ein heller Morgen am Strand. Neben dir <b>glitzert etwas im Sand</b>. <i>Tipp: Klicke auf Dinge, die dir auffallen, um sie zu untersuchen.</i>": [
+"A bright morning on the beach. Next to you <b>something glitters in the sand</b>. <i>Tip: click on things that catch your eye to examine them.</i>",
+"Una mattina luminosa sulla spiaggia. Accanto a te <b>qualcosa luccica nella sabbia</b>. <i>Suggerimento: clicca sulle cose che ti colpiscono per esaminarle.</i>"
+],
+"Ach, endlich Besuch! Das Wrack unten am Strand? Das arme Schiff ist in der Sturmnacht an den Felsen zerschellt, weil mein <b>Leuchtfeuer</b> erloschen war. Ohne <b>Feuer</b> bleibt der Leuchtturm dunkel, und das nächste Schiff endet genauso. Und wer ein Wrack reparieren will, braucht erst recht ein sicheres Licht. Bring mir <b>Feuer</b>!": [
+"Ah, a visitor at last! The wreck down on the beach? That poor ship was smashed on the rocks in the stormy night because my <b>beacon</b> had gone out. Without <b>fire</b> the lighthouse stays dark, and the next ship will end the same way. And anyone who wants to repair a wreck needs a safe light all the more. Bring me <b>fire</b>!",
+"Ah, finalmente una visita! Il relitto giù alla spiaggia? Quella povera nave si è schiantata sugli scogli nella notte di tempesta, perché il mio <b>fuoco del faro</b> si era spento. Senza <b>fuoco</b> il faro resta buio, e la prossima nave farà la stessa fine. E chi vuole riparare un relitto ha ancora più bisogno di una luce sicura. Portami del <b>fuoco</b>!"
+],
+"Ohne <b>Feuer</b> bleibt der Leuchtturm dunkel. Bring mir Feuer, bevor das nächste Schiff zerschellt!": [
+"Without <b>fire</b> the lighthouse stays dark. Bring me fire before the next ship is wrecked!",
+"Senza <b>fuoco</b> il faro resta buio. Portami del fuoco prima che si schianti la prossima nave!"
+],
+"Ich suche Feuer": [
+"I'll look for fire",
+"Cerco del fuoco"
+],
+"Etwas glitzert im Sand": [
+"Something glitters in the sand",
+"Qualcosa luccica nella sabbia"
 ]
 }
