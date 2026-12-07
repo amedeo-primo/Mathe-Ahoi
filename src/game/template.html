@@ -23,6 +23,9 @@
 @keyframes fq{50%{transform:translate(-50%,-62%)}}
 .status{position:absolute;left:0;right:0;bottom:0;text-align:center;font:400 11px/1.6 var(--px);color:#f2c94c;text-shadow:2px 2px 0 #000;padding:4px;pointer-events:none;min-height:24px}
 .dark{position:absolute;inset:0;pointer-events:none;transition:opacity .8s}
+.bagrow{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff22}.bagrow img{width:40px;height:40px;image-rendering:pixelated;background:#fff6dd;border:2px solid #7a4a1e;border-radius:6px;padding:3px}.bagrow b{color:#ffd34d}.bagrow p{margin:2px 0 0;color:#fff3d6;font-size:16px}
+#tour{position:fixed;inset:0;z-index:300;pointer-events:auto}#tour .tring{position:fixed;border:3px solid #ffd34d;border-radius:10px;box-shadow:0 0 0 9999px rgba(10,6,20,.6);transition:all .3s;pointer-events:none}
+#tour .tbub{position:fixed;max-width:340px;background:#2a1a10;border:3px solid #ffd34d;border-radius:10px;padding:12px 14px;color:#fff3d6;font:400 17px var(--ui);box-shadow:0 6px 18px #0008;transition:all .3s}#tour .tbub p{margin:0 0 10px}#tour .tbtn{display:flex;gap:8px;justify-content:flex-end}
 .walker{position:absolute;width:2.5%;aspect-ratio:8/12;transform:translate(-50%,-100%);image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 1px 0 #0006)}
 .boat{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-75%);transition:left 1.4s ease-in-out,top 1.4s ease-in-out;image-rendering:pixelated;pointer-events:none}
 .enemy{position:absolute;width:20%;aspect-ratio:60/40;animation:bob 3s ease-in-out infinite;clip-path:inset(0 0 14% 0);image-rendering:pixelated;pointer-events:none;transition:transform 1.6s ease-in,opacity 1.6s}
@@ -143,7 +146,7 @@ header .hud .hudr{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:10px}header .hu
   <div class="hud">
     <div class="avbox"><button class="avhead" id="avHead" data-ia="aria-label|Deine Figur gestalten" aria-label="Deine Figur gestalten"><span id="avHeadImg"></span><small id="pnm">–</small><small id="lvlTxt">Rang 0</small></button><div class="avbtns"><button class="swap" id="who">Spieler wechseln</button><button class="swap" id="restart" data-i="Neustart">Neustart</button></div></div>
     <div class="hudr"><div class="chip"><span class="coin"></span><b id="tokens">–</b><span data-i="Dublonen">Dublonen</span></div>
-    <div class="chip inv" id="inv" data-ia="aria-label|Inventar" aria-label="Inventar"><span>Beutel</span></div>
+    <div class="chip inv" id="inv" role="button" tabindex="0" style="cursor:pointer" data-ia="aria-label|Inventar" aria-label="Inventar"><span>Beutel</span></div>
     <button class="chip" id="logBtn" data-i="Logbuch">Logbuch</button>
     <button class="chip" id="shopBtn" data-i="Laden">Laden</button>
     <button class="chip" id="mus" aria-pressed="false" data-ia="aria-label|Musik ein oder aus" aria-label="Musik ein oder aus">♪ aus</button></div>
@@ -189,6 +192,8 @@ header .hud .hudr{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:10px}header .hu
   </div>
 </div>
 <div class="ov" id="logOv" role="dialog" aria-modal="true" aria-labelledby="logT"><div class="dlg logbook"><h2 id="logT" data-i="Logbuch des Kapitäns">Logbuch des Kapitäns</h2><div id="logBody"></div><div class="tools" style="margin-top:12px"><button class="main" id="logClose" data-i="Schliessen">Schliessen</button></div></div></div>
+<div class="ov" id="bagOv" role="dialog" aria-modal="true" aria-labelledby="bagT"><div class="dlg" style="max-width:520px"><h2 id="bagT" data-i="Dein Beutel">Dein Beutel</h2><div id="bagBody"></div><div class="tools" style="margin-top:12px"><button class="main" id="bagClose" data-i="Schliessen">Schliessen</button></div></div></div>
+<div id="tour" hidden><div class="tring"></div><div class="tbub"><p></p><div class="tbtn"><button class="tskip"></button><button class="main tnext"></button></div></div></div>
 <div class="ov" id="rsOv" role="dialog" aria-modal="true" aria-labelledby="rsT"><div class="dlg" style="max-width:440px">
   <h2 id="rsT" data-i="Neu starten?">Neu starten?</h2><div class="lang" role="group" aria-label="Sprache / Language / Lingua"><button data-l="de">DE</button><button data-l="en">EN</button><button data-l="it">IT</button></div>
   <p id="rsTxt" style="color:#fff3d6;font-size:18px"></p>
@@ -427,29 +432,34 @@ const SCN={
       [[Math.PI,26,1.1],[Math.PI*1.12,22,.7],[Math.PI*.88,24,1.3],[0,26,1.1],[-Math.PI*.12,22,.7],[Math.PI*.12,24,1.3],[-Math.PI*.5,12,-.2],[Math.PI*1.35,18,.4],[-Math.PI*.35,18,.4]].forEach(([a,L,d],i)=>frond(a,L,d,i%2?'#2f8f3a':'#3aa044','#1f6b2a'));
       R(tx-4,ty-1,9,4,'#5e3a1a');R(tx-3,ty+2,3,3,'#6b4220');R(tx+1,ty+3,3,3,'#7a4a24');R(tx-2,ty+2,1,1,'#a8703a');R(tx+2,ty+3,1,1,'#a8703a')};
     palm(16,160,86,1);palm(304,172,70,-1);
-    // Wrack: auf der Seite liegender Rumpf
-    const top=x=>{const u=(x-112)/136;return Math.round(104-16*Math.pow(1-u,3)+u*10)},bot=x=>{const u=(x-112)/136;return top(x)+Math.round(6+34*Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,u*1.02))),.5))};
-    for(let x=112;x<249;x++){const a=top(x),b=bot(x),hgt=b-a;for(let y=a;y<=b;y++){const f=(y-a)/Math.max(1,hgt),band=((y-a)/4|0)%2,n=hsh(x,y);
-        let c=f<.3?(band?'#8a5a2b':'#9a6a34'):f<.7?(band?'#6a3e1e':'#7a4a24'):(band?'#4e2e16':'#5a3418');if((y-a)%4===0)c='#3a2414';if(n<.05)c='#4a2c16';
-        if(Math.abs(f-.22)<.04||Math.abs(f-.5)<.035)c='#2e1a0c';if(f>.82&&n<.05)c='#c8c8c0';if(f>.86&&n>.93)c='#3f6a32';R(x,y,1,1,c)}
-      R(x,a,1,1,'#c08a50');R(x,a+1,1,1,'#a8703a');if(x%9===0)for(let y=a+2;y<b-2;y+=7)R(x,y,1,1,'#2a1a0a')}
-    // grosser Bruch mit Spanten
-    {const bx=160,by=118,bw=30,bh=18;for(let yy=0;yy<bh;yy++){const w=Math.round(bw*Math.sin(Math.PI*(yy+.5)/bh))+(hsh(yy,5)*4|0)-2;R(bx+(bw-w)/2,by+yy,w,1,'#140a04')}for(let k=0;k<5;k++){const x=bx+4+k*6;R(x,by+2,2,bh-4,'#6b4220');R(x,by+2,1,bh-4,'#9a6a34')}R(bx+2,by+bh/2,bw-4,1,'#4a2c16');
-     for(const [hx,hy,hw,hh] of [[126,112,8,6],[206,124,10,7],[226,114,6,8]])for(let yy=0;yy<hh;yy++){const w=Math.round(hw*Math.sin(Math.PI*(yy+.5)/hh));R(hx+(hw-w)/2,hy+yy,w,1,'#1e120a')}}
-    // Seetang am Rumpf
-    for(let x=118;x<246;x+=5+(hsh(x,4)*6|0)){const b=bot(x)-3;for(let k=0;k<4+(hsh(x,6)*4|0);k++)R(x+(k%2),b-k,1,1,k%2?'#3f6a32':'#2f5a2a')}
-    // Reling (teilweise gebrochen)
-    for(let x=116;x<230;x++){const a=top(x);if(x%7===0&&hsh(x,3)<.75)R(x,a-6,2,6,'#5e3a1a');if(!(x>150&&x<164)&&!(x>196&&x<204))R(x,a-6,1,1,'#7a4a24')}
+    // Wrack: Rumpf mit geradem Kiel, Sprung im Deck, Spiegelheck
+    const top=x=>Math.round(110+(x-110)*.05-7*((x-182)/70)**2),kl=x=>146+(x-110)*.05,bot=x=>x>=140?Math.round(kl(x)):Math.round(top(110)+3+(kl(140)-top(110)-3)*Math.sqrt(Math.max(0,(x-110)/30)));
+    for(let x=110;x<251;x++){const a=top(x),b=x>246?a+Math.round((bot(x)-a)*(1-(x-246)*.06)):bot(x);for(let y=a;y<=b;y++){const o=y-a,n=hsh(x,y),band=(o/4|0)%2;
+        let c=o<8?(band?'#9a6a34':'#a8783e'):o<18?(band?'#7a4a24':'#8a5a2b'):(band?'#5a3418':'#6a3e1e');if(o%4===0)c='#3a2414';if(n<.04)c='#4a2c16';
+        if(o===6||o===7||o===16||o===17)c='#2e1a0c';if(o>24&&n<.015)c='#c8c8c0';if(o>26&&n>.985)c='#3f6a32';R(x,y,1,1,c)}
+      R(x,a,1,1,'#c89458');if(x%10===0)for(let y=a+2;y<b-2;y+=6)R(x,y,1,1,'#2a1a0a')}
+    for(let y=top(250);y<bot(246);y++)R(250,y,1,1,'#3a2414');for(let y=top(110);y<bot(112);y++)R(110+Math.round((y-top(110))*.06),y,1,1,'#3a2414');
+    // Stückpforten, teils mit hängenden Deckeln
+    for(let x=146;x<212;x+=13){const y=top(x)+9;R(x,y,6,5,'#140a04');R(x,y,6,1,'#c8a050');if(hsh(x,2)<.5){R(x+1,y+5,4,4,'#6a3e1e');R(x+1,y+5,4,1,'#c8a050')}}
+    // Bruch mit Spanten
+    {const bx=164,by=top(164)+19;for(let yy=0;yy<13;yy++){const w=Math.round(26*Math.sin(Math.PI*(yy+.5)/13))+(hsh(yy,5)*4|0)-2;R(bx+(26-w)/2,by+yy,w,1,'#140a04')}for(let k=0;k<4;k++){const x=bx+4+k*6;R(x,by+1,2,11,'#6b4220');R(x,by+1,1,11,'#9a6a34')}
+     for(const [hx,hy,hw,hh] of [[126,top(126)+12,7,6],[214,top(214)+20,9,6]])for(let yy=0;yy<hh;yy++){const w=Math.round(hw*Math.sin(Math.PI*(yy+.5)/hh));R(hx+(hw-w)/2,hy+yy,w,1,'#1e120a')}}
+    // Seetang
+    for(let x=116;x<248;x+=5+(hsh(x,4)*6|0)){const b=bot(x)-3;for(let k=0;k<4+(hsh(x,6)*4|0);k++)R(x+(k%2),b-k,1,1,k%2?'#3f6a32':'#2f5a2a')}
+    // Reling, Back am Bug
+    for(let x=140;x<214;x++){const a=top(x);if(x%7===0&&hsh(x,3)<.8)R(x,a-5,2,5,'#5e3a1a');if(!(x>166&&x<176))R(x,a-5,1,1,'#8a5a2b')}
+    R(114,top(118)-7,26,7,'#7a4a24');R(114,top(118)-8,26,1,'#c89458');for(let k=118;k<138;k+=6)R(k,top(118)-5,3,3,'#140a04');
     // Bugspriet und Galionsfigur
-    for(let k=0;k<26;k++)R(112-k,top(112)-2-Math.round(k*.55),2,2,'#6b4220');R(108,top(112)+2,5,8,'#c8a050');R(107,top(112)+1,3,3,'#e0b860');R(109,top(112)+10,3,3,'#a88038');
+    for(let k=0;k<28;k++)R(114-k,top(114)-8-Math.round(k*.5),2,2,'#6b4220');R(106,top(110)+1,5,9,'#c8a050');R(105,top(110),3,3,'#e0b860');R(107,top(110)+10,3,3,'#a88038');
     // Achterkastell mit Galeriefenstern und Laterne
-    {const sx=220,sy=top(220)-20;R(sx,sy,30,20,'#6a3e1e');R(sx,sy,30,2,'#c08a50');R(sx,sy+19,30,1,'#3a2414');for(let k=0;k<4;k++){R(sx+3+k*7,sy+6,5,6,'#2a3a4a');R(sx+3+k*7,sy+6,5,1,'#c8a050');R(sx+5+k*7,sy+6,1,6,'#6a3e1e');if(k===1)R(sx+3+k*7,sy+8,5,4,'#140a04')}
-     for(let k=0;k<30;k+=4)R(sx+k,sy-4,2,4,'#5e3a1a');R(sx,sy-4,30,1,'#7a4a24');R(sx+26,sy-12,4,8,'#2a2a34');R(sx+27,sy-11,2,5,'#8a7a40');R(sx+27,sy-14,2,2,'#2a2a34')}
-    // gebrochener Grossmast und Fockmast
+    {const sx=214,sy=top(214)-20;R(sx,sy,37,21,'#6a3e1e');R(sx,sy,37,2,'#c89458');R(sx,sy+20,37,1,'#3a2414');R(sx+36,sy,1,21,'#3a2414');
+     for(let k=0;k<4;k++){R(sx+4+k*8,sy+6,5,7,'#2a3a4a');R(sx+4+k*8,sy+6,5,1,'#c8a050');R(sx+6+k*8,sy+6,1,7,'#6a3e1e');if(k===2)R(sx+4+k*8,sy+9,5,4,'#140a04')}
+     for(let k=0;k<37;k+=4)R(sx+k,sy-4,2,4,'#5e3a1a');R(sx,sy-4,37,1,'#8a5a2b');R(sx+31,sy-12,4,8,'#2a2a34');R(sx+32,sy-11,2,5,'#8a7a40');R(sx+32,sy-14,2,2,'#2a2a34')}
+    // Masten: Grossmast gebrochen und schräg, Fockmast abgebrochen
     for(let k=0;k<78;k++){const x=184+Math.round(k*.42),y=top(184)-k;R(x,y,4,1,k%6?'#6b4220':'#4a2c16');R(x,y,1,1,'#9a6a34')}
     {const mx=184+33,my=top(184)-78;R(mx-1,my-4,4,5,'#4a2c16');R(mx,my-6,2,2,'#c8a050');R(196,top(184)-60,44,3,'#5e3a1a');R(196,top(184)-60,44,1,'#8a5a2b')}
-    for(let k=0;k<30;k++){const x=140+Math.round(k*.2),y=top(140)-k;R(x,y,3,1,'#6b4220')}R(139,top(140)-33,4,4,'#d8c8a0');for(let k=0;k<6;k++)R(141+k,top(140)-31+k*2,1,2,'#4a2c16');
-    for(let k=0;k<44;k++)R(118+k*1.5,top(118)-1-k*.9,1,1,'#c8a870');for(let k=0;k<30;k++)R(200+k*.9,top(184)-58+k*1.8,1,1,'#c8a870');
+    for(let k=0;k<26;k++){const x=146+Math.round(k*.15),y=top(146)-k;R(x,y,3,1,'#6b4220')}for(let k=0;k<5;k++)R(145+k,top(146)-27+(k%2),1,2+(k%3),'#4a2c16');
+    for(let k=0;k<44;k++)R(116+k*1.6,top(116)-9-k*.85,1,1,'#c8a870');for(let k=0;k<30;k++)R(200+k*.9,top(184)-58+k*1.8,1,1,'#c8a870');
     // angespülte Planken, Fass, Seil
     R(70,150,22,3,'#7a4a24');R(71,150,20,1,'#a8703a');R(76,146,3,8,'#6a3e1e');R(258,160,18,3,'#7a4a24');R(259,160,16,1,'#a8703a');R(98,164,14,2,'#6a3e1e');
     R(262,136,10,12,'#8a5a2b');R(261,138,12,8,'#8a5a2b');R(261,139,12,1,'#454552');R(261,144,12,1,'#454552');R(263,136,3,12,'#a8703a');R(260,148,14,1,'#00000033');
@@ -812,6 +822,7 @@ const ENTER={
   hot(262,76,36,48,'Zum Leuchtturm',()=>sail('turm',()=>go('turm')));tag(280,76,_`Leuchtturm`);
   if(found()){hot(212,40,56,44,'Zur Schatzhöhle',()=>sail('grotte',()=>go('grotte')));tag(240,42,S().laterne?_`Schatzhöhle`:_`Schatzhöhle · Laterne nötig`)}
   for(const [fx,fy] of FOG.concat(found()?[]:[CAVEFOG[3]])){const lx=fx*32/3,ly=fy*32/3;hot(lx-16,ly-10,32,20,'Unerforschtes Gebiet',()=>say(_`Erzähler`,_`Dichter Nebel. Was sich wohl dahinter verbirgt? Dieses Gebiet ist noch nicht erforscht.`),true);const q=document.createElement('span');q.className='fogq';q.textContent='?';q.style.left=lx/3.2+'%';q.style.top=ly/1.8+'%';layer.appendChild(q)}
+  if(P()&&!P().tour)setTimeout(()=>{if(scene==='karte')runTour()},400);
   say(_`Erzähler`,P()?_`Ahoi, ${esc(db.cur)}! Wähle auf der Karte, wohin du gehen willst.`:_`Ahoi! Wer bist du? Wähle zuerst deinen Namen.`,P()?[]:[[_`Name wählen`,openWho]]);
  },
  hafen(){
@@ -841,8 +852,11 @@ const ENTER={
   hot(244,0,60,70,'Zum Leuchtturm',toTurm);tag(272,72,_`Leuchtturm →`);
   if(s.strand){hot(0,30,40,60,'Zurück zur Karte',()=>go('karte'));tag(20,30,_`← Karte`)}
   if(!P()){say(_`Erzähler`,_`Ahoi! Wer bist du? Wähle zuerst deinen Namen.`,[[_`Name wählen`,openWho]]);return}
+  const intro=()=>{
   if(!s.strand)say(_`Erzähler`,s.zirkel?_`Zwischen Treibholz und Muscheln liegt etwas Grosses im Sand...`:_`Ein heller Morgen am Strand. Neben dir <b>glitzert etwas im Sand</b>. <i>Tipp: Klicke auf Dinge, die dir auffallen, um sie zu untersuchen.</i>`,s.zirkel?[[_`Näher hingehen`,think]]:[]);
-  else say(me(),_`Das Wrack liegt immer noch hier. Eines Tages wird es mein Schiff!`,[[_`Wrack ansehen`,think],[_`Zur Karte`,()=>go('karte')]]);
+  else say(me(),_`Das Wrack liegt immer noch hier. Eines Tages wird es mein Schiff!`,[[_`Wrack ansehen`,think],[_`Zur Karte`,()=>go('karte')]]);};
+  if(!s.strand&&!P().tour){setTimeout(()=>{if(scene==='strand')runTour(intro)},1700);return}
+  intro();
  },
  turm(){
   const s=S();boatAt='turm';player(64,176);const jk=sprite(NPC.jakob.eq,150,172);jk.id='jakob';layer.appendChild(jk);const walked=!RM&&LPC.ok&&LPC.okR&&jakobWalk(jk);
@@ -932,6 +946,29 @@ function walkTo(x,fn){const d=PL;if(!d||scene!=='hafen'||!d.isConnected){fn&&fn(
   const e=Object.assign({},DEF,P().eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];
   const front=d.style.backgroundImage,T=Math.abs(x-x0)/80;d.style.backgroundImage=`url(${stripR(e)})`;d.classList.add('walk');d.style.transform=x<x0?'translateX(-50%) scaleX(-1)':'';d.style.transition=`left ${T}s linear`;d.style.left=(x/3.2)+'%';d._x=x;
   setTimeout(()=>{d.classList.remove('walk');d.style.backgroundImage=front;d.style.backgroundPosition='0 0';d.style.transform='';d.style.transition='none';fn&&fn()},T*1000+60)}
+function openBag(){const s=S(),it=[];
+  if(s.zirkel)it.push([ICON.zirkel,_`Zirkel`,_`Am Strand gefunden. Damit zeichnet man Kreise und misst Abstände auf Seekarten.`]);
+  if(s.fernrohr)it.push([ICON.fernrohr,_`Fernrohr`,_`Von Ausguck Jo. Damit sieht man weit hinaus aufs Meer.`]);
+  if(s.fackel)it.push([ICON.fackel,_`Fackel`,_`Von Kanonierin Mara. Feuer für den Leuchtturm.`]);
+  if(s.laterne)it.push([ICON.laterne,_`Laterne`,_`Vom alten Wärter Jakob. Sie geht auch im kältesten Wind nicht aus.`]);
+  if(s.sextant)it.push([ICON.sextant,_`Sextant`,_`Von Jakob. Damit findet deine Crew auch nachts den Weg.`]);
+  if(s.kompass)it.push([ICON.kompass,_`Goldkompass`,_`Ein glänzender Kompass aus Gold.`]);
+  if(mapPieces())it.push([ICON.karte,_`Schatzkarte`,_`${mapPieces()} Teile gefunden. Für die Fahrt zum Schatz brauchst du die vollständige Karte.`]);
+  $('bagBody').innerHTML=it.length?it.map(([ic,n,d])=>`<div class="bagrow"><img src="${ic}" alt=""><div><b>${n}</b><p>${d}</p></div></div>`).join(''):`<p style="color:#fff3d6">${_`Dein Beutel ist noch leer. Sieh dich gut um!`}</p>`;
+  $('bagOv').classList.add('show')}
+function runTour(done){const p=P();if(!p||p.tour){done&&done();return}
+  if(!$('intro').classList.contains('hide')||document.querySelector('.ov.show')){clearTimeout(runTour.w);runTour.w=setTimeout(()=>runTour(done),500);return}
+  if(!$('tour').hidden)return;
+  const st=[['#avHead',_`Das ist deine <b>Figur</b>. Klicke darauf, um sie jederzeit zu verändern.`],['#tokens',_`Für jede gelöste Aufgabe bekommst du <b>Dublonen</b>.`],['#shopBtn',_`Im <b>Laden</b> kaufst du mit deinen Dublonen coole Extras für deine Figur.`],
+    ['#logBtn',_`Im <b>Logbuch</b> siehst du deine Fortschritte in allen Kapiteln.`],['#inv',_`Im <b>Beutel</b> sind alle Gegenstände, die du findest. Klicke darauf, um sie anzusehen.`],['#chatBtn',_`Hast du ein Problem oder eine Frage? Hier schreibst du deiner <b>Lehrperson</b>.`]]
+    .filter(([q])=>{const e=document.querySelector(q);return e&&e.offsetParent!==null});
+  const T=$('tour'),ring=T.querySelector('.tring'),bub=T.querySelector('.tbub');let i=0;
+  const end=()=>{T.hidden=true;p.tour=true;save();done&&done()};
+  const show=()=>{if(i>=st.length){end();return}const e=document.querySelector(st[i][0]);e.scrollIntoView({block:'nearest'});const r=(e.closest('.chip,.avhead')||e).getBoundingClientRect();
+    ring.style.cssText=`left:${r.left-6}px;top:${r.top-6}px;width:${r.width+12}px;height:${r.height+12}px`;bub.querySelector('p').innerHTML=st[i][1];
+    const bw=Math.min(340,innerWidth-20),lx=Math.max(10,Math.min(innerWidth-bw-10,r.left+r.width/2-bw/2));bub.style.left=lx+'px';bub.style.top=(r.bottom+16)+'px';bub.style.width=bw+'px';
+    T.querySelector('.tnext').textContent=i===st.length-1?_`Los geht's!`:_`Weiter`;T.querySelector('.tskip').textContent=_`Überspringen`};
+  T.querySelector('.tnext').onclick=()=>{i++;show()};T.querySelector('.tskip').onclick=end;T.hidden=false;show()}
 function maraComes(){const m=$('mara'),en=$('enemy');if(!m||scene!=='hafen')return;$('stage').scrollIntoView({behavior:'smooth',block:'start'});
   if(en)enemyArrive();setTimeout(()=>{if(scene==='hafen')walkTo(MARA_STAND,talkMara)},1200);return;
   if(en)enemyArrive();
@@ -1450,6 +1487,7 @@ function openLog(){if(!P()){openWho();return}const ch=logChapters(),cur=ch.find(
 $('logBody').addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(!b)return;$('logOv').classList.remove('show');const to=b.dataset.go;if(scene===to||!b.dataset.hk){go(to);return}go('karte');setTimeout(()=>{const h=document.querySelector(`[data-k="${b.dataset.hk}"]`);h&&h.click()},60)});
 $('logBtn').onclick=openLog;$('logClose').onclick=()=>$('logOv').classList.remove('show');
 $('shopBtn').onclick=()=>openShop('laden');$('avHead').onclick=()=>openShop('figur');
+$('inv').addEventListener('click',openBag);$('inv').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBag()}});$('bagClose').onclick=()=>$('bagOv').classList.remove('show');
 $('shopClose').onclick=()=>{preview=null;$('shopOv').classList.remove('show');avHud();hud()};
 
 

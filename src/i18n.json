@@ -2702,5 +2702,73 @@
 "Etwas glitzert im Sand": [
 "Something glitters in the sand",
 "Qualcosa luccica nella sabbia"
+],
+"Am Strand gefunden. Damit zeichnet man Kreise und misst Abstände auf Seekarten.": [
+"Found on the beach. Used to draw circles and measure distances on sea charts.",
+"Trovato sulla spiaggia. Serve a disegnare cerchi e misurare distanze sulle carte nautiche."
+],
+"Von Ausguck Jo. Damit sieht man weit hinaus aufs Meer.": [
+"From Lookout Jo. Lets you see far out to sea.",
+"Dalla vedetta Jo. Permette di vedere lontano sul mare."
+],
+"Von Kanonierin Mara. Feuer für den Leuchtturm.": [
+"From gunner Mara. Fire for the lighthouse.",
+"Dalla cannoniera Mara. Fuoco per il faro."
+],
+"Vom alten Wärter Jakob. Sie geht auch im kältesten Wind nicht aus.": [
+"From old keeper Jakob. It never goes out, even in the coldest wind.",
+"Dal vecchio guardiano Jakob. Non si spegne nemmeno col vento più freddo."
+],
+"Von Jakob. Damit findet deine Crew auch nachts den Weg.": [
+"From Jakob. With it your crew finds the way even at night.",
+"Da Jakob. Con questo il tuo equipaggio trova la rotta anche di notte."
+],
+"Ein glänzender Kompass aus Gold.": [
+"A shiny golden compass.",
+"Una bussola d'oro scintillante."
+],
+"{0} Teile gefunden. Für die Fahrt zum Schatz brauchst du die vollständige Karte.": [
+"{0} pieces found. For the voyage to the treasure you need the complete map.",
+"{0} pezzi trovati. Per il viaggio verso il tesoro ti serve la mappa completa."
+],
+"Dein Beutel ist noch leer. Sieh dich gut um!": [
+"Your bag is still empty. Look around carefully!",
+"La tua borsa è ancora vuota. Guardati bene intorno!"
+],
+"Das ist deine <b>Figur</b>. Klicke darauf, um sie jederzeit zu verändern.": [
+"This is your <b>character</b>. Click on it to change it at any time.",
+"Questo è il tuo <b>personaggio</b>. Cliccaci sopra per modificarlo quando vuoi."
+],
+"Für jede gelöste Aufgabe bekommst du <b>Dublonen</b>.": [
+"You get <b>doubloons</b> for every task you solve.",
+"Per ogni esercizio risolto ricevi dei <b>dobloni</b>."
+],
+"Im <b>Laden</b> kaufst du mit deinen Dublonen coole Extras für deine Figur.": [
+"In the <b>shop</b> you can buy cool extras for your character with your doubloons.",
+"Nel <b>negozio</b> compri con i tuoi dobloni accessori fantastici per il tuo personaggio."
+],
+"Im <b>Logbuch</b> siehst du deine Fortschritte in allen Kapiteln.": [
+"In the <b>logbook</b> you can see your progress in all chapters.",
+"Nel <b>diario di bordo</b> vedi i tuoi progressi in tutti i capitoli."
+],
+"Im <b>Beutel</b> sind alle Gegenstände, die du findest. Klicke darauf, um sie anzusehen.": [
+"Your <b>bag</b> holds all the items you find. Click on it to look at them.",
+"Nella <b>borsa</b> ci sono tutti gli oggetti che trovi. Cliccaci sopra per vederli."
+],
+"Hast du ein Problem oder eine Frage? Hier schreibst du deiner <b>Lehrperson</b>.": [
+"Do you have a problem or a question? Write to your <b>teacher</b> here.",
+"Hai un problema o una domanda? Qui scrivi al tuo <b>insegnante</b>."
+],
+"Los geht's!": [
+"Let's go!",
+"Si parte!"
+],
+"Überspringen": [
+"Skip",
+"Salta"
+],
+"Dein Beutel": [
+"Your bag",
+"La tua borsa"
 ]
 }
