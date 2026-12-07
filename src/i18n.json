@@ -2566,5 +2566,101 @@
 "Für die Fahrt zum Schatz brauchst du eine Crew, ein Schiff und die vollständige Karte.": [
 "For the voyage to the treasure you need a crew, a ship and the complete map.",
 "Per partire verso il tesoro ti servono un equipaggio, una nave e la mappa completa."
+],
+"<b>Auftrag:</b> Schau dir das Wrack am Strand an.": [
+"<b>Quest:</b> Take a look at the wreck on the beach.",
+"<b>Missione:</b> guarda il relitto sulla spiaggia."
+],
+"<b>Auftrag:</b> Bitte im Leuchtturm um Hilfe.": [
+"<b>Quest:</b> Ask for help at the lighthouse.",
+"<b>Missione:</b> chiedi aiuto al faro."
+],
+"<b>Auftrag:</b> Der Wärter braucht Feuer. Suche im Hafen jemanden, der helfen kann.": [
+"<b>Quest:</b> The keeper needs fire. Find someone in the harbour who can help.",
+"<b>Missione:</b> il guardiano ha bisogno di fuoco. Cerca al porto qualcuno che possa aiutarti."
+],
+"Vielleicht kann dir zuerst jemand im <b>Leuchtturm</b> helfen.": [
+"Maybe someone at the <b>lighthouse</b> can help you first.",
+"Forse prima qualcuno al <b>faro</b> può aiutarti."
+],
+"Strand": [
+"Beach",
+"Spiaggia"
+],
+"Ahoi, {0}! Wähle auf der Karte, wohin du gehen willst.": [
+"Ahoy, {0}! Choose on the map where you want to go.",
+"Ahoi, {0}! Scegli sulla mappa dove vuoi andare."
+],
+"Ein altes Wrack! Der Rumpf hat Löcher, der Mast ist gebrochen, das Segel zerrissen. Aber das Holz ist gut... Wenn man es <b>reparieren</b> könnte, wäre das mein eigenes <b>Schiff</b>! Damit könnte ich zum Schatz segeln. Allein schaffe ich das aber nicht.": [
+"An old wreck! The hull has holes, the mast is broken, the sail is torn. But the wood is good... If it could be <b>repaired</b>, it would be my very own <b>ship</b>! I could sail to the treasure with it. But I can't do it alone.",
+"Un vecchio relitto! Lo scafo ha dei buchi, l'albero è spezzato, la vela strappata. Ma il legno è buono... Se si potesse <b>riparare</b>, sarebbe la mia <b>nave</b>! Con questa potrei salpare verso il tesoro. Ma da solo non ce la faccio."
+],
+"Zum Leuchtturm gehen": [
+"Go to the lighthouse",
+"Vai al faro"
+],
+"Weiter umsehen": [
+"Look around",
+"Guardati intorno"
+],
+"Dort hinten steht ein <b>Leuchtturm</b>. Vielleicht wohnt dort jemand, der mir helfen kann.": [
+"There's a <b>lighthouse</b> over there. Maybe someone who can help me lives there.",
+"Laggiù c'è un <b>faro</b>. Forse ci abita qualcuno che può aiutarmi."
+],
+"Leuchtturm →": [
+"Lighthouse →",
+"Faro →"
+],
+"Ein heller Morgen am Strand. Zwischen Treibholz und Muscheln liegt etwas Grosses im Sand...": [
+"A bright morning on the beach. Between driftwood and shells, something big lies in the sand...",
+"Una mattina luminosa sulla spiaggia. Tra legni e conchiglie, qualcosa di grosso giace nella sabbia..."
+],
+"Näher hingehen": [
+"Go closer",
+"Avvicinati"
+],
+"Das Wrack liegt immer noch hier. Eines Tages wird es mein Schiff!": [
+"The wreck is still lying here. One day it will be my ship!",
+"Il relitto è ancora qui. Un giorno sarà la mia nave!"
+],
+"Wrack ansehen": [
+"Look at the wreck",
+"Guarda il relitto"
+],
+"Feuer brauchst du? Meine <b>Fackel</b> kannst du haben, wenn du mir hilfst, die feindlichen Schiffe da draussen zu versenken. Aber ohne <b>Fernrohr</b> sehe ich sie nicht! <b>Ausguck Jo</b> hat eins. Frag ihn.": [
+"You need fire? You can have my <b>torch</b> if you help me sink the enemy ships out there. But without a <b>spyglass</b> I can't see them! <b>Lookout Jo</b> has one. Ask him.",
+"Ti serve fuoco? Puoi avere la mia <b>fiaccola</b> se mi aiuti ad affondare le navi nemiche là fuori. Ma senza <b>cannocchiale</b> non le vedo! La <b>vedetta Jo</b> ne ha uno. Chiedi a lui."
+],
+"Ohne <b>Fernrohr</b> schiesse ich nicht ins Blaue. Hol es dir bei <b>Ausguck Jo</b>.": [
+"Without a <b>spyglass</b> I won't fire blindly. Get it from <b>Lookout Jo</b>.",
+"Senza <b>cannocchiale</b> non sparo alla cieca. Fattelo dare dalla <b>vedetta Jo</b>."
+],
+"Ach, endlich Besuch! Das Wrack unten am Strand willst du reparieren? Mutig, mutig. Darüber reden wir später. Zuerst brauche ich <b>Feuer</b>, sonst geht hier gar nichts. Geh in den <b>Hafen</b>, dort findest du sicher jemanden, der dir hilft.": [
+"Ah, a visitor at last! You want to repair the wreck down on the beach? Bold, bold. We'll talk about that later. First I need <b>fire</b>, otherwise nothing works here. Go to the <b>harbour</b>, you'll surely find someone there who can help you.",
+"Ah, finalmente una visita! Vuoi riparare il relitto giù alla spiaggia? Coraggioso, coraggioso. Ne parliamo più tardi. Prima mi serve <b>fuoco</b>, altrimenti qui non funziona niente. Vai al <b>porto</b>, lì troverai sicuramente qualcuno che ti aiuta."
+],
+"Ich brauche immer noch <b>Feuer</b>. Im <b>Hafen</b> findest du sicher Hilfe.": [
+"I still need <b>fire</b>. You'll surely find help in the <b>harbour</b>.",
+"Mi serve ancora <b>fuoco</b>. Al <b>porto</b> troverai sicuramente aiuto."
+],
+"Zum Hafen gehen": [
+"Go to the harbour",
+"Vai al porto"
+],
+"Hingehen": [
+"Go there",
+"Vai"
+],
+"Zum Strand": [
+"To the beach",
+"Alla spiaggia"
+],
+"Untersuche das Wrack": [
+"Examine the wreck",
+"Esamina il relitto"
+],
+"Ahoi! Ich bin Jo, der Ausguck dieses Hafens. Mara schickt dich? Mit meinem Fernrohr beobachte ich jedes Schiff, das vorbeifährt, und trage seinen Kurs in die Seekarte ein. Jeder Kurs ist eine <b>Gerade</b>. <b>Dein Auftrag:</b> Bestimme mit mir <b>{0} Kurse</b>. Schaffst du das, leihe ich dir mein <b>Fernrohr</b>, und Mara kann das feindliche Schiff sehen.": [
+"Ahoy! I'm Jo, the lookout of this harbour. Mara sent you? With my spyglass I watch every ship that passes and mark its course on the sea chart. Every course is a <b>straight line</b>. <b>Your quest:</b> work out <b>{0} courses</b> with me. If you manage, I'll lend you my <b>spyglass</b> and Mara can see the enemy ship.",
+"Ahoi! Sono Jo, la vedetta di questo porto. Ti manda Mara? Con il mio cannocchiale osservo ogni nave che passa e segno la sua rotta sulla carta nautica. Ogni rotta è una <b>retta</b>. <b>La tua missione:</b> trova con me <b>{0} rotte</b>. Se ce la fai, ti presto il mio <b>cannocchiale</b> e Mara potrà vedere la nave nemica."
 ]
 }
