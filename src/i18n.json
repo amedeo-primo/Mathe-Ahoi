@@ -975,9 +975,9 @@
 "Adjacent",
 "Cateto adiacente"
 ],
-"Ankathete = Hypotenuse · cos α<br><i>d</i> = {0} · cos {1}° ≈ {2} m": [
-"Adjacent = Hypotenuse · cos α<br><i>d</i> = {0} · cos {1}° ≈ {2} m",
-"Cateto adiacente = Ipotenusa · cos α<br><i>d</i> = {0} · cos {1}° ≈ {2} m"
+"Ankathete = Hypotenuse · cos(α)<br><i>d</i> = {0} · cos({1}°) ≈ {2} m": [
+"Adjacent = Hypotenuse · cos(α)<br><i>d</i> = {0} · cos({1}°) ≈ {2} m",
+"Cateto adiacente = Ipotenusa · cos(α)<br><i>d</i> = {0} · cos({1}°) ≈ {2} m"
 ],
 "Ankathete = {0}<br><i>d</i> = {1} ≈ {2} m": [
 "Adjacent = {0}<br><i>d</i> = {1} ≈ {2} m",
@@ -1263,17 +1263,17 @@
 "Opposite",
 "Cateto opposto"
 ],
-"Gegenkathete = Ankathete · tan α<br><i>h</i> = {0} · tan {1}° ≈ {2} m": [
-"Opposite = Adjacent · tan α<br><i>h</i> = {0} · tan {1}° ≈ {2} m",
-"Cateto opposto = Cateto adiacente · tan α<br><i>h</i> = {0} · tan {1}° ≈ {2} m"
+"Gegenkathete = Ankathete · tan(α)<br><i>h</i> = {0} · tan({1}°) ≈ {2} m": [
+"Opposite = Adjacent · tan(α)<br><i>h</i> = {0} · tan({1}°) ≈ {2} m",
+"Cateto opposto = Cateto adiacente · tan(α)<br><i>h</i> = {0} · tan({1}°) ≈ {2} m"
 ],
-"Gegenkathete = Hypotenuse · sin α<br><i>h</i> = {0} · sin {1}° ≈ {2} m": [
-"Opposite = Hypotenuse · sin α<br><i>h</i> = {0} · sin {1}° ≈ {2} m",
-"Cateto opposto = Ipotenusa · sin α<br><i>h</i> = {0} · sin {1}° ≈ {2} m"
+"Gegenkathete = Hypotenuse · sin(α)<br><i>h</i> = {0} · sin({1}°) ≈ {2} m": [
+"Opposite = Hypotenuse · sin(α)<br><i>h</i> = {0} · sin({1}°) ≈ {2} m",
+"Cateto opposto = Ipotenusa · sin(α)<br><i>h</i> = {0} · sin({1}°) ≈ {2} m"
 ],
-"Gegenkathete = Hypotenuse · sin α<br><i>t</i> = {0} · sin {1}° ≈ {2} m": [
-"Opposite = Hypotenuse · sin α<br><i>t</i> = {0} · sin {1}° ≈ {2} m",
-"Cateto opposto = Ipotenusa · sin α<br><i>t</i> = {0} · sin {1}° ≈ {2} m"
+"Gegenkathete = Hypotenuse · sin(α)<br><i>t</i> = {0} · sin({1}°) ≈ {2} m": [
+"Opposite = Hypotenuse · sin(α)<br><i>t</i> = {0} · sin({1}°) ≈ {2} m",
+"Cateto opposto = Ipotenusa · sin(α)<br><i>t</i> = {0} · sin({1}°) ≈ {2} m"
 ],
 "Genau auf Kurs!": [
 "Right on course!",
@@ -1855,9 +1855,9 @@
 "from rank {0}",
 "dal grado {0}"
 ],
-"cos α = {0}<br>cos α = {1}<br><i>α</i> = arccos({2}) ≈ {3}°": [
-"cos α = {0}<br>cos α = {1}<br><i>α</i> = arccos({2}) ≈ {3}°",
-"cos α = {0}<br>cos α = {1}<br><i>α</i> = arccos({2}) ≈ {3}°"
+"cos(α) = {0}<br>cos(α) = {1}<br><i>α</i> = arccos({2}) ≈ {3}°": [
+"cos(α) = {0}<br>cos(α) = {1}<br><i>α</i> = arccos({2}) ≈ {3}°",
+"cos(α) = {0}<br>cos(α) = {1}<br><i>α</i> = arccos({2}) ≈ {3}°"
 ],
 "leer": [
 "empty",
@@ -2067,13 +2067,13 @@
 "Ahoy! An enemy ship is lurking out there. <b>Your quest:</b> draw the cannonball's trajectory correctly and the cannon will hit. Sink <b>{0} ships</b> and I'll give you my <b>torch</b>.",
 "Ahoi! Là fuori c'è una nave nemica in agguato. <b>La tua missione:</b> disegna bene la traiettoria della palla di cannone e il cannone colpirà. Affonda <b>{0} navi</b> e ti regalo la mia <b>fiaccola</b>."
 ],
-"tan α = {0}<br>tan α = {1}<br><i>α</i> = arctan({2}) ≈ {3}°": [
-"tan α = {0}<br>tan α = {1}<br><i>α</i> = arctan({2}) ≈ {3}°",
-"tan α = {0}<br>tan α = {1}<br><i>α</i> = arctan({2}) ≈ {3}°"
+"tan(α) = {0}<br>tan(α) = {1}<br><i>α</i> = arctan({2}) ≈ {3}°": [
+"tan(α) = {0}<br>tan(α) = {1}<br><i>α</i> = arctan({2}) ≈ {3}°",
+"tan(α) = {0}<br>tan(α) = {1}<br><i>α</i> = arctan({2}) ≈ {3}°"
 ],
-"sin α = {0}<br>sin α = {1}<br><i>α</i> = arcsin({2}) ≈ {3}°": [
-"sin α = {0}<br>sin α = {1}<br><i>α</i> = arcsin({2}) ≈ {3}°",
-"sin α = {0}<br>sin α = {1}<br><i>α</i> = arcsin({2}) ≈ {3}°"
+"sin(α) = {0}<br>sin(α) = {1}<br><i>α</i> = arcsin({2}) ≈ {3}°": [
+"sin(α) = {0}<br>sin(α) = {1}<br><i>α</i> = arcsin({2}) ≈ {3}°",
+"sin(α) = {0}<br>sin(α) = {1}<br><i>α</i> = arcsin({2}) ≈ {3}°"
 ],
 "<b>Der Server antwortet gerade nicht.</b> Du kannst weiterspielen: Dein Fortschritt bleibt auf diesem Gerät und wird übertragen, sobald der Server wieder da ist. Dauert es länger, sag deiner Lehrperson Bescheid.": [
 "<b>The server is not responding right now.</b> You can keep playing: your progress stays on this device and will be sent as soon as the server is back. If it takes long, tell your teacher.",
@@ -2442,5 +2442,129 @@
 "von deiner Lehrperson": [
 "from your teacher",
 "dal tuo insegnante"
+],
+"<b>Auftrag:</b> Bestimme im Hafen mit Jo {0} Kurse ({1}/{2}). Belohnung: Jo kommt in deine Mannschaft": [
+"<b>Quest:</b> Plot {0} courses with Jo in the harbour ({1}/{2}). Reward: Jo joins your crew",
+"<b>Missione:</b> traccia {0} rotte con Jo al porto ({1}/{2}). Premio: Jo entra nel tuo equipaggio"
+],
+"<b>Auftrag:</b> Versenke im Hafen {0} Schiffe ({1}/{2}). Belohnung: Mara kommt in deine Mannschaft": [
+"<b>Quest:</b> Sink {0} ships from the harbour ({1}/{2}). Reward: Mara joins your crew",
+"<b>Missione:</b> affonda {0} navi dal porto ({1}/{2}). Premio: Mara entra nel tuo equipaggio"
+],
+"<b>Auftrag:</b> Hilf dem alten Wärter Jakob oben auf der Galerie ({0}/{1}). Belohnung: Sextant und Kartenteil": [
+"<b>Quest:</b> Help old keeper Jakob up on the gallery ({0}/{1}). Reward: sextant and map piece",
+"<b>Missione:</b> aiuta il vecchio guardiano Jakob sulla balconata ({0}/{1}). Premio: sestante e pezzo di mappa"
+],
+"<b>Die Mannschaft wächst!</b> Neue Abenteuer warten bald. Bis dahin: weiter üben und Dublonen sammeln.": [
+"<b>Your crew is growing!</b> New adventures are coming soon. Until then: keep practising and collecting doubloons.",
+"<b>L'equipaggio cresce!</b> Presto arriveranno nuove avventure. Intanto: continua a esercitarti e a raccogliere dobloni."
+],
+"Schatzkarte: {0} Teile": [
+"Treasure map: {0} pieces",
+"Mappa del tesoro: {0} pezzi"
+],
+"Mara kommt mit!": [
+"Mara is coming along!",
+"Mara viene con te!"
+],
+"Jo kommt mit!": [
+"Jo is coming along!",
+"Jo viene con te!"
+],
+"Neu in deiner Mannschaft, dazu ein Kartenteil": [
+"New in your crew, plus a map piece",
+"Nuovo membro dell'equipaggio, più un pezzo di mappa"
+],
+"Hervorragend! Mit so einem Auge brauchst du eine Kanonierin an Bord: Ich bin dabei! Hier, meine <b>Fackel</b>, und ein <b>Stück einer alten Schatzkarte</b> aus einer Flaschenpost. Der alte Wärter im <b>Leuchtturm</b> braucht dringend Feuer. Bring ihm die Fackel!": [
+"Outstanding! With an eye like that you need a gunner on board: count me in! Here, my <b>torch</b>, and a <b>piece of an old treasure map</b> from a message in a bottle. The old keeper at the <b>lighthouse</b> urgently needs fire. Bring him the torch!",
+"Fantastico! Con una mira così ti serve una cannoniera a bordo: ci sto! Ecco la mia <b>fiaccola</b> e un <b>pezzo di una vecchia mappa del tesoro</b> trovato in una bottiglia. Il vecchio guardiano del <b>faro</b> ha bisogno urgente di fuoco. Portagli la fiaccola!"
+],
+"Perfekt beobachtet! Hier, mein <b>Fernrohr</b>. Und weisst du was? Wenn du zur Schatzinsel segelst, komme ich als <b>Ausguck</b> mit! Dieses <b>Kartenstück</b> habe ich vom Mast aus gezeichnet. Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>.": [
+"Perfectly observed! Here, my <b>spyglass</b>. And you know what? When you sail to Treasure Island, I'm coming along as <b>lookout</b>! I drew this <b>map piece</b> from the masthead. Look: there's the enemy ship out there! Now <b>Mara at the cannon</b> needs you.",
+"Osservato alla perfezione! Ecco il mio <b>cannocchiale</b>. E sai una cosa? Quando salperai per l'Isola del Tesoro, verrò con te come <b>vedetta</b>! Questo <b>pezzo di mappa</b> l'ho disegnato dalla coffa. Guarda: là fuori c'è la nave nemica! Ora ha bisogno di te <b>Mara al cannone</b>."
+],
+"Mit Sinus, Cosinus und Tangens berechnen wir Höhen, Entfernungen und Winkel. Löse <b>{0} Aufgaben</b> im rechtwinkligen Dreieck, dann schenke ich dir meine <b>Laterne</b> und ein <b>Kartenstück</b>.": [
+"With sine, cosine and tangent we calculate heights, distances and angles. Solve <b>{0} tasks</b> in the right triangle and I'll give you my <b>lantern</b> and a <b>map piece</b>.",
+"Con seno, coseno e tangente calcoliamo altezze, distanze e angoli. Risolvi <b>{0} esercizi</b> sul triangolo rettangolo e ti regalo la mia <b>lanterna</b> e un <b>pezzo di mappa</b>."
+],
+"Komm mit hinauf auf die <b>Galerie</b>, dort oben brauche ich deine Augen!": [
+"Come up to the <b>gallery</b> with me, I need your eyes up there!",
+"Vieni su con me sulla <b>balconata</b>, lassù mi servono i tuoi occhi!"
+],
+" Du bekommst die <b>Laterne</b>, ein <b>Kartenteil</b> und 10 Dublonen!": [
+" You get the <b>lantern</b>, a <b>map piece</b> and 10 doubloons!",
+" Ricevi la <b>lanterna</b>, un <b>pezzo di mappa</b> e 10 dobloni!"
+],
+"Ausgezeichnet! Hier ist meine <b>Laterne</b> und ein altes <b>Kartenstück</b>. Mit auf die Schatzinsel komme ich nicht mehr, dafür sind meine Knochen zu alt. Aber wenn ihr eines Nachts ausläuft, leuchte ich euch sicher an den Felsen vorbei. Komm mit hinauf auf die <b>Galerie</b>: Meine Augen sind schwach, und dort oben brauche ich deine Hilfe.": [
+"Excellent! Here is my <b>lantern</b> and an old <b>map piece</b>. I won't come along to Treasure Island, my bones are too old for that. But when you set sail one night, I'll light your way safely past the rocks. Come up to the <b>gallery</b> with me: my eyes are weak, and up there I need your help.",
+"Eccellente! Ecco la mia <b>lanterna</b> e un vecchio <b>pezzo di mappa</b>. All'Isola del Tesoro non vengo, le mie ossa sono troppo vecchie. Ma quando salperete una notte, vi farò luce al sicuro oltre gli scogli. Vieni su con me sulla <b>balconata</b>: i miei occhi sono deboli e lassù mi serve il tuo aiuto."
+],
+"Hilf mir zuerst unten im Leuchtturm.": [
+"First help me down in the lighthouse.",
+"Prima aiutami giù nel faro."
+],
+"Von hier oben habe ich jahrelang jedes Schiff gesehen. Doch meine Augen sind nicht mehr so gut. Hilf mir, die Abstände und Winkel da draussen zu berechnen. Kaum ein Dreieck hat einen rechten Winkel: Dafür brauchen wir den <b>Sinussatz</b> und den <b>Kosinussatz</b>. Löse <b>{0} Aufgaben</b>, dann bekommst du meinen alten <b>Sextanten</b> und ein weiteres <b>Kartenstück</b>.": [
+"For years I saw every ship from up here. But my eyes are not so good any more. Help me calculate the distances and angles out there. Hardly any triangle has a right angle: for that we need the <b>law of sines</b> and the <b>law of cosines</b>. Solve <b>{0} tasks</b> and you get my old <b>sextant</b> and another <b>map piece</b>.",
+"Per anni da quassù ho visto ogni nave. Ma i miei occhi non sono più così buoni. Aiutami a calcolare distanze e angoli là fuori. Quasi nessun triangolo ha un angolo retto: per questo servono il <b>teorema dei seni</b> e il <b>teorema del coseno</b>. Risolvi <b>{0} esercizi</b> e avrai il mio vecchio <b>sestante</b> e un altro <b>pezzo di mappa</b>."
+],
+"Schon {0} von {1} Aufgaben gelöst. Mit deinen Augen sehe ich wieder alles!": [
+"{0} of {1} tasks solved already. With your eyes I can see everything again!",
+"Già {0} esercizi su {1} risolti. Con i tuoi occhi vedo di nuovo tutto!"
+],
+"Von der Galerie aus peilst du zwei Schiffe an. Schiff A ist {0} m entfernt, Schiff B {1} m. Zwischen den beiden Peilungen liegt ein Winkel von {2}°. Wie weit <i>d</i> sind die Schiffe voneinander entfernt?": [
+"From the gallery you take bearings on two ships. Ship A is {0} m away, ship B {1} m. The angle between the two bearings is {2}°. How far apart <i>d</i> are the ships?",
+"Dalla balconata rilevi due navi. La nave A è a {0} m, la nave B a {1} m. Tra i due rilevamenti c'è un angolo di {2}°. Quanto distano <i>d</i> le due navi tra loro?"
+],
+"Zwei Schiffe fahren fast in entgegengesetzten Richtungen am Leuchtturm vorbei. Schiff A ist {0} m entfernt, Schiff B {1} m, und du misst zwischen ihnen einen Winkel von {2}°. Wie weit <i>d</i> sind die beiden Schiffe voneinander entfernt?": [
+"Two ships pass the lighthouse in almost opposite directions. Ship A is {0} m away, ship B {1} m, and you measure an angle of {2}° between them. How far apart <i>d</i> are the two ships?",
+"Due navi passano davanti al faro in direzioni quasi opposte. La nave A è a {0} m, la nave B a {1} m, e tu misuri tra loro un angolo di {2}°. Quanto distano <i>d</i> le due navi tra loro?"
+],
+"Der Leuchtturm L und der Hafenturm H stehen {0} m auseinander. Ein Schiff S wird von beiden Türmen angepeilt: Bei L misst du den Winkel zwischen Schiff und Hafenturm, {1}°, beim Hafenturm misst Jo {2}°. Wie weit <i>s</i> ist das Schiff vom Leuchtturm entfernt?": [
+"The lighthouse L and the harbour tower H are {0} m apart. A ship S is sighted from both towers: at L you measure the angle between ship and harbour tower, {1}°, at the harbour tower Jo measures {2}°. How far <i>s</i> is the ship from the lighthouse?",
+"Il faro L e la torre del porto H distano {0} m. Una nave S viene rilevata da entrambe le torri: in L misuri l'angolo tra nave e torre del porto, {1}°, alla torre del porto Jo misura {2}°. A che distanza <i>s</i> dal faro si trova la nave?"
+],
+"Ein Fischerboot fährt von der Boje B zur Klippe K. Laut Seekarte ist die Boje {0} m vom Leuchtturm entfernt, die Klippe {1} m, und die Strecke von der Boje zur Klippe misst {2} m. Unter welchem Winkel <i>γ</i> siehst du von der Galerie aus die Strecke BK?": [
+"A fishing boat sails from buoy B to cliff K. According to the chart, the buoy is {0} m from the lighthouse, the cliff {1} m, and the distance from the buoy to the cliff is {2} m. At what angle <i>γ</i> do you see the segment BK from the gallery?",
+"Un peschereccio va dalla boa B allo scoglio K. Secondo la carta, la boa dista {0} m dal faro, lo scoglio {1} m, e il tratto dalla boa allo scoglio misura {2} m. Sotto quale angolo <i>γ</i> vedi il tratto BK dalla balconata?"
+],
+"Du siehst das Schiff S und die Boje B unter einem Winkel von {0}° auseinander. Die Boje ist {1} m vom Leuchtturm entfernt. Das Schiff meldet per Funk: «Wir sind {2} m von der Boje entfernt.» Unter welchem Winkel <i>β</i> sieht man vom Schiff aus den Leuchtturm und die Boje?": [
+"You see ship S and buoy B {0}° apart. The buoy is {1} m from the lighthouse. The ship radios: \"We are {2} m from the buoy.\" At what angle <i>β</i> are the lighthouse and the buoy seen from the ship?",
+"Vedi la nave S e la boa B separate da un angolo di {0}°. La boa dista {1} m dal faro. La nave comunica via radio: «Siamo a {2} m dalla boa.» Sotto quale angolo <i>β</i> si vedono il faro e la boa dalla nave?"
+],
+"Hervorragend gerechnet! Hier ist mein alter <b>Sextant</b>, damit findet deine Mannschaft auch nachts den Weg. Und dieses <b>Kartenstück</b> lag seit Jahren in der Lampe. Die Karte ist noch nicht vollständig, aber deine Fahrt rückt näher!": [
+"Brilliantly calculated! Here is my old <b>sextant</b>: with it your crew will find the way even at night. And this <b>map piece</b> has been lying in the lamp for years. The map is not complete yet, but your voyage is getting closer!",
+"Calcolato alla perfezione! Ecco il mio vecchio <b>sestante</b>: con questo il tuo equipaggio troverà la rotta anche di notte. E questo <b>pezzo di mappa</b> era nella lampada da anni. La mappa non è ancora completa, ma il viaggio si avvicina!"
+],
+"Genau! So rechnet ein echter Navigator.": [
+"Exactly! That's how a real navigator calculates.",
+"Esatto! Così calcola un vero navigatore."
+],
+"Jo in der Mannschaft, Fernrohr, Kartenteil": [
+"Jo in the crew, spyglass, map piece",
+"Jo nell'equipaggio, cannocchiale, pezzo di mappa"
+],
+"Mara in der Mannschaft, Fackel, Kartenteil": [
+"Mara in the crew, torch, map piece",
+"Mara nell'equipaggio, fiaccola, pezzo di mappa"
+],
+"Kapitel 4 · Galerie: Wärter Jakob": [
+"Chapter 4 · Gallery: Keeper Jakob",
+"Capitolo 4 · Balconata: il guardiano Jakob"
+],
+"Mannschaft": [
+"Crew",
+"Equipaggio"
+],
+"{0} Teile gefunden": [
+"{0} pieces found",
+"{0} pezzi trovati"
+],
+"Für die Fahrt zur Schatzinsel brauchst du eine Mannschaft und die vollständige Karte.": [
+"For the voyage to Treasure Island you need a crew and the complete map.",
+"Per il viaggio verso l'Isola del Tesoro ti servono un equipaggio e la mappa completa."
+],
+"Seit du denken kannst, träumst du von der sagenhaften <b>Schatzinsel</b> hinter Nebel und Riffen. Für die Fahrt dorthin brauchst du eine <b>Mannschaft</b> und die vollständige <b>Schatzkarte</b>. Die Leute dieser Insel helfen dir aber nur, wenn du rechnen kannst wie ein echter Navigator.": [
+"For as long as you can remember, you have dreamed of the legendary <b>Treasure Island</b> beyond the fog and the reefs. For the voyage you need a <b>crew</b> and the complete <b>treasure map</b>. But the people of this island will only help you if you can calculate like a real navigator.",
+"Da sempre sogni la leggendaria <b>Isola del Tesoro</b>, oltre la nebbia e gli scogli. Per arrivarci ti servono un <b>equipaggio</b> e la <b>mappa del tesoro</b> completa. Ma la gente di quest'isola ti aiuta solo se sai calcolare come un vero navigatore."
 ]
 }

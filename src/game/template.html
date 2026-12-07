@@ -72,6 +72,7 @@
 .lch .stamp{position:absolute;right:6px;top:8px;transform:rotate(-12deg);border:2px solid #b0302a;color:#b0302a;font:400 11px var(--px);padding:3px 6px;border-radius:4px;opacity:.85}
 .lch .go{margin-top:6px;min-height:34px;padding:2px 10px;font:400 10px var(--px)}
 .lsum{border-top:2px solid #7a4a1e;margin-top:6px;padding-top:8px;font:400 15px var(--ui)}
+.crewrow{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}.crew{margin:0;text-align:center;width:72px}.crew .cav{width:64px;height:64px;margin:0 auto;border:2px solid #7a4a1e;border-radius:6px;background:#fff6dd;display:flex;align-items:center;justify-content:center;overflow:hidden;font:400 22px var(--px);color:#a8804c}.crew .cav img,.crew .cav canvas,.crew .cav svg{max-width:100%;max-height:100%}.crew figcaption{font:400 13px var(--ui);color:#3a2414}.crew.empty .cav{border-style:dashed;opacity:.6}
 #logBtn.new{animation:lpulse 1.2s ease-in-out infinite}@keyframes lpulse{50%{box-shadow:0 0 0 3px var(--edge),0 0 14px 4px #ffd34d}}.avbtns{display:flex;flex-direction:column;gap:6px}
 header{display:grid;grid-template-columns:1fr auto;align-items:start;gap:12px 16px}
 header .hud{grid-column:1/-1;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(#3e2412,#2a1608);border:3px solid var(--gold);border-radius:8px;box-shadow:0 0 0 3px var(--edge),4px 4px 0 3px #0006}
@@ -181,7 +182,7 @@ header .hud .hudr{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:10px}header .hu
   <div class="inbox">
     <h2 id="inT" data-i="Pirateninsel">Pirateninsel</h2>
     <div class="lang" role="group" aria-label="Sprache / Language / Lingua"><button data-l="de">DE</button><button data-l="en">EN</button><button data-l="it">IT</button></div>
-    <p data-i="Ein Sturm hat dein kleines Boot an eine geheimnisvolle Insel getrieben. Im Hafen erzählt man sich von einem <b>Schatz</b> tief in einer Höhle. Doch die Crew lässt dich nur mitsuchen, wenn du rechnen kannst wie ein echter Navigator.">Ein Sturm hat dein kleines Boot an eine geheimnisvolle Insel getrieben. Im Hafen erzählt man sich von einem <b>Schatz</b> tief in einer Höhle. Doch die Crew lässt dich nur mitsuchen, wenn du rechnen kannst wie ein echter Navigator.</p>
+    <p data-i="Seit du denken kannst, träumst du von der sagenhaften <b>Schatzinsel</b> hinter Nebel und Riffen. Für die Fahrt dorthin brauchst du eine <b>Mannschaft</b> und die vollständige <b>Schatzkarte</b>. Die Leute dieser Insel helfen dir aber nur, wenn du rechnen kannst wie ein echter Navigator.">Seit du denken kannst, träumst du von der sagenhaften <b>Schatzinsel</b> hinter Nebel und Riffen. Für die Fahrt dorthin brauchst du eine <b>Mannschaft</b> und die vollständige <b>Schatzkarte</b>. Die Leute dieser Insel helfen dir aber nur, wenn du rechnen kannst wie ein echter Navigator.</p>
     <p class="hint" data-i="Klicke auf Personen und Gegenstände, löse ihre Aufträge, sammle Dublonen und Ausrüstung. Im Nebel warten weitere Orte.">Klicke auf Personen und Gegenstände, löse ihre Aufträge, sammle Dublonen und Ausrüstung. Im Nebel warten weitere Orte.</p>
     <div class="inbtn"><button class="main" id="inGo" data-i="Leinen los!">Leinen los!</button><button id="inMus">♪ aus</button></div>
     <p class="hint" style="font-size:13px;margin:16px 0 4px" data-i="Autor: Amedeo Primo, Kantonsschule Wiedikon · erstellt mit Claude (Anthropic)">Autor: Amedeo Primo, Kantonsschule Wiedikon · erstellt mit Claude (Anthropic)</p><details class="hint" style="font-size:13px;color:#ead8b0"><summary data-i="Figuren: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Autorinnen und Autoren">Figuren: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Autorinnen und Autoren</summary><p id="lpcCred2" style="font-size:12px;margin-top:6px"></p></details>
@@ -231,7 +232,10 @@ const P=()=>db.p[db.cur];
 const S=()=>{const p=P();if(!p)return{};p.isl=p.isl||{hafen:0,fackel:false,grotte:0,truhe:false,fass:false,kompass:false,jo:0,fernrohr:false};const s=p.isl;if(s.fernrohr===undefined){s.jo=s.jo||0;s.fernrohr=(s.hafen||0)>0||!!s.fackel}
   if(s.turm===undefined){s.turm=Math.min(4,s.grotte||0);s.karte1=!!s.fackel;s.licht=!!s.fackel&&s.turm>0;s.laterne=s.turm>=4;s.karte2=s.turm>=4;s.final=s.truhe?3:0}return s};
 const stat=(k,ok)=>{const s=S();if(!P())return;s.st=s.st||{};const a=s.st[k]=s.st[k]||[0,0];a[ok?0:1]++;save()};
-const found=()=>{const s=S();return !!(s.karte1&&s.karte2)};
+const SHOW_CAVE=false; // Schatzhöhle vorerst versteckt (kommt in einem späteren Kapitel)
+const found=()=>{const s=S();return SHOW_CAVE&&!!(s.karte1&&s.karte2)};
+const mapPieces=()=>{const s=S()||{};return (s.fernrohr?1:0)+(s.fackel?1:0)+(s.laterne?1:0)+(s.sextant?1:0)};
+const crewList=()=>{const s=S()||{};return [s.fernrohr&&'jo',s.fackel&&'mara'].filter(Boolean)};
 {{AVATAR}}
 function avHud(){if(scene&&scene!=='karte'&&!busy){const t=$('task').innerHTML,d=[$('dWho').textContent,$('dTxt').innerHTML,$('dOpts').innerHTML];/* Figur auf der Bühne neu zeichnen */const old=layer.querySelector('.spr.big');if(old&&P()){const n=sprite(P().eq,70,176,'big');old.replaceWith(n)}}}
 // ---------- Pixelhilfen ----------
@@ -481,11 +485,12 @@ function sprite(eq,x,y,cls='',mood){ // x,y in Bühnen-Pixeln (Fussmitte)
 // ---------- Auftrag oben links und Meldungen ----------
 function quest(){let q=document.getElementById('quest');if(!q){q=document.createElement('div');q.className='quest';q.id='quest';$('stage').appendChild(q)}
   const p=P(),s=S();if(!p){q.style.display='none';return}q.style.display='';
-  if(!s.fernrohr)q.innerHTML=`<img src="${ICON.fernrohr}" alt=""><span>${_`<b>Auftrag:</b> Bestimme im Hafen mit Jo ${JO_ZIEL} Kurse (${s.jo||0}/${JO_ZIEL}). Belohnung: Fernrohr`}</span>`;
-  else if(!s.fackel)q.innerHTML=`<img src="${ICON.fackel}" alt=""><span>${_`<b>Auftrag:</b> Versenke im Hafen ${HAFEN_ZIEL} Schiffe (${s.hafen||0}/${HAFEN_ZIEL}). Belohnung: Fackel`}</span>`;
+  if(!s.fernrohr)q.innerHTML=`<img src="${ICON.fernrohr}" alt=""><span>${_`<b>Auftrag:</b> Bestimme im Hafen mit Jo ${JO_ZIEL} Kurse (${s.jo||0}/${JO_ZIEL}). Belohnung: Jo kommt in deine Mannschaft`}</span>`;
+  else if(!s.fackel)q.innerHTML=`<img src="${ICON.fackel}" alt=""><span>${_`<b>Auftrag:</b> Versenke im Hafen ${HAFEN_ZIEL} Schiffe (${s.hafen||0}/${HAFEN_ZIEL}). Belohnung: Mara kommt in deine Mannschaft`}</span>`;
   else if(!s.licht)q.innerHTML=`<img src="${ICON.fackel}" alt=""><span>${_`<b>Auftrag:</b> Bring die Fackel zum alten Wärter im Leuchtturm`}</span>`;
-  else if(!s.laterne)q.innerHTML=`<img src="${ICON.laterne}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem Wärter im Leuchtturm (${s.turm||0}/${TURM_ZIEL}). Belohnung: Laterne`}</span>`;
-  else if(!found())q.innerHTML=`<img src="${ICON.sextant}" alt=""><span>${_`<b>Auftrag:</b> Hilf Navigatorin Ada auf der Galerie des Leuchtturms (${s.gal||0}/${GAL_ZIEL}). Belohnung: Sextant und Kartenteil`}</span>`;
+  else if(!s.laterne)q.innerHTML=`<img src="${ICON.laterne}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem Wärter im Leuchtturm (${s.turm||0}/${TURM_ZIEL}). Belohnung: Laterne und Kartenteil`}</span>`;
+  else if(!s.sextant)q.innerHTML=`<img src="${ICON.sextant}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem alten Wärter Jakob oben auf der Galerie (${s.gal||0}/${GAL_ZIEL}). Belohnung: Sextant und Kartenteil`}</span>`;
+  else if(!SHOW_CAVE)q.innerHTML=`<img src="${ICON.karte}" alt=""><span>${_`<b>Die Mannschaft wächst!</b> Neue Abenteuer warten bald. Bis dahin: weiter üben und Dublonen sammeln.`}</span>`;
   else if(!s.truhe)q.innerHTML=`<img src="${ICON.karte}" alt=""><span>${_`<b>Auftrag:</b> Die Schatzkarte ist komplett! Öffne die Truhe in der Schatzhöhle (${s.final||0}/3)`}</span>`;
   else q.innerHTML=`<img src="${ICON.kompass}" alt=""><span>${_`<b>Geschafft!</b> Weitere Orte öffnen sich bald.`}</span>`}
 function toast(img,small,big){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.className='toast';t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}
@@ -607,7 +612,7 @@ function hot(x,y,w,h,label,fn,locked){const b=document.createElement('button');b
 function tag(x,y,t,lock){const s=document.createElement('span');s.className='tag'+(lock?' lock':'');s.style.left=x/3.2+'%';s.style.top=y/1.8+'%';s.textContent=t;layer.appendChild(s)}
 function say(who,txt,opts=[]){$('dWho').textContent=who;$('dTxt').innerHTML=txt;$('dOpts').innerHTML='';for(const [l,fn] of opts){const b=document.createElement('button');b.textContent=l;b.onclick=fn;$('dOpts').appendChild(b)}}
 function hud(){quest();const p=P();if(p&&$('logBtn')&&typeof chaptersDone==='function')$('logBtn').classList.toggle('new',chaptersDone()>(p.logSeen||0));$('tokens').textContent=p?p.t:'–';$('lvlTxt').textContent=_`Rang `+(p?lvlOf(p):0);if(LPC.ok)$('avHeadImg').innerHTML=avatar(p?p.eq:{});$('who').textContent=(CONFIG.url||CONFIG.rest)?(p?_`Abmelden`:_`Anmelden`):(p?_`Spieler wechseln`:_`Spieler wählen`);$('pnm').textContent=p?db.cur:'–';
-  const s=S();$('inv').innerHTML=_`<span>Beutel</span>`+(s.fernrohr?`<img src="${ICON.fernrohr}" alt="${_`Fernrohr`}" title="${_`Fernrohr`}">`:'')+(s.fackel?`<img src="${ICON.fackel}" alt="${_`Fackel`}" title="${_`Fackel`}">`:'')+(s.laterne?`<img src="${ICON.laterne}" alt="${_`Laterne`}" title="${_`Laterne`}">`:'')+((s.karte1||s.karte2)?`<img src="${ICON.karte}" alt="${_`Schatzkarte`}" title="${_`Schatzkarte: ${(s.karte1?1:0)+(s.karte2?1:0)} von 2 Teilen`}"><small>${(s.karte1?1:0)+(s.karte2?1:0)}/2</small>`:'')+(s.kompass?`<img src="${ICON.kompass}" alt="${_`Goldkompass`}" title="${_`Goldkompass`}">`:'')+(!s.fernrohr&&!s.fackel&&!s.kompass?'<small style="opacity:.7">'+_`leer`+'</small>':'')}
+  const s=S();$('inv').innerHTML=_`<span>Beutel</span>`+(s.fernrohr?`<img src="${ICON.fernrohr}" alt="${_`Fernrohr`}" title="${_`Fernrohr`}">`:'')+(s.fackel?`<img src="${ICON.fackel}" alt="${_`Fackel`}" title="${_`Fackel`}">`:'')+(s.laterne?`<img src="${ICON.laterne}" alt="${_`Laterne`}" title="${_`Laterne`}">`:'')+(mapPieces()?`<img src="${ICON.karte}" alt="${_`Schatzkarte`}" title="${_`Schatzkarte: ${mapPieces()} Teile`}"><small>${mapPieces()}</small>`:'')+(s.kompass?`<img src="${ICON.kompass}" alt="${_`Goldkompass`}" title="${_`Goldkompass`}">`:'')+(!s.fernrohr&&!s.fackel&&!s.kompass?'<small style="opacity:.7">'+_`leer`+'</small>':'')}
 // Die Barke fährt nur über das Meer: auf einer Ellipse rund um die Insel
 const ORB={cx:160,cy:93,rx:148,ry:84},ANG={hafen:150,grotte:-50,turm:12};
 const orb=a=>[ORB.cx+ORB.rx*Math.cos(a*Math.PI/180),ORB.cy-ORB.ry*Math.sin(a*Math.PI/180)*-1];
@@ -652,8 +657,8 @@ const ENTER={
   if(walked)setTimeout(()=>{if(scene==='turm')talkJakob()},2900);else talkJakob();
  },
  galerie(){
-  const s=S();player(70,176);const a=sprite(NPC.ada.eq,190,172);a.id='ada';layer.appendChild(a);
-  hot(170,108,40,66,'Rede mit Navigatorin Ada',talkAda);
+  const s=S();player(70,176);const a=sprite(NPC.jakob.eq,190,172);a.id='jakobG';layer.appendChild(a);
+  hot(170,108,40,66,'Rede mit dem alten Wärter Jakob',talkAda);
   hot(0,96,40,50,'Hinunter zum Leuchtturm',()=>go('turm'));tag(22,100,_`↓ Leuchtturm`);
   talkAda();
  },
@@ -840,7 +845,7 @@ function fire(){
     p.t+=1;p.score=(p.score||0)+1;s.hafen=(s.hafen||0)+1;let extra='';
     if(s.hafen===HAFEN_ZIEL&&!s.fackel){s.fackel=true;s.karte1=true;p.t+=5;extra=_` Du bekommst die <b>Fackel</b>, ein <b>Stück einer Schatzkarte</b> und 5 Dublonen dazu!`}
     save();hud();document.querySelectorAll('.prog i').forEach((b,i)=>b.classList.toggle('on',i<Math.min(s.hafen,HAFEN_ZIEL)));txt=_`<p class="verdict ok">Volltreffer! Das Schiff sinkt. +1 Dublone.${extra}</p>`;
-    if(extra){const tg=$('tgoal');if(tg){tg.classList.remove('dim');tg.querySelector('span').innerHTML=_`<b>Fackel erhalten!</b> Bring sie zum alten Wärter im Leuchtturm.`}setTimeout(()=>toast(ICON.fackel,_`Neuer Gegenstand`,_`Fackel`),1800);say(_`Kanonierin Mara`,_`Hervorragend! Hier, meine <b>Fackel</b>. Und das hier habe ich in einer Flasche gefunden: ein <b>Stück einer alten Schatzkarte</b>! Der alte Wärter im <b>Leuchtturm</b> braucht dringend Feuer. Bring ihm die Fackel!`,[[_`Zum Leuchtturm segeln`,()=>{go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zum Leuchtturm"]');b&&b.click()},200)}],[_`Weiter üben`,startHafen]])}else say(_`Kanonierin Mara`,pick([_`Volltreffer!`,_`Arrr, sauber gezielt!`,_`Das sitzt!`])+(s.fackel?'':_` Noch ${HAFEN_ZIEL-s.hafen} bis zur Fackel.`));
+    if(extra){const tg=$('tgoal');if(tg){tg.classList.remove('dim');tg.querySelector('span').innerHTML=_`<b>Fackel erhalten!</b> Bring sie zum alten Wärter im Leuchtturm.`}setTimeout(()=>toast(ICON.fackel,_`Neuer Gegenstand`,_`Fackel`),1800);setTimeout(()=>toast(ICON.karte,_`Mara kommt mit!`,_`Neu in deiner Mannschaft, dazu ein Kartenteil`),4400);say(_`Kanonierin Mara`,_`Hervorragend! Mit so einem Auge brauchst du eine Kanonierin an Bord: Ich bin dabei! Hier, meine <b>Fackel</b>, und ein <b>Stück einer alten Schatzkarte</b> aus einer Flaschenpost. Der alte Wärter im <b>Leuchtturm</b> braucht dringend Feuer. Bring ihm die Fackel!`,[[_`Zum Leuchtturm segeln`,()=>{go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zum Leuchtturm"]');b&&b.click()},200)}],[_`Weiter üben`,startHafen]])}else say(_`Kanonierin Mara`,pick([_`Volltreffer!`,_`Arrr, sauber gezielt!`,_`Das sitzt!`])+(s.fackel?'':_` Noch ${HAFEN_ZIEL-s.hafen} bis zur Fackel.`));
   }else{txt=_`<p class="verdict no">Daneben! Die Kugel platscht ins Wasser.</p>`+(g.cov<NEED_COV?_`<p>Es fehlen Teile der Flugbahn.</p>`:'')+(g.prec<NEED_PREC?_`<p>Teile deiner Zeichnung liegen neben der Flugbahn.</p>`:'');say(_`Kanonierin Mara`,pick([_`Knapp daneben. Vergleiche mit der roten Bahn.`,_`Nochmal! Schau dir Scheitelpunkt und Öffnung an.`]))}
   $('hRes').innerHTML=txt+bar(_`Bahn abgedeckt`,g.cov,NEED_COV)+bar(_`Zeichnung genau`,g.prec,NEED_PREC)+`<p style="margin-top:12px"><button class="main" id="next">${_`Nächstes Ziel`}</button> <button id="toMap">${_`Zur Karte`}</button></p>`;
   $('next').onclick=startHafen;$('toMap').onclick=()=>go('karte');
@@ -907,8 +912,8 @@ function joWin(ok,extraTxt){
   if(ok){p.t+=1;p.score=(p.score||0)+1;s.jo=(s.jo||0)+1;
     if(s.jo>=JO_ZIEL&&!s.fernrohr){s.fernrohr=true;p.t+=3;extra=_` Du bekommst das <b>Fernrohr</b> und 3 Dublonen dazu!`;
       setTimeout(maraComes,1800);const jg=$('jgoal');if(jg){jg.classList.remove('dim');jg.querySelector('span').innerHTML=_`<b>Fernrohr erhalten!</b> Jetzt sieht Mara das feindliche Schiff.`}
-      setTimeout(()=>toast(ICON.fernrohr,_`Neuer Gegenstand`,_`Fernrohr`),900);
-      say(_`Ausguck Jo`,_`Perfekt beobachtet! Hier, ich leihe dir mein <b>Fernrohr</b>. Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>.`,[[_`Zu Mara`,talkMara],[_`Weiter Kurse üben`,startJo]]);
+      setTimeout(()=>toast(ICON.fernrohr,_`Neuer Gegenstand`,_`Fernrohr`),900);setTimeout(()=>toast(ICON.karte,_`Jo kommt mit!`,_`Neu in deiner Mannschaft, dazu ein Kartenteil`),3600);
+      say(_`Ausguck Jo`,_`Perfekt beobachtet! Hier, mein <b>Fernrohr</b>. Und weisst du was? Wenn du zur Schatzinsel segelst, komme ich als <b>Ausguck</b> mit! Dieses <b>Kartenstück</b> habe ich vom Mast aus gezeichnet. Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>.`,[[_`Zu Mara`,talkMara],[_`Weiter Kurse üben`,startJo]]);
     }else say(_`Ausguck Jo`,pick([_`Genau auf Kurs!`,_`Gut beobachtet!`,_`Genau so fährt das Schiff!`])+(s.fernrohr?'':_` Noch ${JO_ZIEL-s.jo} bis zum Fernrohr.`));
     save();hud();document.querySelectorAll('.prog i').forEach((b,i)=>b.classList.toggle('on',i<Math.min(s.jo,JO_ZIEL)));
   }else say(_`Ausguck Jo`,pick([_`Das Schiff fährt anders! Vergleiche mit dem roten Kurs.`,_`Das war knapp daneben. Schau dir Steigung und Achsenabschnitt nochmals an.`]));
@@ -961,15 +966,15 @@ const deg=Math.PI/180,r1=v=>Math.round(v*10)/10,f1=v=>r1(v).toFixed(1);
 const fmt=v=>Number.isInteger(v)?String(v):String(v);
 function genTrig(){
   const T=[
-   ()=>{const L=ri(4,9),a=ri(40,75);return{ctx:_`Eine Leiter von ${L} m lehnt an der Felswand. Sie bildet mit dem Boden einen Winkel von ${a}°. In welcher Höhe <i>h</i> berührt sie die Wand?`,g:{AB:L+' m',al:a+'°'},ask:'BC',lab:'h',ans:L*Math.sin(a*deg),u:'m',sol:_`Gegenkathete = Hypotenuse · sin α<br><i>h</i> = ${L} · sin ${a}° ≈ ${f1(L*Math.sin(a*deg))} m`,A:a}},
-   ()=>{const L=ri(20,60),a=ri(8,25);return{ctx:_`Ein Tunnel führt ${L} m lang mit einem Gefälle von ${a}° in die Tiefe. Wie viele Meter <i>t</i> liegt sein Ende tiefer als der Eingang?`,g:{AB:L+' m',al:a+'°'},ask:'BC',lab:'t',ans:L*Math.sin(a*deg),u:'m',sol:_`Gegenkathete = Hypotenuse · sin α<br><i>t</i> = ${L} · sin ${a}° ≈ ${f1(L*Math.sin(a*deg))} m`,A:a}},
-   ()=>{const L=ri(20,60),a=ri(8,25);return{ctx:_`Ein Tunnel ist ${L} m lang und fällt mit ${a}° ab. Wie weit <i>d</i> kommst du dabei waagrecht voran?`,g:{AB:L+' m',al:a+'°'},ask:'AC',lab:'d',ans:L*Math.cos(a*deg),u:'m',sol:_`Ankathete = Hypotenuse · cos α<br><i>d</i> = ${L} · cos ${a}° ≈ ${f1(L*Math.cos(a*deg))} m`,A:a}},
-   ()=>{const d=ri(5,15),a=ri(20,60);return{ctx:_`Du stehst ${d} m von der Höhlenwand entfernt und siehst ein glitzerndes Juwel unter dem Höhenwinkel ${a}°. Wie hoch <i>h</i> über deinen Augen sitzt es?`,g:{AC:d+' m',al:a+'°'},ask:'BC',lab:'h',ans:d*Math.tan(a*deg),u:'m',sol:_`Gegenkathete = Ankathete · tan α<br><i>h</i> = ${d} · tan ${a}° ≈ ${f1(d*Math.tan(a*deg))} m`,A:a}},
-   ()=>{const h=ri(2,6),d=ri(6,14);const a=Math.atan(h/d)/deg;return{ctx:_`Eine Rampe überwindet ${h} m Höhe auf ${d} m waagrechter Länge. Unter welchem Winkel <i>α</i> steigt sie an?`,g:{BC:h+' m',AC:d+' m'},ask:'al',lab:'α',ans:a,u:'°',sol:_`tan α = ${fr(_`Gegenkathete`,_`Ankathete`)}<br>tan α = ${fr(h,d)}<br><i>α</i> = arctan(${fr(h,d)}) ≈ ${f1(a)}°`,A:a}},
-   ()=>{const L=ri(8,15),h=ri(3,L-2);const a=Math.asin(h/L)/deg;return{ctx:_`Ein Seil von ${L} m ist straff von einem ${h} m hohen Felsvorsprung zum Boden gespannt. Welchen Winkel <i>α</i> bildet es mit dem Boden?`,g:{AB:L+' m',BC:h+' m'},ask:'al',lab:'α',ans:a,u:'°',sol:_`sin α = ${fr(_`Gegenkathete`,_`Hypotenuse`)}<br>sin α = ${fr(h,L)}<br><i>α</i> = arcsin(${fr(h,L)}) ≈ ${f1(a)}°`,A:a}},
-   ()=>{const L=ri(8,15),d=ri(3,L-2);const a=Math.acos(d/L)/deg;return{ctx:_`Eine Hängebrücke ist ${L} m lang. Ihr unteres Ende liegt waagrecht ${d} m vom Fuss der Felswand entfernt. Wie steil <i>α</i> ist die Brücke?`,g:{AB:L+' m',AC:d+' m'},ask:'al',lab:'α',ans:a,u:'°',sol:_`cos α = ${fr(_`Ankathete`,_`Hypotenuse`)}<br>cos α = ${fr(d,L)}<br><i>α</i> = arccos(${fr(d,L)}) ≈ ${f1(a)}°`,A:a}},
-   ()=>{const h=ri(3,9),a=ri(35,70);return{ctx:_`Ein Schacht ist ${h} m tief. Ein Seil soll vom Boden des Schachts unter ${a}° zum oberen Rand führen. Wie lang <i>s</i> muss das Seil sein?`,g:{BC:h+' m',al:a+'°'},ask:'AB',lab:'s',ans:h/Math.sin(a*deg),u:'m',sol:_`Hypotenuse = ${fr(_`Gegenkathete`,_`sin α`)}<br><i>s</i> = ${fr(h,'sin '+a+'°')} ≈ ${f1(h/Math.sin(a*deg))} m`,A:a}},
-   ()=>{const h=ri(3,9),a=ri(25,65);return{ctx:_`Ein Stalaktit hängt ${h} m über dem Boden. Du siehst seine Spitze unter dem Höhenwinkel ${a}°. Wie weit <i>d</i> stehst du von ihm entfernt?`,g:{BC:h+' m',al:a+'°'},ask:'AC',lab:'d',ans:h/Math.tan(a*deg),u:'m',sol:_`Ankathete = ${fr(_`Gegenkathete`,_`tan α`)}<br><i>d</i> = ${fr(h,'tan '+a+'°')} ≈ ${f1(h/Math.tan(a*deg))} m`,A:a}},
+   ()=>{const L=ri(4,9),a=ri(40,75);return{ctx:_`Eine Leiter von ${L} m lehnt an der Felswand. Sie bildet mit dem Boden einen Winkel von ${a}°. In welcher Höhe <i>h</i> berührt sie die Wand?`,g:{AB:L+' m',al:a+'°'},ask:'BC',lab:'h',ans:L*Math.sin(a*deg),u:'m',sol:_`Gegenkathete = Hypotenuse · sin(α)<br><i>h</i> = ${L} · sin(${a}°) ≈ ${f1(L*Math.sin(a*deg))} m`,A:a}},
+   ()=>{const L=ri(20,60),a=ri(8,25);return{ctx:_`Ein Tunnel führt ${L} m lang mit einem Gefälle von ${a}° in die Tiefe. Wie viele Meter <i>t</i> liegt sein Ende tiefer als der Eingang?`,g:{AB:L+' m',al:a+'°'},ask:'BC',lab:'t',ans:L*Math.sin(a*deg),u:'m',sol:_`Gegenkathete = Hypotenuse · sin(α)<br><i>t</i> = ${L} · sin(${a}°) ≈ ${f1(L*Math.sin(a*deg))} m`,A:a}},
+   ()=>{const L=ri(20,60),a=ri(8,25);return{ctx:_`Ein Tunnel ist ${L} m lang und fällt mit ${a}° ab. Wie weit <i>d</i> kommst du dabei waagrecht voran?`,g:{AB:L+' m',al:a+'°'},ask:'AC',lab:'d',ans:L*Math.cos(a*deg),u:'m',sol:_`Ankathete = Hypotenuse · cos(α)<br><i>d</i> = ${L} · cos(${a}°) ≈ ${f1(L*Math.cos(a*deg))} m`,A:a}},
+   ()=>{const d=ri(5,15),a=ri(20,60);return{ctx:_`Du stehst ${d} m von der Höhlenwand entfernt und siehst ein glitzerndes Juwel unter dem Höhenwinkel ${a}°. Wie hoch <i>h</i> über deinen Augen sitzt es?`,g:{AC:d+' m',al:a+'°'},ask:'BC',lab:'h',ans:d*Math.tan(a*deg),u:'m',sol:_`Gegenkathete = Ankathete · tan(α)<br><i>h</i> = ${d} · tan(${a}°) ≈ ${f1(d*Math.tan(a*deg))} m`,A:a}},
+   ()=>{const h=ri(2,6),d=ri(6,14);const a=Math.atan(h/d)/deg;return{ctx:_`Eine Rampe überwindet ${h} m Höhe auf ${d} m waagrechter Länge. Unter welchem Winkel <i>α</i> steigt sie an?`,g:{BC:h+' m',AC:d+' m'},ask:'al',lab:'α',ans:a,u:'°',sol:_`tan(α) = ${fr(_`Gegenkathete`,_`Ankathete`)}<br>tan(α) = ${fr(h,d)}<br><i>α</i> = arctan(${fr(h,d)}) ≈ ${f1(a)}°`,A:a}},
+   ()=>{const L=ri(8,15),h=ri(3,L-2);const a=Math.asin(h/L)/deg;return{ctx:_`Ein Seil von ${L} m ist straff von einem ${h} m hohen Felsvorsprung zum Boden gespannt. Welchen Winkel <i>α</i> bildet es mit dem Boden?`,g:{AB:L+' m',BC:h+' m'},ask:'al',lab:'α',ans:a,u:'°',sol:_`sin(α) = ${fr(_`Gegenkathete`,_`Hypotenuse`)}<br>sin(α) = ${fr(h,L)}<br><i>α</i> = arcsin(${fr(h,L)}) ≈ ${f1(a)}°`,A:a}},
+   ()=>{const L=ri(8,15),d=ri(3,L-2);const a=Math.acos(d/L)/deg;return{ctx:_`Eine Hängebrücke ist ${L} m lang. Ihr unteres Ende liegt waagrecht ${d} m vom Fuss der Felswand entfernt. Wie steil <i>α</i> ist die Brücke?`,g:{AB:L+' m',AC:d+' m'},ask:'al',lab:'α',ans:a,u:'°',sol:_`cos(α) = ${fr(_`Ankathete`,_`Hypotenuse`)}<br>cos(α) = ${fr(d,L)}<br><i>α</i> = arccos(${fr(d,L)}) ≈ ${f1(a)}°`,A:a}},
+   ()=>{const h=ri(3,9),a=ri(35,70);return{ctx:_`Ein Schacht ist ${h} m tief. Ein Seil soll vom Boden des Schachts unter ${a}° zum oberen Rand führen. Wie lang <i>s</i> muss das Seil sein?`,g:{BC:h+' m',al:a+'°'},ask:'AB',lab:'s',ans:h/Math.sin(a*deg),u:'m',sol:_`Hypotenuse = ${fr(_`Gegenkathete`,_`sin(α)`)}<br><i>s</i> = ${fr(h,'sin('+a+'°)')} ≈ ${f1(h/Math.sin(a*deg))} m`,A:a}},
+   ()=>{const h=ri(3,9),a=ri(25,65);return{ctx:_`Ein Stalaktit hängt ${h} m über dem Boden. Du siehst seine Spitze unter dem Höhenwinkel ${a}°. Wie weit <i>d</i> stehst du von ihm entfernt?`,g:{BC:h+' m',al:a+'°'},ask:'AC',lab:'d',ans:h/Math.tan(a*deg),u:'m',sol:_`Ankathete = ${fr(_`Gegenkathete`,_`tan(α)`)}<br><i>d</i> = ${fr(h,'tan('+a+'°)')} ≈ ${f1(h/Math.tan(a*deg))} m`,A:a}},
   ];
   return pick(T)();
 }
@@ -1028,19 +1033,19 @@ function sketchTurm(q){
 let TQ=null;const TURM_ZIEL=4;
 function genTurm(slot){
   const T=[
-   ()=>{const d=ri(20,60),a=ri(25,60);return{ctx:_`Du stehst ${d} m vom Fuss des Leuchtturms entfernt und siehst die Lampe unter dem Höhenwinkel ${a}°. Wie hoch <i>h</i> liegt die Lampe?`,g:{AC:d+' m',al:a+'°'},ask:'BC',lab:'h',ans:d*Math.tan(a*deg),u:'m',sol:_`Gegenkathete = Ankathete · tan α<br><i>h</i> = ${d} · tan ${a}° ≈ ${f1(d*Math.tan(a*deg))} m`,A:a}},
-   ()=>{const h=ri(25,45),a=ri(8,30);return{ctx:_`Von der ${h} m hohen Lampe aus sieht Jakob ein Schiff unter dem Tiefenwinkel ${a}°. Wie weit <i>d</i> ist das Schiff vom Fuss des Turms entfernt? (Der Tiefenwinkel von oben ist gleich gross wie der Höhenwinkel vom Schiff aus.)`,g:{BC:h+' m',al:a+'°'},ask:'AC',lab:'d',ans:h/Math.tan(a*deg),u:'m',sol:_`Ankathete = ${fr(_`Gegenkathete`,_`tan α`)}<br><i>d</i> = ${fr(h,'tan '+a+'°')} ≈ ${f1(h/Math.tan(a*deg))} m`,A:a}},
-   ()=>{const L=ri(40,90),a=ri(15,40);return{ctx:_`Ein Seil von ${L} m führt straff von der Turmspitze zu einem Boot. Es bildet mit der Wasseroberfläche einen Winkel von ${a}°. Wie hoch <i>h</i> ist der Turm?`,g:{AB:L+' m',al:a+'°'},ask:'BC',lab:'h',ans:L*Math.sin(a*deg),u:'m',sol:_`Gegenkathete = Hypotenuse · sin α<br><i>h</i> = ${L} · sin ${a}° ≈ ${f1(L*Math.sin(a*deg))} m`,A:a}},
-   ()=>{const L=ri(40,90),a=ri(15,40);return{ctx:_`Ein ${L} m langes Seil ist von der Turmspitze zu einer Boje gespannt und bildet mit dem Wasser einen Winkel von ${a}°. Wie weit <i>d</i> ist die Boje vom Turm entfernt?`,g:{AB:L+' m',al:a+'°'},ask:'AC',lab:'d',ans:L*Math.cos(a*deg),u:'m',sol:_`Ankathete = Hypotenuse · cos α<br><i>d</i> = ${L} · cos ${a}° ≈ ${f1(L*Math.cos(a*deg))} m`,A:a}},
-   ()=>{const h=ri(25,40),d=ri(30,120);const a=Math.atan(h/d)/deg;return{ctx:_`Der Lichtstrahl der ${h} m hohen Lampe trifft ${d} m vom Turm entfernt auf das Wasser. Unter welchem Winkel <i>α</i> trifft er auf?`,g:{BC:h+' m',AC:d+' m'},ask:'al',lab:'α',ans:a,u:'°',sol:_`tan α = ${fr(_`Gegenkathete`,_`Ankathete`)}<br>tan α = ${fr(h,d)}<br><i>α</i> = arctan(${fr(h,d)}) ≈ ${f1(a)}°`,A:a}},
-   ()=>{const L=ri(30,60),h=ri(20,L-6);const a=Math.asin(h/L)/deg;return{ctx:_`Ein Rettungsseil von ${L} m hängt straff von der ${h} m hohen Galerie bis zum Boden. Welchen Winkel <i>α</i> bildet es mit dem Boden?`,g:{AB:L+' m',BC:h+' m'},ask:'al',lab:'α',ans:a,u:'°',sol:_`sin α = ${fr(_`Gegenkathete`,_`Hypotenuse`)}<br>sin α = ${fr(h,L)}<br><i>α</i> = arcsin(${fr(h,L)}) ≈ ${f1(a)}°`,A:a}},
-   ()=>{const L=ri(6,10),a=ri(60,78);return{ctx:_`Jakob stellt eine ${L} m lange Leiter an den Turm. Sie bildet mit dem Boden einen Winkel von ${a}°. Wie weit <i>d</i> steht ihr Fuss vom Turm weg?`,g:{AB:L+' m',al:a+'°'},ask:'AC',lab:'d',ans:L*Math.cos(a*deg),u:'m',sol:_`Ankathete = Hypotenuse · cos α<br><i>d</i> = ${L} · cos ${a}° ≈ ${f1(L*Math.cos(a*deg))} m`,A:a}},
-   ()=>{const h=ri(25,45),a=ri(10,35);return{ctx:_`Vom Boot aus sieht man die ${h} m hohe Lampe unter dem Höhenwinkel ${a}°. Wie lang ist die Sichtlinie <i>s</i> vom Boot zur Lampe?`,g:{BC:h+' m',al:a+'°'},ask:'AB',lab:'s',ans:h/Math.sin(a*deg),u:'m',sol:_`Hypotenuse = ${fr(_`Gegenkathete`,_`sin α`)}<br><i>s</i> = ${fr(h,'sin '+a+'°')} ≈ ${f1(h/Math.sin(a*deg))} m`,A:a}},
-   ()=>{const h=ri(25,45),a=ri(15,40);return{ctx:_`Vom Ufer aus siehst du die ${h} m hohe Lampe unter dem Höhenwinkel ${a}°. Wie weit <i>d</i> bist du vom Fuss des Leuchtturms entfernt?`,g:{BC:h+' m',al:a+'°'},ask:'AC',lab:'d',ans:h/Math.tan(a*deg),u:'m',sol:_`Ankathete = ${fr(_`Gegenkathete`,_`tan α`)}<br><i>d</i> = ${fr(h,'tan '+a+'°')} ≈ ${f1(h/Math.tan(a*deg))} m`,A:a}},
-   ()=>{const h=ri(20,35),a=ri(35,70);return{ctx:_`Ein Rettungsseil hängt straff von der ${h} m hohen Galerie bis zum Boden und bildet mit dem Boden einen Winkel von ${a}°. Wie lang <i>s</i> ist das Seil?`,g:{BC:h+' m',al:a+'°'},ask:'AB',lab:'s',ans:h/Math.sin(a*deg),u:'m',sol:_`Hypotenuse = ${fr(_`Gegenkathete`,_`sin α`)}<br><i>s</i> = ${fr(h,'sin '+a+'°')} ≈ ${f1(h/Math.sin(a*deg))} m`,A:a}},
+   ()=>{const d=ri(20,60),a=ri(25,60);return{ctx:_`Du stehst ${d} m vom Fuss des Leuchtturms entfernt und siehst die Lampe unter dem Höhenwinkel ${a}°. Wie hoch <i>h</i> liegt die Lampe?`,g:{AC:d+' m',al:a+'°'},ask:'BC',lab:'h',ans:d*Math.tan(a*deg),u:'m',sol:_`Gegenkathete = Ankathete · tan(α)<br><i>h</i> = ${d} · tan(${a}°) ≈ ${f1(d*Math.tan(a*deg))} m`,A:a}},
+   ()=>{const h=ri(25,45),a=ri(8,30);return{ctx:_`Von der ${h} m hohen Lampe aus sieht Jakob ein Schiff unter dem Tiefenwinkel ${a}°. Wie weit <i>d</i> ist das Schiff vom Fuss des Turms entfernt? (Der Tiefenwinkel von oben ist gleich gross wie der Höhenwinkel vom Schiff aus.)`,g:{BC:h+' m',al:a+'°'},ask:'AC',lab:'d',ans:h/Math.tan(a*deg),u:'m',sol:_`Ankathete = ${fr(_`Gegenkathete`,_`tan(α)`)}<br><i>d</i> = ${fr(h,'tan('+a+'°)')} ≈ ${f1(h/Math.tan(a*deg))} m`,A:a}},
+   ()=>{const L=ri(40,90),a=ri(15,40);return{ctx:_`Ein Seil von ${L} m führt straff von der Turmspitze zu einem Boot. Es bildet mit der Wasseroberfläche einen Winkel von ${a}°. Wie hoch <i>h</i> ist der Turm?`,g:{AB:L+' m',al:a+'°'},ask:'BC',lab:'h',ans:L*Math.sin(a*deg),u:'m',sol:_`Gegenkathete = Hypotenuse · sin(α)<br><i>h</i> = ${L} · sin(${a}°) ≈ ${f1(L*Math.sin(a*deg))} m`,A:a}},
+   ()=>{const L=ri(40,90),a=ri(15,40);return{ctx:_`Ein ${L} m langes Seil ist von der Turmspitze zu einer Boje gespannt und bildet mit dem Wasser einen Winkel von ${a}°. Wie weit <i>d</i> ist die Boje vom Turm entfernt?`,g:{AB:L+' m',al:a+'°'},ask:'AC',lab:'d',ans:L*Math.cos(a*deg),u:'m',sol:_`Ankathete = Hypotenuse · cos(α)<br><i>d</i> = ${L} · cos(${a}°) ≈ ${f1(L*Math.cos(a*deg))} m`,A:a}},
+   ()=>{const h=ri(25,40),d=ri(30,120);const a=Math.atan(h/d)/deg;return{ctx:_`Der Lichtstrahl der ${h} m hohen Lampe trifft ${d} m vom Turm entfernt auf das Wasser. Unter welchem Winkel <i>α</i> trifft er auf?`,g:{BC:h+' m',AC:d+' m'},ask:'al',lab:'α',ans:a,u:'°',sol:_`tan(α) = ${fr(_`Gegenkathete`,_`Ankathete`)}<br>tan(α) = ${fr(h,d)}<br><i>α</i> = arctan(${fr(h,d)}) ≈ ${f1(a)}°`,A:a}},
+   ()=>{const L=ri(30,60),h=ri(20,L-6);const a=Math.asin(h/L)/deg;return{ctx:_`Ein Rettungsseil von ${L} m hängt straff von der ${h} m hohen Galerie bis zum Boden. Welchen Winkel <i>α</i> bildet es mit dem Boden?`,g:{AB:L+' m',BC:h+' m'},ask:'al',lab:'α',ans:a,u:'°',sol:_`sin(α) = ${fr(_`Gegenkathete`,_`Hypotenuse`)}<br>sin(α) = ${fr(h,L)}<br><i>α</i> = arcsin(${fr(h,L)}) ≈ ${f1(a)}°`,A:a}},
+   ()=>{const L=ri(6,10),a=ri(60,78);return{ctx:_`Jakob stellt eine ${L} m lange Leiter an den Turm. Sie bildet mit dem Boden einen Winkel von ${a}°. Wie weit <i>d</i> steht ihr Fuss vom Turm weg?`,g:{AB:L+' m',al:a+'°'},ask:'AC',lab:'d',ans:L*Math.cos(a*deg),u:'m',sol:_`Ankathete = Hypotenuse · cos(α)<br><i>d</i> = ${L} · cos(${a}°) ≈ ${f1(L*Math.cos(a*deg))} m`,A:a}},
+   ()=>{const h=ri(25,45),a=ri(10,35);return{ctx:_`Vom Boot aus sieht man die ${h} m hohe Lampe unter dem Höhenwinkel ${a}°. Wie lang ist die Sichtlinie <i>s</i> vom Boot zur Lampe?`,g:{BC:h+' m',al:a+'°'},ask:'AB',lab:'s',ans:h/Math.sin(a*deg),u:'m',sol:_`Hypotenuse = ${fr(_`Gegenkathete`,_`sin(α)`)}<br><i>s</i> = ${fr(h,'sin('+a+'°)')} ≈ ${f1(h/Math.sin(a*deg))} m`,A:a}},
+   ()=>{const h=ri(25,45),a=ri(15,40);return{ctx:_`Vom Ufer aus siehst du die ${h} m hohe Lampe unter dem Höhenwinkel ${a}°. Wie weit <i>d</i> bist du vom Fuss des Leuchtturms entfernt?`,g:{BC:h+' m',al:a+'°'},ask:'AC',lab:'d',ans:h/Math.tan(a*deg),u:'m',sol:_`Ankathete = ${fr(_`Gegenkathete`,_`tan(α)`)}<br><i>d</i> = ${fr(h,'tan('+a+'°)')} ≈ ${f1(h/Math.tan(a*deg))} m`,A:a}},
+   ()=>{const h=ri(20,35),a=ri(35,70);return{ctx:_`Ein Rettungsseil hängt straff von der ${h} m hohen Galerie bis zum Boden und bildet mit dem Boden einen Winkel von ${a}°. Wie lang <i>s</i> ist das Seil?`,g:{BC:h+' m',al:a+'°'},ask:'AB',lab:'s',ans:h/Math.sin(a*deg),u:'m',sol:_`Hypotenuse = ${fr(_`Gegenkathete`,_`sin(α)`)}<br><i>s</i> = ${fr(h,'sin('+a+'°)')} ≈ ${f1(h/Math.sin(a*deg))} m`,A:a}},
   ];
   const BEAM=[0,1,4,7,8];
-  // 4 Pflichtaufgaben: A Seite direkt (sin/cos/tan), B Unbekannte im Nenner (d = h / tan α), D Hypotenuse aus Höhe und Winkel, C Winkel (arc)
+  // 4 Pflichtaufgaben: A Seite direkt (sin/cos/tan), B Unbekannte im Nenner (d = h / tan(α)), D Hypotenuse aus Höhe und Winkel, C Winkel (arc)
   const SL={A:[0,2,3,6],B:[1,8],C:[4,5],D:[7,9]};
   const idx=pick(SL[slot]||Object.values(SL).flat()),q=T[idx]();q.beam=BEAM.includes(idx);q.mid=[5,6,9].includes(idx);return q;
 }
@@ -1056,9 +1061,9 @@ function talkJakob(){
   const s=S(),n=s.turm||0;if(!P()){say(_`Der alte Wärter Jakob`,_`Ahoi, wer bist du?`,[[_`Name wählen`,openWho]]);return}
   if(!s.fackel){say(_`Der alte Wärter Jakob`,_`Ach, endlich Besuch! Der Sturm hat mein Leuchtfeuer ausgeblasen, und ohne Licht zerschellen die Schiffe an den Felsen. Bring mir <b>Feuer</b>! Kanonierin Mara im Hafen hat eine Fackel, aber die gibt sie nur guten Schützen.`,[[_`Zum Hafen segeln`,()=>{boatAt='turm';go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zum Hafen"]');b&&b.click()},200)}],[_`Später`,()=>say(_`Der alte Wärter Jakob`,_`Beeil dich, es wird bald dunkel.`)]]);return}
   if(!s.licht){say(_`Der alte Wärter Jakob`,_`Du hast eine Fackel! Schnell, steig hinauf und zünde die <b>Lampe</b> an!`,[[_`Lampe anzünden`,useLamp]]);return}
-  if(n<TURM_ZIEL)say(_`Der alte Wärter Jakob`,n===0?_`Mit Sinus, Cosinus und Tangens berechnen wir Höhen, Entfernungen und Winkel. Löse <b>${TURM_ZIEL} Aufgaben</b> im rechtwinkligen Dreieck, dann schenke ich dir meine <b>Laterne</b>.`:_`Schon ${n} von ${TURM_ZIEL} Aufgaben gelöst. Weiter so!`,[[_`Aufgabe lösen`,startTurm],[_`Später`,()=>say(_`Der alte Wärter Jakob`,_`Das Licht wartet auf dich.`)]]);
-  else if(!found())say(_`Der alte Wärter Jakob`,_`Navigatorin Ada wartet oben auf der <b>Galerie</b>. Nimm die Treppe!`,[[_`Zur Galerie hinauf`,()=>go('galerie')],[_`Weiter üben`,startTurm]]);
-  else say(_`Der alte Wärter Jakob`,_`Die Schatzkarte ist komplett! Die <b>Schatzhöhle</b> liegt im Nordosten der Insel. Nimm die Laterne mit!`,[[_`Weiter üben`,startTurm],[_`Zur Galerie hinauf`,()=>go('galerie')],[_`Zur Karte`,()=>go('karte')]]);
+  if(n<TURM_ZIEL)say(_`Der alte Wärter Jakob`,n===0?_`Mit Sinus, Cosinus und Tangens berechnen wir Höhen, Entfernungen und Winkel. Löse <b>${TURM_ZIEL} Aufgaben</b> im rechtwinkligen Dreieck, dann schenke ich dir meine <b>Laterne</b> und ein <b>Kartenstück</b>.`:_`Schon ${n} von ${TURM_ZIEL} Aufgaben gelöst. Weiter so!`,[[_`Aufgabe lösen`,startTurm],[_`Später`,()=>say(_`Der alte Wärter Jakob`,_`Das Licht wartet auf dich.`)]]);
+  else if(!s.sextant)say(_`Der alte Wärter Jakob`,_`Komm mit hinauf auf die <b>Galerie</b>, dort oben brauche ich deine Augen!`,[[_`Zur Galerie hinauf`,()=>go('galerie')],[_`Weiter üben`,startTurm]]);
+  else say(_`Der alte Wärter Jakob`,_`Danke für deine Hilfe! Jede weitere Aufgabe bringt eine Dublone.`,[[_`Weiter üben`,startTurm],[_`Zur Galerie hinauf`,()=>go('galerie')],[_`Zur Karte`,()=>go('karte')]]);
 }
 function trigPanel(q,head,onSubmit){const t=$('task');t.classList.add('show');
   t.innerHTML=`<div class="panel">${q.sk?q.sk(q):q.turm?sketchTurm(q):sketch(q)}</div><div class="panel order"><p class="goal">${head}</p><p>${q.ctx}</p><p style="font-size:14px;color:var(--mut)">${_`Runde auf eine Stelle nach dem Punkt.`}</p>
@@ -1068,10 +1073,10 @@ function trigPanel(q,head,onSubmit){const t=$('task');t.classList.add('show');
 function startTurm(keep){keep=keep===true;const s=S(),n=s.turm||0,seed=newSeed(keep);TQ=seeded(seed,()=>genTurm(!s.laterne&&n<TURM_ORDER.length?TURM_ORDER[n]:null));TQ.turm=true;CUR={f:startTurm,seed};
   trigPanel(TQ,(s.laterne?_`FREIES ÜBEN`:_`AUFGABE ${n+1} VON ${TURM_ZIEL}`)+' · '+_`Rechtwinkliges Dreieck`,ok=>{
     const p=P();let extra='';stat('turm',ok);
-    if(ok){p.t+=1;p.score=(p.score||0)+1;if(!s.laterne){s.turm=(s.turm||0)+1;if(s.turm>=TURM_ZIEL){s.laterne=true;p.t+=10;extra=_` Du bekommst die <b>Laterne</b> und 10 Dublonen!`}}
+    if(ok){p.t+=1;p.score=(p.score||0)+1;if(!s.laterne){s.turm=(s.turm||0)+1;if(s.turm>=TURM_ZIEL){s.laterne=true;p.t+=10;extra=_` Du bekommst die <b>Laterne</b>, ein <b>Kartenteil</b> und 10 Dublonen!`}}
       save();hud();
-      if(extra){setTimeout(()=>toast(ICON.laterne,_`Neuer Gegenstand`,_`Laterne`),600);
-        say(_`Der alte Wärter Jakob`,_`Ausgezeichnet! Hier ist meine <b>Laterne</b>, sie geht auch im kältesten Wind nicht aus. Steig jetzt die Treppe hinauf zur <b>Galerie</b>: Dort oben beobachtet <b>Navigatorin Ada</b> die Schiffe. Sie hat etwas, das dich interessieren wird.`,[[_`Zur Galerie hinauf`,()=>go('galerie')],[_`Weiter üben`,startTurm]])}
+      if(extra){setTimeout(()=>toast(ICON.laterne,_`Neue Gegenstände`,_`Laterne und Kartenteil`),600);
+        say(_`Der alte Wärter Jakob`,_`Ausgezeichnet! Hier ist meine <b>Laterne</b> und ein altes <b>Kartenstück</b>. Mit auf die Schatzinsel komme ich nicht mehr, dafür sind meine Knochen zu alt. Aber wenn ihr eines Nachts ausläuft, leuchte ich euch sicher an den Felsen vorbei. Komm mit hinauf auf die <b>Galerie</b>: Meine Augen sind schwach, und dort oben brauche ich deine Hilfe.`,[[_`Zur Galerie hinauf`,()=>go('galerie')],[_`Weiter üben`,startTurm]])}
       else say(_`Der alte Wärter Jakob`,pick([_`Richtig! Das Schiff fährt sicher vorbei.`,_`Genau so, mein Kind.`,_`Stimmt! Du hast ein gutes Auge.`])+(s.laterne?'':_` Noch ${TURM_ZIEL-s.turm} bis zur Laterne.`));
     }else say(_`Der alte Wärter Jakob`,pick([_`Hm, das stimmt nicht ganz. Welche Seite liegt dem Winkel gegenüber?`,_`Noch nicht. Schau dir die Skizze nochmals an.`]));
     $('gRes').innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?_`Richtig! +1 Dublone.`+extra:_`Leider falsch.`}</p><div class="sol">${TQ.sol}</div><p style="margin-top:12px"><button class="main" id="nx">${_`Nächste Aufgabe`}</button> <button id="tm">${_`Zur Karte`}</button></p>`;
@@ -1080,10 +1085,10 @@ function startTurm(keep){keep=keep===true;const s=S(),n=s.turm||0,seed=newSeed(k
 // ---------- Galerie: Sinussatz und Kosinussatz (Navigatorin Ada) ----------
 var GAL_ZIEL=5,GAL_ORDER=['sws','wsw','sss','ssa','swsx'],GQ=null;
 function talkAda(){
-  const s=S(),n=s.gal||0,A_=_`Navigatorin Ada`;if(!P()){say(A_,_`Ahoi, wer bist du?`,[[_`Name wählen`,openWho]]);return}
-  if(!s.laterne){say(A_,_`Wie bist du hier heraufgekommen? Hilf zuerst dem alten Jakob unten.`,[[_`Hinunter zum Leuchtturm`,()=>go('turm')]]);return}
-  if(!s.sextant)say(A_,n===0?_`Willkommen auf der Galerie! Von hier oben sehe ich jedes Schiff. Aber da draussen hat kaum ein Dreieck einen rechten Winkel: Dafür brauchen wir den <b>Sinussatz</b> und den <b>Kosinussatz</b>. Löse <b>${GAL_ZIEL} Aufgaben</b>, dann bekommst du meinen <b>Sextanten</b> und ein altes <b>Kartenstück</b>, das ich in der Lampe gefunden habe.`:_`Schon ${n} von ${GAL_ZIEL} Aufgaben gelöst. Die Schiffe danken es dir!`,[[_`Aufgabe lösen`,startGal],[_`Später`,()=>say(A_,_`Ich bleibe hier oben auf Wache.`)]]);
-  else say(A_,found()?_`Die Schatzkarte ist komplett! Die <b>Schatzhöhle</b> liegt im Nordosten. Willst du noch weiter üben? Jede Aufgabe bringt eine Dublone.`:_`Danke! Jede weitere Aufgabe bringt eine Dublone.`,[[_`Weiter üben`,startGal],[_`Zur Karte`,()=>go('karte')]]);
+  const s=S(),n=s.gal||0,A_=_`Der alte Wärter Jakob`;if(!P()){say(A_,_`Ahoi, wer bist du?`,[[_`Name wählen`,openWho]]);return}
+  if(!s.laterne){say(A_,_`Hilf mir zuerst unten im Leuchtturm.`,[[_`Hinunter zum Leuchtturm`,()=>go('turm')]]);return}
+  if(!s.sextant)say(A_,n===0?_`Von hier oben habe ich jahrelang jedes Schiff gesehen. Doch meine Augen sind nicht mehr so gut. Hilf mir, die Abstände und Winkel da draussen zu berechnen. Kaum ein Dreieck hat einen rechten Winkel: Dafür brauchen wir den <b>Sinussatz</b> und den <b>Kosinussatz</b>. Löse <b>${GAL_ZIEL} Aufgaben</b>, dann bekommst du meinen alten <b>Sextanten</b> und ein weiteres <b>Kartenstück</b>.`:_`Schon ${n} von ${GAL_ZIEL} Aufgaben gelöst. Mit deinen Augen sehe ich wieder alles!`,[[_`Aufgabe lösen`,startGal],[_`Später`,()=>say(A_,_`Ich bleibe hier oben auf Wache.`)]]);
+  else say(A_,_`Danke! Jede weitere Aufgabe bringt eine Dublone.`,[[_`Weiter üben`,startGal],[_`Zur Karte`,()=>go('karte')]]);
 }
 const g1=v=>(Math.round(v*10)/10).toFixed(1),f4=v=>(Math.round(v*10000)/10000).toFixed(4),sq=x=>`${x}<sup>2</sup>`;
 // Lageplan-Skizze: Punkte mit Symbolen, bekannte Seiten/Winkel, gesuchte Grösse rot
@@ -1116,38 +1121,38 @@ function genGal(kind){
   if(kind==='sws'||kind==='swsx'){
     for(;;){const a=ri(30,90)*10,b=ri(30,90)*10,g=kind==='swsx'?ri(100,150):ri(35,95);if(a===b)continue;
       const d=Math.sqrt(a*a+b*b-2*a*b*Math.cos(g*D));
-      return{ctx:kind==='sws'?_`Von der Galerie aus peilt Ada zwei Schiffe an. Schiff A ist ${a} m entfernt, Schiff B ${b} m. Zwischen den beiden Peilungen liegt ein Winkel von ${g}°. Wie weit <i>d</i> sind die Schiffe voneinander entfernt?`
-                              :_`Zwei Schiffe fahren fast in entgegengesetzten Richtungen am Leuchtturm vorbei. Schiff A ist ${a} m entfernt, Schiff B ${b} m, und Ada misst zwischen ihnen einen Winkel von ${g}°. Wie weit <i>d</i> sind die beiden Schiffe voneinander entfernt?`,
+      return{ctx:kind==='sws'?_`Von der Galerie aus peilst du zwei Schiffe an. Schiff A ist ${a} m entfernt, Schiff B ${b} m. Zwischen den beiden Peilungen liegt ein Winkel von ${g}°. Wie weit <i>d</i> sind die Schiffe voneinander entfernt?`
+                              :_`Zwei Schiffe fahren fast in entgegengesetzten Richtungen am Leuchtturm vorbei. Schiff A ist ${a} m entfernt, Schiff B ${b} m, und du misst zwischen ihnen einen Winkel von ${g}°. Wie weit <i>d</i> sind die beiden Schiffe voneinander entfernt?`,
         lab:'d',u:'m',ans:d,sk:sketchGal,pts:two(pt('L','L',0,0),pt('A','S'),pt('B','S'),a,b,g),sides:[[0,1,a+' m'],[0,2,b+' m'],[1,2,'d = ?',1]],angs:[[0,g+'°']],
-        sol:`<i>d</i><sup>2</sup> = ${sq(a)} + ${sq(b)} − 2 · ${a} · ${b} · cos ${g}°<br><i>d</i><sup>2</sup> ≈ ${g1(d*d)}<br><i>d</i> ≈ ${g1(d)} m`}}}
+        sol:`<i>d</i><sup>2</sup> = ${sq(a)} + ${sq(b)} − 2 · ${a} · ${b} · cos(${g}°)<br><i>d</i><sup>2</sup> ≈ ${g1(d*d)}<br><i>d</i> ≈ ${g1(d)} m`}}}
   if(kind==='wsw'){
     for(;;){const c=ri(40,100)*10,al=ri(35,80),be=ri(35,80),si=180-al-be;if(si<35)continue;const sL=c*Math.sin(be*D)/Math.sin(si*D);
       const S_=pol(sL,180-al);
-      return{ctx:_`Der Leuchtturm L und der Hafenturm H stehen ${c} m auseinander. Ein Schiff S wird von beiden Türmen angepeilt: Bei L misst Ada den Winkel zwischen Schiff und Hafenturm, ${al}°, beim Hafenturm misst Jo ${be}°. Wie weit <i>s</i> ist das Schiff vom Leuchtturm entfernt?`,
+      return{ctx:_`Der Leuchtturm L und der Hafenturm H stehen ${c} m auseinander. Ein Schiff S wird von beiden Türmen angepeilt: Bei L misst du den Winkel zwischen Schiff und Hafenturm, ${al}°, beim Hafenturm misst Jo ${be}°. Wie weit <i>s</i> ist das Schiff vom Leuchtturm entfernt?`,
         lab:'s',u:'m',ans:sL,sk:sketchGal,pts:[pt('L','L',0,0),pt('H','H',-c,0),pt('S','S',S_[0],S_[1])].map(p=>p),sides:[[0,1,c+' m'],[0,2,'s = ?',1],[1,2,'']],angs:[[0,al+'°'],[1,be+'°']],
-        sol:`${_`Winkel bei S`}: σ = 180° − ${al}° − ${be}°<br>σ = ${si}°<br>${fr('<i>s</i>','sin '+be+'°')} = ${fr(c,'sin '+si+'°')}<br><i>s</i> = ${fr(c+' · sin '+be+'°','sin '+si+'°')}<br><i>s</i> ≈ ${g1(sL)} m`}}}
+        sol:`${_`Winkel bei S`}: σ = 180° − ${al}° − ${be}°<br>σ = ${si}°<br>${fr('<i>s</i>','sin('+be+'°)')} = ${fr(c,'sin('+si+'°)')}<br><i>s</i> = ${fr(c+' · sin('+be+'°)','sin('+si+'°)')}<br><i>s</i> ≈ ${g1(sL)} m`}}}
   if(kind==='sss'){
     for(;;){const a=ri(25,80)*10,b=ri(25,80)*10,g0=ri(40,130),c=Math.round(Math.sqrt(a*a+b*b-2*a*b*Math.cos(g0*D)));if(Math.abs(a-b)<30)continue;
       const cg=(a*a+b*b-c*c)/(2*a*b),g=Math.acos(cg)/D;
-      return{ctx:_`Ein Fischerboot fährt von der Boje B zur Klippe K. Laut Seekarte ist die Boje ${a} m vom Leuchtturm entfernt, die Klippe ${b} m, und die Strecke von der Boje zur Klippe misst ${c} m. Unter welchem Winkel <i>γ</i> sieht Ada von der Galerie aus die Strecke BK?`,
+      return{ctx:_`Ein Fischerboot fährt von der Boje B zur Klippe K. Laut Seekarte ist die Boje ${a} m vom Leuchtturm entfernt, die Klippe ${b} m, und die Strecke von der Boje zur Klippe misst ${c} m. Unter welchem Winkel <i>γ</i> siehst du von der Galerie aus die Strecke BK?`,
         lab:'γ',u:'°',ans:g,sk:sketchGal,pts:two(pt('L','L',0,0),pt('B','B'),pt('K','K'),a,b,g),sides:[[0,1,a+' m'],[0,2,b+' m'],[1,2,c+' m']],angs:[[0,'γ = ?',1]],
-        sol:`cos γ = ${fr(sq(a)+' + '+sq(b)+' − '+sq(c),'2 · '+a+' · '+b)}<br>cos γ ≈ ${f4(cg)}<br>γ ≈ ${g1(g)}°`}}}
+        sol:`cos(γ) = ${fr(sq(a)+' + '+sq(b)+' − '+sq(c),'2 · '+a+' · '+b)}<br>cos(γ) ≈ ${f4(cg)}<br>γ ≈ ${g1(g)}°`}}}
   // ssa: Winkel mit dem Sinussatz (eindeutig, weil die gegenüberliegende Seite länger ist)
   for(;;){const al=ri(40,110),b=ri(20,60)*10,a=Math.round(b*(1.2+Math.random()*0.6)/10)*10,sb=b*Math.sin(al*D)/a;if(sb>=0.98)continue;
     const be=Math.asin(sb)/D,ga=180-al-be,LS=a*Math.sin(ga*D)/Math.sin(al*D);
-    return{ctx:_`Ada sieht das Schiff S und die Boje B unter einem Winkel von ${al}° auseinander. Die Boje ist ${b} m vom Leuchtturm entfernt. Das Schiff meldet per Funk: «Wir sind ${a} m von der Boje entfernt.» Unter welchem Winkel <i>β</i> sieht man vom Schiff aus den Leuchtturm und die Boje?`,
+    return{ctx:_`Du siehst das Schiff S und die Boje B unter einem Winkel von ${al}° auseinander. Die Boje ist ${b} m vom Leuchtturm entfernt. Das Schiff meldet per Funk: «Wir sind ${a} m von der Boje entfernt.» Unter welchem Winkel <i>β</i> sieht man vom Schiff aus den Leuchtturm und die Boje?`,
       lab:'β',u:'°',ans:be,sk:sketchGal,pts:two(pt('L','L',0,0),pt('S','S'),pt('B','B'),LS,b,al),sides:[[0,1,''],[0,2,b+' m'],[1,2,a+' m']],angs:[[0,al+'°'],[1,'β = ?',1]],
-      sol:`${fr('sin β',b)} = ${fr('sin '+al+'°',a)}<br>sin β = ${fr(b+' · sin '+al+'°',a)}<br>sin β ≈ ${f4(sb)}<br>β ≈ ${g1(be)}°<br><span style="font-size:14px">${_`Nur eine Lösung: ${b} m < ${a} m, also ist β kleiner als ${al}°.`}</span>`}}
+      sol:`${fr('sin(β)',b)} = ${fr('sin('+al+'°)',a)}<br>sin(β) = ${fr(b+' · sin('+al+'°)',a)}<br>sin(β) ≈ ${f4(sb)}<br>β ≈ ${g1(be)}°<br><span style="font-size:14px">${_`Nur eine Lösung: ${b} m < ${a} m, also ist β kleiner als ${al}°.`}</span>`}}
 }
 function startGal(keep){keep=keep===true;const s=S(),n=s.gal||0,seed=newSeed(keep);GQ=seeded(seed,()=>genGal(!s.sextant&&n<GAL_ORDER.length?GAL_ORDER[n]:pick(['sws','wsw','sss','ssa','swsx'])));CUR={f:startGal,seed};
-  const A_=_`Navigatorin Ada`;
+  const A_=_`Der alte Wärter Jakob`;
   trigPanel(GQ,(s.sextant?_`FREIES ÜBEN`:_`AUFGABE ${n+1} VON ${GAL_ZIEL}`)+' · '+_`Allgemeines Dreieck`,ok=>{
     const p=P();let extra='';stat('gal',ok);
     if(ok){p.t+=1;p.score=(p.score||0)+1;if(!s.sextant){s.gal=(s.gal||0)+1;if(s.gal>=GAL_ZIEL){s.sextant=true;s.karte2=true;p.t+=10;extra=_` Du bekommst den <b>Sextanten</b>, das zweite <b>Kartenteil</b> und 10 Dublonen!`}}
       save();hud();
-      if(extra){setTimeout(()=>toast(ICON.sextant,_`Neue Gegenstände`,_`Sextant und Kartenteil`),600);if(found())setTimeout(()=>toast(ICON.karte,_`Schatzkarte komplett!`,_`Neuer Ort: Schatzhöhle`),3400);
-        say(A_,_`Hervorragend gerechnet! Hier ist mein <b>Sextant</b>. Und dieses <b>Kartenstück</b> lag in der alten Lampe... Halte es neben deines: Die Karte ist komplett! Das X zeigt eine <b>Höhle im Nordosten</b>!`,[[_`Zur Schatzhöhle segeln`,()=>{go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zur Schatzhöhle"]');b&&b.click()},300)}],[_`Weiter üben`,startGal]])}
-      else say(A_,pick([_`Genau! So sieht das ein echter Navigator.`,_`Richtig, das Schiff ist sicher.`,_`Stimmt! Kein rechter Winkel hält dich auf.`])+(s.sextant?'':_` Noch ${GAL_ZIEL-s.gal} bis zum Sextanten.`));
+      if(extra){setTimeout(()=>toast(ICON.sextant,_`Neue Gegenstände`,_`Sextant und Kartenteil`),600);
+        say(A_,_`Hervorragend gerechnet! Hier ist mein alter <b>Sextant</b>, damit findet deine Mannschaft auch nachts den Weg. Und dieses <b>Kartenstück</b> lag seit Jahren in der Lampe. Die Karte ist noch nicht vollständig, aber deine Fahrt rückt näher!`,[[_`Weiter üben`,startGal],[_`Zur Karte`,()=>go('karte')]])}
+      else say(A_,pick([_`Genau! So rechnet ein echter Navigator.`,_`Richtig, das Schiff ist sicher.`,_`Stimmt! Kein rechter Winkel hält dich auf.`])+(s.sextant?'':_` Noch ${GAL_ZIEL-s.gal} bis zum Sextanten.`));
     }else say(A_,pick([_`Nicht ganz. Kennst du zwei Seiten und den Winkel dazwischen? Dann hilft der Kosinussatz.`,_`Noch nicht. Welche Seite liegt welchem Winkel gegenüber?`]));
     $('gRes').innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?_`Richtig! +1 Dublone.`+extra:_`Leider falsch.`}</p><div class="sol">${GQ.sol}</div><p style="margin-top:12px"><button class="main" id="nx">${_`Nächste Aufgabe`}</button> <button id="tm">${_`Zur Karte`}</button></p>`;
     $('nx').onclick=startGal;$('tm').onclick=()=>go('karte')});
@@ -1222,15 +1227,17 @@ $('items').addEventListener('click',e=>{
 const openShop=mode=>{if(!P()){openWho();return}shopMode=mode;preview=null;$('buyMsg').textContent=mode==='figur'?_`Alles hier ist gratis. Wähle Figur, Haut, Frisur, Haarfarbe und Bart.`:_`Tippe auf ein Teil für eine Vorschau.`;renderShop();$('shopOv').classList.add('show')};
 function logChapters(){const s=S(),st=s.st||{},rf=k=>st[k]||[0,0];
   return[
-   {k:'jo',t:_`Kapitel 1 · Hafen: Ausguck Jo`,topic:_`Geraden und Schnittpunkte`,open:true,done:!!s.fernrohr,n:Math.min(s.jo||0,JO_ZIEL),z:JO_ZIEL,rew:_`Fernrohr`,go:'hafen',hk:'Zum Hafen'},
-   {k:'mara',t:_`Kapitel 2 · Hafen: Kanonierin Mara`,topic:_`Parabeln`,open:!!s.fernrohr,done:!!s.fackel,n:Math.min(s.hafen||0,HAFEN_ZIEL),z:HAFEN_ZIEL,rew:_`Fackel und Kartenteil`,go:'hafen',hk:'Zum Hafen'},
-   {k:'turm',t:_`Kapitel 3 · Leuchtturm: Wärter Jakob`,topic:_`Trigonometrie im rechtwinkligen Dreieck`,open:!!s.fackel,done:!!s.laterne,n:Math.min(s.turm||0,TURM_ZIEL),z:TURM_ZIEL,rew:_`Laterne`,go:'turm',hk:'Zum Leuchtturm',pre:s.fackel&&!s.licht?_`Zuerst die Lampe mit der Fackel anzünden.`:''},
-   {k:'gal',t:_`Kapitel 4 · Galerie: Navigatorin Ada`,topic:_`Sinussatz und Kosinussatz`,open:!!s.laterne,done:!!s.sextant,n:Math.min(s.gal||0,GAL_ZIEL),z:GAL_ZIEL,rew:_`Sextant und Kartenteil`,go:'galerie',hk:''},
+   {k:'jo',t:_`Kapitel 1 · Hafen: Ausguck Jo`,topic:_`Geraden und Schnittpunkte`,open:true,done:!!s.fernrohr,n:Math.min(s.jo||0,JO_ZIEL),z:JO_ZIEL,rew:_`Jo in der Mannschaft, Fernrohr, Kartenteil`,go:'hafen',hk:'Zum Hafen'},
+   {k:'mara',t:_`Kapitel 2 · Hafen: Kanonierin Mara`,topic:_`Parabeln`,open:!!s.fernrohr,done:!!s.fackel,n:Math.min(s.hafen||0,HAFEN_ZIEL),z:HAFEN_ZIEL,rew:_`Mara in der Mannschaft, Fackel, Kartenteil`,go:'hafen',hk:'Zum Hafen'},
+   {k:'turm',t:_`Kapitel 3 · Leuchtturm: Wärter Jakob`,topic:_`Trigonometrie im rechtwinkligen Dreieck`,open:!!s.fackel,done:!!s.laterne,n:Math.min(s.turm||0,TURM_ZIEL),z:TURM_ZIEL,rew:_`Laterne und Kartenteil`,go:'turm',hk:'Zum Leuchtturm',pre:s.fackel&&!s.licht?_`Zuerst die Lampe mit der Fackel anzünden.`:''},
+   {k:'gal',t:_`Kapitel 4 · Galerie: Wärter Jakob`,topic:_`Sinussatz und Kosinussatz`,open:!!s.laterne,done:!!s.sextant,n:Math.min(s.gal||0,GAL_ZIEL),z:GAL_ZIEL,rew:_`Sextant und Kartenteil`,go:'galerie',hk:''},
    {k:'ben',t:found()?_`Kapitel 5 · Schatzhöhle: Knochen-Ben`:_`Kapitel 5 · ???`,topic:found()?_`Schlussprüfung: Gerade, Parabel, Dreieck`:_`Noch nicht entdeckt. Vervollständige die Schatzkarte.`,open:found(),done:!!s.truhe,n:Math.min(s.final||0,3),z:3,rew:_`Goldkompass und 20 Dublonen`,go:'grotte',hk:'Zur Schatzhöhle'}
-  ].map(c=>Object.assign(c,{rf:rf(c.k)}))}
+  ].filter(c=>c.k!=='ben'||SHOW_CAVE).map(c=>Object.assign(c,{rf:rf(c.k)}))}
 function chaptersDone(){return logChapters().filter(c=>c.done).length}
 function openLog(){if(!P()){openWho();return}const ch=logChapters(),cur=ch.find(c=>c.open&&!c.done),p=P();
-  $('logBody').innerHTML=ch.map(c=>`<div class="lch${c===cur?' cur':''}${c.open?'':' lock'}">${c.done?`<span class="stamp">${_`erledigt`}</span>`:''}<h3>${c.t}</h3><p><i>${c.topic}</i></p>
+  const crew=crewList(),slots=5,portrait=k=>`<figure class="crew"><div class="cav">${avatar(Object.assign({},DEF,NPC[k].eq))}</div><figcaption>${NPC[k].name}</figcaption></figure>`;
+  $('logBody').innerHTML=`<div class="lch"><h3>${_`Mannschaft`}</h3><div class="crewrow">${crew.map(portrait).join('')}${Array.from({length:Math.max(0,slots-crew.length)},()=>`<figure class="crew empty"><div class="cav">?</div><figcaption>&nbsp;</figcaption></figure>`).join('')}</div>
+    <p>${_`Schatzkarte`}: <b>${_`${mapPieces()} Teile gefunden`}</b></p><p style="font-size:14px"><i>${_`Für die Fahrt zur Schatzinsel brauchst du eine Mannschaft und die vollständige Karte.`}</i></p></div>`+ch.map(c=>`<div class="lch${c===cur?' cur':''}${c.open?'':' lock'}">${c.done?`<span class="stamp">${_`erledigt`}</span>`:''}<h3>${c.t}</h3><p><i>${c.topic}</i></p>
    ${c.open?`<div class="lbar"><span class="fill" style="width:${Math.round(100*c.n/c.z)}%"></span></div><p>${_`${c.n} von ${c.z} geschafft`} · ${_`Belohnung`}: <b>${c.rew}</b></p>
    ${c.pre?`<p><b>${c.pre}</b></p>`:''}<p style="font-size:14px">${_`Richtig: ${c.rf[0]} · Falsch: ${c.rf[1]}`}</p>
    ${c.done?`<p>${_`Du kannst jederzeit zurückkehren und weiter üben: Jede richtige Aufgabe bringt 1 Dublone.`}</p>`:''}
@@ -1261,15 +1268,19 @@ if(LPC.img.complete&&LPC.img.naturalWidth){LPC.ok=true}
 $('lpcCred').textContent=$('lpcCred2').textContent=LPC_CREDITS.join(', ')+_`. Lizenzen: `+LPC_LIC.join(', ')+_`. Quelle: github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator und opengameart.org.`;
 
 // ---------- Startbildschirm: Abendrot über dem Meer, Insel am Horizont ----------
-function drawIntro(){const c=$('inCv'),x=c.getContext('2d'),P=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a|0,b|0,w|0,h|0)};sd=77;
+function drawIntro(t){t=t||0;const c=$('inCv'),x=c.getContext('2d'),P=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a|0,b|0,w|0,h|0)};sd=77;
   const SK=['#2a1a4a','#3a2060','#5a2a6a','#8a3a6a','#c04a5a','#e86a4a','#f8984a','#ffc060'];SK.forEach((col,i)=>{P(0,i*11,320,11,col);if(i)for(let k=0;k<320;k+=2)P(k+(i%2),i*11,1,1,SK[i-1])});
-  for(let i=0;i<40;i++)P(rnd()*320,rnd()*30,1,1,'#ffffffaa');
+  for(let i=0;i<40;i++){const sx=rnd()*320,sy=rnd()*30;if((i*7+(t>>2))%9)P(sx,sy,1,1,'#ffffffaa')}
   for(let r=20;r>0;r--){const w=Math.round(Math.sqrt(400-r*r));}for(let y=-18;y<=0;y++){const w=Math.round(Math.sqrt(324-y*y));P(200-w,88+y,2*w,1,y>-6?'#ffe08a':'#ffd060')}
   const SE=['#f0a070','#c87a7a','#8a5a8a','#5a4a8a','#3a3a7a','#2a2a5a'];SE.forEach((col,i)=>P(0,88+i*15,320,15,col));
-  for(let i=0;i<120;i++){const y=90+rnd()*88;P(rnd()*316,y,3+(y-88)/8,1,rnd()<.5?'#ffd8a0':'#7a6aa0')}for(let k=0;k<26;k++)P(190+(rnd()*20|0),90+k*3,6+(rnd()*10|0),1,'#ffe8b0');
+  for(let i=0;i<120;i++){const y=90+rnd()*88,x0=rnd()*316,col=rnd()<.5?'#ffd8a0':'#7a6aa0';if((i*5+(t>>2))%10===0)continue;P((x0+t*(.05+(y-88)/300))%322-4,y+((t+i)%18<9?0:1),3+(y-88)/8,1,col)}
+  for(let k=0;k<26;k++){const dx=rnd()*20|0,w=6+(rnd()*10|0);if((k+(t>>1))%4===0)continue;P(190+dx+((k*3+t)>>2)%3-1,90+k*3,w,1,'#ffe8b0')}
   for(let k=0;k<110;k++){const h=Math.round(Math.sin(k/110*Math.PI)*16+Math.sin(k/9)*2);P(196+k,88-h,1,h,'#2a1a3a')}
-  const palm=(px,py)=>{for(let k=0;k<14;k++)P(px+Math.round(Math.sin(k/7)*2),py-k,2,1,'#1a1028');[[-8,0],[-6,-2],[2,-2],[5,0],[-4,1],[1,1]].forEach(([dx,dy])=>P(px+dx,py-14+dy,6,2,'#1a1028'))};
-  palm(232,80);palm(250,76);palm(276,78);for(let k=0;k<20;k++){const w=12+k;P(290-w/2,58+k,w,1,'#22142e')}}
+  const sw=Math.round(Math.sin(t/14));const palm=(px,py)=>{for(let k=0;k<14;k++)P(px+Math.round(Math.sin(k/7)*2+(k>9?sw:0)),py-k,2,1,'#1a1028');[[-8,0],[-6,-2],[2,-2],[5,0],[-4,1],[1,1]].forEach(([dx,dy])=>P(px+dx+sw,py-14+dy+(dx<0?(t>>3)%2:0),6,2,'#1a1028'))};
+  palm(232,80);palm(250,76);palm(276,78);for(let k=0;k<20;k++){const w=12+k;P(290-w/2,58+k,w,1,'#22142e')}
+  [[40,30,1],[70,22,1.3],[120,40,.8]].forEach(([x0,y0,sp],i)=>{const bx=Math.round((x0+t*sp*.7)%360)-20,by=Math.round(y0+Math.sin(t/7+i*2)*2),up=((t+i*2)>>2)%2,cl='#2a1a3a';
+    P(bx+3,by,1,1,cl);if(up){P(bx,by-2,1,1,cl);P(bx+1,by-1,2,1,cl);P(bx+4,by-1,2,1,cl);P(bx+6,by-2,1,1,cl)}else{P(bx,by,3,1,cl);P(bx+4,by,3,1,cl);P(bx,by+1,1,1,cl);P(bx+6,by+1,1,1,cl)}});
+  if(t===0&&!RM){let k=0;clearInterval(drawIntro.tm);drawIntro.tm=setInterval(()=>{if($('intro').classList.contains('hide')){clearInterval(drawIntro.tm);return}drawIntro(++k)},110)}}
 function closeIntro(){$('intro').classList.add('hide');if(!P())openWho()}
 $('inShip').src=boatImg;drawIntro();
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));applyStatic();musLbl();
