@@ -2531,10 +2531,6 @@
 "Brilliantly calculated! Here is my old <b>sextant</b>: with it your crew will find the way even at night. And this <b>map piece</b> has been lying in the lamp for years. The map is not complete yet, but your voyage is getting closer!",
 "Calcolato alla perfezione! Ecco il mio vecchio <b>sestante</b>: con questo il tuo equipaggio troverà la rotta anche di notte. E questo <b>pezzo di mappa</b> era nella lampada da anni. La mappa non è ancora completa, ma il viaggio si avvicina!"
 ],
-"Genau! So rechnet ein echter Navigator.": [
-"Exactly! That's how a real navigator calculates.",
-"Esatto! Così calcola un vero navigatore."
-],
 "Jo in der Crew, Fernrohr, Kartenteil": [
 "Jo in the crew, spyglass, map piece",
 "Jo nell'equipaggio, cannocchiale, pezzo di mappa"
@@ -2555,16 +2551,20 @@
 "{0} pieces found",
 "{0} pezzi trovati"
 ],
-"Für die Fahrt zur Schatzinsel brauchst du eine Crew und die vollständige Karte.": [
-"For the voyage to Treasure Island you need a crew and the complete map.",
-"Per il viaggio verso l'Isola del Tesoro ti servono un equipaggio e la mappa completa."
-],
-"Seit du denken kannst, träumst du von der sagenhaften <b>Schatzinsel</b> hinter Nebel und Riffen. Für die Fahrt dorthin brauchst du eine <b>Crew</b> und die vollständige <b>Schatzkarte</b>. Die Leute dieser Insel helfen dir aber nur, wenn du rechnen kannst wie ein echter Navigator.": [
-"For as long as you can remember, you have dreamed of the legendary <b>Treasure Island</b> beyond the fog and the reefs. For the voyage you need a <b>crew</b> and the complete <b>treasure map</b>. But the people of this island will only help you if you can calculate like a real navigator.",
-"Da sempre sogni la leggendaria <b>Isola del Tesoro</b>, oltre la nebbia e gli scogli. Per arrivarci ti servono un <b>equipaggio</b> e la <b>mappa del tesoro</b> completa. Ma la gente di quest'isola ti aiuta solo se sai calcolare come un vero navigatore."
-],
 "Mathe Ahoi!": [
 "Math Ahoy!",
 "Matematica ahoi!"
+],
+"Schon als Kind hast du von einem <b>Schatz</b> gehört, versteckt irgendwo im nahen Archipel. Jetzt ist es so weit: Stell eine <b>Crew</b> zusammen, besorge ein <b>Schiff</b> und finde die vollständige <b>Schatzkarte</b>, dann kannst du in See stechen. Die Leute dieser Insel helfen dir aber nur, wenn du rechnen kannst wie auf hoher See.": [
+"Ever since you were a child you have heard of a <b>treasure</b>, hidden somewhere in the nearby archipelago. Now the time has come: gather a <b>crew</b>, get a <b>ship</b> and find the complete <b>treasure map</b>, then you can set sail. But the people of this island will only help you if you can calculate like on the high seas.",
+"Fin dall'infanzia senti parlare di un <b>tesoro</b> nascosto da qualche parte nell'arcipelago vicino. Ora è il momento: metti insieme un <b>equipaggio</b>, procurati una <b>nave</b> e trova la <b>mappa del tesoro</b> completa, poi potrai salpare. Ma la gente di quest'isola ti aiuta solo se sai calcolare come in alto mare."
+],
+"Genau! So rechnet man auf hoher See.": [
+"Exactly! That's how it's done on the high seas.",
+"Esatto! Così si calcola in alto mare."
+],
+"Für die Fahrt zum Schatz brauchst du eine Crew, ein Schiff und die vollständige Karte.": [
+"For the voyage to the treasure you need a crew, a ship and the complete map.",
+"Per partire verso il tesoro ti servono un equipaggio, una nave e la mappa completa."
 ]
 }
