@@ -2439,11 +2439,11 @@
 "from your teacher",
 "dal tuo insegnante"
 ],
-"<b>Auftrag:</b> Bestimme im Hafen mit Jo {0} Kurse ({1}/{2}). Belohnung: Jo kommt in deine Mannschaft": [
+"<b>Auftrag:</b> Bestimme im Hafen mit Jo {0} Kurse ({1}/{2}). Belohnung: Jo kommt in deine Crew": [
 "<b>Quest:</b> Plot {0} courses with Jo in the harbour ({1}/{2}). Reward: Jo joins your crew",
 "<b>Missione:</b> traccia {0} rotte con Jo al porto ({1}/{2}). Premio: Jo entra nel tuo equipaggio"
 ],
-"<b>Auftrag:</b> Versenke im Hafen {0} Schiffe ({1}/{2}). Belohnung: Mara kommt in deine Mannschaft": [
+"<b>Auftrag:</b> Versenke im Hafen {0} Schiffe ({1}/{2}). Belohnung: Mara kommt in deine Crew": [
 "<b>Quest:</b> Sink {0} ships from the harbour ({1}/{2}). Reward: Mara joins your crew",
 "<b>Missione:</b> affonda {0} navi dal porto ({1}/{2}). Premio: Mara entra nel tuo equipaggio"
 ],
@@ -2451,7 +2451,7 @@
 "<b>Quest:</b> Help old keeper Jakob up on the gallery ({0}/{1}). Reward: sextant and map piece",
 "<b>Missione:</b> aiuta il vecchio guardiano Jakob sulla balconata ({0}/{1}). Premio: sestante e pezzo di mappa"
 ],
-"<b>Die Mannschaft wächst!</b> Neue Abenteuer warten bald. Bis dahin: weiter üben und Dublonen sammeln.": [
+"<b>Die Crew wächst!</b> Neue Abenteuer warten bald. Bis dahin: weiter üben und Dublonen sammeln.": [
 "<b>Your crew is growing!</b> New adventures are coming soon. Until then: keep practising and collecting doubloons.",
 "<b>L'equipaggio cresce!</b> Presto arriveranno nuove avventure. Intanto: continua a esercitarti e a raccogliere dobloni."
 ],
@@ -2467,7 +2467,7 @@
 "Jo is coming along!",
 "Jo viene con te!"
 ],
-"Neu in deiner Mannschaft, dazu ein Kartenteil": [
+"Neu in deiner Crew, dazu ein Kartenteil": [
 "New in your crew, plus a map piece",
 "Nuovo membro dell'equipaggio, più un pezzo di mappa"
 ],
@@ -2527,7 +2527,7 @@
 "You see ship S and buoy B {0}° apart. The buoy is {1} m from the lighthouse. The ship radios: \"We are {2} m from the buoy.\" At what angle <i>β</i> are the lighthouse and the buoy seen from the ship?",
 "Vedi la nave S e la boa B separate da un angolo di {0}°. La boa dista {1} m dal faro. La nave comunica via radio: «Siamo a {2} m dalla boa.» Sotto quale angolo <i>β</i> si vedono il faro e la boa dalla nave?"
 ],
-"Hervorragend gerechnet! Hier ist mein alter <b>Sextant</b>, damit findet deine Mannschaft auch nachts den Weg. Und dieses <b>Kartenstück</b> lag seit Jahren in der Lampe. Die Karte ist noch nicht vollständig, aber deine Fahrt rückt näher!": [
+"Hervorragend gerechnet! Hier ist mein alter <b>Sextant</b>, damit findet deine Crew auch nachts den Weg. Und dieses <b>Kartenstück</b> lag seit Jahren in der Lampe. Die Karte ist noch nicht vollständig, aber deine Fahrt rückt näher!": [
 "Brilliantly calculated! Here is my old <b>sextant</b>: with it your crew will find the way even at night. And this <b>map piece</b> has been lying in the lamp for years. The map is not complete yet, but your voyage is getting closer!",
 "Calcolato alla perfezione! Ecco il mio vecchio <b>sestante</b>: con questo il tuo equipaggio troverà la rotta anche di notte. E questo <b>pezzo di mappa</b> era nella lampada da anni. La mappa non è ancora completa, ma il viaggio si avvicina!"
 ],
@@ -2535,11 +2535,11 @@
 "Exactly! That's how a real navigator calculates.",
 "Esatto! Così calcola un vero navigatore."
 ],
-"Jo in der Mannschaft, Fernrohr, Kartenteil": [
+"Jo in der Crew, Fernrohr, Kartenteil": [
 "Jo in the crew, spyglass, map piece",
 "Jo nell'equipaggio, cannocchiale, pezzo di mappa"
 ],
-"Mara in der Mannschaft, Fackel, Kartenteil": [
+"Mara in der Crew, Fackel, Kartenteil": [
 "Mara in the crew, torch, map piece",
 "Mara nell'equipaggio, fiaccola, pezzo di mappa"
 ],
@@ -2547,7 +2547,7 @@
 "Chapter 4 · Gallery: Keeper Jakob",
 "Capitolo 4 · Balconata: il guardiano Jakob"
 ],
-"Mannschaft": [
+"Crew": [
 "Crew",
 "Equipaggio"
 ],
@@ -2555,11 +2555,11 @@
 "{0} pieces found",
 "{0} pezzi trovati"
 ],
-"Für die Fahrt zur Schatzinsel brauchst du eine Mannschaft und die vollständige Karte.": [
+"Für die Fahrt zur Schatzinsel brauchst du eine Crew und die vollständige Karte.": [
 "For the voyage to Treasure Island you need a crew and the complete map.",
 "Per il viaggio verso l'Isola del Tesoro ti servono un equipaggio e la mappa completa."
 ],
-"Seit du denken kannst, träumst du von der sagenhaften <b>Schatzinsel</b> hinter Nebel und Riffen. Für die Fahrt dorthin brauchst du eine <b>Mannschaft</b> und die vollständige <b>Schatzkarte</b>. Die Leute dieser Insel helfen dir aber nur, wenn du rechnen kannst wie ein echter Navigator.": [
+"Seit du denken kannst, träumst du von der sagenhaften <b>Schatzinsel</b> hinter Nebel und Riffen. Für die Fahrt dorthin brauchst du eine <b>Crew</b> und die vollständige <b>Schatzkarte</b>. Die Leute dieser Insel helfen dir aber nur, wenn du rechnen kannst wie ein echter Navigator.": [
 "For as long as you can remember, you have dreamed of the legendary <b>Treasure Island</b> beyond the fog and the reefs. For the voyage you need a <b>crew</b> and the complete <b>treasure map</b>. But the people of this island will only help you if you can calculate like a real navigator.",
 "Da sempre sogni la leggendaria <b>Isola del Tesoro</b>, oltre la nebbia e gli scogli. Per arrivarci ti servono un <b>equipaggio</b> e la <b>mappa del tesoro</b> completa. Ma la gente di quest'isola ti aiuta solo se sai calcolare come un vero navigatore."
 ],
