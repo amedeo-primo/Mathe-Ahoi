@@ -855,7 +855,7 @@ const ENTER={
   const intro=()=>{
   if(!s.strand)say(_`Erzähler`,s.zirkel?_`Zwischen Treibholz und Muscheln liegt etwas Grosses im Sand...`:_`Ein heller Morgen am Strand. Neben dir <b>glitzert etwas im Sand</b>. <i>Tipp: Klicke auf Dinge, die dir auffallen, um sie zu untersuchen.</i>`,s.zirkel?[[_`Näher hingehen`,think]]:[]);
   else say(me(),_`Das Wrack liegt immer noch hier. Eines Tages wird es mein Schiff!`,[[_`Wrack ansehen`,think],[_`Zur Karte`,()=>go('karte')]]);};
-  if(!s.strand&&!P().tour){setTimeout(()=>{if(scene==='strand')runTour(intro)},1700);return}
+  if(!s.strand&&!P().tour){say(_`Erzähler`,_`Ein heller Morgen am Strand.`);setTimeout(()=>{if(scene==='strand')runTour(intro)},1700);return}
   intro();
  },
  turm(){
@@ -963,12 +963,15 @@ function runTour(done){const p=P();if(!p||p.tour){done&&done();return}
     ['#logBtn',_`Im <b>Logbuch</b> siehst du deine Fortschritte in allen Kapiteln.`],['#inv',_`Im <b>Beutel</b> sind alle Gegenstände, die du findest. Klicke darauf, um sie anzusehen.`],['#chatBtn',_`Hast du ein Problem oder eine Frage? Hier schreibst du deiner <b>Lehrperson</b>.`]]
     .filter(([q])=>{const e=document.querySelector(q);return e&&e.offsetParent!==null});
   const T=$('tour'),ring=T.querySelector('.tring'),bub=T.querySelector('.tbub');let i=0;
-  const end=()=>{T.hidden=true;p.tour=true;save();done&&done()};
-  const show=()=>{if(i>=st.length){end();return}const e=document.querySelector(st[i][0]);e.scrollIntoView({block:'nearest'});const r=(e.closest('.chip,.avhead')||e).getBoundingClientRect();
-    ring.style.cssText=`left:${r.left-6}px;top:${r.top-6}px;width:${r.width+12}px;height:${r.height+12}px`;bub.querySelector('p').innerHTML=st[i][1];
-    const bw=Math.min(340,innerWidth-20),lx=Math.max(10,Math.min(innerWidth-bw-10,r.left+r.width/2-bw/2));bub.style.left=lx+'px';bub.style.top=(r.bottom+16)+'px';bub.style.width=bw+'px';
+  const place=()=>{if(T.hidden||i>=st.length)return;const e=document.querySelector(st[i][0]);if(!e)return;const r=(e.closest('.chip,.avhead')||e).getBoundingClientRect();
+    ring.style.cssText=`left:${r.left-6}px;top:${r.top-6}px;width:${r.width+12}px;height:${r.height+12}px;transition:none`;
+    const bw=Math.min(340,innerWidth-20),lx=Math.max(10,Math.min(innerWidth-bw-10,r.left+r.width/2-bw/2)),bh=bub.offsetHeight||110,below=r.bottom+16+bh<innerHeight||r.top-16-bh<0;
+    bub.style.left=lx+'px';bub.style.width=bw+'px';bub.style.top=(below?r.bottom+16:r.top-16-bh)+'px';bub.style.transition='none'};
+  let raf=0;const onMove=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(place)};
+  const end=()=>{T.hidden=true;p.tour=true;save();removeEventListener('scroll',onMove,true);removeEventListener('resize',onMove);done&&done()};
+  const show=()=>{if(i>=st.length){end();return}const e=document.querySelector(st[i][0]);e.scrollIntoView({block:'nearest'});bub.querySelector('p').innerHTML=st[i][1];place();
     T.querySelector('.tnext').textContent=i===st.length-1?_`Los geht's!`:_`Weiter`;T.querySelector('.tskip').textContent=_`Überspringen`};
-  T.querySelector('.tnext').onclick=()=>{i++;show()};T.querySelector('.tskip').onclick=end;T.hidden=false;show()}
+  T.querySelector('.tnext').onclick=()=>{i++;show()};T.querySelector('.tskip').onclick=end;T.hidden=false;addEventListener('scroll',onMove,true);addEventListener('resize',onMove);show()}
 function maraComes(){const m=$('mara'),en=$('enemy');if(!m||scene!=='hafen')return;$('stage').scrollIntoView({behavior:'smooth',block:'start'});
   if(en)enemyArrive();setTimeout(()=>{if(scene==='hafen')walkTo(MARA_STAND,talkMara)},1200);return;
   if(en)enemyArrive();
