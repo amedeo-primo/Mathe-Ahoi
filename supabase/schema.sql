@@ -84,6 +84,21 @@ create table if not exists public.sessions(
 );
 create index if not exists sessions_student on public.sessions(student_id);
 
+-- Nachrichten zwischen Lehrperson und Schüler/innen
+alter table public.classes add column if not exists chat_enabled boolean not null default true;
+alter table public.students add column if not exists chat_seen timestamptz not null default now();
+alter table public.students add column if not exists teacher_seen timestamptz not null default now();
+create table if not exists public.messages(
+  id bigserial primary key,
+  class_id uuid not null references public.classes(id) on delete cascade,
+  student_id uuid references public.students(id) on delete cascade,   -- null = an die ganze Klasse
+  from_teacher boolean not null,
+  body text not null check (char_length(body) between 1 and 1000),
+  created_at timestamptz not null default now()
+);
+create index if not exists messages_class on public.messages(class_id, id);
+create index if not exists messages_student on public.messages(student_id, id);
+
 -- Fehlversuche beim Klassencode: nur ein gesalzener Hash der IP, nach 1 Stunde gelöscht
 create table if not exists public.code_attempts(
   ip_hash text not null,
@@ -99,6 +114,7 @@ alter table public.students enable row level security;
 alter table public.chapter_progress enable row level security;
 alter table public.sessions enable row level security;
 alter table public.code_attempts enable row level security;
+alter table public.messages enable row level security;
 
 revoke all on all tables in schema public from anon, authenticated;
 
@@ -109,6 +125,11 @@ grant select (id, class_id, name, progress, ver, failed_pins, locked_until, crea
 grant update (pin_hash, progress, ver, failed_pins, lock_level, locked_until) on public.students to authenticated;
 grant delete on public.students to authenticated;
 grant select, delete on public.chapter_progress to authenticated;
+grant select, insert, delete on public.messages to authenticated;
+grant usage on sequence public.messages_id_seq to authenticated;
+grant update (chat_enabled) on public.classes to authenticated;
+grant update (teacher_seen) on public.students to authenticated;
+grant select (chat_seen, teacher_seen) on public.students to authenticated;
 grant select (student_id), delete on public.sessions to authenticated;
 
 drop policy if exists t_classes on public.classes;
@@ -124,6 +145,10 @@ drop policy if exists t_chapters on public.chapter_progress;
 create policy t_chapters on public.chapter_progress for all to authenticated
   using (exists(select 1 from public.students s join public.classes c on c.id = s.class_id
                 where s.id = student_id and c.teacher_id = public.app_uid()));
+drop policy if exists t_messages on public.messages;
+create policy t_messages on public.messages for all to authenticated
+  using (exists(select 1 from public.classes c where c.id = class_id and c.teacher_id = public.app_uid()))
+  with check (from_teacher and exists(select 1 from public.classes c where c.id = class_id and c.teacher_id = public.app_uid()));
 drop policy if exists t_sessions on public.sessions;
 create policy t_sessions on public.sessions for all to authenticated
   using (exists(select 1 from public.students s join public.classes c on c.id = s.class_id
@@ -261,6 +286,71 @@ begin
   return json_build_object('ok', true);
 end $$;
 
+-- ---------- Nachrichten (Schüler/innen) ----------
+create or replace function public.s_chat(p_token text, p_since bigint default 0, p_mark boolean default false) returns json
+language plpgsql security definer set search_path = public, extensions as $$
+declare sid uuid := _token_student(p_token); st students; en boolean; r json;
+begin
+  select * into st from students where id = sid;
+  select chat_enabled into en from classes where id = st.class_id;
+  if p_mark then update students set chat_seen = now() where id = sid; st.chat_seen := now(); end if;
+  select coalesce(json_agg(m order by m.id), '[]') into r from (
+    select id, from_teacher, body, created_at as at, (student_id is null) as all_
+      from messages where class_id = st.class_id and (student_id = sid or student_id is null) and id > coalesce(p_since,0)
+      order by id desc limit 100) m;
+  return json_build_object('enabled', en, 'msgs', r,
+    'unread', (select count(*) from messages where class_id = st.class_id and (student_id = sid or student_id is null) and from_teacher and created_at > st.chat_seen));
+end $$;
+
+create or replace function public.s_chat_send(p_token text, p_body text) returns json
+language plpgsql security definer set search_path = public, extensions as $$
+declare sid uuid := _token_student(p_token); st students; b text := trim(coalesce(p_body,''));
+begin
+  select * into st from students where id = sid;
+  if not (select chat_enabled from classes where id = st.class_id) then return json_build_object('error','disabled'); end if;
+  if char_length(b) < 1 or char_length(b) > 500 then return json_build_object('error','length'); end if;
+  if (select count(*) from messages where student_id = sid and not from_teacher and created_at > now() - interval '10 minutes') >= 10 then
+    return json_build_object('error','too_many'); end if;
+  insert into messages(class_id, student_id, from_teacher, body) values (st.class_id, sid, false, b);
+  return json_build_object('ok', true);
+end $$;
+
+-- ---------- Nachrichten (Lehrperson, mit RLS) ----------
+create or replace function public.t_chat_threads(p_class uuid) returns json
+language sql stable security invoker set search_path = public as $$
+  select coalesce(json_agg(x order by x.last_at desc nulls last, lower(x.name)), '[]') from (
+    select s.id, s.name,
+      (select max(created_at) from messages m where m.student_id = s.id) as last_at,
+      (select count(*) from messages m where m.student_id = s.id and not m.from_teacher and m.created_at > s.teacher_seen) as unread
+    from students s where s.class_id = p_class) x
+$$;
+
+create or replace function public.t_chat(p_class uuid, p_student uuid default null) returns json
+language plpgsql security invoker set search_path = public as $$
+declare r json;
+begin
+  if p_student is not null then update students set teacher_seen = now() where id = p_student and class_id = p_class; end if;
+  select coalesce(json_agg(m order by m.id), '[]') into r from (
+    select id, from_teacher, body, created_at as at, (student_id is null) as all_ from messages
+     where class_id = p_class and ((p_student is null and student_id is null) or student_id = p_student or (p_student is not null and student_id is null))
+     order by id desc limit 200) m;
+  return r;
+end $$;
+
+create or replace function public.t_chat_send(p_class uuid, p_student uuid, p_body text) returns json
+language plpgsql security invoker set search_path = public as $$
+declare b text := trim(coalesce(p_body,''));
+begin
+  if char_length(b) < 1 or char_length(b) > 1000 then raise exception 'length'; end if;
+  if p_student is not null and not exists(select 1 from students where id = p_student and class_id = p_class) then raise exception 'not_found'; end if;
+  insert into messages(class_id, student_id, from_teacher, body) values (p_class, p_student, true, b);
+  return json_build_object('ok', true);
+end $$;
+
+create or replace function public.t_chat_delete(p_id bigint) returns json
+language plpgsql security invoker set search_path = public as $$
+begin delete from messages where id = p_id; return json_build_object('ok', found); end $$;
+
 -- Erreichbarkeit + Wartung (wird vom Keep-alive alle 3 Tage aufgerufen)
 create or replace function public.ping() returns json
 language plpgsql security definer set search_path = public, extensions as $$
@@ -268,6 +358,7 @@ declare n int;
 begin
   delete from code_attempts where at < now() - interval '1 hour';
   delete from sessions where last_used < now() - interval '12 months';
+  delete from messages where created_at < now() - interval '6 months';
   with gone as (
     delete from classes c where c.archived_at is not null
       and c.archived_at < now() - make_interval(months => coalesce((select purge_months from teacher_settings t where t.teacher_id = c.teacher_id), 6))
@@ -279,7 +370,8 @@ end $$;
 create or replace function public.t_classes() returns json
 language sql stable security invoker set search_path = public as $$
   select coalesce(json_agg(x order by x.archived_at nulls first, x.created_at), '[]') from (
-    select c.id, c.name, c.code, c.archived_at, c.created_at,
+    select c.id, c.name, c.code, c.archived_at, c.created_at, c.chat_enabled,
+      (select count(*) from messages m join students s on s.id = m.student_id where m.class_id = c.id and not m.from_teacher and m.created_at > s.teacher_seen) as unread,
       (select count(*) from students s where s.class_id = c.id) as students,
       (select max(last_seen) from students s where s.class_id = c.id) as last_seen,
       (select coalesce(sum(cp.r),0) from chapter_progress cp join students s on s.id = cp.student_id where s.class_id = c.id) as r,
@@ -317,6 +409,8 @@ begin
         exit;
       exception when unique_violation then null; end;
     end loop;
+  elsif p_action in ('chat_on','chat_off') then
+    update classes set chat_enabled = (p_action = 'chat_on') where id = p_id returning * into r;
   elsif p_action = 'archive' then
     update classes set archived_at = now(), code = null where id = p_id returning * into r;
     delete from sessions where student_id in (select id from students where class_id = p_id);
@@ -375,7 +469,8 @@ end $$;
 -- ---------- Ausführungsrechte ----------
 revoke all on all functions in schema public from public, anon, authenticated;
 grant execute on function public.s_login(text,text,text), public.s_load(text), public.s_save(text,jsonb,jsonb,int),
-  public.s_logout(text), public.ping() to anon, authenticated;
+  public.s_logout(text), public.ping(), public.s_chat(text,bigint,boolean), public.s_chat_send(text,text) to anon, authenticated;
 grant execute on function public.app_uid(), public.t_classes(), public.t_create_class(text), public.t_update_class(uuid,text,text),
-  public.t_students(uuid), public.t_student_action(uuid,text,text), public.t_settings(int), public._new_code(), public._hash_pin(text) to authenticated;
+  public.t_students(uuid), public.t_student_action(uuid,text,text), public.t_settings(int), public._new_code(), public._hash_pin(text),
+  public.t_chat_threads(uuid), public.t_chat(uuid,uuid), public.t_chat_send(uuid,uuid,text), public.t_chat_delete(bigint) to authenticated;
 -- interne Funktionen bleiben für anon gesperrt (_token_student, _client_ip_hash, _save_chapters, _hash_pin, _new_code)

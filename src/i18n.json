@@ -2382,5 +2382,65 @@
 "Sextant": [
 "Sextant",
 "Sestante"
+],
+"Nachrichten": [
+"Messages",
+"Messaggi"
+],
+"Nachrichten an deine Lehrperson": [
+"Messages to your teacher",
+"Messaggi al tuo insegnante"
+],
+"Nur du und deine Lehrperson sehen diese Nachrichten. Schreib nichts Persönliches (keine echten Namen, Adressen, Telefonnummern).": [
+"Only you and your teacher can see these messages. Do not write anything personal (no real names, addresses or phone numbers).",
+"Solo tu e il tuo insegnante vedete questi messaggi. Non scrivere nulla di personale (niente nomi veri, indirizzi, numeri di telefono)."
+],
+"Lehrperson an alle": [
+"Teacher to everyone",
+"Insegnante a tutti"
+],
+"Lehrperson": [
+"Teacher",
+"Insegnante"
+],
+"Du": [
+"You",
+"Tu"
+],
+"Noch keine Nachrichten.": [
+"No messages yet.",
+"Ancora nessun messaggio."
+],
+"Deine Nachricht": [
+"Your message",
+"Il tuo messaggio"
+],
+"Senden": [
+"Send",
+"Invia"
+],
+"Der Chat ist für deine Klasse gerade ausgeschaltet.": [
+"The chat is currently switched off for your class.",
+"La chat è disattivata per la tua classe."
+],
+"Zu viele Nachrichten. Warte ein paar Minuten.": [
+"Too many messages. Wait a few minutes.",
+"Troppi messaggi. Aspetta qualche minuto."
+],
+"Nachricht zu lang.": [
+"Message too long.",
+"Messaggio troppo lungo."
+],
+"Der Server ist nicht erreichbar. Versuch es später nochmals.": [
+"The server cannot be reached. Try again later.",
+"Il server non è raggiungibile. Riprova più tardi."
+],
+"Neue Nachricht": [
+"New message",
+"Nuovo messaggio"
+],
+"von deiner Lehrperson": [
+"from your teacher",
+"dal tuo insegnante"
 ]
 }

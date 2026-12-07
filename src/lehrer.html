@@ -31,6 +31,14 @@ th{font-weight:600;background:#f3e6c8;position:sticky;top:0}td.num,th.num{text-a
 #msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2a1a0c;color:#fff;padding:10px 16px;border-radius:8px;display:none;z-index:9;max-width:90vw}#msg.show{display:block}
 .hide{display:none!important}
 dialog{border:1px solid var(--line);border-radius:10px;padding:18px;max-width:520px;width:92vw;background:var(--card)}dialog::backdrop{background:#0006}
+
+.chatwrap{display:grid;grid-template-columns:220px 1fr;gap:12px;margin-top:10px}@media(max-width:700px){.chatwrap{grid-template-columns:1fr}}
+#thList{border:1px solid var(--line);border-radius:8px;max-height:52vh;overflow:auto}#thList button{display:flex;justify-content:space-between;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;background:#fff}
+#thList button.on{background:#f3e6c8;font-weight:600}#thList b{background:var(--bad);color:#fff;border-radius:99px;padding:0 7px;font-size:13px}
+#cmList{border:1px solid var(--line);border-radius:8px;height:42vh;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.cm{max-width:80%;padding:7px 10px;border-radius:8px;white-space:pre-wrap;word-wrap:break-word}.cm.s{align-self:flex-start;background:#eef3f8}.cm.t{align-self:flex-end;background:#f3e6c8}.cm.all{border-right:4px solid var(--bad)}
+.cm small{display:block;color:var(--mut);font-size:12px}.cm .x{border:0;background:none;min-height:0;padding:0 4px;color:var(--bad);float:right}
+#cmTxt{width:100%;font:inherit;padding:8px;border:1px solid #b89a6a;border-radius:7px;margin:4px 0 6px}
 @media print{header,#ban,.noprint,button{display:none!important}body{background:#fff}.card{border:none;box-shadow:none}}
 .printcard{text-align:center;padding:30px;border:3px dashed #000;border-radius:14px}.printcard .code{font-size:48px;padding:10px 18px}
 </style>
@@ -74,6 +82,11 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:18px;max-width:52
       <div class="row noprint"><button id="reload">Aktualisieren</button><button id="csv">CSV exportieren</button><button id="cardBtn">Code-Karte drucken</button></div></div>
       <p class="small muted" id="cInfo"></p>
       <div class="tw"><table><thead id="hStudents"></thead><tbody id="tStudents"></tbody></table></div>
+    </div>
+    <div class="card" id="chatCard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Nachrichten</h3><div class="row"><span id="chatState" class="pill"></span><button id="chatToggle"></button></div></div>
+      <div class="chatwrap"><div id="thList" role="list" aria-label="Unterhaltungen"></div>
+        <div class="chatpane"><div id="cmList" aria-live="polite"></div>
+          <form id="cmForm"><label for="cmTxt" id="cmTo">An alle</label><textarea id="cmTxt" maxlength="1000" rows="3"></textarea><div class="row"><button class="main">Senden</button><span class="small muted">Nachrichten werden nach 6 Monaten automatisch gelöscht.</span></div></form></div></div>
     </div>
   </section>
   <section id="vCard" class="hide"><div class="card printcard"><h2>Pirateninsel</h2><p>1. Öffne: <b id="pcUrl"></b></p><p>2. Klassencode:</p><p><span class="code" id="pcCode"></span></p>
@@ -126,7 +139,7 @@ function ask(title,body,check){return new Promise(res=>{$('dT').textContent=titl
 async function home(){view('vHome');curClass=null;await loadClasses();loadSettings()}
 async function loadClasses(){let cs;try{cs=await trpc('t_classes',{})}catch(e){$('tClasses').innerHTML=`<tr><td colspan="8">${esc(e.offline?'Server nicht erreichbar.':e.message)}</td></tr>`;return}
   $('tClasses').innerHTML=cs.length?cs.map(c=>`<tr data-id="${c.id}">
-    <td><a href="#" data-a="open">${esc(c.name)}</a></td>
+    <td><a href="#" data-a="open">${esc(c.name)}</a>${c.unread?` <span class="pill lock" title="ungelesene Nachrichten">✉ ${c.unread}</span>`:''}</td>
     <td>${c.code?`<span class="code" style="font-size:16px">${c.code}</span>`:'<span class="muted">deaktiviert</span>'}</td>
     <td class="num">${c.students}</td><td class="num">${c.r+c.f}</td><td class="num">${pct(c.r,c.f)}</td><td>${fmt(c.last_seen)}</td>
     <td>${c.archived_at?`<span class="pill arch">archiviert</span><div class="small muted">Löschung ab ${new Date(c.purge_at).toLocaleDateString('de-CH')}</div>`:'<span class="pill ok">aktiv</span>'}</td>
@@ -147,7 +160,7 @@ $('fSet').onsubmit=async e=>{e.preventDefault();try{await trpc('t_settings',{p_p
 
 // ---------- Schülerinnen und Schüler einer Klasse ----------
 async function openClass(c){curClass=c;view('vClass');$('cName').textContent=c.name;$('cCode').innerHTML=c.code?`<span class="code">${c.code}</span>`:'<span class="muted">(Code deaktiviert)</span>';
-  $('cardBtn').disabled=!c.code;await loadStudents()}
+  $('cardBtn').disabled=!c.code;thSel=null;await loadStudents();loadChat()}
 function chapIds(){const ids=new Set(Object.keys(CHAP));students.forEach(s=>Object.keys(s.chapters||{}).forEach(k=>ids.add(k)));return[...ids]}
 async function loadStudents(){try{students=await trpc('t_students',{p_class:curClass.id})}catch(e){$('tStudents').innerHTML=`<tr><td>${esc(e.message)}</td></tr>`;return}
   const ids=chapIds();
@@ -165,7 +178,21 @@ $('tStudents').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)retu
   if(a==='reset_progress'&&!await ask('Fortschritt zurücksetzen?',`<p>Dublonen, Gegenstände, Käufe und alle Kapitel von <b>${esc(s.name)}</b> beginnen von vorn. Name, PIN und Gratis-Figur bleiben.</p>`))return;
   if(a==='delete'&&!await ask('Profil löschen?',`<p>Das Profil <b>${esc(s.name)}</b> und alle seine Daten werden sofort gelöscht.</p>`))return;
   try{await trpc('t_student_action',{p_id:id,p_action:a,p_pin:pin});toast(a==='reset_pin'?`Neuer PIN für ${s.name}: ${pin}`:'Erledigt.');loadStudents()}catch(err){toast('Fehler: '+err.message)}};
-$('back').onclick=home;$('reload').onclick=loadStudents;
+// ---------- Nachrichten ----------
+let thSel=null,chatTimer=0;
+async function loadChat(){if(!curClass)return;clearTimeout(chatTimer);
+  try{const [th,ms]=await Promise.all([trpc('t_chat_threads',{p_class:curClass.id}),trpc('t_chat',{p_class:curClass.id,p_student:thSel})]);
+    const en=curClass.chat_enabled!==false;$('chatState').textContent=en?'Chat an':'Chat aus';$('chatState').className='pill '+(en?'ok':'arch');$('chatToggle').textContent=en?'Chat ausschalten':'Chat einschalten';
+    $('thList').innerHTML=`<button data-s="" class="${thSel?'':'on'}"><span>📣 An alle</span></button>`+th.map(t=>`<button data-s="${t.id}" class="${thSel===t.id?'on':''}"><span>${esc(t.name)}</span>${t.unread?`<b>${t.unread}</b>`:''}</button>`).join('');
+    const who=thSel?(th.find(t=>t.id===thSel)||{}).name:null;$('cmTo').textContent=who?'An '+who:'An alle Schülerinnen und Schüler der Klasse';
+    $('cmList').innerHTML=ms.length?ms.map(m=>`<div class="cm ${m.from_teacher?'t':'s'}${m.all_?' all':''}"><button class="x" data-del="${m.id}" title="Nachricht löschen" aria-label="Nachricht löschen">×</button>${esc(m.body)}<small>${m.from_teacher?(m.all_?'Du an alle':'Du'):esc(who||'')} · ${fmt(m.at)}</small></div>`).join(''):'<p class="muted">Noch keine Nachrichten.</p>';
+    $('cmList').scrollTop=$('cmList').scrollHeight}catch(e){}
+  chatTimer=setTimeout(()=>{if(curClass&&!$('vClass').classList.contains('hide'))loadChat()},20000)}
+$('thList').onclick=e=>{const b=e.target.closest('button[data-s]');if(!b)return;thSel=b.dataset.s||null;loadChat();$('cmTxt').focus()};
+$('cmList').onclick=async e=>{const b=e.target.closest('[data-del]');if(!b)return;if(!await ask('Nachricht löschen?','Die Nachricht wird für alle gelöscht.'))return;try{await trpc('t_chat_delete',{p_id:+b.dataset.del});loadChat()}catch(err){toast('Fehler: '+err.message)}};
+$('cmForm').onsubmit=async e=>{e.preventDefault();const v=$('cmTxt').value.trim();if(!v)return;try{await trpc('t_chat_send',{p_class:curClass.id,p_student:thSel,p_body:v});$('cmTxt').value='';loadChat()}catch(err){toast('Fehler: '+err.message)}};
+$('chatToggle').onclick=async()=>{const on=curClass.chat_enabled!==false;try{const r=await trpc('t_update_class',{p_id:curClass.id,p_action:on?'chat_off':'chat_on',p_name:null});curClass.chat_enabled=r.chat_enabled;toast(r.chat_enabled?'Chat eingeschaltet.':'Chat ausgeschaltet. Schüler/innen können nicht mehr schreiben.');loadChat()}catch(err){toast('Fehler: '+err.message)}};
+$('back').onclick=home;$('reload').onclick=()=>{loadStudents();loadChat()};
 $('csv').onclick=()=>{const ids=chapIds(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const head=['Pseudonym','Letzter Zugriff','Dublonen','Rang','Aufgaben','Orte',...ids.flatMap(k=>[(CHAP[k]||k)+' geschafft',(CHAP[k]||k)+' Ziel',(CHAP[k]||k)+' erledigt',(CHAP[k]||k)+' richtig',(CHAP[k]||k)+' falsch'])];
   const rows=students.map(s=>{const ch=s.chapters||{};return[s.name,s.last_seen?new Date(s.last_seen).toISOString():'',s.dublonen,rank(s.score),s.score,Object.values(ch).filter(x=>x.open).length,

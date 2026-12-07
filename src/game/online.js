@@ -60,7 +60,7 @@ if(ONLINE){(function(){
     if(r.error){$('lgErr').textContent=errText(r);$('lgPin').value='';return}
     try{localStorage.setItem(CACHE,code)}catch(e){}
     ses={token:r.token,name:r.name,cls:r.class,ver:r.ver,dirty:false,p:fixP(r.progress)};store();
-    adopt();$('loginOv').classList.remove('show');banner('');
+    adopt();$('loginOv').classList.remove('show');banner('');chatReset();pollChat(false);
     const figur=()=>{shopTab='figur';openShop('figur');$('buyMsg').textContent=_`Gestalte zuerst deine Figur: Figur, Haut, Frisur, Haarfarbe und Bart sind gratis.`};
     if(!r.new)toast(ICON.kompass,_`Willkommen zurück`,esc(r.name)+' · '+esc(r.class));
     if(!offerImport(imported=>{if(r.new&&!imported)figur()})&&r.new)figur();
@@ -84,7 +84,7 @@ if(ONLINE){(function(){
       else if(/session/.test(e.message)){sessionLost()}
     }finally{pushing=false;if(ses&&ses.dirty&&!netDown){clearTimeout(pushT);pushT=setTimeout(push,2500)}}
   }
-  function sessionLost(){ses=null;try{localStorage.removeItem(KEY)}catch(e){}db={cur:null,p:{}};hud();openLogin(_`Deine Anmeldung ist abgelaufen oder wurde von der Lehrperson beendet. Bitte melde dich wieder an.`)}
+  function sessionLost(){chatReset();ses=null;try{localStorage.removeItem(KEY)}catch(e){}db={cur:null,p:{}};hud();openLogin(_`Deine Anmeldung ist abgelaufen oder wurde von der Lehrperson beendet. Bitte melde dich wieder an.`)}
   addEventListener('online',()=>{if(ses&&ses.dirty)push()});
   addEventListener('pagehide',()=>{if(ses&&ses.dirty){try{fetch(NET.rest+'/rpc/s_save',{method:'POST',keepalive:true,headers:authHeaders(),body:JSON.stringify({p_token:ses.token,p_progress:ses.p,p_chapters:chapters(),p_ver:ses.ver})})}catch(e){}}});
 
@@ -94,7 +94,7 @@ if(ONLINE){(function(){
     if(ses&&ses.dirty&&!confirm(_`Ein Teil deines Fortschritts ist noch nicht auf dem Server. Trotzdem abmelden? Dann geht er verloren.`))return;
     const t=ses&&ses.token;ses=null;try{localStorage.removeItem(KEY)}catch(e){}
     if(t)rpc('s_logout',{p_token:t}).catch(()=>{});
-    db={cur:null,p:{}};hud();go('karte');openLogin();
+    chatReset();db={cur:null,p:{}};hud();go('karte');openLogin();
   }
 
   // ---- Alte lokale Spielstände übernehmen (einmalig anbieten) ----
@@ -117,12 +117,53 @@ if(ONLINE){(function(){
     $('impOv').classList.add('show');return true;
   }
 
+  // ---- Nachrichten an die Lehrperson ----
+  document.head.insertAdjacentHTML('beforeend',`<style>
+  #chatBtn{position:relative}#chatBtn i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#c8343c;color:#fff;font:400 11px/20px var(--px);font-style:normal;display:none}#chatBtn.new i{display:block}
+  #chatOv .dlg{max-width:520px;width:100%}#chatList{max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px;background:#00000022;border-radius:6px;margin:8px 0}
+  .cm{max-width:82%;padding:8px 10px;border-radius:8px;font:400 16px/1.4 var(--ui);white-space:pre-wrap;word-wrap:break-word}.cm small{display:block;font-size:12px;opacity:.7;margin-top:3px}
+  .cm.t{align-self:flex-start;background:#fff3cf;color:#2a1608}.cm.me{align-self:flex-end;background:#3f9a4a;color:#fff}.cm.all{border-left:4px solid #c8343c}
+  #chatTxt{width:100%;box-sizing:border-box;min-height:70px;font:400 17px var(--ui);padding:8px;border:3px solid var(--edge);border-radius:4px;background:#fff8e6;color:#2a1608}
+  </style>`);
+  document.body.insertAdjacentHTML('beforeend',`<div class="ov" id="chatOv" role="dialog" aria-modal="true" aria-labelledby="chatT"><div class="dlg"><div id="chatBody"></div></div></div>`);
+  const cb=document.createElement('button');cb.className='chip';cb.id='chatBtn';cb.style.display='none';cb.innerHTML=`<span></span><i aria-hidden="true"></i>`;
+  const hr=document.querySelector('header .hudr');if(hr)hr.insertBefore(cb,$('logBtn')||null);
+  let chat={msgs:[],last:0,enabled:false,unread:0},chatT=0;
+  const chatLbl=()=>{cb.querySelector('span').textContent=_`Nachrichten`;cb.querySelector('i').textContent=chat.unread>9?'9+':chat.unread;cb.classList.toggle('new',chat.unread>0);cb.setAttribute('aria-label',_`Nachrichten`+(chat.unread?' ('+chat.unread+')':''))};
+  const fmtT=d=>new Date(d).toLocaleString(LANG==='de'?'de-CH':LANG,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  function renderChat(force){if(!$('chatOv').classList.contains('show'))return;
+    const listHtml=chat.msgs.length?chat.msgs.map(m=>`<div class="cm ${m.from_teacher?'t':'me'}${m.all_?' all':''}">${esc(m.body)}<small>${m.from_teacher?(m.all_?_`Lehrperson an alle`:_`Lehrperson`):_`Du`} · ${fmtT(m.at)}</small></div>`).join(''):`<p class="hint">${_`Noch keine Nachrichten.`}</p>`;
+    if(!force&&$('chatList')&&$('chatBody').dataset.en===String(chat.enabled)){const L=$('chatList'),atEnd=L.scrollHeight-L.scrollTop-L.clientHeight<30;L.innerHTML=listHtml;if(atEnd)L.scrollTop=L.scrollHeight;return}
+    $('chatBody').dataset.en=String(chat.enabled);const keep=$('chatTxt')?$('chatTxt').value:'';
+    $('chatBody').innerHTML=`<h2 id="chatT">${_`Nachrichten an deine Lehrperson`}</h2>
+      <p class="hint" style="margin:0">${_`Nur du und deine Lehrperson sehen diese Nachrichten. Schreib nichts Persönliches (keine echten Namen, Adressen, Telefonnummern).`}</p>
+      <div id="chatList" aria-live="polite">${chat.msgs.length?chat.msgs.map(m=>`<div class="cm ${m.from_teacher?'t':'me'}${m.all_?' all':''}">${esc(m.body)}<small>${m.from_teacher?(m.all_?_`Lehrperson an alle`:_`Lehrperson`):_`Du`} · ${fmtT(m.at)}</small></div>`).join(''):`<p class="hint">${_`Noch keine Nachrichten.`}</p>`}</div>
+      ${chat.enabled?`<form id="chatF"><label for="chatTxt" class="hint">${_`Deine Nachricht`}</label><textarea id="chatTxt" maxlength="500"></textarea><p id="chatErr" class="hint" style="color:#ffb38a;min-height:1.2em"></p><div class="row" style="display:flex;gap:10px"><button class="main">${_`Senden`}</button><button type="button" id="chatX">${_`Schliessen`}</button></div></form>`
+        :`<p class="hint"><b>${_`Der Chat ist für deine Klasse gerade ausgeschaltet.`}</b></p><button id="chatX">${_`Schliessen`}</button>`}`;
+    if($('chatTxt'))$('chatTxt').value=keep;const L=$('chatList');L.scrollTop=L.scrollHeight;$('chatX').onclick=()=>{$('chatOv').classList.remove('show');schedule()};
+    if($('chatF'))$('chatF').onsubmit=async e=>{e.preventDefault();const v=$('chatTxt').value.trim();if(!v)return;
+      try{const r=await rpc('s_chat_send',{p_token:ses.token,p_body:v});
+        if(r.error){$('chatErr').textContent=r.error==='too_many'?_`Zu viele Nachrichten. Warte ein paar Minuten.`:r.error==='disabled'?_`Der Chat ist für deine Klasse gerade ausgeschaltet.`:_`Nachricht zu lang.`;return}
+        $('chatTxt').value='';await pollChat(true)}catch(err){$('chatErr').textContent=err.offline?_`Der Server ist nicht erreichbar. Versuch es später nochmals.`:err.message}}}
+  async function pollChat(mark){if(!ses)return;
+    try{const r=await rpc('s_chat',{p_token:ses.token,p_since:chat.last,p_mark:!!mark});
+      const fresh=r.msgs.filter(m=>m.from_teacher&&m.id>chat.last);
+      chat.msgs=chat.msgs.concat(r.msgs.filter(m=>m.id>chat.last));if(chat.msgs.length)chat.last=chat.msgs[chat.msgs.length-1].id;
+      chat.enabled=r.enabled;chat.unread=mark?0:r.unread;cb.style.display=(r.enabled||chat.msgs.length)?'':'none';chatLbl();
+      if(fresh.length&&!mark&&chat.loaded)toast(ICON.kompass,_`Neue Nachricht`,_`von deiner Lehrperson`);
+      chat.loaded=true;renderChat()}catch(e){if(/session/.test(e.message))sessionLost()}
+    schedule()}
+  function schedule(){clearTimeout(chatT);if(!ses)return;chatT=setTimeout(()=>pollChat($('chatOv').classList.contains('show')),$('chatOv').classList.contains('show')?8000:30000)}
+  cb.onclick=()=>{$('chatOv').classList.add('show');chat.unread=0;chatLbl();renderChat(true);pollChat(true);setTimeout(()=>$('chatTxt')&&$('chatTxt').focus(),60)};
+  const chatReset=()=>{chat={msgs:[],last:0,enabled:false,unread:0};cb.style.display='none';clearTimeout(chatT)};
+
   // ---- in das Spiel einhängen ----
   openWho=()=>ses?null:openLogin();
   $('who').onclick=()=>ses?logout():openLogin();
-  window.onLang=()=>{hud();if($('loginOv').classList.contains('show')){const v=['lgCode','lgName','lgPin'].map(i=>$(i)&&$(i).value);openLogin($('lgErr').textContent,true);['lgCode','lgName','lgPin'].forEach((i,k)=>{if(v[k])$(i).value=v[k]})}if(netDown)banner(offlineMsg())};
+  window.onLang=()=>{hud();chatLbl();renderChat(true);if($('loginOv').classList.contains('show')){const v=['lgCode','lgName','lgPin'].map(i=>$(i)&&$(i).value);openLogin($('lgErr').textContent,true);['lgCode','lgName','lgPin'].forEach((i,k)=>{if(v[k])$(i).value=v[k]})}if(netDown)banner(offlineMsg())};
   if(ses&&ses.token){
     ses.p=fixP(ses.p);db={cur:ses.name,p:{[ses.name]:ses.p}};
+    setTimeout(()=>pollChat(false),1500);
     rpc('s_load',{p_token:ses.token}).then(r=>{
       if(ses.dirty)push();
       else if(r.ver!==ses.ver){ses.p=fixP(r.progress);ses.ver=r.ver;store();adopt()}
