@@ -945,7 +945,7 @@ function sketch(q){ // A unten links (α), C unten rechts (rechter Winkel), B ob
   const alv=q.ask==='al'?`<tspan font-style="italic" fill="#c0242c">α = ?</tspan>`:(q.g.al?`α = ${q.g.al}`:'<tspan font-style="italic">α</tspan>');
   return `<svg class="sketch" viewBox="0 0 440 230" role="img" aria-label="Skizze: rechtwinkliges Dreieck">
    <rect x="0" y="${Ay}" width="440" height="40" fill="#e2cc96"/><path d="M${Ax} ${Ay}L${Cx} ${Cy}L${Bx} ${By}Z" fill="#f3e3bb" stroke="#2b1d0e" stroke-width="2.4" stroke-linejoin="round"/>
-   <path d="M${Cx-14} ${Cy}V${Cy-14}H${Cx}" fill="none" stroke="#2b1d0e" stroke-width="1.6"/>${arc}
+   <path d="M${Cx-16} ${Cy}A16 16 0 0 1 ${Cx} ${Cy-16}" fill="none" stroke="#2b1d0e" stroke-width="1.6"/><circle cx="${Cx-6}" cy="${Cy-6}" r="2" fill="#2b1d0e"/>${arc}
    <text x="${Ax+44}" y="${Ay-10}" font-family="STIX Two Text,serif" font-size="18" fill="#2b1d0e">${alv}</text>
    ${lab('AC',(Ax+Cx)/2,Ay+24)}${lab('BC',Cx+10,(Cy+By)/2+6,'start')}${lab('AB',(Ax+Bx)/2-14,(Ay+By)/2-8,'end')}</svg>`;
 }
@@ -982,7 +982,7 @@ function sketchTurm(q){
    <path d="M${Ax} ${Ay}L${Bx} ${By}" stroke="${q.ask==='AB'?red:(q.beam?ink:'#7a4a1e')}" stroke-width="${q.beam?2.6:3.2}"/>
    <path d="M${Ax} ${Ay}L${Cx} ${Cy}" stroke="${q.ask==='AC'?red:ink}" stroke-width="2.6"/>
    <path d="M${Cx} ${Cy}L${Bx} ${By}" stroke="${q.ask==='BC'?red:ink}" stroke-width="2.6"/>
-   <path d="M${Cx-13} ${Cy}V${Cy-13}H${Cx}" fill="none" stroke="${ink}" stroke-width="1.6"/>${arc}
+   <path d="M${Cx-16} ${Cy}A16 16 0 0 1 ${Cx} ${Cy-16}" fill="none" stroke="${ink}" stroke-width="1.6"/><circle cx="${Cx-6}" cy="${Cy-6}" r="2" fill="${ink}"/>${arc}
    <circle cx="${Ax}" cy="${Ay}" r="3.5" fill="${ink}"/><circle cx="${Bx}" cy="${By}" r="3.5" fill="${ink}"/>
    <text x="${narrow?Ax-8:Ax+44}" y="${Ay-9}" text-anchor="${narrow?'end':'start'}" font-family="${F}" font-size="18" fill="${ink}" ${halo}>${alv}</text>
    ${role('AC',narrow?Ax-6:(Ax+Cx)/2,Ay+20,narrow?'end':'middle',_`Ankathete`)}
