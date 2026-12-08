@@ -912,7 +912,7 @@ function mapPaint(t,f){f=f||0;g.drawImage(mapBase,0,0);sd=1+(t||0)%97;for(let i=
   {const L=300,u=(f*.35)%(2*L),dir=u<L?1:-1,x=Math.round(u<L?10+u:10+2*L-u),y=13+((f>>3)%2);F(x,y,12,2,'#5e3a1a');F(x+1,y+2,10,1,'#3a2414');F(x+5,y-9,1,9,'#3a2414');F(x+(dir>0?1:6),y-8,5,6,'#f4ecd8');F(x+(dir>0?6:1),y-7,4,5,'#e8dcc4');F(x+5,y-10,dir*3,1,'#e0343c');F(x-1+(dir>0?0:12),y+1,2,1,'#e8eef0')}
   // Nebelschwaden über dem Gebirge
   for(let k=0;k<7;k++){const x=118+((k*31+f*.12)%120),y=93-(k%2)*7+Math.round(Math.sin(f/30+k)*2),w=24+(k%4)*6;g.fillStyle=`rgba(244,244,248,${k%2?.5:.78})`;g.beginPath();g.ellipse(x,y,w/2,4+(k%2)*2,0,0,7);g.fill()}
-  g.drawImage(fogCv(fogList()),0,0);
+  {const fo=document.getElementById('fogOv'),fl=fogList(),k=fl.join(';');if(fo){if(fo._k!==k){fo._k=k;const fx=fo.getContext('2d');fx.clearRect(0,0,320,180);fx.drawImage(fogCv(fl),0,0)}}else g.drawImage(fogCv(fl),0,0)}
   // Rauch des Vulkans steigt über den Nebel
   for(let i=0;i<7;i++){const a=(f*.35+i*9)%60,al=Math.max(0,1-a/60);g.fillStyle=`rgba(${90+a},${84+a},${84+a},${(al*.85).toFixed(2)})`;const sz=3+(a/10|0);g.fillRect(Math.round(VOL[0]+Math.sin(a/7+i)*2+a*.25),Math.round(VOL[1]-4-a*.7),sz,sz)}
   if((f>>2)%5===0){g.fillStyle='#ff7030';g.fillRect(VOL[0],VOL[1]-2,2,1)}}
@@ -991,10 +991,11 @@ function drawMap(){
     // Dorf beim Hafen (noch nicht begehbar)
     {const lane=(pts)=>{for(let i=0;i<pts.length-1;i++){const [a,b]=pts[i],[c2,d2]=pts[i+1],n=Math.ceil(Math.hypot(c2-a,d2-b));for(let k=0;k<=n;k++){const u=k/n;P(a+(c2-a)*u-1,b+(d2-b)*u,3,2,'#d8b47a')}}};
      lane([[100,106],[106,118],[112,130]]);lane([[90,131],[138,131]]);lane([[112,130],[114,142]]);
-     P(106,127,14,8,'#d8b47a');for(let k=0;k<8;k++)P(107+((k*5)%12),128+(k%3)*2,1,1,'#b89060');
+     for(let yy=127;yy<135;yy++)for(let xx=106;xx<120;xx++)P(xx,yy,1,1,((xx+(yy>>1))%4===0||yy%3===0)?'#8a8494':'#b0aab4');
      P(111,129,5,4,'#7a7484');P(112,130,3,2,'#3a6a9a');P(110,127,1,2,'#5e3a1a');P(116,127,1,2,'#5e3a1a');P(110,126,7,1,'#8a5a2b');
-     const hs=(x,y,w,wall,roof)=>{P(x,y-6,w,6,wall);P(x+w-1,y-6,1,6,'#00000022');const rh=Math.ceil(w/2)+1;for(let r=0;r<rh;r++)P(x-1+r,y-7-r,w+2-2*r,1,r%2?roof:roof+'');for(let r=0;r<rh;r+=2)P(x-1+r,y-7-r,w+2-2*r,1,'#00000022');
-       P(x+2,y-3,2,3,'#5e3a1a');P(x+w-4,y-5,2,2,'#ffe9a8');P(x,y,w+1,1,'#00000033');if(w>9){P(x+w-3,y-10-rh+3,2,4,'#6a5a5a')}};
+     const hs=(x,y,w,wall,roof)=>{const h=8;P(x,y-h,w,h,wall);for(let k=x;k<x+w;k+=3)P(k,y-h,1,h,'#5e3a1a');P(x,y-(h>>1),w,1,'#5e3a1a');P(x+w-1,y-h,1,h,'#00000030');
+       const rh=Math.ceil(w*.7);for(let r=0;r<rh;r++){const ww=Math.round((w+2)*(1-r/rh));P(x+(w>>1)-(ww>>1),y-h-1-r,ww,1,roof);if(r%2)P(x+(w>>1)-(ww>>1),y-h-1-r,1,1,'#00000040')}P(x-1,y-h-1,w+2,1,'#3a2414');
+       P(x+1,y-h+2,2,2,'#ffe9a8');P(x+w-3,y-4,2,4,'#3a2414');P(x,y,w+1,1,'#00000033');if(w>9)P(x+w-4,y-h-rh+2,2,4,'#6a5a5a')};
      P(134,116,6,14,'#d8d0c0');P(139,116,1,14,'#00000022');for(let r=0;r<5;r++)P(133+r,115-r,8-2*r,1,'#b0402a');P(136,108,1,3,'#3a2414');P(135,109,3,1,'#3a2414');P(136,121,2,3,'#3a2a2a');P(135,126,3,4,'#5e3a1a');P(133,130,8,1,'#00000033');
      hs(96,126,10,'#efe2c4','#b0402a');hs(105,122,9,'#e8d29a','#3a6a9a');hs(116,123,10,'#d8e2e8','#6a4a8a');hs(121,137,9,'#efe2c4','#3a6a9a');hs(99,138,9,'#e8d29a','#4a8a4a');hs(109,140,10,'#d8e2e8','#b0402a');hs(124,129,8,'#e8d29a','#b0402a');hs(90,133,8,'#d8e2e8','#6a4a8a');
      for(let k=0;k<12;k+=2){P(88+k,142,1,3,'#8a5a2b')}P(88,143,12,1,'#8a5a2b');P(90,140,2,2,'#7ac25a');P(120,141,2,2,'#e0343c');P(140,138,2,2,'#7ac25a');
@@ -1250,6 +1251,7 @@ const ENTER={
   if(P()&&!S().strand){go('strand');return}
   if(!SPOT[boatAt])boatAt=S().strand&&S().jakob?'hafen':'strand';
   const b=document.createElement('img');b.src=walkImg[0];b.className='walker';b.alt='';const [x,y]=SPOT[boatAt];b.style.left=x/3.2+'%';b.style.top=y/1.8+'%';layer.appendChild(b);
+  {const fo=document.createElement('canvas');fo.id='fogOv';fo.width=320;fo.height=180;fo.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated';layer.appendChild(fo)}
   const sail=(to,fn)=>{if(boatAt===to){fn();return}busy=true;const pts=walkRoute(boatAt,to);boatAt=to;const seg=[];let L=0;for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}
     const T=L/70*1000,t0=performance.now();
     const step=t=>{const k=Math.min(1,(t-t0)/T);let dist=k*L,i=0;while(i<seg.length-1&&dist>seg[i]){dist-=seg[i];i++}const u=seg[i]?Math.min(1,dist/seg[i]):1,a=pts[i],c=pts[i+1]||a,x=a[0]+(c[0]-a[0])*u,y=a[1]+(c[1]-a[1])*u;
