@@ -26,6 +26,7 @@
 .bagrow{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff22}.bagrow img{width:40px;height:40px;image-rendering:pixelated;background:#fff6dd;border:2px solid #7a4a1e;border-radius:6px;padding:3px}.bagrow b{color:#ffd34d}.bagrow p{margin:2px 0 0;color:#fff3d6;font-size:16px}
 #tour{position:fixed;inset:0;z-index:300;pointer-events:auto}#tour .tring{position:fixed;border:3px solid #ffd34d;border-radius:10px;box-shadow:0 0 0 9999px rgba(10,6,20,.6);transition:all .3s;pointer-events:none}
 #tour .tbub{position:fixed;max-width:340px;background:#2a1a10;border:3px solid #ffd34d;border-radius:10px;padding:12px 14px;color:#fff3d6;font:400 17px var(--ui);box-shadow:0 6px 18px #0008;transition:all .3s}#tour .tbub p{margin:0 0 10px}#tour .tbtn{display:flex;gap:8px;justify-content:flex-end}
+.night .spr{filter:brightness(.62) saturate(.7) contrast(1.05) drop-shadow(0 0 2px #ffb84433)}
 .hs.ground{cursor:crosshair;outline:none}.hs.ground:hover,.hs.ground:focus{background:none;box-shadow:none}
 .walker{position:absolute;width:1.5%;aspect-ratio:6/13;transform:translate(-50%,-100%);image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 1px 0 #0006)}
 .boat{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-75%);transition:left 1.4s ease-in-out,top 1.4s ease-in-out;image-rendering:pixelated;pointer-events:none}
@@ -269,7 +270,7 @@ function ship(sx,sy,s,hull,sail,flag='#140a04'){R(sx,sy,28*s,6*s,hull);R(sx+2*s,
   R(sx+13*s,sy-24*s,2*s,24*s,'#3a2414');R(sx+4*s,sy-20*s,8*s,14*s,sail);R(sx+16*s,sy-22*s,9*s,16*s,sail);R(sx+13*s,sy-28*s,6*s,4*s,flag);R(sx+15*s,sy-27*s,2*s,2*s,'#fff')}
 function sea(y,h,a,b,c){R(0,y,320,h,a);for(let i=0;i<h*3;i++)R(rnd()*310,y+2+rnd()*(h-3),6+rnd()*6,1,rnd()<.5?b:c)}
 function planks(y,h,a,b){R(0,y,320,h,a);for(let yy=y+5;yy<y+h;yy+=6)R(0,yy,320,1,b);for(let i=0;i<40;i++)R(rnd()*316,y+rnd()*h,1,4,b);for(let i=0;i<30;i++)R(rnd()*316,y+rnd()*h,1,1,'#2a190c')}
-let dorfTimer=0,dorfBG=null,strandTimer=0,strandFG=null,hafenTimer=0,turmTimer=0,turmFG=null,galTimer=0,galFG=null;const RM=false;
+let dorfTimer=0,dorfBG=null,dorfSky=null,strandTimer=0,strandFG=null,hafenTimer=0,turmTimer=0,turmFG=null,galTimer=0,galFG=null;const RM=false;
 const SCN={
  karte(){drawMap()},
  hafen(t){const first=t===undefined;t=t||0;sd=9;
@@ -485,8 +486,11 @@ const SCN={
     const SK=['#78bfe8','#88c8ec','#9ad2f0','#aedcf2','#c2e6f4'];SK.forEach((c,i)=>{R(0,i*10,320,10,c);if(i)for(let x=0;x<320;x+=2)R(x+(i%2),i*10,1,1,SK[i-1])});
     for(let x=0;x<320;x++){const h=Math.round(46+Math.sin(x/37)*6+Math.sin(x/13)*2);for(let y=h;y<70;y++)R(x,y,1,1,hsh(x,y)<.2?'#5a8a4a':'#6a9a52')}
     for(let i=0;i<14;i++){const x=rnd()*320,y=50+rnd()*10;R(x,y-4,4,5,'#3f7a38');R(x+1,y-6,2,2,'#4f8a42')}
-    // Pflaster auf dem Platz
-    for(let y=128;y<180;y++){const row=(y-128)/5|0;for(let x=0;x<320;x++){const off=(row%2)*5,cx=(x+off)%10,cy=(y-128)%5,n=hsh(x,y);let c=n<.5?'#b8a890':'#c8b8a0';if(cx===0||cy===0)c='#8a7a68';else if(cx===1||cy===1)c='#d8c8b0';R(x,y,1,1,c)}}
+    // hintere Häuserreihe
+    R(0,70,320,58,'#6a6a84');for(let x=-6;x<320;){const w=14+(hsh(x,1)*14|0),h=18+(hsh(x,2)*22|0),top=128-36-h;R(x,top,w,128-top,hsh(x,3)<.5?'#7a7a94':'#70708a');for(let r=0;r<6;r++)R(x-1+r,top-r,w+2-2*r,1,'#5a5a74');
+      for(let wy=top+4;wy<104;wy+=9)for(let wx=x+3;wx<x+w-4;wx+=7)R(wx,wy,3,4,hsh(wx,wy)<.35?'#ffe9a8':'#4a4a64');x+=w+1}
+    // Kopfsteinpflaster: runde Steine, nach vorne grösser
+    R(0,128,320,52,'#5a5048');{let y=128,row=0;while(y<180){const h=3+Math.round((y-128)/12),w=h*2;for(let x=-((row%2)*w>>1);x<320;x+=w+1){const n=hsh(x,row);for(let yy=0;yy<h;yy++){const k=Math.round(Math.sin(Math.PI*(yy+.5)/h)*w/2);R(x+w/2-k,y+yy,2*k,1,yy===0?'#d8ccb8':n<.5?'#a89a88':'#b8aa96')}R(x+w/2-2,y+h-1,4,1,'#7a6e62')}y+=h+1;row++}}
     R(0,128,320,2,'#6a5a4a');
     // Gebäude-Helfer
     const win=(x,y,w,h,lit)=>{R(x-1,y-1,w+2,h+2,'#4a3020');R(x,y,w,h,lit?'#ffe9a8':'#3a4a5a');R(x+(w>>1),y,1,h,'#4a3020');R(x,y+(h>>1),w,1,'#4a3020');R(x-2,y+h+1,w+4,1,'#8a6a4a')};
@@ -535,15 +539,34 @@ const SCN={
     // Blumenkübel, Bank, Katze
     R(60,140,10,6,'#a8603a');R(61,137,8,3,'#4caf50');R(62,136,2,1,'#e0343c');R(66,136,2,1,'#f2c94c');R(196,138,24,3,'#8a5a2b');R(198,141,2,6,'#6b4220');R(216,141,2,6,'#6b4220');R(196,135,24,1,'#a8703a');
     R(262,142,10,6,'#a8603a');R(263,139,8,3,'#4caf50');R(264,138,2,1,'#e86a9a');R(268,138,2,1,'#f4f4f4');
+    // Strassenlaternen
+    for(const lx of [86,230,300]){R(lx,104,2,40,'#3a3a44');R(lx-3,144,8,2,'#3a3a44');R(lx-3,98,8,7,'#2a2a34');R(lx-2,99,6,5,'#ffe9a8');R(lx-4,97,10,1,'#2a2a34');R(lx,95,2,2,'#2a2a34')}
+    // Nachtfarben: Paletten je Farbton mit 2x2-Dithering, beleuchtete Fenster bleiben warm
+    {const im=G.getImageData(0,0,320,180),d=im.data,B=[[0,2],[3,1]],hex=h=>[1,3,5].map(k=>parseInt(h.substr(k,2),16));
+     const BLUE=['#070a24','#0e1446','#18226e','#22349a','#2e4ab8','#4a68d4','#7a98ec','#b0c8f8'].map(hex),PURP=['#12081e','#22103e','#36186a','#4e248e','#6a36b0','#8a54cc'].map(hex),TEAL=['#041418','#082a34','#0e4452','#166070','#227e8c','#40a0a8'].map(hex);
+     const SKY=new Set(['#78bfe8','#88c8ec','#9ad2f0','#aedcf2','#c2e6f4'].map(h=>hex(h).join(',')));dorfSky=new Uint8Array(320*180);
+     for(let y=0;y<180;y++)for(let x=0;x<320;x++){const o=(y*320+x)*4,r=d[o],g2=d[o+1],b=d[o+2],th=(B[y&1][x&1]+.5)/4;let out;
+      if(SKY.has(r+','+g2+','+b)||(b-r>=40&&b>215&&g2>180)){dorfSky[y*320+x]=1;const v=y/50*2.2,k=Math.floor(v);out=[[4,6,22],[8,12,40],[14,20,62],[20,30,84]][Math.min(3,k+((v-k)>th?1:0))]}
+      else if(r>250&&g2>220&&b>140&&b<180){out=(x+y)%5?[255,214,96]:[255,184,60]}else if(r>250&&g2>210&&b<120){out=[255,226,110]}
+      else{const L=(.3*r+.59*g2+.11*b)/255,P=r>g2+28&&r>b+10?PURP:(g2>r+12&&g2>=b-10?TEAL:BLUE),v=Math.min(.999,L*.82)*(P.length-1),k=Math.floor(v);out=P[Math.min(P.length-1,k+((v-k)>th?1:0))]}
+      d[o]=out[0];d[o+1]=out[1];d[o+2]=out[2];d[o+3]=255}
+     G.putImageData(im,0,0);
+     // Mond und Sterne nur am Himmel
+     for(let y=4;y<30;y++)for(let x=20;x<48;x++){const q=Math.hypot(x-34,y-16),q2=Math.hypot(x-39,y-13);if(q<10&&q2>=8)R(x,y,1,1,hsh(x,y)<.2?'#c8d0e8':'#f0f2fa')}
+     for(let k=0;k<90;k++){const x=rnd()*320|0,y=rnd()*60|0;if(dorfSky[y*320+x])R(x,y,1,1,rnd()<.3?'#ffffff':'#8a9ad8')}}
     G=g}
    g.drawImage(dorfBG,0,0);
    // Wolken, Rauch, schwingendes Schild, Fahne, Tauben
-   [[20,14,1],[200,8,.7]].forEach(([x0,y0,sc],i)=>{const cx=Math.round((x0+t*.03*(i+1))%380)-40;R(cx+10*sc,y0-3,20*sc,2,'#ffffff');R(cx+3*sc,y0-1,36*sc,2,'#ffffff');R(cx,y0+1,44*sc,2,'#f0f6fa')});
-   for(const [sx,sy] of [[61,12],[241,16]])for(let i=0;i<5;i++){const a=(t*.6+i*7+sx)%32,al=Math.max(0,1-a/32);g.fillStyle=`rgba(236,238,246,${al.toFixed(2)})`;g.fillRect(Math.round(sx+a*.4+Math.sin(a/4)*1.5),Math.round(sy+20-a*1.1),2+(a/12|0),2)}
-   {const sw=Math.round(Math.sin(t/8)*1.5);R(62+sw,93,14,10,'#6a3e1e');R(63+sw,94,12,8,'#c8a050');R(68+sw,95,1,6,'#2a2a34');R(66+sw,96,5,1,'#2a2a34');R(65+sw,99,1,2,'#2a2a34');R(71+sw,99,1,2,'#2a2a34');R(66+sw,100,5,1,'#2a2a34')}
-   {const sw=Math.round(Math.sin(t/9)*1);R(264+sw,86,10,8,'#6a3e1e');R(265+sw,87,8,6,'#f0e2b8');R(267+sw,89,4,2,'#3a6a9a');R(269+sw,88,1,4,'#c86a3a')}
-   {const fl=(t>>2)%3;R(234,2,8,1,'#e0343c');R(234,3,fl?7:8,1,'#e0343c');R(234+(fl===2?1:0),4,fl===1?7:6,1,'#b0242c')}
-   for(let i=0;i<3;i++){const ph=(t+i*37)%120,px=120+i*24+(ph<60?Math.round(ph/6):10-Math.round((ph-60)/6)),py=170-(i%2)*6,hop=(t+i)%8<2?1:0;R(px,py-hop,4,3,'#8a8a9a');R(px+3,py-1-hop,2,2,'#9a9aaa');R(px+4,py-1-hop,1,1,'#2a2a34');R(px+1,py+3-hop,1,1,'#e8a040')}
+   for(let k=0;k<12;k++){const x=(k*53+7)%320,y=(k*17+3)%44;if(dorfSky[y*320+x]&&(t+k*5)%30<3)R(x-1,y,3,1,'#ffffff'),R(x,y-1,1,3,'#ffffff')}
+   [[60,10,1],[220,20,.8]].forEach(([x0,y0,sc],i)=>{const cx=Math.round((x0+t*.025*(i+1))%400)-50;g.fillStyle='rgba(20,28,70,.75)';g.fillRect(cx+10*sc,y0-3,22*sc,2);g.fillRect(cx+2*sc,y0-1,40*sc,3);g.fillRect(cx+6*sc,y0+2,30*sc,1)});
+   // warmes Licht von Fenstern und Laternen
+   {const fl=.85+Math.sin(t/3)*.08+((t*7)%11)/120;for(const [x,y,r] of [[13,75,14],[39,75,10],[13,107,16],[61,107,16],[264,73,12],[296,113,12],[87,101,18],[231,101,18],[301,101,18],[247,79,12],[249,104,14]]){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(255,200,90,${(.32*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,200,90,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r)}
+    for(const x of [87,231,301]){const gr=g.createRadialGradient(x,146,0,x,146,22);gr.addColorStop(0,`rgba(255,190,80,${(.22*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,190,80,0)');g.fillStyle=gr;g.fillRect(x-24,136,48,20)}}
+   for(const [sx,sy] of [[61,12],[241,16]])for(let i=0;i<5;i++){const a=(t*.6+i*7+sx)%32,al=Math.max(0,1-a/32)*.6;g.fillStyle=`rgba(90,110,180,${al.toFixed(2)})`;g.fillRect(Math.round(sx+a*.4+Math.sin(a/4)*1.5),Math.round(sy+20-a*1.1),2+(a/12|0),2)}
+   {const sw=Math.round(Math.sin(t/8)*1.5);R(62+sw,93,14,10,'#0e1446');R(63+sw,94,12,8,'#4a68d4');R(68+sw,95,1,6,'#070a24');R(66+sw,96,5,1,'#070a24');R(65+sw,99,1,2,'#070a24');R(71+sw,99,1,2,'#070a24');R(66+sw,100,5,1,'#070a24')}
+   {const sw=Math.round(Math.sin(t/9)*1);R(264+sw,86,10,8,'#0e1446');R(265+sw,87,8,6,'#7a98ec');R(267+sw,89,4,2,'#18226e');R(269+sw,88,1,4,'#4e248e')}
+   {const fl=(t>>2)%3;R(234,2,8,1,'#6a36b0');R(234,3,fl?7:8,1,'#6a36b0');R(234+(fl===2?1:0),4,fl===1?7:6,1,'#4e248e')}
+   for(let i=0;i<3;i++){const ph=(t+i*37)%120,px=120+i*24+(ph<60?Math.round(ph/6):10-Math.round((ph-60)/6)),py=170-(i%2)*6,hop=(t+i)%8<2?1:0;R(px,py-hop,4,3,'#2e4ab8');R(px+3,py-1-hop,2,2,'#4a68d4');R(px+4,py-1-hop,1,1,'#070a24');R(px+1,py+3-hop,1,1,'#ffb83c')}
    if(first&&!RM){clearInterval(dorfTimer);let k=0;dorfTimer=setInterval(()=>{if(scene!=='dorf'){clearInterval(dorfTimer);return}SCN.dorf(++k)},110)}
   },
  galerie(t){const first=t===undefined;t=t||0;sd=21;
@@ -875,7 +898,7 @@ const orb=a=>[ORB.cx+ORB.rx*Math.cos(a*Math.PI/180),ORB.cy-ORB.ry*Math.sin(a*Mat
 const POS={hafen:orb(ANG.hafen),grotte:orb(ANG.grotte),turm:orb(ANG.turm)};
 let boatAt='hafen';
 const boatImg=pix(24,24,R=>{R(3,15,18,4,'#7a4a24');R(5,19,14,2,'#5e3a1a');R(11,3,2,12,'#3a2414');R(5,5,6,8,'#f4ecd6');R(13,4,7,9,'#f4ecd6');R(11,1,5,3,'#140a04');R(13,2,1,1,'#fff')});
-function go(sc){scene=sc;if(bg.width!==320){bg.width=320;bg.height=180}layer.innerHTML='';status.textContent='';$('task').classList.remove('show');$('task').innerHTML='';CUR=null;$('dark').style.background='none';SCN[sc]();(ENTER[sc]||(()=>{}))();musicPlay(sc)}
+function go(sc){scene=sc;if(bg.width!==320){bg.width=320;bg.height=180}layer.innerHTML='';layer.classList.remove('night');status.textContent='';$('task').classList.remove('show');$('task').innerHTML='';CUR=null;$('dark').style.background='none';SCN[sc]();(ENTER[sc]||(()=>{}))();musicPlay(sc)}
 const ENTER={
  karte(){
   if(P()&&!S().strand){go('strand');return}
@@ -911,7 +934,7 @@ const ENTER={
   const go1=firstMara?talkMara:talkJo;if(LPC.ok&&LPC.okR&&P())setTimeout(()=>{if(scene==='hafen')go1()},1600);else go1();
  },
  dorf(){
-  const s=S();boatAt='dorf';PL=player(40,176);PL._x=40;
+  const s=S();boatAt='dorf';PL=player(40,176);PL._x=40;layer.classList.add('night');
   const N=_`Erzähler`,me=()=>P()?esc(db.cur):_`Du`;
   const at=(x,fn)=>()=>walkTo(x,fn);
   const ground=hot(0,128,320,52,'Hierhin gehen',()=>{});ground.classList.add('ground');ground.addEventListener('click',e=>{const r=ground.getBoundingClientRect();walkTo(Math.max(14,Math.min(306,(e.clientX-r.left)/r.width*320)))});
