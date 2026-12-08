@@ -3007,10 +3007,6 @@
 "The old slot machine? I've locked it up. Maybe I'll unlock it again another time.",
 "La vecchia slot machine? L'ho chiusa a chiave. Forse un giorno la riaprirò."
 ],
-"Den Automaten hat ein Seeräuber hiergelassen, als er seine Zeche nicht bezahlen konnte. Wer die Graphen richtig zeichnet, gewinnt Dublonen. Aber pass auf: Jede Drehung kostet eine Dublone, und mehr als {0} am Tag spuckt die alte Kiste nicht aus!": [
-"A pirate left this machine here when he couldn't pay his bill. Whoever draws the graphs correctly wins doubloons. But careful: every spin costs a doubloon, and the old box won't pay out more than {0} a day!",
-"Questa macchina l'ha lasciata qui un pirata che non poteva pagare il conto. Chi disegna i grafici giusti vince dobloni. Ma attento: ogni giro costa un doblone, e la vecchia cassa non ne sputa più di {0} al giorno!"
-],
 "Spielen": [
 "Play",
 "Gioca"
@@ -3178,5 +3174,9 @@
 "Ahoi!": [
 "Ahoy!",
 "Ahoi!"
+],
+"Spiel ruhig, wenn du willst. Aber meine Gäste haben den Kopf zu sehr im Nebel, um daraus schlau zu werden. Eine Drehung kostet eine Dublone, und mehr als {0} am Tag spuckt die alte Kiste nicht aus.": [
+"Play if you like. But my customers' heads are far too foggy to make any sense of it. A spin costs one doubloon, and the old box won't pay out more than {0} a day.",
+"Gioca pure, se vuoi. Ma i miei clienti hanno la testa troppo annebbiata per capirci qualcosa. Un giro costa un doblone, e la vecchia cassa non ne sputa più di {0} al giorno."
 ]
 }
