@@ -147,7 +147,7 @@ header .hud .hudr{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:10px}header .hu
   <div><h1 data-i="Mathe Ahoi!">Mathe Ahoi!</h1><p class="byline" data-i="Autor: Amedeo Primo, Kantonsschule Wiedikon · erstellt mit Claude (Anthropic)">Autor: Amedeo Primo, Kantonsschule Wiedikon · erstellt mit Claude (Anthropic)</p></div>
     <div class="lang hudlang" role="group" aria-label="Sprache / Language / Lingua"><button data-l="de">DE</button><button data-l="en">EN</button><button data-l="it">IT</button></div>
   <div class="hud">
-    <div class="avbox"><button class="avhead" id="avHead" data-ia="aria-label|Deine Figur gestalten" aria-label="Deine Figur gestalten"><span id="avHeadImg"></span><small id="pnm">–</small><small id="lvlTxt">Rang 0</small></button><div class="avbtns"><button class="swap" id="who">Spieler wechseln</button><button class="swap" id="restart" data-i="Neustart">Neustart</button></div></div>
+    <div class="avbox"><button class="avhead" id="avHead" data-ia="aria-label|Deine Figur gestalten" aria-label="Deine Figur gestalten"><span id="avHeadImg"></span><small id="pnm">–</small><small id="lvlTxt">Schiffsjunge</small></button><div class="avbtns"><button class="swap" id="who">Spieler wechseln</button><button class="swap" id="restart" data-i="Neustart">Neustart</button></div></div>
     <div class="hudr"><div class="chip"><span class="coin"></span><b id="tokens">–</b><span data-i="Dublonen">Dublonen</span></div>
     <div class="chip inv" id="inv" role="button" tabindex="0" style="cursor:pointer" data-ia="aria-label|Inventar" aria-label="Inventar"><span>Beutel</span></div>
     <button class="chip" id="logBtn" data-i="Logbuch">Logbuch</button>
@@ -1055,7 +1055,7 @@ function hot(x,y,w,h,label,fn,locked){const b=document.createElement('button');b
   b.onmouseenter=b.onfocus=()=>status.textContent=label;b.onmouseleave=b.onblur=()=>status.textContent='';b.onclick=()=>{if(!busy)fn()};layer.appendChild(b);return b}
 function tag(x,y,t,lock){const s=document.createElement('span');s.className='tag'+(lock?' lock':'');s.style.left=x/3.2+'%';s.style.top=y/1.8+'%';s.textContent=t;layer.appendChild(s)}
 function say(who,txt,opts=[]){$('dWho').textContent=who;$('dTxt').innerHTML=txt;$('dOpts').innerHTML='';for(const [l,fn] of opts){const b=document.createElement('button');b.textContent=l;b.onclick=fn;$('dOpts').appendChild(b)}}
-function hud(){quest();const p=P();if(p&&$('logBtn')&&typeof chaptersDone==='function')$('logBtn').classList.toggle('new',chaptersDone()>(p.logSeen||0));$('tokens').textContent=p?p.t:'–';$('lvlTxt').textContent=_`Rang `+(p?lvlOf(p):0);if(LPC.ok)$('avHeadImg').innerHTML=avatar(p?p.eq:{});$('who').textContent=(CONFIG.url||CONFIG.rest)?(p?_`Abmelden`:_`Anmelden`):(p?_`Spieler wechseln`:_`Spieler wählen`);$('pnm').textContent=p?db.cur:'–';
+function hud(){quest();const p=P();if(p&&$('logBtn')&&typeof chaptersDone==='function')$('logBtn').classList.toggle('new',chaptersDone()>(p.logSeen||0));$('tokens').textContent=p?p.t:'–';$('lvlTxt').textContent=rankName(p?lvlOf(p):0);if(LPC.ok)$('avHeadImg').innerHTML=avatar(p?p.eq:{});$('who').textContent=(CONFIG.url||CONFIG.rest)?(p?_`Abmelden`:_`Anmelden`):(p?_`Spieler wechseln`:_`Spieler wählen`);$('pnm').textContent=p?db.cur:'–';
   const s=S();$('inv').innerHTML=_`<span>Beutel</span>`+(s.zirkel?`<img src="${ICON.zirkel}" alt="${_`Zirkel`}" title="${_`Zirkel`}">`:'')+(s.fernrohr?`<img src="${ICON.fernrohr}" alt="${_`Fernrohr`}" title="${_`Fernrohr`}">`:'')+(s.fackel&&!s.licht?`<img src="${ICON.fackel}" alt="${_`Fackel`}" title="${_`Fackel`}">`:'')+(s.laterne?`<img src="${ICON.laterne}" alt="${_`Laterne`}" title="${_`Laterne`}">`:'')+(mapPieces()?`<img src="${ICON.karte}" alt="${_`Schatzkarte`}" title="${_`Schatzkarte`}">`:'')+(s.kompass?`<img src="${ICON.kompass}" alt="${_`Goldkompass`}" title="${_`Goldkompass`}">`:'')+(!s.zirkel&&!s.fernrohr&&!(s.fackel&&!s.licht)&&!s.kompass&&!s.laterne&&!mapPieces()?'<small style="opacity:.7">'+_`leer`+'</small>':'')}
 // Die Barke fährt nur über das Meer: auf einer Ellipse rund um die Insel
 const ORB={cx:160,cy:93,rx:148,ry:84},ANG={hafen:150,grotte:-50,turm:12};
@@ -1754,20 +1754,23 @@ function startFinal(i,keep){keep=keep===true;
 <script>
 // =============== Laden ===============
 let shopTab='figur',preview=null,shopMode='figur';
-const lvlOf=p=>Math.min(5,Math.floor((p.score||0)/6));
+// Seemannsränge: offen nach oben, jeder Rang braucht mehr richtige Aufgaben als der vorige
+const RANK_AT=[0,10,25,45,70,100,140,190,250,320];
+const rankName=i=>[_`Schiffsjunge`,_`Leichtmatrose`,_`Matrose`,_`Vollmatrose`,_`Bootsmannsmaat`,_`Bootsmann`,_`Steuermann`,_`Quartiermeister`,_`Erster Maat`,_`Kapitän`][i];
+const lvlOf=p=>{const n=p.score||0;let i=0;while(i+1<RANK_AT.length&&n>=RANK_AT[i+1])i++;return i};
 function renderShop(){
   const p=P();if(!p)return;p.eq=p.eq||{...DEF};p.inv=p.inv||{};
   const lv=lvlOf(p),n=p.score||0;
   const eq=Object.assign({},DEF,p.eq,preview?{[preview[0]]:preview[1]}:{});
   $('avBig').innerHTML=avatar(eq);$('shopT').textContent=p.t;
-  $('lvlBox').innerHTML=_`Rang <b>${lv}</b>`+(lv<5?_` · noch ${6-n%6} richtige Aufgabe(n) bis Rang ${lv+1}`+`<div class="t"><i style="width:${(n%6)/6*100}%"></i></div>`:_` · Maximum!`);
+  {const a=RANK_AT[lv],b=RANK_AT[lv+1];$('lvlBox').innerHTML=_`Rang: <b>${rankName(lv)}</b>`+(b!==undefined?_` · noch ${b-n} richtige Aufgabe(n) bis ${rankName(lv+1)}`+`<div class="t"><i style="width:${(n-a)/(b-a)*100}%"></i></div>`:_` · höchster Rang!`)}
   const free=shopMode==='figur';$('shT').textContent=free?_`Deine Figur (gratis)`:_`Piratenladen`;if(SHOP.find(c=>c[0]===shopTab)[3]?!free:free)shopTab=SHOP.find(c=>free?c[3]:!c[3])[0];
   $('tabs').innerHTML=SHOP.filter(c=>free?c[3]:!c[3]).map(([k,l])=>`<button data-t="${k}" class="${k===shopTab?'on':''}">${tr(l)}</button>`).join('');
   const cat=SHOP.find(c=>c[0]===shopTab);
   $('items').innerHTML=cat[2].map(([id,l,pr,lvq])=>{
     const own=pr===0||p.inv[shopTab+':'+id], on=(Object.assign({},DEF,p.eq))[shopTab]===id, lock=lv<lvq;
     const isPrev=preview&&preview[0]===shopTab&&preview[1]===id;
-    const st=FREE.has(shopTab)?(on?_`Gewählt`:_`Wählen`):on?_`Angezogen`:own?_`Anziehen`:lock?_`ab Rang ${lvq}`:`<span class="pr"><span class="coin"></span>${pr}</span>`;
+    const st=FREE.has(shopTab)?(on?_`Gewählt`:_`Wählen`):on?_`Angezogen`:own?_`Anziehen`:lock?_`ab ${rankName(lvq)}`:`<span class="pr"><span class="coin"></span>${pr}</span>`;
     const pv=avatar(Object.assign({},DEF,p.eq,{[shopTab]:id}),null,ZOOM.has(shopTab));
     return `<button class="itm${on?' eq':''}${lock&&!own?' lock':''}${isPrev?' prev':''}" data-id="${id}">${pv}<span>${tr(l)}</span><span>${st}</span></button>`}).join('');
 }
@@ -1777,7 +1780,7 @@ $('items').addEventListener('click',e=>{
   const it=SHOP.find(c=>c[0]===shopTab)[2].find(x=>x[0]===id),[,l0,pr,lvq]=it,l=tr(l0),key=shopTab+':'+id;
   const own=pr===0||FREE.has(shopTab)||p.inv[key];
   if(own){p.eq[shopTab]=id;preview=null;$('buyMsg').textContent=FREE.has(shopTab)?_`${l} gewählt.`:_`${l} angezogen.`;save();renderShop();avHud();return}
-  if(lvlOf(p)<lvq){preview=[shopTab,id];$('buyMsg').textContent=_`${l} gibt es ab Rang ${lvq}. Löse mehr Aufgaben auf der Insel.`;renderShop();return}
+  if(lvlOf(p)<lvq){preview=[shopTab,id];$('buyMsg').textContent=_`${l} gibt es ab dem Rang ${rankName(lvq)}. Löse mehr Aufgaben auf der Insel.`;renderShop();return}
   if(!(preview&&preview[0]===shopTab&&preview[1]===id)){preview=[shopTab,id];$('buyMsg').textContent=_`Vorschau: ${l}. Nochmals tippen, um für ${pr} Dublonen zu kaufen.`;renderShop();return}
   if(p.t<pr){$('buyMsg').textContent=_`Zu wenig Dublonen: ${l} kostet ${pr}.`;return}
   p.t-=pr;p.inv[key]=1;p.eq[shopTab]=id;preview=null;save();hud();$('buyMsg').textContent=_`${l} gekauft und angezogen!`;renderShop();avHud('happy');
@@ -1800,7 +1803,7 @@ function openLog(){if(!P()){openWho();return}const ch=logChapters(),cur=ch.find(
    ${c.pre?`<p><b>${c.pre}</b></p>`:''}<p style="font-size:14px">${_`Richtig: ${c.rf[0]} · Falsch: ${c.rf[1]}`}</p>
    ${c.done?`<p>${_`Du kannst jederzeit zurückkehren und weiter üben: Jede richtige Aufgabe bringt 1 Dublone.`}</p>`:''}
    <button class="go" data-go="${c.go}" data-hk="${c.hk}">${_`Hingehen`}</button>`:(c.k==='ben'?'':`<p>${_`Noch gesperrt. Schliesse zuerst das vorherige Kapitel ab.`}</p>`)}</div>`).join('')
-   +`<div class="lsum">${_`Dublonen`}: <b>${p.t}</b> · ${_`Rang `}<b>${lvlOf(p)}</b> · ${_`Gelöste Aufgaben insgesamt`}: <b>${p.score||0}</b></div>`;
+   +`<div class="lsum">${_`Dublonen`}: <b>${p.t}</b> · ${_`Rang`}: <b>${rankName(lvlOf(p))}</b> · ${_`Gelöste Aufgaben insgesamt`}: <b>${p.score||0}</b></div>`;
   p.logSeen=chaptersDone();save();$('logBtn').classList.remove('new');$('logOv').classList.add('show');$('logClose').focus()}
 $('logBody').addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(!b)return;$('logOv').classList.remove('show');const to=b.dataset.go;if(scene===to||!b.dataset.hk){go(to);return}go('karte');setTimeout(()=>{const h=document.querySelector(`[data-k="${b.dataset.hk}"]`);h&&h.click()},60)});
 $('logBtn').onclick=openLog;$('logClose').onclick=()=>$('logOv').classList.remove('show');

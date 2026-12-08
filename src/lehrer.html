@@ -101,7 +101,8 @@ const CONFIG={{CONFIG}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CHAP={jo:'K1 Geraden',mara:'K2 Parabeln',turm:'K3 Trigonometrie',gal:'K4 Sinus-/Kosinussatz',ben:'Schatzhöhle',slot:'Funktionen-Jackpot'};
-const rank=s=>Math.min(5,Math.floor((s||0)/6));
+const RANK_AT=[0,10,25,45,70,100,140,190,250,320],RANKS=['Schiffsjunge','Leichtmatrose','Matrose','Vollmatrose','Bootsmannsmaat','Bootsmann','Steuermann','Quartiermeister','Erster Maat','Kapitän'];
+const rank=s=>{let i=0;while(i+1<RANK_AT.length&&(s||0)>=RANK_AT[i+1])i++;return RANKS[i]};
 const fmt=d=>d?new Date(d).toLocaleString('de-CH',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'–';
 const pct=(r,f)=>r+f?Math.round(100*r/(r+f))+' %':'–';
 let A=null,curClass=null,students=[];
@@ -171,7 +172,7 @@ async function loadStudents(){try{students=await trpc('t_students',{p_class:curC
   $('hStudents').innerHTML=`<tr><th>Pseudonym</th><th>Letzter Zugriff</th><th class="num">Dublonen</th><th class="num">Rang</th><th class="num">Aufgaben</th><th class="num">Orte</th>${ids.map(k=>`<th>${esc(CHAP[k]||k)}<div class="small muted">Fortschritt · richtig</div></th>`).join('')}<th class="noprint">Aktionen</th></tr>`;
   $('tStudents').innerHTML=students.length?students.map(s=>{const ch=s.chapters||{},open=Object.values(ch).filter(x=>x.open).length;
     return `<tr data-id="${s.id}"><td><b>${esc(s.name)}</b>${s.locked_until&&new Date(s.locked_until)>new Date()?' <span class="pill lock">gesperrt</span>':''}</td><td>${fmt(s.last_seen)}</td>
-    <td class="num">${s.dublonen}</td><td class="num">${rank(s.score)}</td><td class="num">${s.score}</td><td class="num">${open}</td>
+    <td class="num">${s.dublonen}</td><td>${rank(s.score)}</td><td class="num">${s.score}</td><td class="num">${open}</td>
     ${ids.map(k=>{const x=ch[k];if(!x||!x.open)return'<td class="muted">–</td>';return`<td>${x.n}/${x.z} ${x.done?'✓':''}<div class="bar"><i style="width:${x.z?Math.min(100,100*x.n/x.z):0}%"></i></div><span class="small">${x.r} r · ${x.f} f · ${pct(x.r,x.f)}</span></td>`}).join('')}
     <td class="row noprint"><button data-a="msg">✉</button><button data-a="reset_pin">PIN neu</button>${s.locked_until?'<button data-a="unlock">Entsperren</button>':''}<button data-a="reset_progress">Zurücksetzen</button><button class="danger" data-a="delete">Löschen</button></td></tr>`}).join('')
     :`<tr><td colspan="${7+ids.length}" class="muted">Noch niemand angemeldet. Gib der Klasse den Code ${esc(curClass.code||'')} (Code-Karte drucken).</td></tr>`;

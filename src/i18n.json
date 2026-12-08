@@ -3258,5 +3258,69 @@
 "Von hier oben habe ich jahrelang jedes Schiff gesehen. Doch meine Augen sind nicht mehr so gut. Hilf mir, die Abstände und Winkel da draussen zu berechnen. Kaum ein Dreieck hat einen rechten Winkel: Dafür brauchen wir den <b>Sinussatz</b> und den <b>Kosinussatz</b>. Löse <b>{0} Aufgaben</b>, dann bekommst du ein altes <b>Kartenstück</b>.": [
 "From up here I have watched every ship for years. But my eyes are not so good any more. Help me calculate the distances and angles out there. Hardly any triangle has a right angle: for that we need the <b>law of sines</b> and the <b>law of cosines</b>. Solve <b>{0} tasks</b> and you will get an old <b>map piece</b>.",
 "Da quassù ho visto ogni nave per anni. Ma i miei occhi non sono più buoni. Aiutami a calcolare distanze e angoli là fuori. Quasi nessun triangolo ha un angolo retto: ci servono il <b>teorema dei seni</b> e il <b>teorema del coseno</b>. Risolvi <b>{0} esercizi</b> e riceverai un vecchio <b>pezzo di mappa</b>."
+],
+"Schiffsjunge": [
+"Ship's boy",
+"Mozzo"
+],
+"Leichtmatrose": [
+"Ordinary seaman",
+"Marinaio semplice"
+],
+"Matrose": [
+"Seaman",
+"Marinaio"
+],
+"Vollmatrose": [
+"Able seaman",
+"Marinaio scelto"
+],
+"Bootsmannsmaat": [
+"Boatswain's mate",
+"Secondo nostromo"
+],
+"Bootsmann": [
+"Boatswain",
+"Nostromo"
+],
+"Steuermann": [
+"Helmsman",
+"Timoniere"
+],
+"Quartiermeister": [
+"Quartermaster",
+"Quartiermastro"
+],
+"Erster Maat": [
+"First mate",
+"Primo ufficiale"
+],
+"Kapitän": [
+"Captain",
+"Capitano"
+],
+"Rang: <b>{0}</b>": [
+"Rank: <b>{0}</b>",
+"Rango: <b>{0}</b>"
+],
+" · noch {0} richtige Aufgabe(n) bis {1}": [
+" · {0} more correct task(s) until {1}",
+" · ancora {0} esercizi giusti fino a {1}"
+],
+" · höchster Rang!": [
+" · highest rank!",
+" · rango massimo!"
+],
+"ab {0}": [
+"from {0}",
+"da {0}"
+],
+"{0} gibt es ab dem Rang {1}. Löse mehr Aufgaben auf der Insel.": [
+"{0} is available from the rank {1}. Solve more tasks on the island.",
+"{0} è disponibile dal rango {1}. Risolvi altri esercizi sull'isola."
+],
+"Rang": [
+"Rank",
+"Rango"
 ]
 }
