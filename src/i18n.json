@@ -3031,10 +3031,6 @@
 "Back to the tavern",
 "Torna alla taverna"
 ],
-"Steuerrad drehen": [
-"Turn the wheel",
-"Gira il timone"
-],
 "Grundfunktionen": [
 "Basic functions",
 "Funzioni base"
@@ -3098,10 +3094,6 @@
 "Keine Dublonen mehr. Verdiene neue mit den Aufgaben auf der Insel!": [
 "No doubloons left. Earn new ones with the tasks on the island!",
 "Niente più dobloni. Guadagnane di nuovi con gli esercizi sull'isola!"
-],
-"Zuerst am Steuerrad drehen!": [
-"Turn the wheel first!",
-"Prima gira il timone!"
 ],
 "Zeichne zuerst den Graphen.": [
 "Draw the graph first.",
@@ -3167,10 +3159,6 @@
 "Almost!",
 "Quasi!"
 ],
-"Dreh am Steuerrad und öffne die Schatzkiste.": [
-"Turn the wheel and open the treasure chest.",
-"Gira il timone e apri il forziere."
-],
 "Ahoi!": [
 "Ahoy!",
 "Ahoi!"
@@ -3178,5 +3166,17 @@
 "Spiel ruhig, wenn du willst. Aber meine Gäste haben den Kopf zu sehr im Nebel, um daraus schlau zu werden. Eine Drehung kostet eine Dublone, und mehr als {0} am Tag spuckt die alte Kiste nicht aus.": [
 "Play if you like. But my customers' heads are far too foggy to make any sense of it. A spin costs one doubloon, and the old box won't pay out more than {0} a day.",
 "Gioca pure, se vuoi. Ma i miei clienti hanno la testa troppo annebbiata per capirci qualcosa. Un giro costa un doblone, e la vecchia cassa non ne sputa più di {0} al giorno."
+],
+"Hebel ziehen": [
+"Pull the lever",
+"Tira la leva"
+],
+"Zuerst den Hebel ziehen!": [
+"Pull the lever first!",
+"Prima tira la leva!"
+],
+"Zieh am Hebel und öffne die Schatzkiste.": [
+"Pull the lever and open the treasure chest.",
+"Tira la leva e apri il forziere."
 ]
 }

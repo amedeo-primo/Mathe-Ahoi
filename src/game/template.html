@@ -989,6 +989,9 @@ function sfx(kind){if(!MUS.on||!MUS.ctx)return;const c=MUS.ctx,t=c.currentTime;
     lp.type='lowpass';lp.frequency.value=4500;lp.connect(out);out.connect(c.destination);
     out.gain.setValueAtTime(.0001,t);out.gain.exponentialRampToValueAtTime(.5,t+.07);out.gain.setValueAtTime(.45,t+D*.6);out.gain.exponentialRampToValueAtTime(.0001,t+D);
     o.start(t);lfo.start(t);ns.start(t);o.stop(t+D+.05);lfo.stop(t+D+.05);ns.stop(t+D+.05);return}
+  if(kind==='lever'||kind==='tick'){const n=Math.floor(c.sampleRate*.03),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);
+    const N=kind==='lever'?6:1;for(let k=0;k<N;k++){const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=kind==='lever'?900+k*120:2600;f.Q.value=3;g.gain.value=kind==='lever'?.5:.18;s.connect(f).connect(g).connect(c.destination);s.start(t+k*.045)}return}
+  if(kind==='win'||kind==='lose'){const N=kind==='win'?[523,659,784,1047,784,1047]:[330,262];N.forEach((fq,k)=>{const o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=fq;const t0=t+k*.09;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.12,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+(kind==='win'?.12:.3));o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+.35)});return}
   if(kind==='crackle'){const n=Math.floor(c.sampleRate*.06),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,6);
     const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='highpass';f.frequency.value=1200+Math.random()*2500;g.gain.value=.08+Math.random()*.12;s.connect(f).connect(g).connect(c.destination);s.start(t);return}
   const nb=c.createBuffer(1,c.sampleRate*1.2,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;

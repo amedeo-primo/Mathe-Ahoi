@@ -67,7 +67,16 @@ window.slotStats=()=>{const p=P(),s=p&&p.slot;return s?{n:Object.keys(s.a||{}).l
 const css=`#slotOv .dlg{width:min(1100px,100%);max-height:94vh;overflow:auto;padding:14px 16px}
 #slotOv .fs-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}#slotOv .fs-top h2{margin:0;flex:1}
 #slotOv .fs-chip{display:flex;align-items:center;gap:6px;padding:4px 10px;border:2px solid var(--gold,#f2c94c);border-radius:4px;background:#140a04;color:#fff3d6;font:400 11px var(--px)}#slotOv .fs-chip b{color:#f2c94c;font-size:14px}
-#slotOv .fs-cab{position:relative;border:4px solid #454552;border-radius:10px;padding:14px;background:repeating-linear-gradient(0deg,#7a4a24 0 18px,#5a3618 18px 20px);box-shadow:0 0 0 3px #140a04;margin-bottom:12px}
+#slotOv .fs-cab{position:relative;display:grid;grid-template:"t t t" 16px "l m r" auto "b b b" 16px/16px minmax(0,1fr) 16px;border:4px solid #454552;border-radius:12px 12px 6px 6px;padding:6px;background:repeating-linear-gradient(0deg,#7a4a24 0 18px,#5a3618 18px 20px);box-shadow:0 0 0 3px #140a04,inset 0 0 0 3px #f2c94c;margin-bottom:12px}
+#slotOv .fs-row{display:flex;justify-content:space-around;align-items:center}#slotOv .fs-col{display:flex;flex-direction:column;justify-content:space-around;align-items:center}
+#slotOv .fs-lt{grid-area:t}#slotOv .fs-lb{grid-area:b}#slotOv .fs-ll{grid-area:l}#slotOv .fs-lr{grid-area:r}#slotOv .fs-mid{grid-area:m;padding:6px 4px}
+#slotOv .bl{width:8px;height:8px;background:#ffe066;box-shadow:0 0 0 2px #140a04,0 0 8px #ffe066;animation:fsbl 1s steps(1) infinite}#slotOv .bl:nth-child(even){animation-delay:-.5s}
+@keyframes fsbl{0%{background:#ffe066;box-shadow:0 0 0 2px #140a04,0 0 9px #ffe066}50%{background:#c0242c;box-shadow:0 0 0 2px #140a04,0 0 6px #e0343c}}
+#slotOv .fs-cab.spin .bl{animation-duration:.18s}#slotOv .fs-cab.win .bl{animation:fsall .25s steps(1) 6}@keyframes fsall{0%{background:#fff;box-shadow:0 0 0 2px #140a04,0 0 14px #fff}50%{background:#ffe066}}
+#slotOv .fs-marq{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 10px;width:fit-content;max-width:100%;padding:8px 18px;background:#8e1c22;border:3px solid #f2c94c;border-radius:6px;box-shadow:0 0 0 3px #140a04,inset 0 3px 0 #b8323a;font:400 clamp(13px,2vw,18px) var(--px);color:#ffe066;text-shadow:2px 2px 0 #140a04;letter-spacing:2px;white-space:nowrap}
+#slotOv .fs-marq .st{animation:fsst 1.2s steps(1) infinite}#slotOv .fs-marq .st:nth-of-type(2n){animation-delay:-.6s}@keyframes fsst{50%{color:#fff;text-shadow:0 0 8px #ffe066,2px 2px 0 #140a04}}
+#slotOv .fs-win{position:relative;flex:1;padding:6px;background:#454552;border-radius:6px;box-shadow:0 0 0 3px #140a04,inset 0 3px 0 #6a6a78}
+#slotOv .fs-win:before,#slotOv .fs-win:after{content:'';position:absolute;top:50%;width:0;height:0;border:9px solid transparent;transform:translateY(-50%);z-index:2}#slotOv .fs-win:before{left:-2px;border-left-color:#e0343c}#slotOv .fs-win:after{right:-2px;border-right-color:#e0343c}
 #slotOv .fs-mach{display:flex;gap:12px;align-items:center}
 #slotOv .fs-buddy{width:96px;flex:none;border-radius:6px;box-shadow:0 0 0 3px #f2c94c,0 0 0 6px #140a04;background:#fff6dd;position:relative}#slotOv .fs-buddy svg{display:block;width:100%;height:auto}
 #slotOv .fs-bub{position:absolute;left:50%;top:-8px;transform:translate(-50%,-100%);background:#fff;color:#141a17;font:400 10px var(--px);padding:6px 8px;border-radius:6px;white-space:nowrap;opacity:0;transition:.25s;pointer-events:none}#slotOv .fs-bub.show{opacity:1}
@@ -76,7 +85,10 @@ const css=`#slotOv .dlg{width:min(1100px,100%);max-height:94vh;overflow:auto;pad
 #slotOv .fs-led{font:400 22px/1 var(--px);color:#f2c94c;background:#140a04;border-radius:2px;padding:7px 8px;min-width:3ch;text-align:center}
 #slotOv .fs-t{font:400 clamp(20px,2.8vw,27px)/1.2 "STIX Two Text",serif;white-space:nowrap}#slotOv .fs-t i{font-style:italic}#slotOv .fs-msg{font:700 16px var(--ui);color:#4a3b25;white-space:normal}
 #slotOv .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.1;margin:0 .1em}#slotOv .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .15em}#slotOv .rad{border-top:1px solid currentColor;padding:0 .1em}
-#slotOv .fs-lever{width:78px;flex:none;border:0;background:none;box-shadow:none;padding:0;min-height:80px;cursor:pointer}#slotOv .fs-wheel{width:76px;height:76px;display:block;margin:auto;transition:transform 2.3s cubic-bezier(.12,.75,.18,1.02);filter:drop-shadow(3px 3px 0 #0007)}
+#slotOv .fs-lever{width:72px;flex:none;border:0;background:none;box-shadow:none;padding:0;min-height:120px;cursor:pointer;align-self:stretch}#slotOv .fs-lever:hover,#slotOv .fs-lever:active{background:none;transform:none}#slotOv .fs-lever svg{width:72px;height:160px;display:block;margin:auto;filter:drop-shadow(3px 3px 0 #0007);overflow:visible}
+#slotOv .fs-lever .fs-arm{transform-box:view-box;transform-origin:20px 84px}#slotOv .fs-lever .fs-ball{transform-box:view-box}
+#slotOv .fs-lever.pull .fs-arm{animation:fsarm .9s ease-in-out}#slotOv .fs-lever.pull .fs-ball{animation:fsball .9s ease-in-out}
+@keyframes fsarm{35%,50%{transform:scaleY(-.55)}}@keyframes fsball{35%,50%{transform:translateY(106px)}}
 #slotOv .fs-cost{color:#fff3d6;font-size:15px;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 #slotOv .fs-cats label{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:4px;background:#0004;color:#fff3d6;margin-right:6px;cursor:pointer}
 #slotOv .fs-grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:860px){#slotOv .fs-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
@@ -97,17 +109,20 @@ const css=`#slotOv .dlg{width:min(1100px,100%);max-height:94vh;overflow:auto;pad
 #slotOv .fs-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin-top:8px}
 #slotOv .fs-tile{aspect-ratio:3/4;border-radius:4px;border:2px dashed #8a6a44;background:#dcc38e;color:#8a6a44;display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 11px var(--px);padding:3px}
 #slotOv .fs-tile.got{background:#fbf1d6;border:3px solid #f2c94c;color:#2b1d0e;box-shadow:0 0 0 2px #140a04}#slotOv .fs-tile svg{width:100%;flex:1}#slotOv .fs-tile.new{animation:fspop .6s}@keyframes fspop{40%{transform:scale(1.15)}}
-#slotOv .fs-cab.spin{box-shadow:0 0 0 3px #140a04,0 0 18px #f2c94c}#slotOv .fs-cab.win{animation:fswin .6s 2}@keyframes fswin{50%{box-shadow:0 0 0 3px #140a04,0 0 30px #ffe066}}#slotOv .fs-cab.shake{animation:fsshk .4s}@keyframes fsshk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}`;
-const WHEEL='<svg class="fs-wheel" viewBox="0 0 64 64" aria-hidden="true"><g fill="#6b4220" stroke="#140a04" stroke-width="2">'+[0,45,90,135,180,225,270,315].map(a=>`<rect x="29" y="0" width="6" height="16" rx="2" transform="rotate(${a} 32 32)"/>`).join('')+'</g><circle cx="32" cy="32" r="19" fill="none" stroke="#140a04" stroke-width="9"/><circle cx="32" cy="32" r="19" fill="none" stroke="#9a6234" stroke-width="5"/><g stroke="#6b4220" stroke-width="3">'+[0,45,90,135,180,225,270,315].map(a=>`<line x1="32" y1="32" x2="32" y2="15" transform="rotate(${a} 32 32)"/>`).join('')+'</g><circle cx="32" cy="32" r="6" fill="#f2c94c" stroke="#140a04" stroke-width="2"/></svg>';
+#slotOv .fs-cab.shake{animation:fsshk .4s}@keyframes fsshk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}`;
+const LEVER='<svg viewBox="0 0 40 130" aria-hidden="true"><rect x="10" y="74" width="20" height="40" rx="3" fill="#454552" stroke="#140a04" stroke-width="2"/><rect x="13" y="78" width="14" height="32" rx="2" fill="#2a2a34"/><rect x="0" y="94" width="12" height="10" fill="#5a5a66" stroke="#140a04" stroke-width="2"/><g class="fs-arm"><rect x="17" y="16" width="6" height="68" fill="#c9c9d4" stroke="#140a04" stroke-width="2"/><rect x="18" y="18" width="2" height="64" fill="#fff"/></g><circle cx="20" cy="84" r="5" fill="#f2c94c" stroke="#140a04" stroke-width="2"/><g class="fs-ball"><circle cx="20" cy="12" r="11" fill="#c0242c" stroke="#140a04" stroke-width="2"/><rect x="13" y="6" width="5" height="4" fill="#ff8a8a"/></g></svg>';
+const bulbs=n=>'<span class="bl"></span>'.repeat(n);
 let built=false,cur=-1,used=new Set(),tool='pen',palm=true,penSeen=false,strokes=[],live=null,checked=false,W=0,dpr=1,fld='iD';const tok={iD:[],iW:[]};
 const $s=id=>document.getElementById(id);
 function build(){if(built)return;built=true;
   const sty=document.createElement('style');sty.textContent=css;document.head.appendChild(sty);
   const ov=document.createElement('div');ov.className='ov';ov.id='slotOv';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','fsT');
   ov.innerHTML=`<div class="dlg"><div class="fs-top"><h2 id="fsT">${_`Funktionen-Schatz`}</h2><span class="fs-chip"><span>${_`Dublonen`}</span><b id="fsTok">0</b></span><span class="fs-chip"><span>${_`Schatzkarte`}</span><b id="fsAlbN">0</b>/${N}</span><button class="main" id="fsClose">${_`Zurück in die Taverne`}</button></div>
-   <section class="fs-cab" id="fsCab"><div class="fs-mach"><div class="fs-buddy" id="fsBuddy"><span id="fsAv"></span><span class="fs-bub" id="fsBub"></span></div>
-     <div class="fs-slot"><div class="fs-reel" id="fsReel"></div></div><button class="fs-lever" id="fsSpin" aria-label="${_`Steuerrad drehen`}">${WHEEL}</button></div>
-    <div class="fs-cost"><span class="fs-cats" id="fsCats"><label><input type="checkbox" value="G" checked> ${_`Grundfunktionen`}</label><label><input type="checkbox" value="P" checked> ${_`mit Parametern`}</label></span><span id="fsInfo"></span></div></section>
+   <section class="fs-cab" id="fsCab"><div class="fs-row fs-lt">${bulbs(22)}</div><div class="fs-row fs-lb">${bulbs(22)}</div><div class="fs-col fs-ll">${bulbs(7)}</div><div class="fs-col fs-lr">${bulbs(7)}</div>
+    <div class="fs-mid"><div class="fs-marq"><span class="st">★</span><span class="st">★</span><span>JACKPOT</span><span class="st">★</span><span class="st">★</span></div>
+    <div class="fs-mach"><div class="fs-buddy" id="fsBuddy"><span id="fsAv"></span><span class="fs-bub" id="fsBub"></span></div>
+     <div class="fs-win"><div class="fs-slot"><div class="fs-reel" id="fsReel"></div></div></div><button class="fs-lever" id="fsSpin" aria-label="${_`Hebel ziehen`}">${LEVER}</button></div>
+    <div class="fs-cost"><span class="fs-cats" id="fsCats"><label><input type="checkbox" value="G" checked> ${_`Grundfunktionen`}</label><label><input type="checkbox" value="P" checked> ${_`mit Parametern`}</label></span><span id="fsInfo"></span></div></div></section>
    <div class="fs-grid"><section class="fs-panel"><div class="fs-fig" id="fsFig"><canvas id="fsG"></canvas><canvas id="fsS"></canvas><canvas id="fsI"></canvas></div>
      <div class="fs-tools"><button id="fsPen" class="on">${_`Stift`}</button><button id="fsEra">${_`Radierer`}</button><button id="fsUndo">${_`Rückgängig`}</button><button id="fsClr">${_`Löschen`}</button><button id="fsPalm">${_`Handballen ignorieren: an`}</button></div></section>
     <section class="fs-panel"><div class="fs-lbl">${_`Definitions- und Wertebereich`}</div>
@@ -170,10 +185,10 @@ function spin(){const p=P(),s=st();if(!p||!s)return;
   if(!free){if(p.t<SLOT_COST){msg(_`Keine Dublonen mehr. Verdiene neue mit den Aufgaben auf der Insel!`);return}p.t-=SLOT_COST;save();hud();info()}
   let left=pool.filter(i=>!used.has(i));if(!left.length){pool.forEach(i=>used.delete(i));left=pool}
   const target=left[Math.floor(Math.random()*left.length)];used.add(target);
-  const lv=$s('fsSpin'),wh=lv.querySelector('.fs-wheel');lv._r=(lv._r||0)-720;wh.style.transform=`rotate(${lv._r}deg)`;
+  const lv=$s('fsSpin');lv.classList.remove('pull');void lv.offsetWidth;lv.classList.add('pull');setTimeout(()=>lv.classList.remove('pull'),950);if(typeof sfx==='function')sfx('lever');
   const seq=[cur>=0?cur:pool[0]];for(let k=0;k<26;k++)seq.push(pool[Math.floor(Math.random()*pool.length)]);seq.push(target);
   const r=$s('fsReel');r.style.transition='none';r.style.transform='translateY(0)';r.innerHTML=seq.map(item).join('');void r.offsetHeight;lv.disabled=true;$s('fsCab').classList.add('spin');
-  const h=r.firstElementChild.offsetHeight;r.style.transition='transform 2.3s cubic-bezier(.12,.75,.18,1.02)';r.style.transform=`translateY(${-(seq.length-1)*h}px)`;
+  const h=r.firstElementChild.offsetHeight;r.style.transition='transform 2.3s cubic-bezier(.12,.75,.18,1.02)';r.style.transform=`translateY(${-(seq.length-1)*h}px)`;if(typeof sfx==='function'){let dt=40;const tk=()=>{sfx('tick');dt*=1.13;if(dt<420)setTimeout(tk,dt)};setTimeout(tk,dt)}
   let done=false;const fin=()=>{if(done)return;done=true;lv.disabled=false;$s('fsCab').classList.remove('spin');load(target)};r.addEventListener('transitionend',fin,{once:true});setTimeout(fin,2600)}
 const toU=q=>[q[0]*2*U-U,U-q[1]*2*U];
 function inkPoints(){const er=13/W*2*U,pts=[];strokes.forEach((q,si)=>{if(q.era)return;const p=q.p.map(toU);for(let k=0;k<p.length;k++){const a=p[k],b=p[k+1]||a,d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d/0.05));for(let m=0;m<n;m++)pts.push({x:a[0]+(b[0]-a[0])*m/n,y:a[1]+(b[1]-a[1])*m/n,s:si})}});
@@ -182,7 +197,7 @@ function curvePoints(){const out=[],lim=U-0.15;for(const seg of samples(cur,4000
 function grade(ink){const cv=curvePoints(),near=(x,y,arr)=>{for(const q of arr){const dx=(q.x??q[0])-x,dy=(q.y??q[1])-y;if(dx*dx+dy*dy<TOL*TOL)return true}return false};
   const prec=ink.filter(q=>near(q.x,q.y,cv)).length/ink.length,cov=cv.filter(c=>near(c[0],c[1],ink)).length/Math.max(1,cv.length);return{prec,cov,ok:prec>=NEED_PREC&&cov>=NEED_COV}}
 const bar=(l,v,n)=>`<div class="fs-bar"><span>${l}</span><span class="t"><i class="${v<n?'lo':''}" style="width:${Math.round(v*100)}%"></i></span><b>${Math.round(v*100)}%</b></div>`;
-function check(){if(cur<0){msg(_`Zuerst am Steuerrad drehen!`);return}if(checked)return;const ink=inkPoints();
+function check(){if(cur<0){msg(_`Zuerst den Hebel ziehen!`);return}if(checked)return;const ink=inkPoints();
   if(ink.length<5){$s('fsRes').classList.add('show');['fsSol','fsDW','fsBars','fsGain'].forEach(k=>$s(k).innerHTML='');$s('fsG2').innerHTML=`<span class="fs-v fs-no">${_`Zeichne zuerst den Graphen.`}</span>`;return}
   checked=true;drawSol();$s('fsCheck').disabled=true;const D=F[cur][6],Wb=F[cur][7];
   const okD=norm(tok.iD.join(''))===norm(D),okW=norm(tok.iW.join(''))===norm(Wb);
@@ -197,11 +212,11 @@ function check(){if(cur<0){msg(_`Zuerst am Steuerrad drehen!`);return}if(checked
   const room=Math.max(0,SLOT_CAP-s.earn),got=Math.min(win,room);
   p.t+=got;s.earn+=got;if(all){s.r=(s.r|0)+1;p.score=(p.score|0)+1}else s.f=(s.f|0)+1;save();hud();info();
   $s('fsGain').innerHTML=(got>0?`+${got} ${got===1?_`Dublone`:_`Dublonen`}`:win>0?_`Heute gibt es keine Dublonen mehr, aber gut geübt!`:'')+(newA?' · '+_`Neuer Schatz auf der Karte!`:all?' · '+_`Schon auf der Karte`:'');
-  const cab=$s('fsCab');if(all){cab.classList.add('win');setTimeout(()=>cab.classList.remove('win'),1300);bubble(_`Volltreffer!`,'happy');if(typeof sfx==='function')sfx('hit')}else if(none){cab.classList.add('shake');setTimeout(()=>cab.classList.remove('shake'),450);bubble(_`Oje...`,'sad')}else bubble(_`Fast!`);
+  const cab=$s('fsCab');if(all){cab.classList.add('win');setTimeout(()=>cab.classList.remove('win'),1300);bubble(_`Volltreffer!`,'happy');if(typeof sfx==='function')sfx('win')}else if(none){cab.classList.add('shake');setTimeout(()=>cab.classList.remove('shake'),450);bubble(_`Oje...`,'sad');if(typeof sfx==='function')sfx('lose')}else bubble(_`Fast!`);
   $s('fsRes').classList.add('show');album(newA?cur:-1)}
 function album(nw){const s=st();if(!s)return;$s('fsTiles').innerHTML=F.map((f,i)=>{if(!s.a[i])return`<div class="fs-tile">${i+1}</div>`;
   let d='';for(const seg of samples(i,120,6)){d+=seg.map(([x,y],k)=>(k?'L':'M')+((x+6)*5).toFixed(1)+' '+((6-y)*5).toFixed(1)).join('')}
   return`<div class="fs-tile got${i===nw?' new':''}"><svg viewBox="0 0 60 60"><path d="M0 30H60M30 0V60" stroke="#c7ad78" stroke-width=".8"/><path d="${d}" fill="none" stroke="#c0242c" stroke-width="2"/></svg><small>${i+1}</small></div>`}).join('');$s('fsAlbN').textContent=Object.keys(s.a).length}
-window.openSlot=()=>{if(!P())return;build();st();$s('slotOv').classList.add('show');info();album(-1);if(cur<0)msg(_`Dreh am Steuerrad und öffne die Schatzkiste.`);bubble(_`Ahoi!`);setTimeout(setup,30)};
+window.openSlot=()=>{if(!P())return;build();st();$s('slotOv').classList.add('show');info();album(-1);if(cur<0)msg(_`Zieh am Hebel und öffne die Schatzkiste.`);bubble(_`Ahoi!`);setTimeout(setup,30)};
 function closeSlot(){$s('slotOv').classList.remove('show');save();hud()}
 })();
