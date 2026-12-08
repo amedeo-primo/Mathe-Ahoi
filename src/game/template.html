@@ -892,7 +892,7 @@ function quest(){let q=document.getElementById('quest');if(!q){q=document.create
   else if(!s.fackel)q.innerHTML=`<img src="${ICON.fackel}" alt=""><span>${_`<b>Auftrag:</b> Versenke im Hafen ${HAFEN_ZIEL} Schiffe (${s.hafen||0}/${HAFEN_ZIEL}). Belohnung: Mara kommt in deine Crew`}</span>`;
   else if(!s.licht)q.innerHTML=`<img src="${ICON.fackel}" alt=""><span>${_`<b>Auftrag:</b> Bring die Fackel zum alten Wärter im Leuchtturm`}</span>`;
   else if(!s.laterne)q.innerHTML=`<img src="${ICON.laterne}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem Wärter im Leuchtturm (${s.turm||0}/${TURM_ZIEL}). Belohnung: Laterne`}</span>`;
-  else if(!s.sextant)q.innerHTML=`<img src="${ICON.sextant}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem alten Wärter Jakob oben auf der Galerie (${s.gal||0}/${GAL_ZIEL}). Belohnung: Sextant und Kartenteil`}</span>`;
+  else if(!s.sextant)q.innerHTML=`<img src="${ICON.karte}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem alten Wärter Jakob oben auf der Galerie (${s.gal||0}/${GAL_ZIEL}). Belohnung: Kartenteil`}</span>`;
   else if(!s.tavBesucht)q.innerHTML=`<img src="${ICON.karte}" alt=""><span>${_`<b>Auftrag:</b> Such in der Taverne im Dorf nach neuen Leuten für deine Crew.`}</span>`;
   else if(!SHOW_CAVE)q.innerHTML=`<img src="${ICON.karte}" alt=""><span>${_`<b>Die Crew wächst!</b> Neue Abenteuer warten bald. Bis dahin: weiter üben und Dublonen sammeln.`}</span>`;
   else if(!s.truhe)q.innerHTML=`<img src="${ICON.karte}" alt=""><span>${_`<b>Auftrag:</b> Die Schatzkarte ist komplett! Öffne die Truhe in der Schatzhöhle (${s.final||0}/3)`}</span>`;
@@ -1056,7 +1056,7 @@ function hot(x,y,w,h,label,fn,locked){const b=document.createElement('button');b
 function tag(x,y,t,lock){const s=document.createElement('span');s.className='tag'+(lock?' lock':'');s.style.left=x/3.2+'%';s.style.top=y/1.8+'%';s.textContent=t;layer.appendChild(s)}
 function say(who,txt,opts=[]){$('dWho').textContent=who;$('dTxt').innerHTML=txt;$('dOpts').innerHTML='';for(const [l,fn] of opts){const b=document.createElement('button');b.textContent=l;b.onclick=fn;$('dOpts').appendChild(b)}}
 function hud(){quest();const p=P();if(p&&$('logBtn')&&typeof chaptersDone==='function')$('logBtn').classList.toggle('new',chaptersDone()>(p.logSeen||0));$('tokens').textContent=p?p.t:'–';$('lvlTxt').textContent=_`Rang `+(p?lvlOf(p):0);if(LPC.ok)$('avHeadImg').innerHTML=avatar(p?p.eq:{});$('who').textContent=(CONFIG.url||CONFIG.rest)?(p?_`Abmelden`:_`Anmelden`):(p?_`Spieler wechseln`:_`Spieler wählen`);$('pnm').textContent=p?db.cur:'–';
-  const s=S();$('inv').innerHTML=_`<span>Beutel</span>`+(s.zirkel?`<img src="${ICON.zirkel}" alt="${_`Zirkel`}" title="${_`Zirkel`}">`:'')+(s.fernrohr?`<img src="${ICON.fernrohr}" alt="${_`Fernrohr`}" title="${_`Fernrohr`}">`:'')+(s.fackel?`<img src="${ICON.fackel}" alt="${_`Fackel`}" title="${_`Fackel`}">`:'')+(s.laterne?`<img src="${ICON.laterne}" alt="${_`Laterne`}" title="${_`Laterne`}">`:'')+(mapPieces()?`<img src="${ICON.karte}" alt="${_`Schatzkarte`}" title="${_`Schatzkarte: ${mapPieces()} Teile`}"><small>${mapPieces()}</small>`:'')+(s.kompass?`<img src="${ICON.kompass}" alt="${_`Goldkompass`}" title="${_`Goldkompass`}">`:'')+(!s.zirkel&&!s.fernrohr&&!s.fackel&&!s.kompass&&!s.laterne&&!s.sextant&&!mapPieces()?'<small style="opacity:.7">'+_`leer`+'</small>':'')}
+  const s=S();$('inv').innerHTML=_`<span>Beutel</span>`+(s.zirkel?`<img src="${ICON.zirkel}" alt="${_`Zirkel`}" title="${_`Zirkel`}">`:'')+(s.fernrohr?`<img src="${ICON.fernrohr}" alt="${_`Fernrohr`}" title="${_`Fernrohr`}">`:'')+(s.fackel&&!s.licht?`<img src="${ICON.fackel}" alt="${_`Fackel`}" title="${_`Fackel`}">`:'')+(s.laterne?`<img src="${ICON.laterne}" alt="${_`Laterne`}" title="${_`Laterne`}">`:'')+(mapPieces()?`<img src="${ICON.karte}" alt="${_`Schatzkarte`}" title="${_`Schatzkarte`}">`:'')+(s.kompass?`<img src="${ICON.kompass}" alt="${_`Goldkompass`}" title="${_`Goldkompass`}">`:'')+(!s.zirkel&&!s.fernrohr&&!(s.fackel&&!s.licht)&&!s.kompass&&!s.laterne&&!mapPieces()?'<small style="opacity:.7">'+_`leer`+'</small>':'')}
 // Die Barke fährt nur über das Meer: auf einer Ellipse rund um die Insel
 const ORB={cx:160,cy:93,rx:148,ry:84},ANG={hafen:150,grotte:-50,turm:12};
 const SPOT={dorf:[112,128],hafen:[60,121],turm:[262,117],strand:[247,137],grotte:[240,84]},TOHUB={dorf:[[112,128],[106,118],[104,104],[132,100],[160,98],[190,96],[218,98],[242,104]],hafen:[[60,121],[78,112],[104,104],[132,100],[160,98],[190,96],[218,98],[242,104]],turm:[[262,117],[252,110],[242,104]],strand:[[247,137],[244,120],[242,104]],grotte:[[240,84],[226,90],[218,98],[242,104]]};
@@ -1261,11 +1261,10 @@ function walkTo(x,fn){const d=PL;if(!d||!d.isConnected){fn&&fn();return}clearTim
 function openBag(){const s=S(),it=[];
   if(s.zirkel)it.push([ICON.zirkel,_`Zirkel`,_`Am Strand gefunden. Damit zeichnet man Kreise und misst Abstände auf Seekarten.`]);
   if(s.fernrohr)it.push([ICON.fernrohr,_`Fernrohr`,_`Von Ausguck Jo. Damit sieht man weit hinaus aufs Meer.`]);
-  if(s.fackel)it.push([ICON.fackel,_`Fackel`,_`Von Kanonierin Mara. Feuer für den Leuchtturm.`]);
+  if(s.fackel&&!s.licht)it.push([ICON.fackel,_`Fackel`,_`Von Kanonierin Mara. Feuer für den Leuchtturm.`]);
   if(s.laterne)it.push([ICON.laterne,_`Laterne`,_`Vom alten Wärter Jakob. Sie geht auch im kältesten Wind nicht aus.`]);
-  if(s.sextant)it.push([ICON.sextant,_`Sextant`,_`Von Jakob. Damit findet deine Crew auch nachts den Weg.`]);
   if(s.kompass)it.push([ICON.kompass,_`Goldkompass`,_`Ein glänzender Kompass aus Gold.`]);
-  if(mapPieces())it.push([ICON.karte,_`Schatzkarte`,_`${mapPieces()} Teile gefunden. Für die Fahrt zum Schatz brauchst du die vollständige Karte.`]);
+  if(mapPieces())it.push([ICON.karte,_`Schatzkarte`,_`Ein paar Fetzen einer Schatzkarte. Sie sind noch viel zu klein, um etwas darauf zu erkennen.`]);
   $('bagBody').innerHTML=it.length?it.map(([ic,n,d])=>`<div class="bagrow"><img src="${ic}" alt=""><div><b>${n}</b><p>${d}</p></div></div>`).join(''):`<p style="color:#fff3d6">${_`Dein Beutel ist noch leer. Sieh dich gut um!`}</p>`;
   $('bagOv').classList.add('show')}
 function runTour(done){const p=P();if(!p||p.tour){done&&done();return}
@@ -1645,7 +1644,7 @@ const toDorf=()=>{go('karte');setTimeout(()=>{const b=document.querySelector('[d
 function talkAda(){
   const s=S(),n=s.gal||0,A_=_`Der alte Wärter Jakob`;if(!P()){say(A_,_`Ahoi, wer bist du?`,[[_`Name wählen`,openWho]]);return}
   if(!s.laterne){say(A_,_`Hilf mir zuerst unten im Leuchtturm.`,[[_`Hinunter zum Leuchtturm`,()=>go('turm')]]);return}
-  if(!s.sextant)say(A_,n===0?_`Von hier oben habe ich jahrelang jedes Schiff gesehen. Doch meine Augen sind nicht mehr so gut. Hilf mir, die Abstände und Winkel da draussen zu berechnen. Kaum ein Dreieck hat einen rechten Winkel: Dafür brauchen wir den <b>Sinussatz</b> und den <b>Kosinussatz</b>. Löse <b>${GAL_ZIEL} Aufgaben</b>, dann bekommst du meinen alten <b>Sextanten</b> und ein weiteres <b>Kartenstück</b>.`:_`Schon ${n} von ${GAL_ZIEL} Aufgaben gelöst. Mit deinen Augen sehe ich wieder alles!`,[[_`Aufgabe lösen`,startGal],[_`Später`,()=>say(A_,_`Ich bleibe hier oben auf Wache.`)]]);
+  if(!s.sextant)say(A_,n===0?_`Von hier oben habe ich jahrelang jedes Schiff gesehen. Doch meine Augen sind nicht mehr so gut. Hilf mir, die Abstände und Winkel da draussen zu berechnen. Kaum ein Dreieck hat einen rechten Winkel: Dafür brauchen wir den <b>Sinussatz</b> und den <b>Kosinussatz</b>. Löse <b>${GAL_ZIEL} Aufgaben</b>, dann bekommst du ein altes <b>Kartenstück</b>.`:_`Schon ${n} von ${GAL_ZIEL} Aufgaben gelöst. Mit deinen Augen sehe ich wieder alles!`,[[_`Aufgabe lösen`,startGal],[_`Später`,()=>say(A_,_`Ich bleibe hier oben auf Wache.`)]]);
   else if(!s.taverne){s.taverne=true;save();quest();say(A_,tavTip(),[[_`Zum Dorf gehen`,toDorf],[_`Weiter üben`,startGal]])}
   else say(A_,_`Danke! Jede weitere Aufgabe bringt eine Dublone. Und vergiss nicht die <b>Taverne</b> im Dorf!`,[[_`Weiter üben`,startGal],[_`Zum Dorf gehen`,toDorf]]);
 }
@@ -1707,10 +1706,10 @@ function startGal(keep){keep=keep===true;const s=S(),n=s.gal||0,seed=newSeed(kee
   const A_=_`Der alte Wärter Jakob`;
   trigPanel(GQ,(s.sextant?_`FREIES ÜBEN`:_`AUFGABE ${n+1} VON ${GAL_ZIEL}`)+' · '+_`Allgemeines Dreieck`,ok=>{
     const p=P();let extra='';stat('gal',ok);
-    if(ok){p.t+=1;p.score=(p.score||0)+1;if(!s.sextant){s.gal=(s.gal||0)+1;if(s.gal>=GAL_ZIEL){s.sextant=true;s.karte2=true;p.t+=10;extra=_` Du bekommst den <b>Sextanten</b>, ein <b>Kartenteil</b> und 10 Dublonen!`}}
+    if(ok){p.t+=1;p.score=(p.score||0)+1;if(!s.sextant){s.gal=(s.gal||0)+1;if(s.gal>=GAL_ZIEL){s.sextant=true;s.karte2=true;p.t+=10;extra=_` Du bekommst ein <b>Kartenteil</b> und 10 Dublonen!`}}
       save();hud();
-      if(extra){setTimeout(()=>toast(ICON.sextant,_`Neue Gegenstände`,_`Sextant und Kartenteil`),600);
-        S().taverne=true;save();quest();say(A_,_`Hervorragend gerechnet! Hier ist mein alter <b>Sextant</b>, damit findet deine Crew auch nachts den Weg. Und dieses <b>Kartenstück</b> lag seit Jahren in der Lampe. Die Karte ist noch nicht vollständig, aber deine Fahrt rückt näher!`,[[_`Weiter`,()=>say(A_,tavTip(),[[_`Zum Dorf gehen`,toDorf],[_`Weiter üben`,startGal]])]])}
+      if(extra){setTimeout(()=>toast(ICON.karte,_`Neuer Gegenstand`,_`Kartenteil`),600);
+        S().taverne=true;save();quest();say(A_,_`Hervorragend gerechnet! Hier, dieses <b>Kartenstück</b> lag seit Jahren in der Lampe. Viel erkennt man darauf noch nicht, aber vielleicht passt es zu deinem.`,[[_`Weiter`,()=>say(A_,tavTip(),[[_`Zum Dorf gehen`,toDorf],[_`Weiter üben`,startGal]])]])}
       else say(A_,pick([_`Genau! So rechnet man auf hoher See.`,_`Richtig, das Schiff ist sicher.`,_`Stimmt! Kein rechter Winkel hält dich auf.`])+(s.sextant?'':_` Noch ${GAL_ZIEL-s.gal} bis zum Sextanten.`));
     }else say(A_,pick([_`Nicht ganz. Kennst du zwei Seiten und den Winkel dazwischen? Dann hilft der Kosinussatz.`,_`Noch nicht. Welche Seite liegt welchem Winkel gegenüber?`]));
     $('gRes').innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?_`Richtig! +1 Dublone.`+extra:_`Leider falsch.`}</p><div class="sol">${GQ.sol}</div><p style="margin-top:12px"><button class="main" id="nx">${_`Nächste Aufgabe`}</button> <button id="tm">${_`Zur Karte`}</button></p>`;
@@ -1789,14 +1788,14 @@ function logChapters(){const s=S(),st=s.st||{},rf=k=>st[k]||[0,0];
    {k:'jo',t:_`Kapitel 1 · Hafen: Ausguck Jo`,topic:_`Geraden und Schnittpunkte`,open:true,done:!!s.fernrohr,n:Math.min(s.jo||0,JO_ZIEL),z:JO_ZIEL,rew:_`Fernrohr`,go:'hafen',hk:'Zum Hafen'},
    {k:'mara',t:_`Kapitel 2 · Hafen: Kanonierin Mara`,topic:_`Parabeln`,open:!!s.fernrohr,done:!!s.fackel,n:Math.min(s.hafen||0,HAFEN_ZIEL),z:HAFEN_ZIEL,rew:_`Mara in der Crew, Fackel`,go:'hafen',hk:'Zum Hafen'},
    {k:'turm',t:_`Kapitel 3 · Leuchtturm: Wärter Jakob`,topic:_`Trigonometrie im rechtwinkligen Dreieck`,open:!!s.fackel,done:!!s.laterne,n:Math.min(s.turm||0,TURM_ZIEL),z:TURM_ZIEL,rew:_`Laterne`,go:'turm',hk:'Zum Leuchtturm',pre:s.fackel&&!s.licht?_`Zuerst die Lampe mit der Fackel anzünden.`:''},
-   {k:'gal',t:_`Kapitel 4 · Galerie: Wärter Jakob`,topic:_`Sinussatz und Kosinussatz`,open:!!s.laterne,done:!!s.sextant,n:Math.min(s.gal||0,GAL_ZIEL),z:GAL_ZIEL,rew:_`Sextant und Kartenteil`,go:'galerie',hk:''},
+   {k:'gal',t:_`Kapitel 4 · Galerie: Wärter Jakob`,topic:_`Sinussatz und Kosinussatz`,open:!!s.laterne,done:!!s.sextant,n:Math.min(s.gal||0,GAL_ZIEL),z:GAL_ZIEL,rew:_`Kartenteil`,go:'galerie',hk:''},
    {k:'ben',t:found()?_`Kapitel 5 · Schatzhöhle: Knochen-Ben`:_`Kapitel 5 · ???`,topic:found()?_`Schlussprüfung: Gerade, Parabel, Dreieck`:_`Noch nicht entdeckt. Vervollständige die Schatzkarte.`,open:found(),done:!!s.truhe,n:Math.min(s.final||0,3),z:3,rew:_`Goldkompass und 20 Dublonen`,go:'grotte',hk:'Zur Schatzhöhle'}
   ].filter(c=>c.k!=='ben'||SHOW_CAVE).map(c=>Object.assign(c,{rf:rf(c.k)}))}
 function chaptersDone(){return logChapters().filter(c=>c.done).length}
 function openLog(){if(!P()){openWho();return}const ch=logChapters(),cur=ch.find(c=>c.open&&!c.done),p=P();
   const crew=crewList(),slots=5,portrait=k=>`<figure class="crew"><div class="cav">${avatar(Object.assign({},DEF,NPC[k].eq))}</div><figcaption>${NPC[k].name}</figcaption></figure>`;
   $('logBody').innerHTML=`<div class="lch"><h3>${_`Crew`}</h3><div class="crewrow">${crew.map(portrait).join('')}${Array.from({length:Math.max(0,slots-crew.length)},()=>`<figure class="crew empty"><div class="cav">?</div><figcaption>&nbsp;</figcaption></figure>`).join('')}</div>
-    <p>${_`Schatzkarte`}: <b>${_`${mapPieces()} Teile gefunden`}</b></p><p style="font-size:14px"><i>${_`Für die Fahrt zum Schatz brauchst du eine Crew, ein Schiff und die vollständige Karte.`}</i></p></div>`+ch.map(c=>`<div class="lch${c===cur?' cur':''}${c.open?'':' lock'}">${c.done?`<span class="stamp">${_`erledigt`}</span>`:''}<h3>${c.t}</h3><p><i>${c.open?c.topic:_`Thema noch geheim`}</i></p>
+    <p>${_`Schatzkarte`}: <b>${mapPieces()?_`Die gefundenen Fetzen sind noch viel zu klein, um etwas darauf zu erkennen.`:_`noch nichts gefunden`}</b></p><p style="font-size:14px"><i>${_`Für die Fahrt zum Schatz brauchst du eine Crew, ein Schiff und die vollständige Karte.`}</i></p></div>`+ch.map(c=>`<div class="lch${c===cur?' cur':''}${c.open?'':' lock'}">${c.done?`<span class="stamp">${_`erledigt`}</span>`:''}<h3>${c.t}</h3><p><i>${c.open?c.topic:_`Thema noch geheim`}</i></p>
    ${c.open?`<div class="lbar"><span class="fill" style="width:${Math.round(100*c.n/c.z)}%"></span></div><p>${_`${c.n} von ${c.z} geschafft`} · ${_`Belohnung`}: <b>${c.rew}</b></p>
    ${c.pre?`<p><b>${c.pre}</b></p>`:''}<p style="font-size:14px">${_`Richtig: ${c.rf[0]} · Falsch: ${c.rf[1]}`}</p>
    ${c.done?`<p>${_`Du kannst jederzeit zurückkehren und weiter üben: Jede richtige Aufgabe bringt 1 Dublone.`}</p>`:''}
