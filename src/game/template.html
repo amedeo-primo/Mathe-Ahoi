@@ -166,7 +166,7 @@ header .hud .hudr{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:10px}header .hu
 <div class="dlgbox dlg" id="dlg"><div class="who" id="dWho"></div><div class="txt" id="dTxt"></div><div class="opts" id="dOpts"></div></div>
 
 <section class="task" id="task"></section>
-<details class="hint" style="color:#ead8b0;text-align:center;margin-top:18px"><summary data-i="Figuren: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Autorinnen und Autoren">Figuren: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Autorinnen und Autoren</summary><p id="lpcCred" style="font-size:12px"></p></details>
+<details class="hint" style="color:#ead8b0;text-align:center;margin-top:18px"><summary data-i="Figuren: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Autorinnen und Autoren">Figuren: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Autorinnen und Autoren</summary><p id="lpcCred" style="font-size:12px"></p><p style="font-size:12px" data-i="Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess (Freesound).">Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess (Freesound).</p></details>
 </div>
 
 <div class="ov" id="shopOv" role="dialog" aria-modal="true" aria-labelledby="shT">
@@ -979,7 +979,19 @@ function schedule(){
   }
 }
 // Geräusche (nur wenn Musik an ist)
-function sfx(kind){if(!MUS.on||!MUS.ctx)return;const c=MUS.ctx,t=c.currentTime;
+// echte Aufnahmen (CC0) aus SFXDATA, dekodiert sobald es einen AudioContext gibt
+const SBUF={};let sLoad=false;
+function sLoadAll(){const c=MUS.ctx;if(sLoad||!c||typeof SFXDATA==='undefined')return;sLoad=true;
+  for(const k in SFXDATA){try{const bin=atob(SFXDATA[k].split(',')[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    const pr=c.decodeAudioData(u.buffer,a=>SBUF[k]=a,()=>{});if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}}
+function splay(k,vol,rate){const c=MUS.ctx,b=SBUF[k];if(!c||!b)return false;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=rate||1;g.gain.value=vol==null?1:vol;s.connect(g).connect(c.destination);s.start();return true}
+function sfx(kind){if(!MUS.on||!MUS.ctx)return;sLoadAll();const c=MUS.ctx,t=c.currentTime;
+  if(kind==='meow'&&splay(Math.random()<.5?'meow1':'meow2',.8,.94+Math.random()*.14))return;
+  if(kind==='lever'){splay('click',.9,.7);setTimeout(()=>splay('stop',.8,.8),260);if(SBUF.click)return}
+  if(kind==='tick'&&splay('tick',.55,.9+Math.random()*.2))return;
+  if(kind==='stop'){splay('stop',1);return}
+  if(kind==='win'&&splay('coins',.8))return;
+  if(kind==='lose'&&splay('lose',.6))return;
   if(kind==='meow'){const r=.9+Math.random()*.25,D=.75+Math.random()*.25,o=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain(),src=c.createGain(),out=c.createGain(),lp=c.createBiquadFilter();
     o.type='sawtooth';const f0=o.frequency;f0.setValueAtTime(560*r,t);f0.linearRampToValueAtTime(820*r,t+D*.28);f0.linearRampToValueAtTime(760*r,t+D*.5);f0.exponentialRampToValueAtTime(430*r,t+D);
     lfo.frequency.value=6.5;lg.gain.value=14;lfo.connect(lg).connect(f0);o.connect(src);
@@ -1012,11 +1024,11 @@ function musicPlay(sc){
 }
 function musicToggle(){
   MUS.on=!MUS.on;try{localStorage.setItem('pinsel_musik',MUS.on?'an':'aus')}catch(e){}
-  if(MUS.on){if(!MUS.ctx)MUS.ctx=new (window.AudioContext||window.webkitAudioContext)();MUS.ctx.resume();MUS.cur=null;musicPlay(scene)}
+  if(MUS.on){if(!MUS.ctx)MUS.ctx=new (window.AudioContext||window.webkitAudioContext)();MUS.ctx.resume();sLoadAll();MUS.cur=null;musicPlay(scene)}
   else{clearInterval(MUS.timer);if(MUS.master){MUS.master.gain.setTargetAtTime(0,MUS.ctx.currentTime,.1)}MUS.cur=null}
   musLbl()}
 // Browser erlauben Ton erst nach einer Berührung: beim ersten Klick starten, falls Musik eingeschaltet ist
-document.addEventListener('pointerdown',()=>{if(MUS.on&&!MUS.ctx){MUS.ctx=new (window.AudioContext||window.webkitAudioContext)();MUS.cur=null;musicPlay(scene)}},{once:true});
+document.addEventListener('pointerdown',()=>{if(MUS.on&&!MUS.ctx){MUS.ctx=new (window.AudioContext||window.webkitAudioContext)();sLoadAll();MUS.cur=null;musicPlay(scene)}},{once:true});
 // ---------- Szenenwechsel ----------
 let scene='karte',busy=false;
 const layer=$('layer'),status=$('status');

@@ -12,6 +12,14 @@ import base64, json, os, re, shutil, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, DIST = os.path.join(ROOT, 'src'), os.path.join(ROOT, 'dist')
 
+def sounds_js():
+    """Geräusche (CC0, siehe src/game/sounds/CREDITS.txt) als data-URIs, damit nichts von aussen geladen wird."""
+    import base64, glob
+    d = {}
+    for f in sorted(glob.glob(os.path.join(SRC, 'game', 'sounds', '*.mp3'))):
+        d[os.path.splitext(os.path.basename(f))[0]] = 'data:audio/mpeg;base64,' + base64.b64encode(open(f, 'rb').read()).decode()
+    return 'const SFXDATA=' + json.dumps(d) + ';\n'
+
 def read(*p):
     with open(os.path.join(SRC, *p), encoding='utf-8') as f:
         return f.read()
@@ -48,7 +56,7 @@ def main():
             .replace('{{AVATAR}}', read('game', 'avatar.js'))
             .replace('{{CONFIG}}', config)
             .replace('{{I18N}}', i18n)
-            .replace('{{SLOT}}', read('game', 'slot.js'))
+            .replace('{{SLOT}}', sounds_js() + read('game', 'slot.js'))
             .replace('{{ONLINE}}', read('net.js') + '\n' + read('game', 'online.js')))
     left = re.findall(r'\{\{[A-Z0-9_]+\}\}', game)
     if left:
