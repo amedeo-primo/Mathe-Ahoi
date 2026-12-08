@@ -104,7 +104,7 @@ header .hud .hudr{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:10px}header .hu
 /* Dialog im Stil alter Adventures */
 .dlgbox{max-width:none;width:auto;margin-top:14px;padding:14px 16px;min-height:96px}
 .dlgbox .who{font:400 11px var(--px);color:var(--gold);margin-bottom:6px}
-.dlgbox .txt{font:400 19px/1.45 var(--ui);color:#fff3d6}
+.dlgbox .txt{font:400 22px/1.45 var(--ui);color:#fff3d6}
 .dlgbox .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .dlgbox .opts button{font-size:16px;min-height:40px}
 /* Auftrag */
@@ -245,8 +245,8 @@ const startScene=()=>P()&&!S().strand?'strand':'karte';
 const stat=(k,ok)=>{const s=S();if(!P())return;s.st=s.st||{};const a=s.st[k]=s.st[k]||[0,0];a[ok?0:1]++;save()};
 const SHOW_CAVE=false; // Schatzhöhle vorerst versteckt (kommt in einem späteren Kapitel)
 const found=()=>{const s=S();return SHOW_CAVE&&!!(s.karte1&&s.karte2)};
-const mapPieces=()=>{const s=S()||{};return (s.fernrohr?1:0)+(s.fackel?1:0)+(s.laterne?1:0)+(s.sextant?1:0)};
-const crewList=()=>{const s=S()||{};return [s.fernrohr&&'jo',s.fackel&&'mara'].filter(Boolean)};
+const mapPieces=()=>{const s=S()||{};return (s.zirkel?1:0)+(s.sextant?1:0)};
+const crewList=()=>{const s=S()||{};return [s.fackel&&'mara'].filter(Boolean)};
 {{AVATAR}}
 function avHud(){if(scene&&scene!=='karte'&&!busy){const t=$('task').innerHTML,d=[$('dWho').textContent,$('dTxt').innerHTML,$('dOpts').innerHTML];/* Figur auf der Bühne neu zeichnen */const old=layer.querySelector('.spr.big');if(old&&P()){const n=sprite(P().eq,70,176,'big');old.replaceWith(n)}}}
 // ---------- Pixelhilfen ----------
@@ -496,10 +496,10 @@ const SCN={
     R(26,30,44,40,'#24140a');R(30,34,36,32,'#16205a');for(let k=0;k<60;k++)R(30+rnd()*36,34+rnd()*32,1,1,'#3a4a5a');R(48,34,18,15,'#080a18');R(46,34,2,32,'#24140a');R(30,48,36,2,'#24140a');
     for(let k=0;k<10;k++)R(33+k*1.3,37+k*1.6,1,1,'#a0b0d0');R(36,38,5,5,'#c0c8e0');R(38,38,4,4,'#16205a');R(24,70,48,4,'#3a2414');web(30,34,1);
     // russiger Kamin mit Topf
-    for(let y=48;y<120;y++)for(let x=86;x<148;x++){const inA=Math.hypot(x-117,Math.max(0,86-y))<18&&y>72;if(inA)continue;const n=hsh(x,y);R(x,y,1,1,(((x/9|0)+(y/6|0))%2)?(n<.3?'#3a3440':'#5a5462'):(n<.3?'#2a2430':'#4a4452'))}
-    for(let y=0;y<48;y++)for(let x=92;x<142;x++)if(hsh(x,y)<.5-y/120)R(x,y,1,1,'#1a1008');
-    for(let y=72;y<120;y++)for(let x=99;x<136;x++)if(Math.hypot(x-117,Math.max(0,86-y))<18)R(x,y,1,1,'#120804');R(82,44,70,6,'#3a2414');R(100,112,34,4,'#2a2228');for(let k=0;k<20;k++)R(102+rnd()*30,113+rnd()*3,2,1,'#6a6470');
-    R(116,72,1,14,'#2a2a2a');R(110,86,14,9,'#2a2a30');R(109,86,16,2,'#3a3a44');
+    for(let y=64;y<120;y++)for(let x=94;x<140;x++){const inA=Math.hypot(x-117,Math.max(0,98-y))<13&&y>85;if(inA)continue;const n=hsh(x,y);R(x,y,1,1,(((x/9|0)+(y/6|0))%2)?(n<.3?'#3a3440':'#5a5462'):(n<.3?'#2a2430':'#4a4452'))}
+    for(let y=0;y<60;y++)for(let x=104;x<130;x++)if(hsh(x,y)<.5-y/140)R(x,y,1,1,'#1a1008');
+    for(let y=85;y<120;y++)for(let x=104;x<131;x++)if(Math.hypot(x-117,Math.max(0,98-y))<13)R(x,y,1,1,'#120804');R(90,60,54,5,'#3a2414');R(90,60,54,1,'#6a4428');R(105,112,24,4,'#2a2228');for(let k=0;k<14;k++)R(106+rnd()*21,113+rnd()*3,2,1,'#6a6470');
+    R(117,86,1,8,'#2a2a2a');R(112,94,10,6,'#2a2a30');R(111,94,12,2,'#3a3a44');
     // schiefes Regal mit Flaschen, einige umgekippt
     for(const [y,tilt] of [[36,.03],[58,-.025],[80,.02]]){for(let x=168;x<308;x++)R(x,y+Math.round((x-238)*tilt),1,3,'#6a4428');
       for(let x=172;x<304;x+=7+(hsh(x,y)*5|0)){const yy=y+Math.round((x-238)*tilt),h=9+(hsh(y,x)*6|0),c=['#2f6a32','#6a3e1e','#8a2a24','#3a4a7a','#a8883a'][hsh(x,y*3)*5|0];if(hsh(x,y*7)<.15){R(x-2,yy-4,h,4,c);continue}if(hsh(x,y*5)<.12){R(x,yy-5,4,5,c);R(x+1,yy-7,2,2,c);continue}R(x,yy-h,4,h,c);R(x+1,yy-h-3,2,3,c);R(x+1,yy-h+2,1,h-4,'#ffffff33')}}
@@ -529,13 +529,13 @@ const SCN={
     G=g}
    g.drawImage(tavBG,0,0);
    // Feuer: Zellautomat (jede Zelle kühlt beim Aufsteigen ab und weht seitlich), darüber Glut und Scheite
-   {const FW=36,FH=40,X0=99,Y0=74;if(!SCN.taverne.f)SCN.taverne.f=new Uint8Array(FW*FH);const f=SCN.taverne.f;
-    for(let x=0;x<FW;x++){const e=Math.abs(x-FW/2)/(FW/2);f[(FH-1)*FW+x]=e>.92?0:Math.min(36,Math.round((36-e*e*14)*(.8+Math.random()*.2)))}
-    for(let rep=0;rep<2;rep++)for(let y=1;y<FH;y++)for(let x=0;x<FW;x++){const i=y*FW+x,v=f[i];if(!v){f[i-FW]=0;continue}const r=Math.random()*3|0,d=i-FW-r+1;if(d>=0&&d<f.length)f[d]=Math.max(0,v-((r&1)+(Math.random()<.45?1:0)))}
-    for(let y=0;y<FH;y++)for(let x=0;x<FW;x++){const v=f[y*FW+x];if(v<5)continue;const px=X0+x,py=Y0+y;if(Math.hypot(px-117,Math.max(0,86-py))>=17.5||py>110)continue;R(px,py,1,1,FIRE[v])}
-    R(103,108,30,4,'#2a160a');R(105,106,10,3,'#3a2010');R(121,105,12,3,'#3a2010');R(110,104,16,3,'#4a2a14');
-    for(let k=0;k<14;k++){const x=104+(k*7)%28,y=108+(k*3)%4;R(x,y,2,1,(t+k*5)%7<3?'#ff9a30':'#c04010')}
-    for(let i=0;i<5;i++){const a=(t*2+i*13)%46;if(a<34)R(110+((i*7)%16)+Math.round(Math.sin(a/4+i)*3),96-a,1,1,a<16?'#ffe080':'#ff7020')}}
+   {const FW=26,FH=28,X0=104,Y0=84;if(!SCN.taverne.f)SCN.taverne.f=new Uint8Array(FW*FH);const f=SCN.taverne.f;
+    for(let x=0;x<FW;x++){const e=Math.abs(x-FW/2)/(FW/2);f[(FH-1)*FW+x]=e>.85?0:Math.min(32,Math.round((32-e*e*16)*(.75+Math.random()*.25)))}
+    for(let rep=0;rep<2;rep++)for(let y=1;y<FH;y++)for(let x=0;x<FW;x++){const i=y*FW+x,v=f[i];if(!v){f[i-FW]=0;continue}const r=Math.random()*3|0,d=i-FW-r+1;if(d>=0&&d<f.length)f[d]=Math.max(0,v-((r&1)+1))}
+    for(let y=0;y<FH;y++)for(let x=0;x<FW;x++){const v=f[y*FW+x];if(v<5)continue;const px=X0+x,py=Y0+y;if(Math.hypot(px-117,Math.max(0,98-py))>=12.5||py>110)continue;R(px,py,1,1,FIRE[v])}
+    R(107,108,20,4,'#2a160a');R(108,106,8,3,'#3a2010');R(118,106,8,3,'#3a2010');R(111,104,12,3,'#4a2a14');
+    for(let k=0;k<10;k++){const x=108+(k*7)%18,y=108+(k*3)%4;R(x,y,2,1,(t+k*5)%7<3?'#ff9a30':'#c04010')}
+    for(let i=0;i<3;i++){const a=(t*2+i*13)%40;if(a<14)R(113+((i*5)%9)+Math.round(Math.sin(a/4+i)*2),100-a,1,1,a<16?'#ffe080':'#ff7020')}}
    fireBed(true);
    // Kronleuchter aus einem Wagenrad mit tropfenden Kerzen
    {const fl=.8+Math.sin(t/3)*.1+((t*7)%11)/110;for(const [lx,ly,ph] of [[118,42,0],[232,36,2]]){const sw=Math.round(Math.sin(t/14+ph)*2),cx=lx+sw;
@@ -543,7 +543,7 @@ const SCN={
      R(cx-22,ly,44,4,'#3a2414');R(cx-22,ly,44,1,'#6a4428');R(cx-2,ly-2,4,8,'#2a1a10');for(let k=-20;k<=20;k+=8){R(cx+k,ly+4,1,3,'#3a2414')}
      for(let k=-18;k<=18;k+=9){const fx=cx+k,h=5+(Math.abs(k)%4);R(fx-1,ly-h,3,h,'#e8dcc0');R(fx+1,ly-h+2,1,h,'#d0c4a8');R(fx-2,ly+4,1,2+(k&3),'#e8dcc0');const fh=2+((t+k*7)%5>2?2:1)+((t*3+k)%7===0?1:0),wob=((t+k)%6<2)?1:0;R(fx-1+wob,ly-h-fh,2,fh,'#ffd040');R(fx+wob,ly-h-fh-1,1,1,'#fff0a0');R(fx,ly-h-1,1,1,'#ff8020');
        const gr=g.createRadialGradient(fx,ly-h-2,0,fx,ly-h-2,26);gr.addColorStop(0,`rgba(255,180,80,${(.16*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,180,80,0)');g.fillStyle=gr;g.fillRect(fx-26,ly-h-28,52,52)}}
-    const gr=g.createRadialGradient(117,100,0,117,100,60);gr.addColorStop(0,`rgba(255,120,30,${(.28*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,120,30,0)');g.fillStyle=gr;g.fillRect(57,40,120,120)}
+    const gr=g.createRadialGradient(117,104,0,117,104,44);gr.addColorStop(0,`rgba(255,120,30,${(.22*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,120,30,0)');g.fillStyle=gr;g.fillRect(73,60,88,88)}
    // Lichter am Spielautomaten
    for(let k=0;k<5;k++)R(70+k*4,74,2,2,SLOT_ON?(((t>>1)+k)%2?'#ffe066':'#c0242c'):'#2a2a34');
    // Tropfen aus dem Fasshahn
@@ -888,10 +888,10 @@ function quest(){let q=document.getElementById('quest');if(!q){q=document.create
   if(!s.strand)q.innerHTML=`<img src="${ICON.kompass}" alt=""><span>${_`<b>Auftrag:</b> Sieh dich am Strand um.`}</span>`;
   else if(!s.jakob)q.innerHTML=`<img src="${ICON.kompass}" alt=""><span>${_`<b>Auftrag:</b> Bitte im Leuchtturm um Hilfe.`}</span>`;
   else if(!s.mara&&!s.fernrohr)q.innerHTML=`<img src="${ICON.fackel}" alt=""><span>${_`<b>Auftrag:</b> Der Wärter braucht Feuer. Wer auf der Insel könnte welches haben?`}</span>`;
-  else if(!s.fernrohr)q.innerHTML=`<img src="${ICON.fernrohr}" alt=""><span>${_`<b>Auftrag:</b> Bestimme im Hafen mit Jo ${JO_ZIEL} Kurse (${s.jo||0}/${JO_ZIEL}). Belohnung: Jo kommt in deine Crew`}</span>`;
+  else if(!s.fernrohr)q.innerHTML=`<img src="${ICON.fernrohr}" alt=""><span>${_`<b>Auftrag:</b> Bestimme im Hafen mit Jo ${JO_ZIEL} Kurse (${s.jo||0}/${JO_ZIEL}). Belohnung: Fernrohr`}</span>`;
   else if(!s.fackel)q.innerHTML=`<img src="${ICON.fackel}" alt=""><span>${_`<b>Auftrag:</b> Versenke im Hafen ${HAFEN_ZIEL} Schiffe (${s.hafen||0}/${HAFEN_ZIEL}). Belohnung: Mara kommt in deine Crew`}</span>`;
   else if(!s.licht)q.innerHTML=`<img src="${ICON.fackel}" alt=""><span>${_`<b>Auftrag:</b> Bring die Fackel zum alten Wärter im Leuchtturm`}</span>`;
-  else if(!s.laterne)q.innerHTML=`<img src="${ICON.laterne}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem Wärter im Leuchtturm (${s.turm||0}/${TURM_ZIEL}). Belohnung: Laterne und Kartenteil`}</span>`;
+  else if(!s.laterne)q.innerHTML=`<img src="${ICON.laterne}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem Wärter im Leuchtturm (${s.turm||0}/${TURM_ZIEL}). Belohnung: Laterne`}</span>`;
   else if(!s.sextant)q.innerHTML=`<img src="${ICON.sextant}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem alten Wärter Jakob oben auf der Galerie (${s.gal||0}/${GAL_ZIEL}). Belohnung: Sextant und Kartenteil`}</span>`;
   else if(!s.tavBesucht)q.innerHTML=`<img src="${ICON.karte}" alt=""><span>${_`<b>Auftrag:</b> Such in der Taverne im Dorf nach neuen Leuten für deine Crew.`}</span>`;
   else if(!SHOW_CAVE)q.innerHTML=`<img src="${ICON.karte}" alt=""><span>${_`<b>Die Crew wächst!</b> Neue Abenteuer warten bald. Bis dahin: weiter üben und Dublonen sammeln.`}</span>`;
@@ -970,6 +970,7 @@ function voice(inst,midi,t,dur,vol){
 }
 function hat(t,vol){const c=MUS.ctx;if(!MUS.noise){const b=c.createBuffer(1,c.sampleRate*.1,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;MUS.noise=b}
   const s=c.createBufferSource();s.buffer=MUS.noise;const hp=c.createBiquadFilter();hp.type='bandpass';hp.frequency.value=5200;hp.Q.value=.8;const gn=c.createGain();gn.gain.setValueAtTime(vol,t);gn.gain.exponentialRampToValueAtTime(.0001,t+.04);s.connect(hp).connect(gn).connect(MUS.master);s.start(t);s.stop(t+.06)}
+function kick(t,vol){const c=MUS.ctx,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g).connect(MUS.master);o.start(t);o.stop(t+.25)}
 function waves(t,dur,vol){const c=MUS.ctx;if(!MUS.wnoise){const b=c.createBuffer(1,c.sampleRate*4,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=l*.98+(Math.random()*2-1)*.02;d[i]=l*6}MUS.wnoise=b}
   const s=c.createBufferSource();s.buffer=MUS.wnoise;s.loop=true;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;const gn=c.createGain();gn.gain.setValueAtTime(.0001,t);gn.gain.linearRampToValueAtTime(vol,t+dur*.4);gn.gain.linearRampToValueAtTime(.0001,t+dur);s.connect(lp).connect(gn).connect(MUS.master);s.start(t);s.stop(t+dur+.1)}
 function schedule(){
@@ -980,6 +981,7 @@ function schedule(){
       if(p.ev)for(const e of p.ev)if(e[0]===st)voice(p.inst,e[1],t,e[2]*sd*.95,p.vol);
       if(p.chords){const bl=p.bar||8,bi=Math.floor(st/bl),ib=st%bl,ch=p.chords[bi];if(ch){const hits=p.hits||(p.inst==='skank'?[2,6]:[1,2,4,5]);if(hits.includes(ib)){const [r,ty,r2,ty2]=ch;const use=(r2&&ib>=bl/2)?[r2,ty2]:[r,ty];for(const n of CH(use[0],use[1]==='m'?'m':'M'))voice(p.inst,n,t,sd*.6,p.vol)}}}
       if(p.hats){const bl=p.bar||8;if(p.hats.includes(st%bl))hat(t,p.vol)}
+      if(p.kicks){const bl=p.bar||8;if(p.kicks.includes(st%bl))kick(t,p.vol)}
       if(p.waves&&st%p.waves===0)waves(t,p.waves*sd,p.vol);
       if(p.drips&&Math.random()<.06)voice('drip',pick([84,88,91,96]),t,.1,p.vol);
     }
@@ -1025,11 +1027,11 @@ function sfx(kind){if(!MUS.on||!MUS.ctx)return;sLoadAll();const c=MUS.ctx,t=c.cu
   else{f.type='lowpass';f.frequency.setValueAtTime(kind==='boom'?1400:900,t);f.frequency.exponentialRampToValueAtTime(120,t+.8);g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.0001,t+(kind==='boom'?.9:.7));
     const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.setValueAtTime(kind==='boom'?110:80,t);o.frequency.exponentialRampToValueAtTime(38,t+.35);og.gain.setValueAtTime(.9,t);og.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(og).connect(out);o.start(t);o.stop(t+.5)}
   n.start(t);n.stop(t+1.1)}
-TRACKS.galerie=TRACKS.turm;TRACKS.strand=TRACKS.karte;TRACKS.taverne={bpm:168,spb:2,parts:[
-  {inst:'fisa',vol:.42,...parse(['67 - 72 - 76 -','79 - - - 77 76','76 - 74 - 72 -','74 - - - 71 72','74 - 71 - 74 -','77 - - - 76 74','74 - 72 - 71 -','72 - - - . .','76 77 79 - 79 -','81 - 79 - 77 -','76 77 79 - 76 -','74 - - - 72 74','74 76 77 - 77 -','79 - 77 - 76 -','74 - 71 - 74 -','72 - - - . .'])},
-  {inst:'bass',vol:.42,...parse(['48 - . . . .','43 - . . . .','48 - . . . .','43 - . . . .','43 - . . . .','38 - . . . .','43 - . . . .','48 - . . . .','48 - . . . .','41 - . . . .','48 - . . . .','43 - . . . .','43 - . . . .','48 - . . . .','43 - . . . .','48 - . . 43 .'])},
-  {inst:'fisac',vol:.32,bar:6,hits:[2,4],chords:[[60,'M'],[60,'M'],[60,'M'],[55,'M'],[55,'M'],[55,'M'],[55,'M'],[60,'M'],[60,'M'],[53,'M'],[60,'M'],[55,'M'],[55,'M'],[60,'M'],[55,'M'],[60,'M']],len:96},
-  {inst:'hat',vol:.02,bar:6,hats:[2,4],len:96}]};
+TRACKS.galerie=TRACKS.turm;TRACKS.strand=TRACKS.karte;TRACKS.taverne={bpm:150,spb:2,parts:[
+  {inst:'fisa',vol:.42,...parse(['62 - 65 69 - 69','70 - 69 67 - 65','64 - 67 69 - 67','65 - - 62 - -','62 - 65 69 - 69','72 - 70 69 - 67','65 - 64 62 - 61','62 - - - - .','69 - 72 74 - 72','70 - 69 67 - 69','70 - 67 65 - 64','65 - 64 62 - -','69 - 72 74 - 72','70 - 69 67 - 65','64 - 62 61 - 64','62 - - - - .'])},
+  {inst:'bass',vol:.45,...parse(['38 - - 45 - -','43 - - 50 - -','36 - - 43 - -','38 - - 45 - -','38 - - 45 - -','43 - - 50 - -','45 - - 40 - -','38 - - 45 - -','41 - - 48 - -','43 - - 50 - -','36 - - 43 - -','38 - - 45 - -','41 - - 48 - -','43 - - 50 - -','45 - - 40 - -','38 - - 45 - -'])},
+  {inst:'fisac',vol:.3,bar:6,hits:[0,3],chords:[[50,'m'],[55,'m'],[48,'M'],[50,'m'],[50,'m'],[55,'m'],[57,'M'],[50,'m'],[53,'M'],[55,'m'],[48,'M'],[50,'m'],[53,'M'],[55,'m'],[57,'M'],[50,'m']],len:96},
+  {kicks:[0,3],bar:6,vol:.5,len:96}]};
 TRACKS.dorf=TRACKS.hafen;
 function musicPlay(sc){
   if(!MUS.on||!MUS.ctx)return;const T=TRACKS[sc];if(MUS.cur===sc)return;MUS.cur=sc;
@@ -1155,8 +1157,8 @@ const ENTER={
   const me=()=>P()?esc(db.cur):_`Du`;
   const think=()=>say(me(),_`Ein altes Wrack! Der Rumpf hat Löcher, der Mast ist gebrochen, das Segel zerrissen. Aber das Holz ist gut... Wenn man es <b>reparieren</b> könnte, wäre das mein eigenes <b>Schiff</b>! Damit könnte ich zum Schatz segeln. Allein schaffe ich das aber nicht.`,[[_`Zum Leuchtturm gehen`,toTurm],[_`Weiter umsehen`,()=>say(me(),_`Dort hinten steht ein <b>Leuchtturm</b>. Vielleicht wohnt dort jemand, der mir helfen kann.`,[[_`Zum Leuchtturm gehen`,toTurm]])]]);
   const toTurm=()=>{if(!P()){openWho();return}S().strand=true;save();quest();go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zum Leuchtturm"]');b&&b.click()},200)};
-  const pick=()=>{if(!P()){openWho();return}const st=S();if(st.zirkel)return;st.zirkel=true;P().t+=2;save();hud();zh.remove();toast(ICON.zirkel,_`Neuer Gegenstand`,_`Zirkel und 2 Dublonen`);
-    say(me(),_`Ein <b>Zirkel</b>! Damit kann man Kreise zeichnen und Abstände auf Seekarten abmessen. Den nehme ich mit, der wird bestimmt noch nützlich. Und was ist das Grosse dort im Sand?`,[[_`Wrack ansehen`,think]])};
+  const pick=()=>{if(!P()){openWho();return}const st=S();if(st.zirkel)return;st.zirkel=true;P().t+=2;save();hud();zh.remove();toast(ICON.zirkel,_`Neue Gegenstände`,_`Zirkel, Kartenteil und 2 Dublonen`);
+    say(me(),_`Ein <b>Zirkel</b>! Damit kann man Kreise zeichnen und Abstände auf Seekarten abmessen. Und darunter liegt ein vergilbtes Stück Papier... ein <b>Teil einer Schatzkarte</b>! Das nehme ich mit. Und was ist das Grosse dort im Sand?`,[[_`Wrack ansehen`,think]])};
   hot(106,40,146,108,'Untersuche das Wrack',think);
   const zh=s.zirkel?{remove(){}}:hot(194,146,26,26,'Etwas glitzert im Sand',pick);
   hot(244,0,60,70,'Zum Leuchtturm',toTurm);tag(272,72,_`Leuchtturm →`);
@@ -1396,9 +1398,9 @@ function fire(){
   {const sd=ink.reduce((a,q)=>a+Math.max(-9,Math.min(9,q.y-H.cur.f(q.x))),0)/Math.max(1,ink.length);ballFly();shoot(g.ok,sd>0)}
   if(g.ok){
     p.t+=1;p.score=(p.score||0)+1;s.hafen=(s.hafen||0)+1;let extra='';
-    if(s.hafen===HAFEN_ZIEL&&!s.fackel){s.fackel=true;s.karte1=true;p.t+=5;extra=_` Du bekommst die <b>Fackel</b>, ein <b>Stück einer Schatzkarte</b> und 5 Dublonen dazu!`}
+    if(s.hafen===HAFEN_ZIEL&&!s.fackel){s.fackel=true;s.karte1=true;p.t+=5;extra=_` Du bekommst die <b>Fackel</b> und 5 Dublonen dazu!`}
     save();hud();document.querySelectorAll('.prog i').forEach((b,i)=>b.classList.toggle('on',i<Math.min(s.hafen,HAFEN_ZIEL)));txt=_`<p class="verdict ok">Volltreffer! Das Schiff sinkt. +1 Dublone.${extra}</p>`;
-    if(extra){const tg=$('tgoal');if(tg){tg.classList.remove('dim');tg.querySelector('span').innerHTML=_`<b>Fackel erhalten!</b> Bring sie zum alten Wärter im Leuchtturm.`}setTimeout(()=>toast(ICON.fackel,_`Neuer Gegenstand`,_`Fackel`),1800);setTimeout(()=>toast(ICON.karte,_`Mara kommt mit!`,_`Neu in deiner Crew, dazu ein Kartenteil`),4400);say(_`Kanonierin Mara`,_`Hervorragend! Mit so einem Auge brauchst du eine Kanonierin an Bord: Ich bin dabei! Hier, meine <b>Fackel</b>, und ein <b>Stück einer alten Schatzkarte</b> aus einer Flaschenpost. Der alte Wärter im <b>Leuchtturm</b> braucht dringend Feuer. Bring ihm die Fackel!`,[[_`Zum Leuchtturm gehen`,()=>{go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zum Leuchtturm"]');b&&b.click()},200)}],[_`Weiter üben`,startHafen]])}else say(_`Kanonierin Mara`,pick([_`Volltreffer!`,_`Arrr, sauber gezielt!`,_`Das sitzt!`])+(s.fackel?'':_` Noch ${HAFEN_ZIEL-s.hafen} bis zur Fackel.`));
+    if(extra){const tg=$('tgoal');if(tg){tg.classList.remove('dim');tg.querySelector('span').innerHTML=_`<b>Fackel erhalten!</b> Bring sie zum alten Wärter im Leuchtturm.`}setTimeout(()=>toast(ICON.fackel,_`Neuer Gegenstand`,_`Fackel`),1800);setTimeout(()=>toast(ICON.karte,_`Mara kommt mit!`,_`Neu in deiner Crew`),4400);say(_`Kanonierin Mara`,_`Hervorragend! Mit so einem Auge brauchst du eine Kanonierin an Bord: Ich bin dabei! Hier, meine <b>Fackel</b>. Der alte Wärter im <b>Leuchtturm</b> braucht dringend Feuer. Bring ihm die Fackel!`,[[_`Zum Leuchtturm gehen`,()=>{go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zum Leuchtturm"]');b&&b.click()},200)}],[_`Weiter üben`,startHafen]])}else say(_`Kanonierin Mara`,pick([_`Volltreffer!`,_`Arrr, sauber gezielt!`,_`Das sitzt!`])+(s.fackel?'':_` Noch ${HAFEN_ZIEL-s.hafen} bis zur Fackel.`));
   }else{txt=_`<p class="verdict no">Daneben! Die Kugel platscht ins Wasser.</p>`+(g.cov<NEED_COV?_`<p>Es fehlen Teile der Flugbahn.</p>`:'')+(g.prec<NEED_PREC?_`<p>Teile deiner Zeichnung liegen neben der Flugbahn.</p>`:'');say(_`Kanonierin Mara`,pick([_`Knapp daneben. Vergleiche mit der roten Bahn.`,_`Nochmal! Schau dir Scheitelpunkt und Öffnung an.`]))}
   $('hRes').innerHTML=txt+bar(_`Bahn abgedeckt`,g.cov,NEED_COV)+bar(_`Zeichnung genau`,g.prec,NEED_PREC)+`<p style="margin-top:12px"><button class="main" id="next">${_`Nächstes Ziel`}</button> <button id="toMap">${_`Zur Karte`}</button></p>`;
   $('next').onclick=startHafen;$('toMap').onclick=()=>go('karte');
@@ -1465,8 +1467,8 @@ function joWin(ok,extraTxt){
   if(ok){p.t+=1;p.score=(p.score||0)+1;s.jo=(s.jo||0)+1;
     if(s.jo>=JO_ZIEL&&!s.fernrohr){s.fernrohr=true;p.t+=3;extra=_` Du bekommst das <b>Fernrohr</b> und 3 Dublonen dazu!`;
       setTimeout(maraComes,1800);const jg=$('jgoal');if(jg){jg.classList.remove('dim');jg.querySelector('span').innerHTML=_`<b>Fernrohr erhalten!</b> Jetzt sieht Mara das feindliche Schiff.`}
-      setTimeout(()=>toast(ICON.fernrohr,_`Neuer Gegenstand`,_`Fernrohr`),900);setTimeout(()=>toast(ICON.karte,_`Jo kommt mit!`,_`Neu in deiner Crew, dazu ein Kartenteil`),3600);
-      say(_`Ausguck Jo`,_`Perfekt beobachtet! Hier, mein <b>Fernrohr</b>. Und weisst du was? Wenn du zur Schatzinsel segelst, komme ich als <b>Ausguck</b> mit! Dieses <b>Kartenstück</b> habe ich vom Mast aus gezeichnet. Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>.`,[[_`Zu Mara`,()=>walkTo(MARA_STAND,talkMara)],[_`Weiter Kurse üben`,startJo]]);
+      setTimeout(()=>toast(ICON.fernrohr,_`Neuer Gegenstand`,_`Fernrohr`),900);
+      say(_`Ausguck Jo`,_`Perfekt beobachtet! Hier, mein <b>Fernrohr</b>. Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>.`,[[_`Zu Mara`,()=>walkTo(MARA_STAND,talkMara)],[_`Weiter Kurse üben`,startJo]]);
     }else say(_`Ausguck Jo`,pick([_`Genau auf Kurs!`,_`Gut beobachtet!`,_`Genau so fährt das Schiff!`])+(s.fernrohr?'':_` Noch ${JO_ZIEL-s.jo} bis zum Fernrohr.`));
     save();hud();document.querySelectorAll('.prog i').forEach((b,i)=>b.classList.toggle('on',i<Math.min(s.jo,JO_ZIEL)));
   }else say(_`Ausguck Jo`,pick([_`Das Schiff fährt anders! Vergleiche mit dem roten Kurs.`,_`Das war knapp daneben. Schau dir Steigung und Achsenabschnitt nochmals an.`]));
@@ -1627,10 +1629,10 @@ function trigPanel(q,head,onSubmit){const t=$('task');t.classList.add('show');
 function startTurm(keep){keep=keep===true;const s=S(),n=s.turm||0,seed=newSeed(keep);TQ=seeded(seed,()=>genTurm(!s.laterne&&n<TURM_ORDER.length?TURM_ORDER[n]:null));TQ.turm=true;CUR={f:startTurm,seed};
   trigPanel(TQ,(s.laterne?_`FREIES ÜBEN`:_`AUFGABE ${n+1} VON ${TURM_ZIEL}`)+' · '+_`Rechtwinkliges Dreieck`,ok=>{
     const p=P();let extra='';stat('turm',ok);
-    if(ok){p.t+=1;p.score=(p.score||0)+1;if(!s.laterne){s.turm=(s.turm||0)+1;if(s.turm>=TURM_ZIEL){s.laterne=true;p.t+=10;extra=_` Du bekommst die <b>Laterne</b>, ein <b>Kartenteil</b> und 10 Dublonen!`}}
+    if(ok){p.t+=1;p.score=(p.score||0)+1;if(!s.laterne){s.turm=(s.turm||0)+1;if(s.turm>=TURM_ZIEL){s.laterne=true;p.t+=10;extra=_` Du bekommst die <b>Laterne</b> und 10 Dublonen!`}}
       save();hud();
-      if(extra){setTimeout(()=>toast(ICON.laterne,_`Neue Gegenstände`,_`Laterne und Kartenteil`),600);
-        say(_`Der alte Wärter Jakob`,_`Ausgezeichnet! Hier ist meine <b>Laterne</b> und ein altes <b>Kartenstück</b>. Mit auf die Schatzinsel komme ich nicht mehr, dafür sind meine Knochen zu alt. Aber wenn ihr eines Nachts ausläuft, leuchte ich euch sicher an den Felsen vorbei. Komm mit hinauf auf die <b>Galerie</b>: Meine Augen sind schwach, und dort oben brauche ich deine Hilfe.`,[[_`Zur Galerie hinauf`,()=>go('galerie')],[_`Weiter üben`,startTurm]])}
+      if(extra){setTimeout(()=>toast(ICON.laterne,_`Neuer Gegenstand`,_`Laterne`),600);
+        say(_`Der alte Wärter Jakob`,_`Ausgezeichnet! Hier ist meine <b>Laterne</b>. Mit auf die Schatzinsel komme ich nicht mehr, dafür sind meine Knochen zu alt. Aber wenn ihr eines Nachts ausläuft, leuchte ich euch sicher an den Felsen vorbei. Komm mit hinauf auf die <b>Galerie</b>: Meine Augen sind schwach, und dort oben brauche ich deine Hilfe.`,[[_`Zur Galerie hinauf`,()=>go('galerie')],[_`Weiter üben`,startTurm]])}
       else say(_`Der alte Wärter Jakob`,pick([_`Richtig! Das Schiff fährt sicher vorbei.`,_`Genau so, mein Kind.`,_`Stimmt! Du hast ein gutes Auge.`])+(s.laterne?'':_` Noch ${TURM_ZIEL-s.turm} bis zur Laterne.`));
     }else say(_`Der alte Wärter Jakob`,pick([_`Hm, das stimmt nicht ganz. Welche Seite liegt dem Winkel gegenüber?`,_`Noch nicht. Schau dir die Skizze nochmals an.`]));
     $('gRes').innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?_`Richtig! +1 Dublone.`+extra:_`Leider falsch.`}</p><div class="sol">${TQ.sol}</div><p style="margin-top:12px"><button class="main" id="nx">${_`Nächste Aufgabe`}</button> <button id="tm">${_`Zur Karte`}</button></p>`;
@@ -1705,7 +1707,7 @@ function startGal(keep){keep=keep===true;const s=S(),n=s.gal||0,seed=newSeed(kee
   const A_=_`Der alte Wärter Jakob`;
   trigPanel(GQ,(s.sextant?_`FREIES ÜBEN`:_`AUFGABE ${n+1} VON ${GAL_ZIEL}`)+' · '+_`Allgemeines Dreieck`,ok=>{
     const p=P();let extra='';stat('gal',ok);
-    if(ok){p.t+=1;p.score=(p.score||0)+1;if(!s.sextant){s.gal=(s.gal||0)+1;if(s.gal>=GAL_ZIEL){s.sextant=true;s.karte2=true;p.t+=10;extra=_` Du bekommst den <b>Sextanten</b>, das zweite <b>Kartenteil</b> und 10 Dublonen!`}}
+    if(ok){p.t+=1;p.score=(p.score||0)+1;if(!s.sextant){s.gal=(s.gal||0)+1;if(s.gal>=GAL_ZIEL){s.sextant=true;s.karte2=true;p.t+=10;extra=_` Du bekommst den <b>Sextanten</b>, ein <b>Kartenteil</b> und 10 Dublonen!`}}
       save();hud();
       if(extra){setTimeout(()=>toast(ICON.sextant,_`Neue Gegenstände`,_`Sextant und Kartenteil`),600);
         S().taverne=true;save();quest();say(A_,_`Hervorragend gerechnet! Hier ist mein alter <b>Sextant</b>, damit findet deine Crew auch nachts den Weg. Und dieses <b>Kartenstück</b> lag seit Jahren in der Lampe. Die Karte ist noch nicht vollständig, aber deine Fahrt rückt näher!`,[[_`Weiter`,()=>say(A_,tavTip(),[[_`Zum Dorf gehen`,toDorf],[_`Weiter üben`,startGal]])]])}
@@ -1784,9 +1786,9 @@ $('items').addEventListener('click',e=>{
 const openShop=mode=>{if(!P()){openWho();return}shopMode=mode;preview=null;$('buyMsg').textContent=mode==='figur'?_`Alles hier ist gratis. Wähle Figur, Haut, Frisur, Haarfarbe und Bart.`:_`Tippe auf ein Teil für eine Vorschau.`;renderShop();$('shopOv').classList.add('show')};
 function logChapters(){const s=S(),st=s.st||{},rf=k=>st[k]||[0,0];
   return[
-   {k:'jo',t:_`Kapitel 1 · Hafen: Ausguck Jo`,topic:_`Geraden und Schnittpunkte`,open:true,done:!!s.fernrohr,n:Math.min(s.jo||0,JO_ZIEL),z:JO_ZIEL,rew:_`Jo in der Crew, Fernrohr, Kartenteil`,go:'hafen',hk:'Zum Hafen'},
-   {k:'mara',t:_`Kapitel 2 · Hafen: Kanonierin Mara`,topic:_`Parabeln`,open:!!s.fernrohr,done:!!s.fackel,n:Math.min(s.hafen||0,HAFEN_ZIEL),z:HAFEN_ZIEL,rew:_`Mara in der Crew, Fackel, Kartenteil`,go:'hafen',hk:'Zum Hafen'},
-   {k:'turm',t:_`Kapitel 3 · Leuchtturm: Wärter Jakob`,topic:_`Trigonometrie im rechtwinkligen Dreieck`,open:!!s.fackel,done:!!s.laterne,n:Math.min(s.turm||0,TURM_ZIEL),z:TURM_ZIEL,rew:_`Laterne und Kartenteil`,go:'turm',hk:'Zum Leuchtturm',pre:s.fackel&&!s.licht?_`Zuerst die Lampe mit der Fackel anzünden.`:''},
+   {k:'jo',t:_`Kapitel 1 · Hafen: Ausguck Jo`,topic:_`Geraden und Schnittpunkte`,open:true,done:!!s.fernrohr,n:Math.min(s.jo||0,JO_ZIEL),z:JO_ZIEL,rew:_`Fernrohr`,go:'hafen',hk:'Zum Hafen'},
+   {k:'mara',t:_`Kapitel 2 · Hafen: Kanonierin Mara`,topic:_`Parabeln`,open:!!s.fernrohr,done:!!s.fackel,n:Math.min(s.hafen||0,HAFEN_ZIEL),z:HAFEN_ZIEL,rew:_`Mara in der Crew, Fackel`,go:'hafen',hk:'Zum Hafen'},
+   {k:'turm',t:_`Kapitel 3 · Leuchtturm: Wärter Jakob`,topic:_`Trigonometrie im rechtwinkligen Dreieck`,open:!!s.fackel,done:!!s.laterne,n:Math.min(s.turm||0,TURM_ZIEL),z:TURM_ZIEL,rew:_`Laterne`,go:'turm',hk:'Zum Leuchtturm',pre:s.fackel&&!s.licht?_`Zuerst die Lampe mit der Fackel anzünden.`:''},
    {k:'gal',t:_`Kapitel 4 · Galerie: Wärter Jakob`,topic:_`Sinussatz und Kosinussatz`,open:!!s.laterne,done:!!s.sextant,n:Math.min(s.gal||0,GAL_ZIEL),z:GAL_ZIEL,rew:_`Sextant und Kartenteil`,go:'galerie',hk:''},
    {k:'ben',t:found()?_`Kapitel 5 · Schatzhöhle: Knochen-Ben`:_`Kapitel 5 · ???`,topic:found()?_`Schlussprüfung: Gerade, Parabel, Dreieck`:_`Noch nicht entdeckt. Vervollständige die Schatzkarte.`,open:found(),done:!!s.truhe,n:Math.min(s.final||0,3),z:3,rew:_`Goldkompass und 20 Dublonen`,go:'grotte',hk:'Zur Schatzhöhle'}
   ].filter(c=>c.k!=='ben'||SHOW_CAVE).map(c=>Object.assign(c,{rf:rf(c.k)}))}
