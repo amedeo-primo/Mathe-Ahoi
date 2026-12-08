@@ -909,12 +909,12 @@ function mapPaint(t,f){f=f||0;g.drawImage(mapBase,0,0);sd=1+(t||0)%97;for(let i=
    F(8,131+b,9,3,'#7a4a24');F(9,131+b,7,1,'#a8703a');F(7,134+b,11,1,'#e8eef0')}
   {const L=300,u=(f*.35)%(2*L),dir=u<L?1:-1,x=Math.round(u<L?10+u:10+2*L-u),y=13+((f>>3)%2);F(x,y,12,2,'#5e3a1a');F(x+1,y+2,10,1,'#3a2414');F(x+5,y-9,1,9,'#3a2414');F(x+(dir>0?1:6),y-8,5,6,'#f4ecd8');F(x+(dir>0?6:1),y-7,4,5,'#e8dcc4');F(x+5,y-10,dir*3,1,'#e0343c');F(x-1+(dir>0?0:12),y+1,2,1,'#e8eef0')}
   // Nebelschwaden über dem Gebirge
-  for(let k=0;k<9;k++){const x=118+((k*29+f*.12)%120),y=88-(k%3)*9+Math.round(Math.sin(f/30+k)*2),w=26+(k%4)*6;g.fillStyle=`rgba(244,244,248,${k%3===2?.55:.82})`;g.beginPath();g.ellipse(x,y,w/2,5+(k%2)*2,0,0,7);g.fill()}
+  for(let k=0;k<7;k++){const x=118+((k*31+f*.12)%120),y=93-(k%2)*7+Math.round(Math.sin(f/30+k)*2),w=24+(k%4)*6;g.fillStyle=`rgba(244,244,248,${k%2?.5:.78})`;g.beginPath();g.ellipse(x,y,w/2,4+(k%2)*2,0,0,7);g.fill()}
   g.drawImage(fogCv(fogList()),0,0);
   // Rauch des Vulkans steigt über den Nebel
   for(let i=0;i<7;i++){const a=(f*.35+i*9)%60,al=Math.max(0,1-a/60);g.fillStyle=`rgba(${90+a},${84+a},${84+a},${(al*.85).toFixed(2)})`;const sz=3+(a/10|0);g.fillRect(Math.round(VOL[0]+Math.sin(a/7+i)*2+a*.25),Math.round(VOL[1]-4-a*.7),sz,sz)}
   if((f>>2)%5===0){g.fillStyle='#ff7030';g.fillRect(VOL[0],VOL[1]-2,2,1)}}
-const VOL=[172,50];
+const VOL=[172,46];
 const hsh=(x,y)=>{let h=x*374761393+y*668265263;h=(h^(h>>13))*1274126177;return((h^(h>>16))>>>0)/4294967295};
 function drawMap(){
   if(!mapBase){
@@ -960,11 +960,16 @@ function drawMap(){
     for(let k=0;k<64;k++){const t=k/64*Math.PI*2;let px=0,py=0;for(let rr=1.3;rr>0;rr-=.01){px=(ISL.cx+Math.cos(t)*ISL.rx*rr)*32/3;py=(ISL.cy+Math.sin(t)*ISL.ry*rr)*32/3;if(islD(px*3/32,py*3/32)<.86)break}
       if(k%4===0&&py>18&&free(px,py)&&!nearWay(px,py))palm(px,py+4);else if(k%9===2&&free(px,py)){P(px,py+2,3,2,'#e0343c');P(px+1,py+1,1,1,'#e0343c')}}
     const TP=[];for(let i=0;i<220;i++){const px=50+rnd()*220,py=30+rnd()*110;if(islD(px*3/32,py*3/32)>.64||!free(px,py)||nearWay(px,py+2)||TP.some(([a,b])=>Math.hypot(a-px,b-py)<9))continue;TP.push([px,py])}TP.sort((a,b)=>a[1]-b[1]);for(const [px,py] of TP){rnd()<.6?tree(px,py,'#2f7d32','#4caf50'):tree(px,py,'#1f6b2a','#3f8a35')}
-    // Gebirge mit Vulkan in der Inselmitte (grösstenteils im Nebel)
-    {const peaks=[[140,74,18,22],[156,66,22,26],[172,52,30,30],[190,64,22,24],[206,72,16,18]];
-     for(let xx=118;xx<228;xx++){let top=999;for(const [px,py,hw] of peaks){const d=Math.abs(xx-px)/hw;if(d<1)top=Math.min(top,py+Math.round(d*(96-py)*.9+Math.sin(xx*1.7+px)*1.5*d))}if(top>95)continue;
-       for(let yy=top;yy<96;yy++){const pk=peaks.reduce((m,q)=>Math.abs(xx-q[0])<Math.abs(xx-m[0])?q:m),lit=xx<pk[0],n=hsh(xx,yy);let c=lit?(n<.25?'#9a8a7a':'#a89888'):(n<.25?'#6a5a52':'#7a6a60');if(yy-top<2)c=lit?'#c8b8a8':'#8a7a70';if(pk[0]!==172&&yy<pk[1]+5&&n<.85)c=lit?'#f4f4f8':'#c8ccd8';if(((yy+xx*.5)|0)%9===0)c=lit?'#8a7a6a':'#5a4c46';P(xx,yy,1,1,c)}}
-     const [vx,vy]=[172,52];P(vx-4,vy,9,2,'#3a2a24');P(vx-3,vy,7,1,'#5a2a1a');P(vx-1,vy,3,1,'#c8401a');for(let k=0;k<8;k++)P(vx-2+(k%3),vy+2+k,1,1,k%2?'#a83a1a':'#6a2a1a')}
+    // Gebirge mit Vulkan in der Inselmitte: hintere Kette heller im Dunst, vorne der massige Vulkan mit Zickzackpfad zum Krater
+    {const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],dt=(a,b)=>B4[(b&3)*4+(a&3)]/16;
+     const PK=[[136,62,30],[150,70,20],[200,58,32],[216,68,20]],back=X=>{let top=99;for(const [px,py,hw] of PK){const d=Math.abs(X-px)/hw;if(d<1)top=Math.min(top,Math.round(py+d*(94-py)+Math.sin(X*1.3+px)*1.2*d))}return top};
+     for(let X=104;X<250;X++){const top=back(X);if(top>93)continue;const pk=PK.reduce((m,q)=>Math.abs(X-q[0])<Math.abs(X-m[0])?q:m),lit=X<pk[0];for(let y=top;y<94;y++){let c=lit?(dt(X,y)<.5?'#a8aac0':'#b6b8cc'):(dt(X,y)<.5?'#8a8ca4':'#9698ae');if(y-top<3&&y<pk[1]+7)c=lit?'#f4f6fa':'#d4d8e4';if(((X*2+y)|0)%13===0)c=lit?'#9a9cb2':'#7a7c94';P(X,y,1,1,c)}}
+     const VX=172,VT=46,VB=97,half=y=>Math.round(5+(y-VT)*.62+Math.sin(y/3)*1);
+     for(let y=VT;y<VB;y++){const hw=half(y);for(let X=VX-hw;X<=VX+hw;X++){const u=(X-(VX-hw))/(2*hw+1),n=hsh(X,y),g=((X*3+y*.4)|0)%11===0;let c;
+        if(u<.35)c=dt(X,y)<.6?'#a8907a':'#b89e86';else if(u<.65)c=dt(X,y)<.5?'#8a7262':'#967c6a';else c=dt(X,y)<.5?'#5e4c44':'#6a564c';if(g)c=u<.5?'#7a6454':'#4a3c36';if(n<.04)c='#4a3c36';if(y>VB-6&&n<.4)c='#5f8a46';P(X,y,1,1,c)}}
+     P(VX-5,VT-1,11,2,'#4a3c36');P(VX-4,VT,9,1,'#2a1a14');P(VX-2,VT,5,1,'#c8401a');P(VX-6,VT+1,13,1,'#6a564c');
+     const path=[[154,96],[186,88],[160,79],[182,70],[166,62],[178,55],[171,48]];for(let i=0;i<path.length-1;i++){const [a,b]=path[i],[c2,d2]=path[i+1],nn=Math.ceil(Math.hypot(c2-a,d2-b));for(let k=0;k<=nn;k++){const px=a+(c2-a)*k/nn,py=b+(d2-b)*k/nn;if(Math.abs(px-VX)<=half(py)){P(px,py+1,1,1,'#4a3c36');P(px,py,1,1,'#ead8b0')}}}
+     P(176,54,3,3,'#6a4a2a');P(176,53,3,1,'#a07040');P(177,55,1,2,'#2a1a14')}
     // Schatzhöhle: Felshügel mit Höhleneingang
     {const top=xx=>{const u=xx-240;return 80-Math.max(30*Math.exp(-((u+4)*(u+4))/120),22*Math.exp(-((u-14)*(u-14))/90),16*Math.exp(-((u+18)*(u+18))/70),6*Math.exp(-(u*u)/900))};
      for(let xx=206;xx<276;xx++){const ty=Math.round(top(xx));for(let yy=ty;yy<82;yy++){const lit=(top(xx-1)>top(xx+1));const n=hsh(xx,yy);let c=lit?(n<.2?'#9a908a':'#8a7e78'):(n<.2?'#6a5e58':'#5e544e');if(yy<ty+2)c=lit?'#c8c0b8':'#7a6e68';if(yy>78)c='#4a403a';P(xx,yy,1,1,c)}}
