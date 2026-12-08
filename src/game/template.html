@@ -990,7 +990,7 @@ const ENTER={
   const alley=x=>at(x,()=>say(me(),_`Eine enge <b>Gasse</b> führt tiefer ins Dorf. Hier war ich noch nie... Vielleicht ein andermal.`));
   hb(B.gasseL,'Zur Gasse',alley(cxm(B.gasseL)));hb(B.gasseR,'Zur Gasse',alley(cxm(B.gasseR)));
   hb(B.brunnen,'Zum Brunnen',at(cxm(B.brunnen)-20,()=>say(me(),_`Ein alter <b>Brunnen</b>. Tief unten glitzert das Wasser. Ob da unten wohl etwas liegt?`)));
-  hb(B.brett,'Zum Anschlagbrett',at(cxm(B.brett),()=>say(N,_`Am <b>Anschlagbrett</b> hängen drei Zettel:<br>«Gesucht: kräftige Hände für die Zimmerei.»<br>«<b>Bekanntmachung des Gouverneurs:</b> Wer ohne Erlaubnis eine Crew anheuert, kommt in den Kerker!»<br>«Frischer Fisch jeden Morgen am Hafen.»`)));
+  hb(B.brett,'Zum Anschlagbrett',at(cxm(B.brett),()=>say(N,_`Am <b>Anschlagbrett</b> hängen drei Zettel:<br>«Gesucht: kräftige Hände für die Zimmerei.»<br>«<b>Bekanntmachung des Gouverneurs: Illegale Crews sind verboten!</b> Wer ohne Erlaubnis eine Crew anheuert, kommt in den Kerker!»<br>«Frischer Fisch jeden Morgen am Hafen.»`)));
   hot(0,152,14,28,'Zurück zur Karte',at(10,()=>go('karte')));tag(16,166,_`← Karte`);
   tag(34,74,_`Kartenladen`);tag(cxm(B.zimmerei),B.zimmerei[1]+4,_`Zimmerei`);tag(cxm(B.kirche),B.kirche[1]+44,_`Kirche`);tag(250,24,_`Taverne`);
   if(!s.dorf){s.dorf=true;save();say(N,_`Das <b>Dorf</b>! Rund um den Brunnen stehen die Häuser dicht beieinander, enge Gassen führen zwischen ihnen hindurch. <i>Tipp: Klicke auf den Boden, um herumzulaufen, und auf Häuser, um sie anzusehen.</i>`)}

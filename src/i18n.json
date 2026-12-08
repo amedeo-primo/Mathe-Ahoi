@@ -2807,10 +2807,6 @@
 "An old <b>well</b>. Deep down the water glitters. Could there be something down there?",
 "Un vecchio <b>pozzo</b>. In fondo l'acqua luccica. Chissà se laggiù c'è qualcosa?"
 ],
-"Am <b>Anschlagbrett</b> hängen drei Zettel:<br>«Gesucht: kräftige Hände für die Zimmerei.»<br>«<b>Bekanntmachung des Gouverneurs:</b> Wer ohne Erlaubnis eine Crew anheuert, kommt in den Kerker!»<br>«Frischer Fisch jeden Morgen am Hafen.»": [
-"Three notes hang on the <b>notice board</b>:<br>\"Wanted: strong hands for the carpenter's workshop.\"<br>\"<b>Proclamation of the Governor:</b> Anyone who hires a crew without permission goes to the dungeon!\"<br>\"Fresh fish every morning at the harbour.\"",
-"Sulla <b>bacheca</b> sono appesi tre foglietti:<br>«Cercasi: braccia forti per la falegnameria.»<br>«<b>Avviso del Governatore:</b> chi arruola un equipaggio senza permesso finisce in prigione!»<br>«Pesce fresco ogni mattina al porto.»"
-],
 "Eine enge <b>Gasse</b> führt tiefer ins Dorf. Hier war ich noch nie... Vielleicht ein andermal.": [
 "A narrow <b>alley</b> leads deeper into the village. I've never been here... Maybe another time.",
 "Un <b>vicolo</b> stretto porta più a fondo nel villaggio. Qui non sono mai stato... Magari un'altra volta."
@@ -2890,5 +2886,9 @@
 "Pssst... Hicks! Sei vorsichtig, Kleines. Der Gouverneur hat überall seine Spione. Sogar in der Taverne! Die hören alles... alles! Hicks!": [
 "Psst... Hic! Be careful, kid. The Governor has spies everywhere. Even in the tavern! They hear everything... everything! Hic!",
 "Pssst... Hic! Stai attento, ragazzo. Il Governatore ha spie dappertutto. Perfino nella taverna! Sentono tutto... tutto! Hic!"
+],
+"Am <b>Anschlagbrett</b> hängen drei Zettel:<br>«Gesucht: kräftige Hände für die Zimmerei.»<br>«<b>Bekanntmachung des Gouverneurs: Illegale Crews sind verboten!</b> Wer ohne Erlaubnis eine Crew anheuert, kommt in den Kerker!»<br>«Frischer Fisch jeden Morgen am Hafen.»": [
+"Three notes hang on the <b>notice board</b>:<br>\"Wanted: strong hands for the carpenter's workshop.\"<br>\"<b>Proclamation of the Governor: Illegal crews are forbidden!</b> Anyone who hires a crew without permission goes to the dungeon!\"<br>\"Fresh fish every morning at the harbour.\"",
+"Sulla <b>bacheca</b> sono appesi tre foglietti:<br>«Cercasi: braccia forti per la falegnameria.»<br>«<b>Avviso del Governatore: gli equipaggi illegali sono vietati!</b> chi arruola un equipaggio senza permesso finisce in prigione!»<br>«Pesce fresco ogni mattina al porto.»"
 ]
 }
