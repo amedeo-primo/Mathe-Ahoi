@@ -123,7 +123,7 @@ function build(){if(built)return;built=true;
   ov.innerHTML=`<div class="dlg"><div class="fs-top"><h2 id="fsT" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${_`Funktionen-Jackpot`}</h2><span style="flex:1"></span><span class="fs-chip"><span>${_`Dublonen`}</span><b id="fsTok">0</b></span><span class="fs-chip"><span>${_`Schatzkarte`}</span><b id="fsAlbN">0</b>/${N}</span><button class="main" id="fsClose">${_`Zurück in die Taverne`}</button></div>
    <section class="fs-cab" id="fsCab"><div class="fs-row fs-lt">${bulbs(26)}</div><div class="fs-row fs-lb">${bulbs(26)}</div><div class="fs-col fs-ll">${bulbs(8)}</div><div class="fs-col fs-lr">${bulbs(8)}</div>
     <div class="fs-mid"><div class="fs-marq"><span class="st">★</span><span>${_`FUNKTIONEN-JACKPOT`}</span><span class="st">★</span></div>
-    <div class="fs-mach"><div class="fs-buddy" id="fsBuddy"><span id="fsAv"></span><span class="fs-bub" id="fsBub"></span></div>
+    <div class="fs-mach">
      <div class="fs-win"><div class="fs-slot"><div class="fs-reel" id="fsReel"></div></div></div><button class="fs-lever" id="fsSpin" aria-label="${_`Hebel ziehen`}">${LEVER}</button></div>
     <div class="fs-cost"><span class="fs-cats" id="fsCats"><label><input type="checkbox" value="G" checked> ${_`Grundfunktionen`}</label><label><input type="checkbox" value="P" checked> ${_`mit Parametern`}</label></span><span id="fsInfo"></span></div></div></section>
    <div class="fs-grid"><section class="fs-panel"><div class="fs-fig" id="fsFig"><canvas id="fsG"></canvas><canvas id="fsS"></canvas><canvas id="fsI"></canvas></div>
@@ -178,7 +178,7 @@ const item=i=>`<div class="fs-it"><span class="fs-led">${i+1}</span><span class=
 const msg=t=>{const r=$s('fsReel');r.style.transition='none';r.style.transform='translateY(0)';r.innerHTML=`<div class="fs-it"><span class="fs-msg">${t}</span></div>`};
 function info(){const s=st();if(!s)return;const p=P(),left=Math.max(0,SLOT_CAP-s.earn);$s('fsTok').textContent=p.t;$s('fsAlbN').textContent=Object.keys(s.a).length;
   $s('fsInfo').textContent=left>0?_`Einsatz: 1 Dublone pro Drehung. Gewinn: Graph +1, 𝔻 und 𝕎 je +1 (Grundfunktion: zusammen +1), neuer Schatz +1. Heute noch ${left} Dublonen zu gewinnen.`:_`Die Schatzkiste ist für heute leer: Du kannst gratis weiterüben, gewinnst aber bis morgen keine Dublonen mehr.`}
-function bubble(t,mood){const b=$s('fsBub');b.textContent=t;b.classList.add('show');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('show'),1800);const p=P();if(p)$s('fsAv').innerHTML=avatar(p.eq,mood||null)}
+function bubble(){}
 function load(i){cur=i;checked=false;strokes=[];live=null;const r=$s('fsReel');r.style.transition='none';r.style.transform='translateY(0)';r.innerHTML=item(i);
   tok.iD=[];tok.iW=[];fld='iD';show();$s('mD').textContent='';$s('mW').textContent='';$s('fsRes').classList.remove('show');$s('fsCheck').disabled=false;drawGrid();drawSol();redraw()}
 function spin(){const p=P(),s=st();if(!p||!s)return;
