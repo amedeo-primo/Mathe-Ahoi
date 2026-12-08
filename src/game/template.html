@@ -270,7 +270,7 @@ function ship(sx,sy,s,hull,sail,flag='#140a04'){R(sx,sy,28*s,6*s,hull);R(sx+2*s,
   R(sx+13*s,sy-24*s,2*s,24*s,'#3a2414');R(sx+4*s,sy-20*s,8*s,14*s,sail);R(sx+16*s,sy-22*s,9*s,16*s,sail);R(sx+13*s,sy-28*s,6*s,4*s,flag);R(sx+15*s,sy-27*s,2*s,2*s,'#fff')}
 function sea(y,h,a,b,c){R(0,y,320,h,a);for(let i=0;i<h*3;i++)R(rnd()*310,y+2+rnd()*(h-3),6+rnd()*6,1,rnd()<.5?b:c)}
 function planks(y,h,a,b){R(0,y,320,h,a);for(let yy=y+5;yy<y+h;yy+=6)R(0,yy,320,1,b);for(let i=0;i<40;i++)R(rnd()*316,y+rnd()*h,1,4,b);for(let i=0;i<30;i++)R(rnd()*316,y+rnd()*h,1,1,'#2a190c')}
-let dorfTimer=0,dorfWins=[],dorfBG=null,dorfSky=null,dorfGlow=[],dorfLamps=[],dorfBox={},strandTimer=0,strandFG=null,hafenTimer=0,turmTimer=0,turmFG=null,galTimer=0,galFG=null;const RM=false;
+let tavTimer=0,tavBG=null,dorfTimer=0,dorfWins=[],dorfBG=null,dorfSky=null,dorfGlow=[],dorfLamps=[],dorfBox={},strandTimer=0,strandFG=null,hafenTimer=0,turmTimer=0,turmFG=null,galTimer=0,galFG=null;const RM=false;
 const SCN={
  karte(){drawMap()},
  hafen(t){const first=t===undefined;t=t||0;sd=9;
@@ -479,6 +479,38 @@ const SCN={
    // Krabbe
    {const ph=t%140,cx=Math.round(40+(ph<70?ph:140-ph)*.6),cy=176,lg=(t>>1)%2;R(cx,cy,6,3,'#d8432c');R(cx+1,cy-1,4,1,'#e8634c');R(cx+1,cy-2,1,1,'#2a2a3a');R(cx+4,cy-2,1,1,'#2a2a3a');R(cx-2,cy-1,2,2,'#d8432c');R(cx+6,cy-1,2,2,'#d8432c');for(let k=0;k<3;k++){R(cx-1,cy+1+k-lg,1,1,'#a8331c');R(cx+6,cy+1+k-(1-lg),1,1,'#a8331c')}}
    if(first&&!RM){clearInterval(strandTimer);let k=0;strandTimer=setInterval(()=>{if(scene!=='strand'){clearInterval(strandTimer);return}SCN.strand(++k)},110)}
+  },
+ taverne(t){const first=t===undefined;t=t||0;sd=51;
+   if(!tavBG){const c=document.createElement('canvas');c.width=320;c.height=180;tavBG=c;G=c.getContext('2d');
+    // Rückwand aus Holz, Deckenbalken
+    for(let x=0;x<320;x++)for(let y=0;y<120;y++){const n=hsh(x,y);let cc=(x%14===0)?'#3a2414':n<.5?'#6a4428':'#704a2c';if(n>.97)cc='#5a3820';R(x,y,1,1,cc)}
+    R(0,0,320,10,'#3a2414');for(let k=10;k<320;k+=60){R(k,0,10,16,'#4a2c16');R(k+1,0,2,16,'#6a4428')}R(0,10,320,4,'#4a2c16');R(0,116,320,4,'#3a2414');
+    // Fenster mit Nacht
+    R(26,30,44,40,'#3a2414');R(30,34,36,32,'#16205a');R(46,34,2,32,'#3a2414');R(30,48,36,2,'#3a2414');R(36,38,5,5,'#f0f2fa');R(38,38,4,4,'#16205a');for(let k=0;k<6;k++)R(32+hsh(k,1)*30,36+hsh(1,k)*26,1,1,'#ffffff');R(24,70,48,4,'#5a3820');
+    // Kamin mit Steinbogen
+    for(let y=52;y<120;y++)for(let x=88;x<146;x++){const inA=Math.hypot(x-117,Math.max(0,86-y))<18&&y>72;if(inA)continue;R(x,y,1,1,(((x/9|0)+(y/6|0))%2)?'#7a7484':'#6a6474')}
+    for(let y=72;y<120;y++)for(let x=99;x<136;x++)if(Math.hypot(x-117,Math.max(0,86-y))<18)R(x,y,1,1,'#1a0e08');R(84,48,66,6,'#5a3820');R(100,112,34,4,'#3a2a2a');
+    // Regal hinter der Theke mit Flaschen
+    for(const y of [36,58,80]){R(168,y,140,3,'#8a5a30');R(168,y+3,140,1,'#3a2414');for(let x=172;x<304;x+=7+(hsh(x,y)*4|0)){const h=10+(hsh(y,x)*6|0),c=['#2f7a3a','#7a4a24','#a8302a','#3a5a9a','#c8a050'][hsh(x,y*3)*5|0];R(x,y-h,4,h,c);R(x+1,y-h-3,2,3,c);R(x+1,y-h+2,1,h-4,'#ffffff55')}}
+    R(166,30,3,58,'#5a3820');R(307,30,3,58,'#5a3820');
+    // Fässer an der Wand
+    for(const [bx,by] of [[184,96],[212,96],[240,96]]){R(bx,by,24,20,'#8a5a2b');R(bx+2,by-2,20,24,'#8a5a2b');R(bx+4,by,3,20,'#a8703a');R(bx,by+4,24,2,'#454552');R(bx,by+14,24,2,'#454552');R(bx+10,by+8,4,4,'#3a2414');R(bx+11,by+12,2,4,'#c8a070')}
+    // Bild und Anker an der Wand
+    R(270,94,30,20,'#c89050');R(272,96,26,16,'#3a8fd8');R(276,104,18,4,'#7a4a24');R(284,98,1,6,'#f0f2fa');
+    // Dielenboden
+    for(let y=120;y<180;y++){const row=((y-120)/6|0);for(let x=0;x<320;x++){const off=(row%2)*40,n=hsh(x,y);let cc=n<.5?'#8a5a30':'#94643a';if((y-120)%6===0)cc='#4a2c16';else if((x+off)%80===0)cc='#5a3820';R(x,y,1,1,cc)}}
+    // Tische und Stühle links
+    const table=(x,y)=>{R(x-18,y-14,36,4,'#a8703a');R(x-18,y-10,36,2,'#6a4428');R(x-2,y-8,4,12,'#5a3820');R(x-10,y+3,20,2,'#5a3820');R(x-30,y-6,8,2,'#8a5a30');R(x-29,y-4,2,8,'#5a3820');R(x-24,y-4,2,8,'#5a3820');R(x+22,y-6,8,2,'#8a5a30');R(x+23,y-4,2,8,'#5a3820');R(x+28,y-4,2,8,'#5a3820');
+      R(x-8,y-19,5,5,'#c8d0e0');R(x-8,y-20,5,1,'#f0f2fa');R(x+5,y-22,2,8,'#f0e8d0');R(x+5,y-24,2,2,'#ffd34d');R(x-24,y+6,48,2,'#00000033')};
+    table(44,158);table(132,166);
+    G=g}
+   g.drawImage(tavBG,0,0);
+   // Feuer im Kamin
+   for(let i=0;i<14;i++){const ph=(t*1.7+i*13)%12,x=104+(i*7)%26+Math.round(Math.sin(t/2+i)*1.5),h=6+((i*5+t)%9);R(x,112-h+ph*.3,3,h-ph*.3,i%3?'#ff8a20':'#ffd040');R(x+1,112-h+2,1,2,'#fff0a0')}
+   // Laternen und warmes Licht
+   {const fl=.85+Math.sin(t/3)*.08+((t*7)%11)/120;for(const lx of [90,250]){R(lx,10,1,20,'#2a2a34');R(lx-4,30,9,10,'#2a2a34');R(lx-3,31,7,8,'#ffe9a8');const gr=g.createRadialGradient(lx,36,0,lx,36,70);gr.addColorStop(0,`rgba(255,200,100,${(.28*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,200,100,0)');g.fillStyle=gr;g.fillRect(lx-70,0,140,140)}
+    const gr=g.createRadialGradient(117,100,0,117,100,60);gr.addColorStop(0,`rgba(255,140,40,${(.3*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,140,40,0)');g.fillStyle=gr;g.fillRect(57,40,120,120)}
+   if(first&&!RM){clearInterval(tavTimer);let k=0;tavTimer=setInterval(()=>{if(scene!=='taverne'){clearInterval(tavTimer);return}SCN.taverne(++k)},110)}
   },
  dorf(t){const first=t===undefined;t=t||0;sd=41;
    if(!dorfBG){const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},c=mk(320,180);dorfBG=c;const M=c.getContext('2d');M.imageSmoothingEnabled=false;G=M;dorfBox={};dorfWins=[];
@@ -790,6 +822,7 @@ const NPC={
  jakob:{name:_`Der alte Wärter Jakob`,eq:{figur:'A',haut:'light',frisur:'unkempt',haar:'white',bart:'winter',kopf:'muetze',shirt:'long',farbe:'navy',hose:'dunkel',schuhe:'stiefel',hals:'tuch'}},
  ada:{name:_`Navigatorin Ada`,eq:{figur:'B',haut:'olive',frisur:'high_ponytail',haar:'blonde',kopf:'dreispitz',shirt:'long',farbe:'white',guertel:'leder',hose:'leinen',schuhe:'stiefel',hals:'tuch'}},
  saeufer:{name:_`Betrunkener Seemann`,eq:{figur:'A',haut:'light',frisur:'messy1',haar:'chestnut',bart:'stoppel',kopf:'dreispitzbraun',shirt:'weste',farbe:'maroon',guertel:'leder',hose:'streifen',schuhe:'stiefel',hals:'tuch'}},
+ wirt:{name:_`Der Wirt`,eq:{figur:'A',haut:'bronze',frisur:'bedhead',haar:'black',bart:'walrus',shirt:'hemd',farbe:'white',guertel:'leder',hose:'braun',schuhe:'stiefel'}},
  ben:{name:'Knochen-Ben',eq:{figur:'D',frisur:'none',kopf:'totenkopfhut',hals:'kette',umhang:'zerfetzt',hose:'dunkel',schuhe:'stiefel'}},
 };
 function sprite(eq,x,y,cls='',mood){ // x,y in Bühnen-Pixeln (Fussmitte)
@@ -808,6 +841,7 @@ function quest(){let q=document.getElementById('quest');if(!q){q=document.create
   else if(!s.licht)q.innerHTML=`<img src="${ICON.fackel}" alt=""><span>${_`<b>Auftrag:</b> Bring die Fackel zum alten Wärter im Leuchtturm`}</span>`;
   else if(!s.laterne)q.innerHTML=`<img src="${ICON.laterne}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem Wärter im Leuchtturm (${s.turm||0}/${TURM_ZIEL}). Belohnung: Laterne und Kartenteil`}</span>`;
   else if(!s.sextant)q.innerHTML=`<img src="${ICON.sextant}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem alten Wärter Jakob oben auf der Galerie (${s.gal||0}/${GAL_ZIEL}). Belohnung: Sextant und Kartenteil`}</span>`;
+  else if(!s.tavBesucht)q.innerHTML=`<img src="${ICON.karte}" alt=""><span>${_`<b>Auftrag:</b> Such in der Taverne im Dorf nach neuen Leuten für deine Crew.`}</span>`;
   else if(!SHOW_CAVE)q.innerHTML=`<img src="${ICON.karte}" alt=""><span>${_`<b>Die Crew wächst!</b> Neue Abenteuer warten bald. Bis dahin: weiter üben und Dublonen sammeln.`}</span>`;
   else if(!s.truhe)q.innerHTML=`<img src="${ICON.karte}" alt=""><span>${_`<b>Auftrag:</b> Die Schatzkarte ist komplett! Öffne die Truhe in der Schatzhöhle (${s.final||0}/3)`}</span>`;
   else q.innerHTML=`<img src="${ICON.kompass}" alt=""><span>${_`<b>Geschafft!</b> Weitere Orte öffnen sich bald.`}</span>`}
@@ -906,7 +940,7 @@ function sfx(kind){if(!MUS.on||!MUS.ctx)return;const c=MUS.ctx,t=c.currentTime;
   else{f.type='lowpass';f.frequency.setValueAtTime(kind==='boom'?1400:900,t);f.frequency.exponentialRampToValueAtTime(120,t+.8);g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.0001,t+(kind==='boom'?.9:.7));
     const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.setValueAtTime(kind==='boom'?110:80,t);o.frequency.exponentialRampToValueAtTime(38,t+.35);og.gain.setValueAtTime(.9,t);og.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(og).connect(out);o.start(t);o.stop(t+.5)}
   n.start(t);n.stop(t+1.1)}
-TRACKS.galerie=TRACKS.turm;TRACKS.strand=TRACKS.karte;TRACKS.dorf=TRACKS.hafen;
+TRACKS.galerie=TRACKS.turm;TRACKS.strand=TRACKS.karte;TRACKS.taverne=TRACKS.hafen;TRACKS.dorf=TRACKS.hafen;
 function musicPlay(sc){
   if(!MUS.on||!MUS.ctx)return;const T=TRACKS[sc];if(MUS.cur===sc)return;MUS.cur=sc;
   const c=MUS.ctx,old=MUS.master;if(old){old.gain.setTargetAtTime(0,c.currentTime,.15);setTimeout(()=>old.disconnect(),900)}
@@ -977,17 +1011,31 @@ const ENTER={
   hot(0,40,60,64,'Zurück zur Karte',()=>go('karte'));tag(30,40,_`← Karte`);
   const go1=firstMara?talkMara:talkJo;if(LPC.ok&&LPC.okR&&P())setTimeout(()=>{if(scene==='hafen')go1()},1600);else go1();
  },
+ taverne(){
+  const s=S();boatAt='dorf';PL=player(70,176);PL._x=70;
+  const W=_`Der Wirt`,talk=()=>say(W,s.tavBesucht?_`Noch ein Krug Wasser? Hehe. Komm später wieder, dann ist hier mehr los.`:_`Ahoi, Fremder! Willkommen im <b>«Rostigen Anker»</b>. Du suchst Leute für eine Crew? Heute ist es ruhig, die Abenteurer kommen erst später. Schau bald wieder vorbei!`,[[_`Zurück ins Dorf`,()=>go('dorf')]]);
+  const w=sprite(NPC.wirt.eq,236,134);layer.appendChild(w);
+  {const c=document.createElement('canvas');c.width=320;c.height=180;const x=c.getContext('2d'),P=(a,b,ww,h,col)=>{x.fillStyle=col;x.fillRect(a,b,ww,h)};
+   P(160,122,160,44,'#7a4a24');P(160,118,160,6,'#a8703a');P(160,124,160,2,'#4a2c16');for(let k=166;k<320;k+=26){P(k,130,20,30,'#6a3e1e');P(k+2,132,16,26,'#7a4a24')}P(160,160,160,4,'#3a2414');
+   P(262,108,7,10,'#c8d0e0');P(262,107,7,2,'#f0f2fa');P(200,110,6,8,'#c8d0e0');P(220,112,10,6,'#f0e8d0');
+   const im=document.createElement('img');im.src=c.toDataURL();im.alt='';im.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated';layer.appendChild(im)}
+  hot(212,90,50,60,'Rede mit dem Wirt',()=>walkTo(150,talk));
+  hot(0,40,22,120,'Zurück ins Dorf',()=>walkTo(14,()=>go('dorf')));tag(20,24,_`← Dorf`);
+  const ground=hot(0,150,320,30,'Hierhin gehen',()=>{});ground.classList.add('ground');ground.addEventListener('click',e=>{const r=ground.getBoundingClientRect();walkTo(Math.max(14,Math.min(150,(e.clientX-r.left)/r.width*320)))});
+  if(!s.tavBesucht){setTimeout(()=>{if(scene!=='taverne')return;walkTo(150,()=>{talk();s.tavBesucht=true;save();quest()})},1600)}else say(_`Erzähler`,_`Die Taverne ist fast leer. Nur der Wirt poliert seine Krüge.`);
+ },
  dorf(){
   const s=S();boatAt='dorf';PL=player(100,176);PL._x=100;layer.classList.add('night');
   const N=_`Erzähler`,me=()=>P()?esc(db.cur):_`Du`;
   const at=(x,fn)=>()=>walkTo(x,fn);
   const ground=hot(0,140,320,40,'Hierhin gehen',()=>{});ground.classList.add('ground');ground.addEventListener('click',e=>{const r=ground.getBoundingClientRect();walkTo(Math.max(14,Math.min(306,(e.clientX-r.left)/r.width*320)))});
   const B=dorfBox,cxm=b=>Math.max(14,Math.min(306,b[0]+b[2]/2)),hb=(b,l,fn)=>hot(b[0],b[1],Math.max(10,b[2]),b[3],l,fn);
-  hb(B.taverne,'Zur Taverne',at(250,()=>say(N,_`Über der Tür hängt ein Schild: <b>«Zum Rostigen Anker»</b>. Drinnen hört man Stimmen, Lachen und Gläserklirren. Die Tür ist noch verschlossen. Komm später wieder!`)));
-  hb(B.zimmerei,'Zur Zimmerei',at(cxm(B.zimmerei),()=>say(me(),_`Eine <b>Zimmerei</b>! Überall liegen Bretter und Balken. Ein Zettel an der Tür: «Heute geschlossen.» Ob der Zimmermann mir wohl helfen könnte, das Wrack zu reparieren?`)));
-  hb(B.kirche,'Zur Kirche',at(cxm(B.kirche),()=>say(N,_`Die <b>Kirche</b> ist still. Hoch oben im Turm hängt eine alte Glocke. Die Tür ist verschlossen.`)));
-  hb(B.laden,'Zum Kartenladen',at(22,()=>say(me(),_`Ein <b>Kartenladen</b>! Im Schaufenster liegen alte Seekarten. An der Tür: «Bin gleich zurück.» Vielleicht weiss hier jemand mehr über meine Schatzkarte...`)));
-  const alley=x=>at(x,()=>say(me(),_`Eine enge <b>Gasse</b> führt tiefer ins Dorf. Hier war ich noch nie... Vielleicht ein andermal.`));
+  const later=_`Hier ist noch geschlossen. Versuch es später noch einmal.`;
+  hb(B.taverne,'Zur Taverne',at(250,()=>S().taverne?go('taverne'):say(N,_`Die <b>Taverne «Zum Rostigen Anker»</b> ist noch geschlossen. Versuch es später noch einmal.`)));
+  hb(B.zimmerei,'Zur Zimmerei',at(cxm(B.zimmerei),()=>say(N,_`Die <b>Zimmerei</b> ist noch geschlossen. Versuch es später noch einmal.`)));
+  hb(B.kirche,'Zur Kirche',at(cxm(B.kirche),()=>say(N,_`Die <b>Kirche</b> ist noch geschlossen. Versuch es später noch einmal.`)));
+  hb(B.laden,'Zum Kartenladen',at(22,()=>say(N,_`Der <b>Kartenladen</b> ist noch geschlossen. Versuch es später noch einmal.`)));
+  const alley=x=>at(x,()=>say(N,later));
   hb(B.gasseL,'Zur Gasse',alley(cxm(B.gasseL)));hb(B.gasseR,'Zur Gasse',alley(cxm(B.gasseR)));
   hb(B.brunnen,'Zum Brunnen',at(cxm(B.brunnen)-20,()=>say(me(),_`Ein alter <b>Brunnen</b>. Tief unten glitzert das Wasser. Ob da unten wohl etwas liegt?`)));
   hb(B.brett,'Zum Anschlagbrett',at(cxm(B.brett),()=>say(N,_`Am <b>Anschlagbrett</b> hängen drei Zettel:<br>«Gesucht: kräftige Hände für die Zimmerei.»<br>«<b>Bekanntmachung des Gouverneurs: Illegale Crews sind verboten!</b> Wer ohne Erlaubnis eine Crew anheuert, kommt in den Kerker!»<br>«Frischer Fisch jeden Morgen am Hafen.»`)));
@@ -1462,6 +1510,7 @@ function talkJakob(){
   if(!s.licht){say(_`Der alte Wärter Jakob`,_`Du hast eine Fackel! Schnell, steig hinauf und zünde die <b>Lampe</b> an!`,[[_`Lampe anzünden`,useLamp]]);return}
   if(n<TURM_ZIEL)say(_`Der alte Wärter Jakob`,n===0?_`Mit Sinus, Cosinus und Tangens berechnen wir Höhen, Entfernungen und Winkel. Löse <b>${TURM_ZIEL} Aufgaben</b> im rechtwinkligen Dreieck, dann schenke ich dir meine <b>Laterne</b> und ein <b>Kartenstück</b>.`:_`Schon ${n} von ${TURM_ZIEL} Aufgaben gelöst. Weiter so!`,[[_`Aufgabe lösen`,startTurm],[_`Später`,()=>say(_`Der alte Wärter Jakob`,_`Das Licht wartet auf dich.`)]]);
   else if(!s.sextant)say(_`Der alte Wärter Jakob`,_`Komm mit hinauf auf die <b>Galerie</b>, dort oben brauche ich deine Augen!`,[[_`Zur Galerie hinauf`,()=>go('galerie')],[_`Weiter üben`,startTurm]]);
+  else if(s.sextant&&!s.taverne){s.taverne=true;save();quest();say(_`Der alte Wärter Jakob`,tavTip(),[[_`Zum Dorf gehen`,toDorf],[_`Weiter üben`,startTurm]])}
   else say(_`Der alte Wärter Jakob`,_`Danke für deine Hilfe! Jede weitere Aufgabe bringt eine Dublone.`,[[_`Weiter üben`,startTurm],[_`Zur Galerie hinauf`,()=>go('galerie')],[_`Zur Karte`,()=>go('karte')]]);
 }
 function trigPanel(q,head,onSubmit){const t=$('task');t.classList.add('show');
@@ -1483,11 +1532,14 @@ function startTurm(keep){keep=keep===true;const s=S(),n=s.turm||0,seed=newSeed(k
 }
 // ---------- Galerie: Sinussatz und Kosinussatz (Navigatorin Ada) ----------
 var GAL_ZIEL=5,GAL_ORDER=['sws','wsw','sss','ssa','swsx'],GQ=null;
+const tavTip=()=>_`Ich bin zu alt für deine Crew, meine Knochen gehören zu diesem Leuchtturm. Aber versuch es in der <b>Taverne</b> im Dorf! Dort sitzen immer ein paar zwielichtige Gestalten, die auf ein Abenteuer warten.`;
+const toDorf=()=>{go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zum Dorf"]');b&&b.click()},200)};
 function talkAda(){
   const s=S(),n=s.gal||0,A_=_`Der alte Wärter Jakob`;if(!P()){say(A_,_`Ahoi, wer bist du?`,[[_`Name wählen`,openWho]]);return}
   if(!s.laterne){say(A_,_`Hilf mir zuerst unten im Leuchtturm.`,[[_`Hinunter zum Leuchtturm`,()=>go('turm')]]);return}
   if(!s.sextant)say(A_,n===0?_`Von hier oben habe ich jahrelang jedes Schiff gesehen. Doch meine Augen sind nicht mehr so gut. Hilf mir, die Abstände und Winkel da draussen zu berechnen. Kaum ein Dreieck hat einen rechten Winkel: Dafür brauchen wir den <b>Sinussatz</b> und den <b>Kosinussatz</b>. Löse <b>${GAL_ZIEL} Aufgaben</b>, dann bekommst du meinen alten <b>Sextanten</b> und ein weiteres <b>Kartenstück</b>.`:_`Schon ${n} von ${GAL_ZIEL} Aufgaben gelöst. Mit deinen Augen sehe ich wieder alles!`,[[_`Aufgabe lösen`,startGal],[_`Später`,()=>say(A_,_`Ich bleibe hier oben auf Wache.`)]]);
-  else say(A_,_`Danke! Jede weitere Aufgabe bringt eine Dublone.`,[[_`Weiter üben`,startGal],[_`Zur Karte`,()=>go('karte')]]);
+  else if(!s.taverne){s.taverne=true;save();quest();say(A_,tavTip(),[[_`Zum Dorf gehen`,toDorf],[_`Weiter üben`,startGal]])}
+  else say(A_,_`Danke! Jede weitere Aufgabe bringt eine Dublone. Und vergiss nicht die <b>Taverne</b> im Dorf!`,[[_`Weiter üben`,startGal],[_`Zum Dorf gehen`,toDorf]]);
 }
 const g1=v=>(Math.round(v*10)/10).toFixed(1),f4=v=>(Math.round(v*10000)/10000).toFixed(4),sq=x=>`${x}<sup>2</sup>`;
 // Lageplan-Skizze: Punkte mit Symbolen, bekannte Seiten/Winkel, gesuchte Grösse rot
@@ -1550,7 +1602,7 @@ function startGal(keep){keep=keep===true;const s=S(),n=s.gal||0,seed=newSeed(kee
     if(ok){p.t+=1;p.score=(p.score||0)+1;if(!s.sextant){s.gal=(s.gal||0)+1;if(s.gal>=GAL_ZIEL){s.sextant=true;s.karte2=true;p.t+=10;extra=_` Du bekommst den <b>Sextanten</b>, das zweite <b>Kartenteil</b> und 10 Dublonen!`}}
       save();hud();
       if(extra){setTimeout(()=>toast(ICON.sextant,_`Neue Gegenstände`,_`Sextant und Kartenteil`),600);
-        say(A_,_`Hervorragend gerechnet! Hier ist mein alter <b>Sextant</b>, damit findet deine Crew auch nachts den Weg. Und dieses <b>Kartenstück</b> lag seit Jahren in der Lampe. Die Karte ist noch nicht vollständig, aber deine Fahrt rückt näher!`,[[_`Weiter üben`,startGal],[_`Zur Karte`,()=>go('karte')]])}
+        S().taverne=true;save();quest();say(A_,_`Hervorragend gerechnet! Hier ist mein alter <b>Sextant</b>, damit findet deine Crew auch nachts den Weg. Und dieses <b>Kartenstück</b> lag seit Jahren in der Lampe. Die Karte ist noch nicht vollständig, aber deine Fahrt rückt näher!`,[[_`Weiter`,()=>say(A_,tavTip(),[[_`Zum Dorf gehen`,toDorf],[_`Weiter üben`,startGal]])]])}
       else say(A_,pick([_`Genau! So rechnet man auf hoher See.`,_`Richtig, das Schiff ist sicher.`,_`Stimmt! Kein rechter Winkel hält dich auf.`])+(s.sextant?'':_` Noch ${GAL_ZIEL-s.gal} bis zum Sextanten.`));
     }else say(A_,pick([_`Nicht ganz. Kennst du zwei Seiten und den Winkel dazwischen? Dann hilft der Kosinussatz.`,_`Noch nicht. Welche Seite liegt welchem Winkel gegenüber?`]));
     $('gRes').innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?_`Richtig! +1 Dublone.`+extra:_`Leider falsch.`}</p><div class="sol">${GQ.sol}</div><p style="margin-top:12px"><button class="main" id="nx">${_`Nächste Aufgabe`}</button> <button id="tm">${_`Zur Karte`}</button></p>`;

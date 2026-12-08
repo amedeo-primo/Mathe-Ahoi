@@ -2890,5 +2890,69 @@
 "Am <b>Anschlagbrett</b> hängen drei Zettel:<br>«Gesucht: kräftige Hände für die Zimmerei.»<br>«<b>Bekanntmachung des Gouverneurs: Illegale Crews sind verboten!</b> Wer ohne Erlaubnis eine Crew anheuert, kommt in den Kerker!»<br>«Frischer Fisch jeden Morgen am Hafen.»": [
 "Three notes hang on the <b>notice board</b>:<br>\"Wanted: strong hands for the carpenter's workshop.\"<br>\"<b>Proclamation of the Governor: Illegal crews are forbidden!</b> Anyone who hires a crew without permission goes to the dungeon!\"<br>\"Fresh fish every morning at the harbour.\"",
 "Sulla <b>bacheca</b> sono appesi tre foglietti:<br>«Cercasi: braccia forti per la falegnameria.»<br>«<b>Avviso del Governatore: gli equipaggi illegali sono vietati!</b> Chi arruola un equipaggio senza permesso finisce in prigione!»<br>«Pesce fresco ogni mattina al porto.»"
+],
+"Der Wirt": [
+"The innkeeper",
+"L'oste"
+],
+"<b>Auftrag:</b> Such in der Taverne im Dorf nach neuen Leuten für deine Crew.": [
+"<b>Quest:</b> Look for new people for your crew in the village tavern.",
+"<b>Missione:</b> cerca nella taverna del villaggio nuove persone per il tuo equipaggio."
+],
+"Noch ein Krug Wasser? Hehe. Komm später wieder, dann ist hier mehr los.": [
+"Another mug of water? Heh. Come back later, there'll be more going on then.",
+"Un altro boccale d'acqua? Eh eh. Torna più tardi, ci sarà più movimento."
+],
+"Ahoi, Fremder! Willkommen im <b>«Rostigen Anker»</b>. Du suchst Leute für eine Crew? Heute ist es ruhig, die Abenteurer kommen erst später. Schau bald wieder vorbei!": [
+"Ahoy, stranger! Welcome to the <b>\"Rusty Anchor\"</b>. Looking for people for a crew? It's quiet today, the adventurers come later. Drop by again soon!",
+"Ahoi, forestiero! Benvenuto all'<b>«Ancora Arrugginita»</b>. Cerchi gente per un equipaggio? Oggi è tranquillo, gli avventurieri arrivano più tardi. Ripassa presto!"
+],
+"Zurück ins Dorf": [
+"Back to the village",
+"Torna al villaggio"
+],
+"← Dorf": [
+"← Village",
+"← Villaggio"
+],
+"Die Taverne ist fast leer. Nur der Wirt poliert seine Krüge.": [
+"The tavern is almost empty. Only the innkeeper is polishing his mugs.",
+"La taverna è quasi vuota. Solo l'oste lucida i suoi boccali."
+],
+"Hier ist noch geschlossen. Versuch es später noch einmal.": [
+"It's still closed here. Try again later.",
+"Qui è ancora chiuso. Riprova più tardi."
+],
+"Die <b>Taverne «Zum Rostigen Anker»</b> ist noch geschlossen. Versuch es später noch einmal.": [
+"The <b>\"Rusty Anchor\" tavern</b> is still closed. Try again later.",
+"La <b>taverna «L'Ancora Arrugginita»</b> è ancora chiusa. Riprova più tardi."
+],
+"Die <b>Zimmerei</b> ist noch geschlossen. Versuch es später noch einmal.": [
+"The <b>carpenter's workshop</b> is still closed. Try again later.",
+"La <b>falegnameria</b> è ancora chiusa. Riprova più tardi."
+],
+"Die <b>Kirche</b> ist noch geschlossen. Versuch es später noch einmal.": [
+"The <b>church</b> is still closed. Try again later.",
+"La <b>chiesa</b> è ancora chiusa. Riprova più tardi."
+],
+"Der <b>Kartenladen</b> ist noch geschlossen. Versuch es später noch einmal.": [
+"The <b>map shop</b> is still closed. Try again later.",
+"Il <b>negozio di mappe</b> è ancora chiuso. Riprova più tardi."
+],
+"Zum Dorf gehen": [
+"Go to the village",
+"Vai al villaggio"
+],
+"Ich bin zu alt für deine Crew, meine Knochen gehören zu diesem Leuchtturm. Aber versuch es in der <b>Taverne</b> im Dorf! Dort sitzen immer ein paar zwielichtige Gestalten, die auf ein Abenteuer warten.": [
+"I'm too old for your crew, my bones belong to this lighthouse. But try the <b>tavern</b> in the village! There are always a few shady characters there waiting for an adventure.",
+"Sono troppo vecchio per il tuo equipaggio, le mie ossa appartengono a questo faro. Ma prova alla <b>taverna</b> del villaggio! Lì ci sono sempre un po' di loschi figuri in cerca di avventura."
+],
+"Danke! Jede weitere Aufgabe bringt eine Dublone. Und vergiss nicht die <b>Taverne</b> im Dorf!": [
+"Thank you! Every further task brings a doubloon. And don't forget the <b>tavern</b> in the village!",
+"Grazie! Ogni altro esercizio porta un doblone. E non dimenticare la <b>taverna</b> del villaggio!"
+],
+"Rede mit dem Wirt": [
+"Talk to the innkeeper",
+"Parla con l'oste"
 ]
 }
