@@ -166,7 +166,7 @@ header .hud .hudr{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:10px}header .hu
 <div class="dlgbox dlg" id="dlg"><div class="who" id="dWho"></div><div class="txt" id="dTxt"></div><div class="opts" id="dOpts"></div></div>
 
 <section class="task" id="task"></section>
-<details class="hint" style="color:#ead8b0;text-align:center;margin-top:18px"><summary data-i="Figuren: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Autorinnen und Autoren">Figuren: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Autorinnen und Autoren</summary><p id="lpcCred" style="font-size:12px"></p><p style="font-size:12px" data-i="Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess (Freesound).">Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess (Freesound).</p></details>
+<details class="hint" style="color:#ead8b0;text-align:center;margin-top:18px"><summary data-i="Figuren: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Autorinnen und Autoren">Figuren: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Autorinnen und Autoren</summary><p id="lpcCred" style="font-size:12px"></p><p style="font-size:12px" data-i="Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit (Freesound).">Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit (Freesound).</p></details>
 </div>
 
 <div class="ov" id="shopOv" role="dialog" aria-modal="true" aria-labelledby="shT">
@@ -528,10 +528,15 @@ const SCN={
     for(let k=0;k<30;k++)R(rnd()*320,150+rnd()*30,1,1,'#b8986a');
     G=g}
    g.drawImage(tavBG,0,0);
-   // Feuer
-   for(let i=0;i<16;i++){const x=102+(i*5)%30+Math.round(Math.sin(t/1.3+i*1.7)*2),h=6+Math.round(8*Math.abs(Math.sin(t/2.1+i*2.3)))+((i*7+t)%4);R(x,112-h,3,h,i%3?'#e06818':'#f0a828');R(x+1,112-h+1,1,Math.max(1,h-4),'#ffd860');if(h>11)R(x+1,112-h-2,1,2,'#ff9030')}
-   for(let i=0;i<4;i++){const a=(t*2+i*17)%40;if(a<24)R(108+i*6+Math.round(Math.sin(a/3+i)*3),104-a,1,1,a<12?'#ffe080':'#ff8020')}
-   if(t%3===0&&Math.random()<.45)sfx('crackle');
+   // Feuer: Zellautomat (jede Zelle kühlt beim Aufsteigen ab und weht seitlich), darüber Glut und Scheite
+   {const FW=36,FH=40,X0=99,Y0=74;if(!SCN.taverne.f)SCN.taverne.f=new Uint8Array(FW*FH);const f=SCN.taverne.f;
+    for(let x=0;x<FW;x++){const e=Math.abs(x-FW/2)/(FW/2);f[(FH-1)*FW+x]=e>.92?0:Math.min(36,Math.round((36-e*e*14)*(.8+Math.random()*.2)))}
+    for(let rep=0;rep<2;rep++)for(let y=1;y<FH;y++)for(let x=0;x<FW;x++){const i=y*FW+x,v=f[i];if(!v){f[i-FW]=0;continue}const r=Math.random()*3|0,d=i-FW-r+1;if(d>=0&&d<f.length)f[d]=Math.max(0,v-((r&1)+(Math.random()<.45?1:0)))}
+    for(let y=0;y<FH;y++)for(let x=0;x<FW;x++){const v=f[y*FW+x];if(v<5)continue;const px=X0+x,py=Y0+y;if(Math.hypot(px-117,Math.max(0,86-py))>=17.5||py>110)continue;R(px,py,1,1,FIRE[v])}
+    R(103,108,30,4,'#2a160a');R(105,106,10,3,'#3a2010');R(121,105,12,3,'#3a2010');R(110,104,16,3,'#4a2a14');
+    for(let k=0;k<14;k++){const x=104+(k*7)%28,y=108+(k*3)%4;R(x,y,2,1,(t+k*5)%7<3?'#ff9a30':'#c04010')}
+    for(let i=0;i<5;i++){const a=(t*2+i*13)%46;if(a<34)R(110+((i*7)%16)+Math.round(Math.sin(a/4+i)*3),96-a,1,1,a<16?'#ffe080':'#ff7020')}}
+   fireBed(true);
    // Kronleuchter aus einem Wagenrad mit tropfenden Kerzen
    {const fl=.8+Math.sin(t/3)*.1+((t*7)%11)/110;for(const [lx,ly,ph] of [[118,42,0],[232,36,2]]){const sw=Math.round(Math.sin(t/14+ph)*2),cx=lx+sw;
      R(lx-10,10,1,ly-12,'#2a2a2a');R(lx+10,10,1,ly-12,'#2a2a2a');for(let k=0;k<ly-12;k+=3){R(lx-10+Math.round(sw*k/(ly-12)),10+k,1,2,'#4a4a4a');R(lx+10+Math.round(sw*k/(ly-12)),10+k,1,2,'#4a4a4a')}
@@ -547,10 +552,11 @@ const SCN={
    {const ph=t%300;if(ph<80){const x=Math.round(330-ph*4.5),y=117;R(x,y,7,3,'#2a2028');R(x-2,y+1,2,2,'#2a2028');R(x-3,y+1,1,1,'#ff8080');R(x+7,y+1,6,1,'#3a3038');R(x+1,y+3,1,1,'#2a2028');R(x+5,y+3,1,1,'#2a2028')}}
    // düstere Vignette und Rauchschleier
    {const gv=g.createRadialGradient(160,100,60,160,100,210);gv.addColorStop(0,'rgba(10,4,0,0)');gv.addColorStop(1,'rgba(10,4,0,.55)');g.fillStyle=gv;g.fillRect(0,0,320,180);g.fillStyle='rgba(120,110,100,.06)';g.fillRect(0,(t%40)/2,320,40)}
-   if(first&&!RM){clearInterval(tavTimer);let k=0;tavTimer=setInterval(()=>{if(scene!=='taverne'){clearInterval(tavTimer);return}SCN.taverne(++k)},110)}
+   if(first&&!RM){clearInterval(tavTimer);let k=0;tavTimer=setInterval(()=>{if(scene!=='taverne'){clearInterval(tavTimer);fireBed(false);return}SCN.taverne(++k)},90)}
   },
  dorf(t){const first=t===undefined;t=t||0;sd=41;
-   if(!dorfBG){const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},c=mk(320,180);dorfBG=c;const M=c.getContext('2d');M.imageSmoothingEnabled=false;G=M;dorfBox={};dorfWins=[];
+   if(dorfBG&&dorfBG._open!==!!S().taverne)dorfBG=null;
+   if(!dorfBG){const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},c=mk(320,180);dorfBG=c;c._open=!!S().taverne;const M=c.getContext('2d');M.imageSmoothingEnabled=false;G=M;dorfBox={};dorfWins=[];
     // Strasse biegt nach links ab und wird hinten schmal; vorne ein unregelmässiger Platz
     const VY=72,H0=100,ZF=4.2,cx=z=>150-7*(z-1)**2,sx=(X,z)=>cx(z)+X/z,sy=z=>VY+H0/z,sm=u=>u<0?0:u>1?1:u*u*(3-2*u);
     const EL=z=>-168+64*sm((z-1)/1.4)+6*Math.sin(z*5),ER=z=>36-40*sm((z-1.3)/1.6)+5*Math.sin(z*4+1);
@@ -622,7 +628,7 @@ const SCN={
      R(x0,top,330-x0,yb-top,'#e8d8b8');timber(x0,top,330-x0,48);R(x0,top+48,330-x0,3,'#3a2414');for(let q=top+52;q<yb;q+=7)for(let k2=x0+((q/7|0)%2)*7;k2<330;k2+=14)R(k2,q,1,7,'#d0c0a0');
      for(let r=0;r<40;r++){const half=Math.round(118*(1-r/40));R(282-half,top-r,2*half,1,r%3?'#8a3a2a':'#6a2a1a')}R(x0-4,top-2,330-x0+8,4,'#2a1a10');
      for(const wx of [x0+22,x0+58]){R(wx-2,top+62,28,yb-top-74,'#3a2414');R(wx,top+70,24,yb-top-84,'#ffe9a8');for(let r=0;r<10;r++)R(wx+r*1.2,top+70-r*.8,24-r*2.4,1,'#ffe9a8');R(wx+11,top+64,2,yb-top-78,'#3a2414');for(let q=top+82;q<yb-14;q+=10)R(wx,q,24,1,'#3a2414')}
-     door(x0+100,yb-46,22,46,'#7a4a24');R(x0+96,yb-50,30,3,'#3a2414');const UW=[x0+14,x0+52,x0+90,x0+128];for(const wx of UW)win(wx,top+14,14,18,hsh(wx,5)<.6);
+     if(dorfBG._open){R(x0+98,yb-48,26,48,'#3a2414');R(x0+100,yb-46,22,46,'#ffe9a8');R(x0+100,yb-46,5,46,'#5a3618');R(x0+101,yb-44,3,42,'#7a4a24');R(x0+103,yb-24,1,2,'#d9a441');for(let q=0;q<3;q++)R(x0+108+q*4,yb-30+q,2,30-q,'#3a2414')}else door(x0+100,yb-46,22,46,'#7a4a24');R(x0+96,yb-50,30,3,'#3a2414');const UW=[x0+14,x0+52,x0+90,x0+128];for(const wx of UW)win(wx,top+14,14,18,hsh(wx,5)<.6);
      G=G0;const k=-.035;M.setTransform(1,0,k,1,-k*yb,0);M.drawImage(cv,0,0);M.setTransform(1,0,0,1,0,0);dorfBox.taverne=[x0,top-30,320-x0,yb-top+30];
      const sk=(x,y)=>x+k*(y-yb);for(const wx of [x0+22,x0+58]){const y0=top+70,y1=yb-14;dorfWins.push([sk(wx,(y0+y1)/2),sk(wx,(y0+y1)/2)+24,y0,y1])}for(const wx of UW)if(hsh(wx,5)<.6)dorfWins.push([sk(wx,top+23),sk(wx,top+23)+14,top+14,top+32])}
     // Brunnen auf dem Platz, Anschlagbrett, Laternen
@@ -952,6 +958,8 @@ function voice(inst,midi,t,dur,vol){
   else if(inst==='softbass'){o.type='sine';o.frequency.value=f;env(.01,.28,.45,.12,vol)}
   else if(inst==='bass'){o.type='triangle';o.frequency.value=f;env(.005,.15,.6,.08,vol)}
   else if(inst==='accord'){o.type='square';o.frequency.value=f;const lf=c.createOscillator(),lg=c.createGain();lf.frequency.value=5.5;lg.gain.value=f*.012;lf.connect(lg).connect(o.frequency);lf.start(t);lf.stop(t+dur+.2);const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;gn.connect(lp);out=lp;env(.02,.1,.7,.08,vol*.5)}
+  else if(inst==='fisa'||inst==='fisac'){o.type='sawtooth';o.frequency.value=f;for(const dt of [1.0042,.9958]){const q=c.createOscillator();q.type='sawtooth';q.frequency.value=f*dt;q.connect(gn);q.start(t);q.stop(t+dur+.3)}
+    const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=inst==='fisa'?2800:1300;lp.Q.value=.8;const pk=c.createBiquadFilter();pk.type='peaking';pk.frequency.value=1100;pk.gain.value=5;pk.Q.value=1.2;gn.connect(lp).connect(pk);out=pk;env(.03,.15,.78,.09,vol*(inst==='fisa'?.2:.13))}
   else if(inst==='skank'||inst==='pump'){o.type='square';o.frequency.value=f;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=inst==='skank'?2400:1400;gn.connect(lp);out=lp;env(.003,.08,.2,.04,vol*.5)}
   else if(inst==='pluck'){o.type='triangle';o.frequency.value=f;env(.003,.5,.15,.4,vol)}
   else if(inst==='pad'){o.type='sawtooth';o.frequency.value=f;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=420;gn.connect(lp);out=lp;env(.8,.5,.8,1.2,vol)}
@@ -985,6 +993,10 @@ function sLoadAll(){const c=MUS.ctx;if(sLoad||!c||typeof SFXDATA==='undefined')r
   for(const k in SFXDATA){try{const bin=atob(SFXDATA[k].split(',')[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
     const pr=c.decodeAudioData(u.buffer,a=>SBUF[k]=a,()=>{});if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}}
 function splay(k,vol,rate){const c=MUS.ctx,b=SBUF[k];if(!c||!b)return false;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=rate||1;g.gain.value=vol==null?1:vol;s.connect(g).connect(c.destination);s.start();return true}
+const FIRE=['#070707','#1f0707','#2f0f07','#470f07','#571707','#671f07','#771f07','#8f2707','#9f2f07','#af3f07','#bf4707','#c74707','#df4f07','#df5707','#df5707','#d75f07','#d75f07','#d7670f','#cf6f0f','#cf770f','#cf7f0f','#cf8717','#c78717','#c78f17','#c7971f','#bf9f1f','#bf9f1f','#bfa727','#bfa727','#bfaf2f','#b7af2f','#b7b72f','#b7b737','#cfcf6f','#dfdf9f','#efefc7','#ffffff'];
+let FIREN=null;
+function fireBed(on){const c=MUS.ctx;if(on&&MUS.on&&c){sLoadAll();if(FIREN||!SBUF.fire)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=SBUF.fire;s.loop=true;s.loopStart=.06;s.loopEnd=SBUF.fire.duration-.06;g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.55,c.currentTime+1);s.connect(g).connect(c.destination);s.start();FIREN={s,g};return}
+  if(FIREN){const {s,g}=FIREN;FIREN=null;try{g.gain.setTargetAtTime(0,c.currentTime,.25);s.stop(c.currentTime+1.2)}catch(e){}}}
 function sfx(kind){if(!MUS.on||!MUS.ctx)return;sLoadAll();const c=MUS.ctx,t=c.currentTime;
   if(kind==='meow'&&splay(Math.random()<.5?'meow1':'meow2',.8,.94+Math.random()*.14))return;
   if(kind==='lever'){splay('click',.9,.7);setTimeout(()=>splay('stop',.8,.8),260);if(SBUF.click)return}
@@ -1013,7 +1025,12 @@ function sfx(kind){if(!MUS.on||!MUS.ctx)return;sLoadAll();const c=MUS.ctx,t=c.cu
   else{f.type='lowpass';f.frequency.setValueAtTime(kind==='boom'?1400:900,t);f.frequency.exponentialRampToValueAtTime(120,t+.8);g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.0001,t+(kind==='boom'?.9:.7));
     const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.setValueAtTime(kind==='boom'?110:80,t);o.frequency.exponentialRampToValueAtTime(38,t+.35);og.gain.setValueAtTime(.9,t);og.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(og).connect(out);o.start(t);o.stop(t+.5)}
   n.start(t);n.stop(t+1.1)}
-TRACKS.galerie=TRACKS.turm;TRACKS.strand=TRACKS.karte;TRACKS.taverne=TRACKS.hafen;TRACKS.dorf=TRACKS.hafen;
+TRACKS.galerie=TRACKS.turm;TRACKS.strand=TRACKS.karte;TRACKS.taverne={bpm:168,spb:2,parts:[
+  {inst:'fisa',vol:.42,...parse(['67 - 72 - 76 -','79 - - - 77 76','76 - 74 - 72 -','74 - - - 71 72','74 - 71 - 74 -','77 - - - 76 74','74 - 72 - 71 -','72 - - - . .','76 77 79 - 79 -','81 - 79 - 77 -','76 77 79 - 76 -','74 - - - 72 74','74 76 77 - 77 -','79 - 77 - 76 -','74 - 71 - 74 -','72 - - - . .'])},
+  {inst:'bass',vol:.42,...parse(['48 - . . . .','43 - . . . .','48 - . . . .','43 - . . . .','43 - . . . .','38 - . . . .','43 - . . . .','48 - . . . .','48 - . . . .','41 - . . . .','48 - . . . .','43 - . . . .','43 - . . . .','48 - . . . .','43 - . . . .','48 - . . 43 .'])},
+  {inst:'fisac',vol:.32,bar:6,hits:[2,4],chords:[[60,'M'],[60,'M'],[60,'M'],[55,'M'],[55,'M'],[55,'M'],[55,'M'],[60,'M'],[60,'M'],[53,'M'],[60,'M'],[55,'M'],[55,'M'],[60,'M'],[55,'M'],[60,'M']],len:96},
+  {inst:'hat',vol:.02,bar:6,hats:[2,4],len:96}]};
+TRACKS.dorf=TRACKS.hafen;
 function musicPlay(sc){
   if(!MUS.on||!MUS.ctx)return;const T=TRACKS[sc];if(MUS.cur===sc)return;MUS.cur=sc;
   const c=MUS.ctx,old=MUS.master;if(old){old.gain.setTargetAtTime(0,c.currentTime,.15);setTimeout(()=>old.disconnect(),900)}
@@ -1025,7 +1042,7 @@ function musicPlay(sc){
 function musicToggle(){
   MUS.on=!MUS.on;try{localStorage.setItem('pinsel_musik',MUS.on?'an':'aus')}catch(e){}
   if(MUS.on){if(!MUS.ctx)MUS.ctx=new (window.AudioContext||window.webkitAudioContext)();MUS.ctx.resume();sLoadAll();MUS.cur=null;musicPlay(scene)}
-  else{clearInterval(MUS.timer);if(MUS.master){MUS.master.gain.setTargetAtTime(0,MUS.ctx.currentTime,.1)}MUS.cur=null}
+  else{clearInterval(MUS.timer);if(MUS.master){MUS.master.gain.setTargetAtTime(0,MUS.ctx.currentTime,.1)}MUS.cur=null;fireBed(false)}
   musLbl()}
 // Browser erlauben Ton erst nach einer Berührung: beim ersten Klick starten, falls Musik eingeschaltet ist
 document.addEventListener('pointerdown',()=>{if(MUS.on&&!MUS.ctx){MUS.ctx=new (window.AudioContext||window.webkitAudioContext)();sLoadAll();MUS.cur=null;musicPlay(scene)}},{once:true});

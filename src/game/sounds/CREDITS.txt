@@ -6,3 +6,4 @@ click.mp3  Kenney, Interface Sounds (click_002), https://kenney.nl/assets/interf
 stop.mp3   Kenney, Casino Audio (chip-lay-1), https://kenney.nl/assets/casino-audio
 coins.mp3  «Coins Shower - Rapid Coin Collection - 05», boynet, https://freesound.org/s/877911/
 lose.mp3   «Lose_C_04», cabled_mess, https://freesound.org/s/350988/
+fire.mp3   «Fireplace crackling wood little flame.wav», BonnyOrbit, https://freesound.org/people/BonnyOrbit/sounds/484338/ (14 s nahtlose Schleife)
