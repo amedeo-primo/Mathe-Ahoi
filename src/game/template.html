@@ -980,7 +980,7 @@ function drawMap(){
      for(let y=0;y<180;y++)for(let X=0;X<320;X++){const i=(y*320+X)*4,d=islD(X*3/32,y*3/32),n=hsh(X,y);let r=D[i],gg=D[i+1],b=D[i+2];
        const pr=241-n*14,pg=225-n*14,pb=186-n*12;
        const water=b>r+25&&b>=gg-6;
-       if(d>1.0&&water){const w=Math.max(.18,.62-(d-1)*1.6);r=pr*(1-w)+118*w;gg=pg*(1-w)+168*w;b=pb*(1-w)+170*w;
+       if(d>1.0&&water){const w=Math.max(.5,.8-(d-1)*1.2);r=pr*(1-w)+58*w;gg=pg*(1-w)+132*w;b=pb*(1-w)+196*w;
          if((d>1.045&&d<1.053)||(d>1.1&&d<1.106&&(X+y)%3)||(d>1.17&&d<1.175&&(X+y)%2)){r=r*.62;gg=gg*.6;b=b*.58}}
        else{const L=(r+gg+b)/3;r=(r*.68+L*.32)*pr/228;gg=(gg*.68+L*.32)*pg/220;b=(b*.68+L*.32)*pb/200}
        if(d>.996&&d<1.009&&water){r=70;gg=52;b=34}
