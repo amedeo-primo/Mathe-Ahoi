@@ -270,7 +270,7 @@ function ship(sx,sy,s,hull,sail,flag='#140a04'){R(sx,sy,28*s,6*s,hull);R(sx+2*s,
   R(sx+13*s,sy-24*s,2*s,24*s,'#3a2414');R(sx+4*s,sy-20*s,8*s,14*s,sail);R(sx+16*s,sy-22*s,9*s,16*s,sail);R(sx+13*s,sy-28*s,6*s,4*s,flag);R(sx+15*s,sy-27*s,2*s,2*s,'#fff')}
 function sea(y,h,a,b,c){R(0,y,320,h,a);for(let i=0;i<h*3;i++)R(rnd()*310,y+2+rnd()*(h-3),6+rnd()*6,1,rnd()<.5?b:c)}
 function planks(y,h,a,b){R(0,y,320,h,a);for(let yy=y+5;yy<y+h;yy+=6)R(0,yy,320,1,b);for(let i=0;i<40;i++)R(rnd()*316,y+rnd()*h,1,4,b);for(let i=0;i<30;i++)R(rnd()*316,y+rnd()*h,1,1,'#2a190c')}
-let dorfTimer=0,dorfBG=null,dorfSky=null,dorfGlow=[],dorfLamps=[],dorfBox={},strandTimer=0,strandFG=null,hafenTimer=0,turmTimer=0,turmFG=null,galTimer=0,galFG=null;const RM=false;
+let dorfTimer=0,dorfWins=[],dorfBG=null,dorfSky=null,dorfGlow=[],dorfLamps=[],dorfBox={},strandTimer=0,strandFG=null,hafenTimer=0,turmTimer=0,turmFG=null,galTimer=0,galFG=null;const RM=false;
 const SCN={
  karte(){drawMap()},
  hafen(t){const first=t===undefined;t=t||0;sd=9;
@@ -481,7 +481,7 @@ const SCN={
    if(first&&!RM){clearInterval(strandTimer);let k=0;strandTimer=setInterval(()=>{if(scene!=='strand'){clearInterval(strandTimer);return}SCN.strand(++k)},110)}
   },
  dorf(t){const first=t===undefined;t=t||0;sd=41;
-   if(!dorfBG){const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},c=mk(320,180);dorfBG=c;const M=c.getContext('2d');M.imageSmoothingEnabled=false;G=M;dorfBox={};
+   if(!dorfBG){const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},c=mk(320,180);dorfBG=c;const M=c.getContext('2d');M.imageSmoothingEnabled=false;G=M;dorfBox={};dorfWins=[];
     // Strasse biegt nach links ab und wird hinten schmal; vorne ein unregelmässiger Platz
     const VY=72,H0=100,ZF=4.2,cx=z=>150-7*(z-1)**2,sx=(X,z)=>cx(z)+X/z,sy=z=>VY+H0/z,sm=u=>u<0?0:u>1?1:u*u*(3-2*u);
     const EL=z=>-168+64*sm((z-1)/1.4)+6*Math.sin(z*5),ER=z=>36-40*sm((z-1.3)/1.6)+5*Math.sin(z*4+1);
@@ -512,12 +512,15 @@ const SCN={
       else{door(w*.25,h-40,16,40,'#6a3e1e');win(w*.62,h-40,14,16,hsh(w,9)<.6)}
       R(0,0,3,h,'#2a1a10');R(w-3,0,3,h,'#2a1a10')});
     const house=(name,X,z1,z2,HW,GH,wall,roof,k,o)=>{const w=Math.round((z2-z1)*240),T=facade(w,HW,wall,o),cv=mk(320,180),cg=cv.getContext('2d');cg.imageSmoothingEnabled=false;let x0=1e9,x1=-1e9,y0=1e9;
-      for(let i=0;i<=500;i++){const z=z1+(z2-z1)*i/500,x=sx(X,z),hh=HW/z,sv=i/500;cg.drawImage(T,Math.min(w-1,Math.floor(sv*w)),0,1,HW,Math.floor(x),sy(z)-hh,1+(z<1.4?1:0),hh);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,sy(z)-hh)}
+      const WR=[];if(o&&o.tav){WR.push([10,32,HW-46,HW-26],[w-36,w-14,HW-46,HW-26]);const n=Math.max(1,Math.round(w/30)),fl=HW>150?3:HW>115?2:1;for(let f=0;f<fl-1;f++)for(let k2=0;k2<n;k2++)if(hsh(k2+f*7,w)<.6){const x=(k2+.5)*w/n-6;WR.push([x,x+12,14+f*40,30+f*40])}WR.forEach(r=>r.push(1e9,-1e9,1e9,-1e9))}
+      for(let i=0;i<=500;i++){const z=z1+(z2-z1)*i/500,x=sx(X,z),hh=HW/z,sv=i/500;cg.drawImage(T,Math.min(w-1,Math.floor(sv*w)),0,1,HW,Math.floor(x),sy(z)-hh,1+(z<1.4?1:0),hh);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,sy(z)-hh);
+        for(const r of WR){const tx=sv*w;if(tx>=r[0]&&tx<=r[1]){r[4]=Math.min(r[4],x);r[5]=Math.max(r[5],x);r[6]=Math.min(r[6],sy(z)-hh+r[2]*hh/HW);r[7]=Math.max(r[7],sy(z)-hh+r[3]*hh/HW)}}}
       const zm=(z1+z2)/2,A=[sx(X,zm),sy(zm)-(HW+GH)/zm],B1=[sx(X,z1),sy(z1)-HW/z1],B2=[sx(X,z2),sy(z2)-HW/z2],G0=G;G=cg;
       poly([[B1[0],B1[1]+2],A,[B2[0],B2[1]+2]],roof);poly([[B1[0],B1[1]+2],A,[A[0],A[1]+4],[B1[0]+(A[0]-B1[0])*.12,B1[1]+2]],'#2a1a10');
       const gw=Math.max(3,8/zm);R(A[0]-gw/2,A[1]+GH*.5/zm,gw,gw,hsh(z1*10|0,4)<.6?'#ffe9a8':'#3a4a5a');
       if(o&&o.chim)R(A[0]+(B2[0]-A[0])*.4,A[1]+(B2[1]-A[1])*.4-14/zm,Math.max(2,6/zm),16/zm,'#6a5a5a');
       G=G0;const by=sy(zm);M.setTransform(1,0,k,1,-k*by,0);M.drawImage(cv,0,0);M.setTransform(1,0,0,1,0,0);
+      for(const r of WR)if(r[5]>2&&r[5]-r[4]>3){const ym=(r[6]+r[7])/2,dx=k*(ym-by);dorfWins.push([Math.max(0,r[4]+dx),r[5]+dx,r[6],r[7]])}
       if(name)dorfBox[name]=[Math.max(0,Math.min(x0,x1)),Math.min(y0,A[1]),Math.abs(x1-x0),sy(z1)-Math.min(y0,A[1])]};
     const gap=(name,X,z1,z2,H)=>{const top=z=>sy(z)-H/z,pts=[];for(let i=0;i<=20;i++){const z=z1+(z2-z1)*i/20;pts.push([sx(X,z),top(z)])}poly([[sx(X,z1),sy(z1)],...pts,[sx(X,z2),sy(z2)]],'#2a2230');for(let i=0;i<8;i++){const z=z1+(z2-z1)*i/8;R(sx(X,z),top(z)+6/z,1,1,'#c8b898')}
       dorfBox[name]=[Math.min(sx(X,z1),sx(X,z2))-3,top(z1),Math.abs(sx(X,z2)-sx(X,z1))+6,sy(z1)-top(z1)]};
@@ -592,11 +595,12 @@ const SCN={
     R(cx0-6,cy-6,12,5,K);R(cx0+dir*6-2,cy-9,5,5,K);R(cx0+dir*6-2,cy-11,1,2,K);R(cx0+dir*6+2,cy-11,1,2,K);R(cx0+dir*6+(dir>0?1:-1),cy-8,1,1,'#ffe066');
     if(walk){R(cx0-5+lg,cy-1,1,3,K);R(cx0-2-lg,cy-1,1,3,K);R(cx0+2+lg,cy-1,1,3,K);R(cx0+4-lg,cy-1,1,3,K)}else{R(cx0-6,cy-2,12,2,K)}
     for(let k=0;k<7;k++)R(cx0-dir*(7+k*.4),cy-7-k+Math.round(Math.sin(t/4+k/2)*1),1,1,K)}
-   // Betrunkener vor der Taverne (LPC-Figur): Krug heben, Noten, Schluckauf
-   {const x=56,y=172,cyc=t%48,up=cyc<20,lift=up?Math.min(8,cyc):Math.max(0,8-(cyc-20)),dr=$('drunk');if(dr)dr.style.transform=`translateX(-50%) rotate(${(-14+Math.sin(t/6)*3).toFixed(1)}deg)`;
-    const mx=x+3,my=y-24-lift;R(mx,my,7,8,'#7a98ec');R(mx,my-1,7,2,'#f0f2fa');R(mx+1,my,2,8,'#b0c8f8');R(mx+7,my+2,2,4,'#7a98ec');R(mx,my+8,7,1,'#4a68d4');
-    if(up&&cyc>4)for(let k=0;k<2;k++){const a=(cyc-4+k*7)%16,nx=x-2+k*7+Math.round(Math.sin(a/2)*2),ny=y-52-a*1.4;R(nx,ny,2,2,'#ffd34d');R(nx+1,ny-4,1,4,'#ffd34d');R(nx+2,ny-4,2,1,'#ffd34d')}
-    if(!up&&cyc>34){R(x-2,y-54,1,1,'#b0c8f8');R(x+1,y-58,2,1,'#b0c8f8')}}
+   // Schatten von Gästen hinter den Tavernenfenstern
+   for(let wi=0;wi<dorfWins.length;wi++){const [x0,x1,y0,y1]=dorfWins[wi],w=x1-x0,h=y1-y0;g.save();g.beginPath();g.rect(x0+1,y0+1,w-2,h-2);g.clip();
+     for(let p=0;p<2;p++){const sp=.05+.03*p+wi*.02,ph=(t*sp+p*1.7+wi)%2,u=ph<1?ph:2-ph,px=x0-4+u*(w+8),py=y1-h*.15,sc=h/14,bob=Math.round(Math.sin(t/5+p)*sc*.4);
+       g.fillStyle='rgba(70,36,10,.78)';g.fillRect(px-3*sc,py-6*sc+bob,6*sc,8*sc);g.beginPath();g.arc(px,py-8*sc+bob,2.4*sc,0,7);g.fill();
+       if((t+p*20+wi*9)%60<14){g.fillRect(px+3*sc,py-11*sc+bob,2*sc,4*sc);g.fillRect(px+2.4*sc,py-7*sc+bob,1.4*sc,3*sc)}}
+     g.restore()}
    {const b=dorfBox.kirche,fx=b[0]+b[2]*.8,fy=b[1]-2,fl=(t>>2)%3;R(fx,fy-3,1,4,'#070a24');R(fx+1,fy-3,4,1,'#6a36b0');R(fx+1,fy-2,fl?3:4,1,'#6a36b0')}
    for(let i=0;i<3;i++){const ph=(t+i*37)%120,px=120+i*24+(ph<60?Math.round(ph/6):10-Math.round((ph-60)/6)),py=170-(i%2)*6,hop=(t+i)%8<2?1:0;R(px,py-hop,4,3,'#2e4ab8');R(px+3,py-1-hop,2,2,'#4a68d4');R(px+4,py-1-hop,1,1,'#070a24');R(px+1,py+3-hop,1,1,'#ffb83c')}
    if(first&&!RM){clearInterval(dorfTimer);let k=0;dorfTimer=setInterval(()=>{if(scene!=='dorf'){clearInterval(dorfTimer);return}SCN.dorf(++k)},110)}
@@ -980,8 +984,6 @@ const ENTER={
   hb(B.gasseL,'Zur Gasse',alley(cxm(B.gasseL)));hb(B.gasseR,'Zur Gasse',alley(cxm(B.gasseR)));
   hb(B.brunnen,'Zum Brunnen',at(cxm(B.brunnen)-20,()=>say(me(),_`Ein alter <b>Brunnen</b>. Tief unten glitzert das Wasser. Ob da unten wohl etwas liegt?`)));
   hb(B.brett,'Zum Anschlagbrett',at(cxm(B.brett),()=>say(N,_`Am <b>Anschlagbrett</b> hängen drei Zettel:<br>«Gesucht: kräftige Hände für die Zimmerei.»<br>«<b>Bekanntmachung des Gouverneurs:</b> Wer ohne Erlaubnis eine Crew anheuert, kommt in den Kerker!»<br>«Frischer Fisch jeden Morgen am Hafen.»`)));
-  {const d=sprite(NPC.saeufer.eq,56,174,'',undefined);d.id='drunk';d.style.transformOrigin='50% 100%';d.style.width='13%';layer.appendChild(d)}
-  let dk=0;hot(36,112,40,64,'Rede mit dem Betrunkenen',at(80,()=>{dk++;say(_`Betrunkener Seemann`,dk%2?_`Hicks! ♪ Jo-ho, jo-ho, ein Winkel hier, ein Sinus dort, ich rechne mich durchs Meer, und find ich keinen Schatz, dann trink ich halt noch mehr! ♪`:_`Pssst... Hicks! Sei vorsichtig, Kleines. Der Gouverneur hat überall seine Spione. Sogar in der Taverne! Die hören alles... alles! Hicks!`)}));
   hot(0,152,14,28,'Zurück zur Karte',at(10,()=>go('karte')));tag(16,166,_`← Karte`);
   tag(Math.max(20,B.taverne[0]+B.taverne[2]/2),B.taverne[1]+16,_`Taverne`);tag(cxm(B.zimmerei),B.zimmerei[1]+4,_`Zimmerei`);tag(cxm(B.kirche),B.kirche[1]-4,_`Kirche`);tag(250,24,_`Kartenladen`);
   if(!s.dorf){s.dorf=true;save();say(N,_`Das <b>Dorf</b>! Rund um den Brunnen stehen die Häuser dicht beieinander, enge Gassen führen zwischen ihnen hindurch. <i>Tipp: Klicke auf den Boden, um herumzulaufen, und auf Häuser, um sie anzusehen.</i>`)}
