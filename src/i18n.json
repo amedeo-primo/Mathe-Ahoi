@@ -2782,5 +2782,97 @@
 "Zirkel und 2 Dublonen": [
 "Compasses and 2 doubloons",
 "Compasso e 2 dobloni"
+],
+"Dorf": [
+"Village",
+"Villaggio"
+],
+"Über der Tür hängt ein Schild: <b>«Zum Rostigen Anker»</b>. Drinnen hört man Stimmen, Lachen und Gläserklirren. Die Tür ist noch verschlossen. Komm später wieder!": [
+"A sign hangs above the door: <b>\"The Rusty Anchor\"</b>. Inside you hear voices, laughter and clinking glasses. The door is still locked. Come back later!",
+"Sopra la porta pende un'insegna: <b>«L'Ancora Arrugginita»</b>. Dentro si sentono voci, risate e bicchieri che tintinnano. La porta è ancora chiusa. Torna più tardi!"
+],
+"Eine <b>Zimmerei</b>! Überall liegen Bretter und Balken. Ein Zettel an der Tür: «Heute geschlossen.» Ob der Zimmermann mir wohl helfen könnte, das Wrack zu reparieren?": [
+"A <b>carpenter's workshop</b>! Planks and beams everywhere. A note on the door: \"Closed today.\" I wonder if the carpenter could help me repair the wreck?",
+"Una <b>falegnameria</b>! Ovunque assi e travi. Un biglietto sulla porta: «Oggi chiuso.» Chissà se il falegname potrebbe aiutarmi a riparare il relitto?"
+],
+"Die <b>Kirche</b> ist still. Hoch oben im Turm hängt eine alte Glocke. Die Tür ist verschlossen.": [
+"The <b>church</b> is quiet. An old bell hangs high up in the tower. The door is locked.",
+"La <b>chiesa</b> è silenziosa. In alto nel campanile pende una vecchia campana. La porta è chiusa."
+],
+"Ein <b>Kartenladen</b>! Im Schaufenster liegen alte Seekarten. An der Tür: «Bin gleich zurück.» Vielleicht weiss hier jemand mehr über meine Schatzkarte...": [
+"A <b>map shop</b>! Old sea charts lie in the window. On the door: \"Back soon.\" Maybe someone here knows more about my treasure map...",
+"Un <b>negozio di mappe</b>! In vetrina ci sono vecchie carte nautiche. Sulla porta: «Torno subito.» Forse qui qualcuno sa di più sulla mia mappa del tesoro..."
+],
+"Ein alter <b>Brunnen</b>. Tief unten glitzert das Wasser. Ob da unten wohl etwas liegt?": [
+"An old <b>well</b>. Deep down the water glitters. Could there be something down there?",
+"Un vecchio <b>pozzo</b>. In fondo l'acqua luccica. Chissà se laggiù c'è qualcosa?"
+],
+"Am <b>Anschlagbrett</b> hängen drei Zettel:<br>«Gesucht: kräftige Hände für die Zimmerei.»<br>«<b>Bekanntmachung des Gouverneurs:</b> Wer ohne Erlaubnis eine Crew anheuert, kommt in den Kerker!»<br>«Frischer Fisch jeden Morgen am Hafen.»": [
+"Three notes hang on the <b>notice board</b>:<br>\"Wanted: strong hands for the carpenter's workshop.\"<br>\"<b>Proclamation of the Governor:</b> Anyone who hires a crew without permission goes to the dungeon!\"<br>\"Fresh fish every morning at the harbour.\"",
+"Sulla <b>bacheca</b> sono appesi tre foglietti:<br>«Cercasi: braccia forti per la falegnameria.»<br>«<b>Avviso del Governatore:</b> chi arruola un equipaggio senza permesso finisce in prigione!»<br>«Pesce fresco ogni mattina al porto.»"
+],
+"Eine enge <b>Gasse</b> führt tiefer ins Dorf. Hier war ich noch nie... Vielleicht ein andermal.": [
+"A narrow <b>alley</b> leads deeper into the village. I've never been here... Maybe another time.",
+"Un <b>vicolo</b> stretto porta più a fondo nel villaggio. Qui non sono mai stato... Magari un'altra volta."
+],
+"Taverne": [
+"Tavern",
+"Taverna"
+],
+"Zimmerei": [
+"Carpenter",
+"Falegname"
+],
+"Kirche": [
+"Church",
+"Chiesa"
+],
+"Kartenladen": [
+"Map shop",
+"Negozio di mappe"
+],
+"Das <b>Dorf</b>! Rund um den Brunnen stehen die Häuser dicht beieinander, enge Gassen führen zwischen ihnen hindurch. <i>Tipp: Klicke auf den Boden, um herumzulaufen, und auf Häuser, um sie anzusehen.</i>": [
+"The <b>village</b>! Around the well the houses stand close together, with narrow alleys running between them. <i>Tip: click on the ground to walk around, and on houses to look at them.</i>",
+"Il <b>villaggio</b>! Intorno al pozzo le case sono strette l'una all'altra, e tra loro corrono vicoli stretti. <i>Suggerimento: clicca sul terreno per camminare e sulle case per guardarle.</i>"
+],
+"Das Dorf. Wohin möchtest du?": [
+"The village. Where would you like to go?",
+"Il villaggio. Dove vuoi andare?"
+],
+"Zum Dorf": [
+"To the village",
+"Al villaggio"
+],
+"Hierhin gehen": [
+"Walk here",
+"Vai qui"
+],
+"Zur Taverne": [
+"To the tavern",
+"Alla taverna"
+],
+"Zur Zimmerei": [
+"To the carpenter",
+"Dal falegname"
+],
+"Zur Kirche": [
+"To the church",
+"Alla chiesa"
+],
+"Zum Kartenladen": [
+"To the map shop",
+"Al negozio di mappe"
+],
+"Zum Brunnen": [
+"To the well",
+"Al pozzo"
+],
+"Zum Anschlagbrett": [
+"To the notice board",
+"Alla bacheca"
+],
+"Zur Gasse": [
+"To the alley",
+"Al vicolo"
 ]
 }
