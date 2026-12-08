@@ -2954,5 +2954,25 @@
 "Rede mit dem Wirt": [
 "Talk to the innkeeper",
 "Parla con l'oste"
+],
+"Flöhe": [
+"Fleas",
+"Pulci"
+],
+"Streichle die Katze": [
+"Pet the cat",
+"Accarezza il gatto"
+],
+"Von der schwarzen Katze im Dorf. Sie hüpfen in einer alten Streichholzschachtel herum. Wer weiss, wofür die noch gut sind...": [
+"From the black cat in the village. They hop around in an old matchbox. Who knows what they might be good for...",
+"Dal gatto nero del villaggio. Saltellano in una vecchia scatola di fiammiferi. Chissà a cosa potranno servire..."
+],
+"Die Katze faucht dich an: «Miauuu!» Sie hat genug von dir.": [
+"The cat hisses at you: \"Meeoow!\" It has had enough of you.",
+"Il gatto ti soffia contro: «Miaooo!» Ne ha abbastanza di te."
+],
+"Du streichelst die schwarze Katze. Sie schnurrt... und plötzlich hüpfen ein paar <b>Flöhe</b> auf deine Hand! Schnell fängst du sie in einer leeren Streichholzschachtel. Wer weiss, wofür die noch gut sind?": [
+"You pet the black cat. It purrs... and suddenly a few <b>fleas</b> jump onto your hand! Quickly you catch them in an empty matchbox. Who knows what they might be good for?",
+"Accarezzi il gatto nero. Fa le fusa... e all'improvviso alcune <b>pulci</b> ti saltano sulla mano! Le catturi in fretta in una scatola di fiammiferi vuota. Chissà a cosa potranno servire?"
 ]
 }
