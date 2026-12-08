@@ -272,6 +272,7 @@ const ICON={
  karte:pix(16,16,R=>{R(1,2,14,12,'#e9d6a6');R(1,2,14,1,'#c9ad72');R(1,13,14,1,'#c9ad72');R(4,5,5,4,'#9cc87a');R(9,8,3,1,'#7a3a2a');R(11,9,1,1,'#7a3a2a');R(11,10,2,2,'#c0242c');R(12,2,3,4,'#140a04')}),
  floehe:pix(16,16,R=>{R(2,5,12,8,'#c8a050');R(2,5,12,2,'#e0c070');R(3,7,10,5,'#a8803a');R(2,12,12,1,'#7a5a2a');R(5,8,6,3,'#c8343c');R(4,2,1,1,'#3a2a1a');R(8,1,1,1,'#3a2a1a');R(12,3,1,1,'#3a2a1a');R(6,3,1,1,'#3a2a1a');R(10,14,1,1,'#3a2a1a')}),
  zirkel:pix(16,16,R=>{R(7,0,2,2,'#d9a441');R(6,2,4,2,'#f2c94c');for(let k=0;k<11;k++){R(6-Math.round(k*.4),4+k,2,1,'#9aa4b0');R(9+Math.round(k*.4),4+k,2,1,'#c8d0d8')}R(2,15,1,1,'#3a3a44');R(13,15,1,1,'#3a3a44');R(5,9,6,1,'#7a8490')}),
+ auftrag:pix(16,16,R=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++){const d=Math.hypot(x-7.5,y-7.5);if(d<7.8)R(x,y,1,1,d>6.8?'#140a04':d>5.6?'#f2c94c':(y<6?'#e0343c':'#c0242c'))}R(7,3,2,6,'#ffffff');R(7,3,1,6,'#fff3d6');R(7,11,2,2,'#ffffff')}),
  kompass:pix(16,16,R=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++){const d=Math.hypot(x-7.5,y-7.5);if(d<7.5)R(x,y,1,1,d>6.3?'#5a3a08':d>5.2?'#d9a441':'#fbf1d6')}R(7,3,2,5,'#c0242c');R(7,8,2,5,'#2a2a3a');R(7,7,2,2,'#f2c94c')}),
 };
 // ---------- Bühne ----------
@@ -884,7 +885,8 @@ const SCN={
 // ---------- Inselkarte in Pixelkunst (320 × 180), Nebel über unerforschten Orten ----------
 const ISL={cx:15,cy:8.5,rx:10.4,ry:5.7};
 const FOG=[[13.2,3.8],[10.4,9.2],[16.4,12.4],[18.6,7.6]],CAVEFOG=[[21.4,5.2],[23.8,6.4],[22.2,7.4],[22.5,5.6]];
-const fogList=()=>found()?FOG:FOG.concat(CAVEFOG);
+const FOGX=[[7.3,5.8],[6.1,7.7],[9.4,5.2],[8.4,7.3],[11.2,6.4]];
+const fogList=()=>(found()?FOG:FOG.concat(CAVEFOG)).concat(FOGX);
 function islD(x,y){const dx=(x-ISL.cx)/ISL.rx,dy=(y-ISL.cy)/ISL.ry,t=Math.atan2(dy,dx);const r=1+.11*Math.sin(3*t+.7)+.07*Math.sin(5*t+2.1)+.045*Math.sin(9*t+1.3);return Math.hypot(dx,dy)/r}
 let mapBase=null,mapTimer=null;const fogCache={};
 function fogCv(list){const key=list.map(f=>f.join(',')).join(';');if(fogCache[key])return fogCache[key];const c=document.createElement('canvas');c.width=320;c.height=180;const x=c.getContext('2d');const P=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a|0,b|0,w|0,h|0)};sd=55;
@@ -997,10 +999,15 @@ function drawMap(){
      hs(96,126,10,'#efe2c4','#b0402a');hs(105,122,9,'#e8d29a','#3a6a9a');hs(116,123,10,'#d8e2e8','#6a4a8a');hs(121,137,9,'#efe2c4','#3a6a9a');hs(99,138,9,'#e8d29a','#4a8a4a');hs(109,140,10,'#d8e2e8','#b0402a');hs(124,129,8,'#e8d29a','#b0402a');hs(90,133,8,'#d8e2e8','#6a4a8a');
      for(let k=0;k<12;k+=2){P(88+k,142,1,3,'#8a5a2b')}P(88,143,12,1,'#8a5a2b');P(90,140,2,2,'#7ac25a');P(120,141,2,2,'#e0343c');P(140,138,2,2,'#7ac25a');
      const smallTree=(x,y)=>{P(x,y-2,1,3,'#6b4220');P(x-2,y-6,5,4,'#3f8a35');P(x-1,y-7,3,1,'#3f8a35');P(x-1,y-5,1,1,'#5fa848');P(x-2,y+1,5,1,'#00000022')};smallTree(142,126);smallTree(86,121)}
-    // Hafen: Steg, Häuser, Laterne
-    P(22,128,30,6,'#8a5a2b');for(let k=22;k<52;k+=4)P(k,128,1,6,'#5e3a1a');P(22,128,30,1,'#b07a40');for(let k=24;k<52;k+=9){P(k,134,2,6,'#5e3a1a');P(k-1,139,4,1,'#e8f8ff')}
-    const house=(hx,hy,w,h,wall,roof)=>{P(hx,hy,w,h,wall);for(let r=0;r<Math.ceil(w/2)+1;r++)P(hx-1+r,hy-1-r,w+2-2*r,1,r%2?roof:'#00000044');P(hx-1,hy-1,w+2,1,'#3a2414');P(hx+2,hy+3,3,3,'#ffe9a8');P(hx+w-4,hy+h-5,3,5,'#3a2414');P(hx,hy+h,w,1,'#00000033')};
-    house(46,114,12,10,'#efe2c4','#b0402a');house(60,120,11,9,'#d8e2e8','#3a6a9a');P(56,124,1,6,'#3a2414');P(55,122,3,2,'#ffe066');
+    // Hafen: Kaimauer, Steg mit Fässern, Kran, vertäutes Schiff, Fachwerkhäuser
+    for(let y=110;y<138;y++)for(let X=40;X<76;X++){const d=islD(X*3/32,y*3/32);if(d>.99&&d<1.05)P(X,y,1,1,((X+(y>>1))%4===0||y%3===0)?'#6a6470':'#9a94a0')}
+    P(20,127,32,6,'#8a5a2b');for(let k=20;k<52;k+=3)P(k,127,1,6,'#6b4220');P(20,127,32,1,'#c08a50');P(20,132,32,1,'#3a2414');for(let k=22;k<52;k+=8){P(k,133,2,6,'#4a2c16');P(k-1,138,4,1,'#e8f8ff')}
+    P(44,124,4,5,'#8a5a2b');P(44,125,4,1,'#454552');P(39,125,4,4,'#8a5a2b');P(39,126,4,1,'#454552');P(30,125,5,3,'#9a6234');P(30,125,5,1,'#c08a50');
+    for(let k=0;k<12;k++)P(36+k,108+Math.round(k*.2),1,1,'#3a2414');P(36,108,1,16,'#5e3a1a');P(47,110,1,6,'#c8a870');P(46,116,3,2,'#8a5a2b');
+    {const sx=18,sy=140;P(sx,sy,26,3,'#5e3a1a');P(sx+2,sy+3,22,2,'#3a2414');P(sx,sy,26,1,'#c08a50');for(let k=sx+3;k<sx+24;k+=4)P(k,sy+1,2,1,'#140a04');
+     P(sx+8,sy-16,1,16,'#3a2414');P(sx+18,sy-13,1,13,'#3a2414');P(sx+4,sy-12,9,2,'#e8dcc4');P(sx+14,sy-9,9,2,'#e8dcc4');P(sx+8,sy-18,4,2,'#e0343c');P(sx-1,sy+5,28,1,'#e8f8ff')}
+    const house=(hx,hy,w,h,wall,roof)=>{P(hx,hy,w,h,wall);for(let k=hx;k<hx+w;k+=3)P(k,hy,1,h,'#5e3a1a');P(hx,hy+(h>>1),w,1,'#5e3a1a');const rh=Math.ceil(w*.7);for(let r=0;r<rh;r++){const ww=Math.round((w+2)*(1-r/rh));P(hx+(w>>1)-(ww>>1),hy-1-r,ww,1,r%2?roof:'#00000030');P(hx+(w>>1)-(ww>>1),hy-1-r,ww,1,roof)}P(hx-1,hy-1,w+2,1,'#3a2414');P(hx+1,hy+2,2,2,'#ffe9a8');P(hx+w-3,hy+h-4,2,4,'#3a2414');P(hx,hy+h,w,1,'#00000033')};
+    house(50,110,10,12,'#efe2c4','#a8382a');house(60,114,9,10,'#ead4a4','#6a4a8a');house(68,111,8,12,'#e8d8cc','#7a3a2a');house(55,123,10,8,'#d8c8a8','#3a6a9a');P(66,124,1,6,'#3a2414');P(65,122,3,2,'#ffe066');P(70,104,2,5,'#6a5a5a');
     // Kompassrose
     {const cx=296,cy=157;for(let r=0;r<12;r++){const w=Math.floor(r/5);P(cx-w,cy-12+r,2*w+1,1,'#e0343c');P(cx-w,cy+12-r,2*w+1,1,'#fbf1d6');P(cx-12+r,cy-w,1,2*w+1,'#fbf1d6');P(cx+12-r,cy-w,1,2*w+1,'#fbf1d6')}
      for(let r=0;r<15;r++)if(r!==7){P(cx-7+r,cy-7+r,1,1,'#d9a441');P(cx+7-r,cy-7+r,1,1,'#d9a441')}P(cx-1,cy-1,3,3,'#5a3a08');P(cx,cy,1,1,'#f2c94c');P(cx,cy-12,1,1,'#ffd34d')}
@@ -1052,18 +1059,18 @@ function quest(){let q=document.getElementById('quest');if(!q){q=document.create
   const p=P(),s=S();if(!p){q.style.display='none';return}q.style.display='';
   const mini=QMIN===null?($('stage').clientWidth<700):QMIN;q.classList.toggle('min',mini);q.setAttribute('aria-expanded',String(!mini));q.title=_`Auftrag ein- oder ausblenden`;
   const old=q.dataset.k;queueMicrotask(()=>{const sp=q.querySelector('span');if(sp)sp.className='qt';const k=q.textContent;if(old!==undefined&&old!==k&&q.classList.contains('min'))q.classList.add('new');q.dataset.k=k});
-  if(!s.strand)q.innerHTML=`<img src="${ICON.kompass}" alt=""><span>${_`<b>Auftrag:</b> Sieh dich am Strand um.`}</span>`;
-  else if(!s.jakob)q.innerHTML=`<img src="${ICON.kompass}" alt=""><span>${_`<b>Auftrag:</b> Bitte im Leuchtturm um Hilfe.`}</span>`;
-  else if(!s.mara&&!s.fernrohr)q.innerHTML=`<img src="${ICON.fackel}" alt=""><span>${_`<b>Auftrag:</b> Der Wärter braucht Feuer. Wer auf der Insel könnte welches haben?`}</span>`;
-  else if(!s.fernrohr)q.innerHTML=`<img src="${ICON.fernrohr}" alt=""><span>${_`<b>Auftrag:</b> Bestimme im Hafen mit Jo ${JO_ZIEL} Kurse (${s.jo||0}/${JO_ZIEL}). Belohnung: Fernrohr`}</span>`;
-  else if(!s.fackel)q.innerHTML=`<img src="${ICON.fackel}" alt=""><span>${_`<b>Auftrag:</b> Versenke im Hafen ${HAFEN_ZIEL} Schiffe (${s.hafen||0}/${HAFEN_ZIEL}). Belohnung: Mara kommt in deine Crew`}</span>`;
-  else if(!s.licht)q.innerHTML=`<img src="${ICON.fackel}" alt=""><span>${_`<b>Auftrag:</b> Bring die Fackel zum alten Wärter im Leuchtturm`}</span>`;
-  else if(!s.laterne)q.innerHTML=`<img src="${ICON.laterne}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem Wärter im Leuchtturm (${s.turm||0}/${TURM_ZIEL}). Belohnung: Laterne`}</span>`;
-  else if(!s.sextant)q.innerHTML=`<img src="${ICON.karte}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem alten Wärter Jakob oben auf der Galerie (${s.gal||0}/${GAL_ZIEL}). Belohnung: Kartenteil`}</span>`;
-  else if(!s.tavBesucht)q.innerHTML=`<img src="${ICON.karte}" alt=""><span>${_`<b>Auftrag:</b> Such in der Taverne im Dorf nach neuen Leuten für deine Crew.`}</span>`;
-  else if(!SHOW_CAVE)q.innerHTML=`<img src="${ICON.karte}" alt=""><span>${_`<b>Die Crew wächst!</b> Neue Abenteuer warten bald. Bis dahin: weiter üben und Dublonen sammeln.`}</span>`;
-  else if(!s.truhe)q.innerHTML=`<img src="${ICON.karte}" alt=""><span>${_`<b>Auftrag:</b> Die Schatzkarte ist komplett! Öffne die Truhe in der Schatzhöhle (${s.final||0}/3)`}</span>`;
-  else q.innerHTML=`<img src="${ICON.kompass}" alt=""><span>${_`<b>Geschafft!</b> Weitere Orte öffnen sich bald.`}</span>`;
+  if(!s.strand)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Sieh dich am Strand um.`}</span>`;
+  else if(!s.jakob)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Bitte im Leuchtturm um Hilfe.`}</span>`;
+  else if(!s.mara&&!s.fernrohr)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Der Wärter braucht Feuer. Wer auf der Insel könnte welches haben?`}</span>`;
+  else if(!s.fernrohr)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Bestimme im Hafen mit Jo ${JO_ZIEL} Kurse (${s.jo||0}/${JO_ZIEL}). Belohnung: Fernrohr`}</span>`;
+  else if(!s.fackel)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Versenke im Hafen ${HAFEN_ZIEL} Schiffe (${s.hafen||0}/${HAFEN_ZIEL}). Belohnung: Mara kommt in deine Crew`}</span>`;
+  else if(!s.licht)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Bring die Fackel zum alten Wärter im Leuchtturm`}</span>`;
+  else if(!s.laterne)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem Wärter im Leuchtturm (${s.turm||0}/${TURM_ZIEL}). Belohnung: Laterne`}</span>`;
+  else if(!s.sextant)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem alten Wärter Jakob oben auf der Galerie (${s.gal||0}/${GAL_ZIEL}). Belohnung: Kartenteil`}</span>`;
+  else if(!s.tavBesucht)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Such in der Taverne im Dorf nach neuen Leuten für deine Crew.`}</span>`;
+  else if(!SHOW_CAVE)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Die Crew wächst!</b> Neue Abenteuer warten bald. Bis dahin: weiter üben und Dublonen sammeln.`}</span>`;
+  else if(!s.truhe)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Die Schatzkarte ist komplett! Öffne die Truhe in der Schatzhöhle (${s.final||0}/3)`}</span>`;
+  else q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Geschafft!</b> Weitere Orte öffnen sich bald.`}</span>`;
   if(s.laeuse&&!s.laeuseWeg){const sp=q.querySelector('span');if(sp)sp.insertAdjacentHTML('beforeend',`<br><span class="q2">${_`<b>Auch noch:</b> Werde die Läuse los! Es juckt so sehr, dass ich kaum denken kann.`}</span>`)}}
 function toast(img,small,big){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.className='toast';t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}
   t.innerHTML=`<span>${small}</span><img src="${img}" alt=""><b>${big}</b>`;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
@@ -2040,7 +2047,7 @@ function drawIntro(t){t=t||0;const c=$('inCv'),x=c.getContext('2d'),P=(a,b,w,h,c
   {const b=Math.round(Math.sin(t/9)*1.5),rl=Math.sin(t/11)*.04,sx=innerWidth>innerHeight*1.1?30:104,sy=140+b,hull=X=>Math.round(sy+Math.pow(Math.abs(X-sx-34)/34,2)*-6+(X-sx)*rl);
    for(let X=sx;X<sx+70;X++){const top=hull(X)-(X<sx+16?8:0)-(X>sx+60?4:0),bot=sy+12+b-Math.round(Math.pow(Math.abs(X-sx-36)/36,1.6)*8);for(let y=top;y<bot;y++){const o=y-top;let col=o%4===0?'#2a160a':(X>sx+46?'#8a5228':'#5e3a1a');if(o<2)col='#c88a4a';if(o===5&&X>sx+18&&X<sx+58&&(X-sx)%7<3)col='#140a04';P(X,y,1,1,col)}}
    for(let X=sx+4;X<sx+68;X+=3)P(X,hull(X)-3-(X<sx+16?8:0),1,3,'#3a2414');P(sx,hull(sx)-10,16,1,'#c88a4a');
-   for(let y=sy+12;y<sy+16;y++)P(sx+4,y+b,64,1,y%2?'#ffd8a0':'#c87a6a');
+   for(let X=sx+2;X<sx+68;X++){const bot=sy+12+b-Math.round(Math.pow(Math.abs(X-sx-36)/36,1.6)*8);if(hsh(X,t>>1)<.65)P(X,bot,1,1,'#ffe8d0');for(let k=2;k<12;k+=2){if(hsh(X,k*7+(t>>2))<.5-k*.03)P(X+Math.round(Math.sin(k+t/4)),bot+k,2,1,k<6?'#3a2030':'#4a3050')}}
    const mast=(mx,h)=>{P(mx,sy-h,2,h,'#3a2414');P(mx+1,sy-h,1,h,'#8a5228')};mast(sx+26,54);mast(sx+48,46);P(sx+62,sy-14,14,1,'#3a2414');
    const sail=(mx,y0,w,h)=>{const bul=Math.round(Math.sin(t/7)*1);for(let y=0;y<h;y++){const ww=w+Math.round(Math.sin(y/h*Math.PI)*3)+bul;for(let X=0;X<ww;X++){const u=X/ww;P(mx-ww/2+X,y0+y,1,1,u>.6?(u>.85?'#ffe0b0':'#f8d4a8'):u<.2?'#b88878':'#e8c8a8')}}P(mx-w/2-2,y0-1,w+4,1,'#3a2414')};
    sail(sx+27,sy-50,24,18);sail(sx+27,sy-29,28,16);sail(sx+49,sy-42,20,15);sail(sx+49,sy-24,22,13);
