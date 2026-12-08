@@ -884,11 +884,25 @@ function mapPaint(t,f){f=f||0;g.drawImage(mapBase,0,0);sd=1+(t||0)%97;for(let i=
   const F=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(a|0,b|0,w|0,h|0)};
   {const fl=(f>>1)%3;F(281,76,4,1,'#e0343c');F(281,77,fl?3:4,1,'#e0343c');F(281+(fl===2?1:0),78,fl===1?3:2,1,'#b0242c')}
   for(const [sx,sy] of [[128,107],[99,109]])for(let i=0;i<4;i++){const a=(f*.6+i*7+sx)%28,al=Math.max(0,1-a/28);g.fillStyle=`rgba(236,238,246,${(al*.9).toFixed(2)})`;g.fillRect(Math.round(sx+a*.35+Math.sin(a/3)),Math.round(sy-a*.8),2,2)}
-  {const ph=(f>>1)%3;F(260+ph%2,134-ph,1,1,'#ffb040');F(261-ph%2,133-(ph>>1),1,1,'#ff7030')}
   for(let i=0;i<5;i++){const a=(f*.7+i*6)%30,al=Math.max(0,1-a/30);g.fillStyle=`rgba(236,238,246,${al.toFixed(2)})`;g.fillRect(Math.round(56+a*.4+Math.sin(a/3)),Math.round(105-a*.9),2+(a>14?1:0),2)}
   [[0,22,.5],[90,150,.38],[200,48,.44]].forEach(([x0,y0,sp],i)=>{const bx=Math.round((x0+f*sp)%360)-20,by=Math.round(y0+Math.sin(f/8+i)*2),up=((f+i)>>1)%2,c='#f4f4f4';F(bx+3,by,1,1,c);if(up){F(bx,by-2,1,1,c);F(bx+1,by-1,2,1,c);F(bx+4,by-1,2,1,c);F(bx+6,by-2,1,1,c)}else{F(bx,by,3,1,c);F(bx+4,by,3,1,c);F(bx,by+1,1,1,c);F(bx+6,by+1,1,1,c)}});
   {const cyc=f%70,spot=[[120,166],[160,12],[306,96]][Math.floor(f/70)%3];if(cyc<12){const u=cyc/11,dx=spot[0]+Math.round(u*14),dy=spot[1]-Math.round(Math.sin(u*Math.PI)*7);F(dx,dy,5,2,'#5a7a9a');F(dx+1,dy-1,2,1,'#5a7a9a');F(dx+4,dy+1,2,1,'#5a7a9a');F(dx-1,dy+(u<.5?1:-1),2,1,'#4a6a8a')}else if(cyc<16){const sx=spot[0]+14;F(sx-2,spot[1],7,1,'#e8f8ff');F(sx,spot[1]-1-(cyc<14?1:0),2,1,'#e8f8ff')}}
-  g.drawImage(fogCv(fogList()),0,0)}
+  // Seeungeheuer taucht auf und ab, Boote schaukeln, ein Segler kreuzt im Norden
+  {const ink='#4a3a2a',body='#4e7a6a',hi='#8ab8a0',mx=Math.round(24+Math.sin(f/40)*5),ph=f/6;
+   [[mx-10,92,4,0],[mx,90,5,1.2],[mx+10,93,3,2.4]].forEach(([hx,hy,r,o])=>{const up=Math.max(0,Math.sin(ph+o)),rr=Math.round(r*(.45+.55*up));if(rr<1){F(hx-2,hy,5,1,'#e8eef0');return}
+     for(let a=0;a<=rr*2;a++){const yy=Math.round(Math.sqrt(Math.max(0,rr*rr-(a-rr)*(a-rr))));F(hx-rr+a,hy-yy,1,yy,body);F(hx-rr+a,hy-yy,1,1,ink)}F(hx-rr-1,hy,2*rr+3,1,'#e8eef0');if(rr>2)F(hx,hy-rr+1,1,1,hi)});
+   const hu=Math.max(0,Math.sin(ph+3.6)),hy=93-Math.round(hu*7),hx=mx+15;if(hu>.15){F(hx,hy,2,93-hy,body);F(hx,hy,1,93-hy,ink);F(hx+1,hy-2,5,3,body);F(hx+1,hy-2,5,1,ink);F(hx+5,hy-1,2,1,ink);F(hx+3,hy-1,1,1,'#f2c94c');if(hu>.8&&(f>>2)%2)F(hx+6,hy,1,2,'#e0343c')}F(hx-1,93,5,1,'#e8eef0');
+   if(((f+20)%60)<10)for(let k=0;k<3;k++)F(mx+2+k*2,84-((f+20)%60)-k,1,1,'#c8e0e8')}
+  {const b=(f>>3)%2;F(282,24+b,12,4,'#4a2c16');F(286,18+b,1,8,'#3a2414');F(281,28+b,14,1,'#e8eef0');F(289,20+b,4,3,'#e8e2d0');F(287,17+b,3,1,'#e0343c');
+   F(8,131+b,9,3,'#7a4a24');F(9,131+b,7,1,'#a8703a');F(7,134+b,11,1,'#e8eef0')}
+  {const L=300,u=(f*.35)%(2*L),dir=u<L?1:-1,x=Math.round(u<L?10+u:10+2*L-u),y=13+((f>>3)%2);F(x,y,12,2,'#5e3a1a');F(x+1,y+2,10,1,'#3a2414');F(x+5,y-9,1,9,'#3a2414');F(x+(dir>0?1:6),y-8,5,6,'#f4ecd8');F(x+(dir>0?6:1),y-7,4,5,'#e8dcc4');F(x+5,y-10,dir*3,1,'#e0343c');F(x-1+(dir>0?0:12),y+1,2,1,'#e8eef0')}
+  // Nebelschwaden über dem Gebirge
+  for(let k=0;k<9;k++){const x=118+((k*29+f*.12)%120),y=88-(k%3)*9+Math.round(Math.sin(f/30+k)*2),w=26+(k%4)*6;g.fillStyle=`rgba(244,244,248,${k%3===2?.55:.82})`;g.beginPath();g.ellipse(x,y,w/2,5+(k%2)*2,0,0,7);g.fill()}
+  g.drawImage(fogCv(fogList()),0,0);
+  // Rauch des Vulkans steigt über den Nebel
+  for(let i=0;i<7;i++){const a=(f*.35+i*9)%60,al=Math.max(0,1-a/60);g.fillStyle=`rgba(${90+a},${84+a},${84+a},${(al*.85).toFixed(2)})`;const sz=3+(a/10|0);g.fillRect(Math.round(VOL[0]+Math.sin(a/7+i)*2+a*.25),Math.round(VOL[1]-4-a*.7),sz,sz)}
+  if((f>>2)%5===0){g.fillStyle='#ff7030';g.fillRect(VOL[0],VOL[1]-2,2,1)}}
+const VOL=[172,50];
 const hsh=(x,y)=>{let h=x*374761393+y*668265263;h=(h^(h>>13))*1274126177;return((h^(h>>16))>>>0)/4294967295};
 function drawMap(){
   if(!mapBase){
@@ -907,7 +921,7 @@ function drawMap(){
     const rock=(px,py)=>{P(px,py,7,4,'#6a6a78');P(px+1,py-2,5,2,'#8a8a98');P(px,py+4,8,1,'#e8f8ff');P(px+1,py,2,1,'#a8a8b8')};
     rock(20,30);rock(270,150);rock(300,40);rock(30,160);
     P(250,166,22,4,'#f0d49a');P(254,164,14,2,'#f0d49a');P(248,170,26,1,'#e8f8ff');
-    P(282,24,12,4,'#4a2c16');P(286,18,1,8,'#3a2414');P(281,28,14,1,'#e8f8ff');P(289,20,4,3,'#e8e2d0');
+    
     // Riffe und Seegras im flachen Wasser
     for(let i=0;i<260;i++){const px=rnd()*318,py=rnd()*178,d=islD(px*3/32,py*3/32);if(d<1.035||d>1.11)continue;const c=['#e88a7a','#f2b880','#c86a8a','#3a8a6a','#2f7a5a'][rnd()*5|0];P(px,py,1+(rnd()*2|0),1,c);if(rnd()<.4)P(px+1,py-1,1,1,c)}
     // Strand: Treibholz, Seesterne, Muscheln
@@ -934,6 +948,11 @@ function drawMap(){
     for(let k=0;k<64;k++){const t=k/64*Math.PI*2;let px=0,py=0;for(let rr=1.3;rr>0;rr-=.01){px=(ISL.cx+Math.cos(t)*ISL.rx*rr)*32/3;py=(ISL.cy+Math.sin(t)*ISL.ry*rr)*32/3;if(islD(px*3/32,py*3/32)<.86)break}
       if(k%4===0&&py>18&&free(px,py)&&!nearWay(px,py))palm(px,py+4);else if(k%9===2&&free(px,py)){P(px,py+2,3,2,'#e0343c');P(px+1,py+1,1,1,'#e0343c')}}
     const TP=[];for(let i=0;i<220;i++){const px=50+rnd()*220,py=30+rnd()*110;if(islD(px*3/32,py*3/32)>.64||!free(px,py)||nearWay(px,py+2)||TP.some(([a,b])=>Math.hypot(a-px,b-py)<9))continue;TP.push([px,py])}TP.sort((a,b)=>a[1]-b[1]);for(const [px,py] of TP){rnd()<.6?tree(px,py,'#2f7d32','#4caf50'):tree(px,py,'#1f6b2a','#3f8a35')}
+    // Gebirge mit Vulkan in der Inselmitte (grösstenteils im Nebel)
+    {const peaks=[[140,74,18,22],[156,66,22,26],[172,52,30,30],[190,64,22,24],[206,72,16,18]];
+     for(let xx=118;xx<228;xx++){let top=999;for(const [px,py,hw] of peaks){const d=Math.abs(xx-px)/hw;if(d<1)top=Math.min(top,py+Math.round(d*(96-py)*.9+Math.sin(xx*1.7+px)*1.5*d))}if(top>95)continue;
+       for(let yy=top;yy<96;yy++){const pk=peaks.reduce((m,q)=>Math.abs(xx-q[0])<Math.abs(xx-m[0])?q:m),lit=xx<pk[0],n=hsh(xx,yy);let c=lit?(n<.25?'#9a8a7a':'#a89888'):(n<.25?'#6a5a52':'#7a6a60');if(yy-top<2)c=lit?'#c8b8a8':'#8a7a70';if(pk[0]!==172&&yy<pk[1]+5&&n<.85)c=lit?'#f4f4f8':'#c8ccd8';if(((yy+xx*.5)|0)%9===0)c=lit?'#8a7a6a':'#5a4c46';P(xx,yy,1,1,c)}}
+     const [vx,vy]=[172,52];P(vx-4,vy,9,2,'#3a2a24');P(vx-3,vy,7,1,'#5a2a1a');P(vx-1,vy,3,1,'#c8401a');for(let k=0;k<8;k++)P(vx-2+(k%3),vy+2+k,1,1,k%2?'#a83a1a':'#6a2a1a')}
     // Schatzhöhle: Felshügel mit Höhleneingang
     {const top=xx=>{const u=xx-240;return 80-Math.max(30*Math.exp(-((u+4)*(u+4))/120),22*Math.exp(-((u-14)*(u-14))/90),16*Math.exp(-((u+18)*(u+18))/70),6*Math.exp(-(u*u)/900))};
      for(let xx=206;xx<276;xx++){const ty=Math.round(top(xx));for(let yy=ty;yy<82;yy++){const lit=(top(xx-1)>top(xx+1));const n=hsh(xx,yy);let c=lit?(n<.2?'#9a908a':'#8a7e78'):(n<.2?'#6a5e58':'#5e544e');if(yy<ty+2)c=lit?'#c8c0b8':'#7a6e68';if(yy>78)c='#4a403a';P(xx,yy,1,1,c)}}
@@ -948,7 +967,7 @@ function drawMap(){
     palm(241,137);palm(271,135);
     P(250,124,12,7,'#c8a060');P(251,125,10,5,'#8a6a3a');P(254,127,3,4,'#3a2414');for(let r=0;r<6;r++)P(248+r,123-r,16-2*r,1,r%2?'#d8b060':'#b8903c');P(249,131,14,1,'#00000033');
     for(let k=0;k<16;k++){const y=140+Math.round(k*.15);P(248+k,y,1,4-(k<2||k>13?1:0),k%3?'#7a4a24':'#5e3a1a')}P(248,139,16,1,'#a8703a');P(253,141,3,2,'#1e120a');P(257,133,1,7,'#6b4220');P(258,132,1,2,'#6b4220');P(255,135,5,3,'#e8dcc4');P(247,145,18,1,'#00000022');
-    P(259,137,1,1,'#6a6a72');P(262,137,1,1,'#6a6a72');P(260,136,2,1,'#6a6a72');P(260,137,2,1,'#f08a3a');P(260,135,1,1,'#ffd34d');
+    
     for(let k=0;k<7;k++)P(234+k*3,140+(k%2),1,1,'#c8a870');P(232,139,3,1,'#f08a3a');P(233,138,1,3,'#f08a3a');P(238,143,1,1,'#fff8e8');P(262,139,1,1,'#f0b8a8');
     // Dorf beim Hafen (noch nicht begehbar)
     {const lane=(pts)=>{for(let i=0;i<pts.length-1;i++){const [a,b]=pts[i],[c2,d2]=pts[i+1],n=Math.ceil(Math.hypot(c2-a,d2-b));for(let k=0;k<=n;k++){const u=k/n;P(a+(c2-a)*u-1,b+(d2-b)*u,3,2,'#d8b47a')}}};
@@ -958,9 +977,9 @@ function drawMap(){
      const hs=(x,y,w,wall,roof)=>{P(x,y-6,w,6,wall);P(x+w-1,y-6,1,6,'#00000022');const rh=Math.ceil(w/2)+1;for(let r=0;r<rh;r++)P(x-1+r,y-7-r,w+2-2*r,1,r%2?roof:roof+'');for(let r=0;r<rh;r+=2)P(x-1+r,y-7-r,w+2-2*r,1,'#00000022');
        P(x+2,y-3,2,3,'#5e3a1a');P(x+w-4,y-5,2,2,'#ffe9a8');P(x,y,w+1,1,'#00000033');if(w>9){P(x+w-3,y-10-rh+3,2,4,'#6a5a5a')}};
      P(134,116,6,14,'#d8d0c0');P(139,116,1,14,'#00000022');for(let r=0;r<5;r++)P(133+r,115-r,8-2*r,1,'#b0402a');P(136,108,1,3,'#3a2414');P(135,109,3,1,'#3a2414');P(136,121,2,3,'#3a2a2a');P(135,126,3,4,'#5e3a1a');P(133,130,8,1,'#00000033');
-     hs(92,125,10,'#efe2c4','#b0402a');hs(104,121,9,'#e8d29a','#3a6a9a');hs(120,124,11,'#d8e2e8','#6a4a8a');hs(124,138,9,'#efe2c4','#3a6a9a');hs(94,139,9,'#e8d29a','#4a8a4a');hs(106,141,10,'#d8e2e8','#b0402a');
+     hs(96,126,10,'#efe2c4','#b0402a');hs(105,122,9,'#e8d29a','#3a6a9a');hs(116,123,10,'#d8e2e8','#6a4a8a');hs(121,137,9,'#efe2c4','#3a6a9a');hs(99,138,9,'#e8d29a','#4a8a4a');hs(109,140,10,'#d8e2e8','#b0402a');hs(124,129,8,'#e8d29a','#b0402a');hs(90,133,8,'#d8e2e8','#6a4a8a');
      for(let k=0;k<12;k+=2){P(88+k,142,1,3,'#8a5a2b')}P(88,143,12,1,'#8a5a2b');P(90,140,2,2,'#7ac25a');P(120,141,2,2,'#e0343c');P(140,138,2,2,'#7ac25a');
-     const smallTree=(x,y)=>{P(x,y-2,1,3,'#6b4220');P(x-2,y-6,5,4,'#3f8a35');P(x-1,y-7,3,1,'#3f8a35');P(x-1,y-5,1,1,'#5fa848');P(x-2,y+1,5,1,'#00000022')};smallTree(102,133);smallTree(142,126);smallTree(88,121)}
+     const smallTree=(x,y)=>{P(x,y-2,1,3,'#6b4220');P(x-2,y-6,5,4,'#3f8a35');P(x-1,y-7,3,1,'#3f8a35');P(x-1,y-5,1,1,'#5fa848');P(x-2,y+1,5,1,'#00000022')};smallTree(142,126);smallTree(86,121)}
     // Hafen: Steg, Häuser, Laterne
     P(22,128,30,6,'#8a5a2b');for(let k=22;k<52;k+=4)P(k,128,1,6,'#5e3a1a');P(22,128,30,1,'#b07a40');for(let k=24;k<52;k+=9){P(k,134,2,6,'#5e3a1a');P(k-1,139,4,1,'#e8f8ff')}
     const house=(hx,hy,w,h,wall,roof)=>{P(hx,hy,w,h,wall);for(let r=0;r<Math.ceil(w/2)+1;r++)P(hx-1+r,hy-1-r,w+2-2*r,1,r%2?roof:'#00000044');P(hx-1,hy-1,w+2,1,'#3a2414');P(hx+2,hy+3,3,3,'#ffe9a8');P(hx+w-4,hy+h-5,3,5,'#3a2414');P(hx,hy+h,w,1,'#00000033')};
@@ -971,10 +990,6 @@ function drawMap(){
     // Leuchtturm an der Ostküste
     {const lx=280,ly=116;for(let y=ly-26;y<ly;y++){const w=3+Math.round((y-ly+26)*.06);const band=Math.floor((y-ly+26)/5)%2;P(lx-w,y,2*w,1,band?'#e8e4dc':'#c8343c');P(lx+w-1,y,1,1,band?'#b8b0a8':'#8a2028')}
      P(lx-5,ly-29,10,3,'#3a3a44');P(lx-3,ly-33,6,4,'#4a4a62');P(lx-4,ly-35,8,2,'#2a2a34');P(lx,ly-40,1,5,'#3a2414');for(let k=0;k<14;k++){const w=10+k;P(lx-w/2,ly+k*0.4,w,1,k%3?'#7a7a88':'#6a6a78')}}
-    // Seeungeheuer im Westen, mit Tusche gezeichnet
-    {const ink='#4a3a2a',body='#5e8a78',hi='#8ab8a0';for(const [hx,hy,r] of [[14,92,4],[24,90,5],[34,93,3]]){for(let a=0;a<=r*2;a++){const yy=Math.round(Math.sqrt(Math.max(0,r*r-(a-r)*(a-r))));P(hx-r+a,hy-yy,1,yy,body);P(hx-r+a,hy-yy,1,1,ink)}P(hx-r,hy,2*r+1,1,'#f4ecd8');for(let k=0;k<r;k+=2)P(hx-r+1+k*2,hy-1,1,1,hi)}
-     P(38,86,2,7,body);P(38,86,1,7,ink);P(39,84,5,3,body);P(39,84,5,1,ink);P(43,85,2,1,ink);P(41,85,1,1,'#f2c94c');P(44,87,1,2,'#e0343c');P(10,91,2,1,body);P(8,90,2,1,body);P(7,88,1,2,body);P(6,88,1,1,ink);
-     for(let k=0;k<3;k++)P(40+k*2,79-k,1,2,'#a8c8d0')}
     // Alles auf altes Pergament bringen: Tuschekontur der Küste, Wasserlinien, Aquarell-Meer, Flecken und dunkle Ränder
     {const img2=x.getImageData(0,0,320,180),D=img2.data,ST=[];sd=77;for(let k=0;k<6;k++)ST.push([rnd()*320,rnd()*180,8+rnd()*16]);
      for(let y=0;y<180;y++)for(let X=0;X<320;X++){const i=(y*320+X)*4,d=islD(X*3/32,y*3/32),n=hsh(X,y);let r=D[i],gg=D[i+1],b=D[i+2];
