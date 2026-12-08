@@ -507,12 +507,12 @@ const SCN={
         R(x-6,y,5,16,'#3a6a4a');R(x-5,y+1,3,14,'#2a5a3a');if(hv>.7){for(let q=0;q<16;q++)R(x+13+Math.round(q*.35),y+2+q,5,1,'#3a6a4a');R(x+17,y+10,2,3,'#1a2a1a')}else R(x+13,y,5,16,'#3a6a4a');
         if(hv<.35){R(x-2,y+18,16,3,'#7a4a24');R(x-1,y+16,2,2,'#e0343c');R(x+4,y+16,2,2,'#f2c94c');R(x+9,y+16,2,2,'#e86a9a');R(x,y+15,12,1,'#4caf50')}}}
       for(let i=0;i<6;i++){const x=hsh(i,h)*w|0,y=h-60+hsh(h,i)*50|0;R(x,y,1,4,'#00000033');R(x+1,y+3,1,3,'#00000033')}
-      if(o&&o.tav){win(10,h-46,22,20,1);win(w-36,h-46,22,20,1);door(w/2-11,h-48,22,48,'#7a4a24');R(w/2-15,h-52,30,3,'#3a2414');R(6,h-18,14,18,'#8a5a2b');R(6,h-12,14,2,'#454552')}
+      if(o&&o.laden){R(8,h-50,w*.55,38,'#3a2414');R(10,h-48,w*.55-4,34,'#f0e2b8');for(let k=0;k<4;k++){R(14+k*w*.12,h-44+(k%2)*8,w*.1,9,k%2?'#e8c888':'#d8b878');R(16+k*w*.12,h-41+(k%2)*8,w*.05,1,'#c86a3a')}R(10,h-31,w*.55-4,2,'#3a2414');door(w*.72,h-46,18,46,'#3a5a7a');R(w*.72-4,h-50,26,3,'#3a2414')}
       else if(o&&o.zim){R(8,h-50,w*.55,50,'#3a2a1a');for(let k=0;k<5;k++)R(11+k*w*.1,h-42,w*.07,42,k%2?'#a8703a':'#8a5a2b');R(8,h-50,w*.55,3,'#6b4220');win(w*.72,h-44,14,12,0);for(let k=0;k<4;k++)R(w-14+k*3,h-34+k,2,34-k,'#c8a070')}
       else{door(w*.25,h-40,16,40,'#6a3e1e');win(w*.62,h-40,14,16,hsh(w,9)<.6)}
       R(0,0,3,h,'#2a1a10');R(w-3,0,3,h,'#2a1a10')});
     const house=(name,X,z1,z2,HW,GH,wall,roof,k,o)=>{const w=Math.round((z2-z1)*240),T=facade(w,HW,wall,o),cv=mk(320,180),cg=cv.getContext('2d');cg.imageSmoothingEnabled=false;let x0=1e9,x1=-1e9,y0=1e9;
-      const WR=[];if(o&&o.tav){WR.push([10,32,HW-46,HW-26],[w-36,w-14,HW-46,HW-26]);const n=Math.max(1,Math.round(w/30)),fl=HW>150?3:HW>115?2:1;for(let f=0;f<fl-1;f++)for(let k2=0;k2<n;k2++)if(hsh(k2+f*7,w)<.6){const x=(k2+.5)*w/n-6;WR.push([x,x+12,14+f*40,30+f*40])}WR.forEach(r=>r.push(1e9,-1e9,1e9,-1e9))}
+      const WR=[];if(false){WR.push([10,32,HW-46,HW-26],[w-36,w-14,HW-46,HW-26]);const n=Math.max(1,Math.round(w/30)),fl=HW>150?3:HW>115?2:1;for(let f=0;f<fl-1;f++)for(let k2=0;k2<n;k2++)if(hsh(k2+f*7,w)<.6){const x=(k2+.5)*w/n-6;WR.push([x,x+12,14+f*40,30+f*40])}WR.forEach(r=>r.push(1e9,-1e9,1e9,-1e9))}
       for(let i=0;i<=500;i++){const z=z1+(z2-z1)*i/500,x=sx(X,z),hh=HW/z,sv=i/500;cg.drawImage(T,Math.min(w-1,Math.floor(sv*w)),0,1,HW,Math.floor(x),sy(z)-hh,1+(z<1.4?1:0),hh);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,sy(z)-hh);
         for(const r of WR){const tx=sv*w;if(tx>=r[0]&&tx<=r[1]){r[4]=Math.min(r[4],x);r[5]=Math.max(r[5],x);r[6]=Math.min(r[6],sy(z)-hh+r[2]*hh/HW);r[7]=Math.max(r[7],sy(z)-hh+r[3]*hh/HW)}}}
       const zm=(z1+z2)/2,A=[sx(X,zm),sy(zm)-(HW+GH)/zm],B1=[sx(X,z1),sy(z1)-HW/z1],B2=[sx(X,z2),sy(z2)-HW/z2],G0=G;G=cg;
@@ -539,14 +539,15 @@ const SCN={
     // linke Seite, von hinten nach vorne
     house('',EL(3.8)+3,3.4,ZF,140,34,'#d8c8a8','#8a3a2a',.03);house('',EL(3.15)-3,2.9,3.4,110,52,'#efe2c4','#6a4a8a',-.05);house('',EL(2.6)+4,2.35,2.9,170,40,'#e8d29a','#4a8a4a',.04,{chim:1});
     house('',EL(2.05)-5,1.75,2.35,118,44,'#d8e2e8','#3a6a9a',-.02);gap('gasseL',EL(1.62),1.52,1.75,120);
-    house('taverne',EL(1.2),.9,1.52,155,50,'#e8d8b8','#8a3a2a',.05,{tav:1,chim:1});
+    house('laden',EL(1.2),.9,1.52,150,50,'#c8d8e8','#3a6a9a',.05,{laden:1,chim:1});
     // Kartenladen vorne rechts, fast frontal
     {const cv=mk(320,180),G0=G;G=cv.getContext('2d');const x0=sx(ER(1.22),1.22),yb=sy(1.22),top=30;
-     R(x0,top,330-x0,yb-top,'#c8d8e8');timber(x0,top,330-x0,48);R(x0,top+48,330-x0,3,'#3a2414');
-     for(let r=0;r<40;r++){const half=Math.round(118*(1-r/40));R(282-half,top-r,2*half,1,r%3?'#3a6a9a':'#2a4a7a')}R(x0-4,top-2,330-x0+8,4,'#2a1a10');
+     R(x0,top,330-x0,yb-top,'#e8d8b8');timber(x0,top,330-x0,48);R(x0,top+48,330-x0,3,'#3a2414');for(let q=top+52;q<yb;q+=7)for(let k2=x0+((q/7|0)%2)*7;k2<330;k2+=14)R(k2,q,1,7,'#d0c0a0');
+     for(let r=0;r<40;r++){const half=Math.round(118*(1-r/40));R(282-half,top-r,2*half,1,r%3?'#8a3a2a':'#6a2a1a')}R(x0-4,top-2,330-x0+8,4,'#2a1a10');
      for(const wx of [x0+22,x0+58]){R(wx-2,top+62,28,yb-top-74,'#3a2414');R(wx,top+70,24,yb-top-84,'#ffe9a8');for(let r=0;r<10;r++)R(wx+r*1.2,top+70-r*.8,24-r*2.4,1,'#ffe9a8');R(wx+11,top+64,2,yb-top-78,'#3a2414');for(let q=top+82;q<yb-14;q+=10)R(wx,q,24,1,'#3a2414')}
-     door(x0+100,yb-46,22,46,'#3a5a7a');R(x0+96,yb-50,30,3,'#3a2414');for(const wx of [x0+14,x0+52,x0+90,x0+128])win(wx,top+14,14,18,hsh(wx,5)<.6);
-     G=G0;const k=-.035;M.setTransform(1,0,k,1,-k*yb,0);M.drawImage(cv,0,0);M.setTransform(1,0,0,1,0,0);dorfBox.laden=[x0,top-30,320-x0,yb-top+30]}
+     door(x0+100,yb-46,22,46,'#7a4a24');R(x0+96,yb-50,30,3,'#3a2414');const UW=[x0+14,x0+52,x0+90,x0+128];for(const wx of UW)win(wx,top+14,14,18,hsh(wx,5)<.6);
+     G=G0;const k=-.035;M.setTransform(1,0,k,1,-k*yb,0);M.drawImage(cv,0,0);M.setTransform(1,0,0,1,0,0);dorfBox.taverne=[x0,top-30,320-x0,yb-top+30];
+     const sk=(x,y)=>x+k*(y-yb);for(const wx of [x0+22,x0+58]){const y0=top+70,y1=yb-14;dorfWins.push([sk(wx,(y0+y1)/2),sk(wx,(y0+y1)/2)+24,y0,y1])}for(const wx of UW)if(hsh(wx,5)<.6)dorfWins.push([sk(wx,top+23),sk(wx,top+23)+14,top+14,top+32])}
     // Brunnen auf dem Platz, Anschlagbrett, Laternen
     {const bx=118,by=152;
      for(let y=0;y<14;y++){const w=34-(y<3?0:0);for(let x=0;x<w;x++){const ux=(x-w/2)/(w/2),sh=Math.abs(ux)>.7?'#6a6474':ux<-.3?'#9a94a4':'#8a8494';R(bx-17+x,by-2+y,1,1,((x+(y/4|0)*4)%8===0||y%4===0)?'#5a5464':sh)}}
@@ -559,9 +560,9 @@ const SCN={
     {const ax=190,ay=142;R(ax,ay,2,26,'#5e3a1a');R(ax+28,ay,2,26,'#5e3a1a');R(ax-2,ay,34,18,'#8a5a2b');R(ax-2,ay,34,1,'#a8703a');R(ax-3,ay-3,36,3,'#6a3e1e');
      R(ax,ay+2,9,11,'#f4ecd8');R(ax+1,ay+4,7,1,'#8a7a68');R(ax+1,ay+7,6,1,'#8a7a68');R(ax+11,ay+3,9,12,'#f0e0b8');R(ax+12,ay+4,7,1,'#c8343c');R(ax+12,ay+8,7,1,'#8a7a68');R(ax+22,ay+2,8,9,'#f4ecd8');R(ax+23,ay+4,6,1,'#8a7a68');dorfBox.brett=[ax-4,ay-4,38,32]}
     {const bar=(x,y,w,h)=>{R(x+1,y,w-2,h,'#8a5a2b');R(x,y+2,w,h-4,'#8a5a2b');R(x+2,y,2,h,'#a8703a');R(x,y+3,w,1,'#454552');R(x,y+h-4,w,1,'#454552');R(x+1,y,w-2,1,'#6b4220')};
-     bar(4,150,12,16);bar(17,152,11,14);bar(10,138,11,13);R(0,166,30,2,'#00000033');R(30,156,14,10,'#a8703a');R(30,156,14,1,'#c89050');R(36,156,1,10,'#6b4220');R(30,161,14,1,'#6b4220');
-     for(let a=0;a<24;a++){const u=a/24*Math.PI*2;R(310+Math.round(Math.cos(u)*9),142+Math.round(Math.sin(u)*9),2,2,'#6b4220')}for(let a=0;a<6;a++){const u=a/6*Math.PI;for(let r=0;r<9;r++)R(310+Math.round(Math.cos(u)*r),142+Math.round(Math.sin(u)*r),1,1,'#8a5a2b');for(let r=0;r<9;r++)R(310-Math.round(Math.cos(u)*r),142-Math.round(Math.sin(u)*r),1,1,'#8a5a2b')}R(309,141,3,3,'#3a2414');
-     R(262,152,12,10,'#c8b890');R(263,150,10,3,'#b8a880');R(266,149,4,2,'#8a7a5a');R(274,154,10,8,'#c8b890');R(275,152,8,3,'#b8a880');R(244,120,1,34,'#8a5a2b');for(let k=0;k<7;k++)R(241+k,154,1,6,'#c8a050')}
+     bar(296,150,12,16);bar(308,152,11,14);bar(302,138,11,13);R(292,166,28,2,'#00000033');R(280,156,14,10,'#a8703a');R(280,156,14,1,'#c89050');R(286,156,1,10,'#6b4220');R(280,161,14,1,'#6b4220');
+     for(let a=0;a<24;a++){const u=a/24*Math.PI*2;R(20+Math.round(Math.cos(u)*9),148+Math.round(Math.sin(u)*9),2,2,'#6b4220')}for(let a=0;a<6;a++){const u=a/6*Math.PI;for(let r=0;r<9;r++)R(20+Math.round(Math.cos(u)*r),148+Math.round(Math.sin(u)*r),1,1,'#8a5a2b');for(let r=0;r<9;r++)R(20-Math.round(Math.cos(u)*r),148-Math.round(Math.sin(u)*r),1,1,'#8a5a2b')}R(19,147,3,3,'#3a2414');
+     R(36,156,12,10,'#c8b890');R(37,154,10,3,'#b8a880');R(40,153,4,2,'#8a7a5a');R(244,120,1,34,'#8a5a2b');for(let k=0;k<7;k++)R(241+k,154,1,6,'#c8a050')}
     dorfLamps=[];for(const [X,z] of [[EL(1.3)+24,1.3],[EL(2.2)+24,2.2],[150,1.14]]){const x=sx(X,z),y=sy(z),h=50/z,w=Math.max(4,10/z);R(x,y-h,Math.max(1,2/z),h,'#3a3a44');R(x-w/2,y-h-w*.9,w,w*.9,'#2a2a34');R(x-w/2+1,y-h-w*.8,w-2,w*.6,'#ffe9a8');R(x-w/2-1,y-h-w*.95,w+2,1,'#2a2a34');dorfLamps.push([x,y-h-w*.5,y])}
     // Nachtfarben: Paletten je Farbton mit 2x2-Dithering, beleuchtete Fenster bleiben warm
     {const im=G.getImageData(0,0,320,180),d=im.data,B=[[0,2],[3,1]],hex=h=>[1,3,5].map(k=>parseInt(h.substr(k,2),16));
@@ -586,21 +587,20 @@ const SCN={
     for(const [x,y,yb] of dorfLamps){let gr=g.createRadialGradient(x,y,0,x,y,16);gr.addColorStop(0,`rgba(255,210,110,${(.45*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,210,110,0)');g.fillStyle=gr;g.fillRect(x-16,y-16,32,32);
       g.save();g.translate(x,yb);g.scale(2.4,.5);gr=g.createRadialGradient(0,0,0,0,0,14);gr.addColorStop(0,`rgba(255,190,80,${(.3*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,190,80,0)');g.fillStyle=gr;g.fillRect(-14,-14,28,28);g.restore()}}
    for(const [sx,sy] of [])for(let i=0;i<5;i++){const a=(t*.6+i*7+sx)%32,al=Math.max(0,1-a/32)*.6;g.fillStyle=`rgba(90,110,180,${al.toFixed(2)})`;g.fillRect(Math.round(sx+a*.4+Math.sin(a/4)*1.5),Math.round(sy+20-a*1.1),2+(a/12|0),2)}
-   {const sw=Math.round(Math.sin(t/8)*1.5),x=34,y=84;R(x,y,18,2,'#070a24');R(x+16,y-4,2,8,'#070a24');for(let k=0;k<4;k++)R(x+2+k,y+2+k,1,1,'#070a24');R(x+3+sw,y+2,1,5,'#4a68d4');R(x+13+sw,y+2,1,5,'#4a68d4');
+   {const sw=Math.round(Math.sin(t/8)*1.5),x=160,y=58;R(x,y,18,2,'#070a24');R(x+16,y-4,2,8,'#070a24');for(let k=0;k<4;k++)R(x+2+k,y+2+k,1,1,'#070a24');R(x+3+sw,y+2,1,5,'#4a68d4');R(x+13+sw,y+2,1,5,'#4a68d4');
     R(x-1+sw,y+7,20,14,'#070a24');R(x+sw,y+8,18,12,'#2e4ab8');R(x+1+sw,y+9,16,10,'#18226e');R(x+4+sw,y+11,6,7,'#ffd860');R(x+4+sw,y+10,6,2,'#f0f2fa');R(x+10+sw,y+12,2,4,'#ffd860');R(x+13+sw,y+11,1,6,'#7a98ec');R(x+12+sw,y+16,3,1,'#7a98ec');R(x+12+sw,y+11,3,1,'#7a98ec')}
-   {const sw=Math.round(Math.sin(t/9)*1),x=160,y=58;R(x,y,20,2,'#070a24');R(x+18,y-3,2,7,'#070a24');R(x+3+sw,y+2,1,4,'#4a68d4');R(x+13+sw,y+2,1,4,'#4a68d4');
+   {const sw=Math.round(Math.sin(t/9)*1),x=34,y=84;R(x,y,20,2,'#070a24');R(x+18,y-3,2,7,'#070a24');R(x+3+sw,y+2,1,4,'#4a68d4');R(x+13+sw,y+2,1,4,'#4a68d4');
     R(x+sw,y+6,18,16,'#070a24');R(x+1+sw,y+7,16,14,'#7a98ec');R(x+2+sw,y+8,14,12,'#b0c8f8');for(let k=-4;k<=4;k++){R(x+9+sw+k,y+14,1,1,k?'#18226e':'#6a36b0');R(x+9+sw,y+14+k*.8,1,1,k?'#18226e':'#6a36b0')}R(x+9+sw,y+9,1,2,'#c8343c')}
    // Katze schleicht über den Gehsteig
    {const ph=t%260,walk=ph<200,cx0=walk?Math.round(206+(ph<100?ph:200-ph)*.9):296,dir=walk?(ph<100?1:-1):1,cy=164,lg=(t>>1)%2,K='#070a24';
     R(cx0-6,cy-6,12,5,K);R(cx0+dir*6-2,cy-9,5,5,K);R(cx0+dir*6-2,cy-11,1,2,K);R(cx0+dir*6+2,cy-11,1,2,K);R(cx0+dir*6+(dir>0?1:-1),cy-8,1,1,'#ffe066');
     if(walk){R(cx0-5+lg,cy-1,1,3,K);R(cx0-2-lg,cy-1,1,3,K);R(cx0+2+lg,cy-1,1,3,K);R(cx0+4-lg,cy-1,1,3,K)}else{R(cx0-6,cy-2,12,2,K)}
     for(let k=0;k<7;k++)R(cx0-dir*(7+k*.4),cy-7-k+Math.round(Math.sin(t/4+k/2)*1),1,1,K)}
-   // Schatten von Gästen hinter den Tavernenfenstern
-   for(let wi=0;wi<dorfWins.length;wi++){const [x0,x1,y0,y1]=dorfWins[wi],w=x1-x0,h=y1-y0;g.save();g.beginPath();g.rect(x0+1,y0+1,w-2,h-2);g.clip();
-     for(let p=0;p<2;p++){const sp=.05+.03*p+wi*.02,ph=(t*sp+p*1.7+wi)%2,u=ph<1?ph:2-ph,px=x0-4+u*(w+8),py=y1-h*.15,sc=h/14,bob=Math.round(Math.sin(t/5+p)*sc*.4);
-       g.fillStyle='rgba(70,36,10,.78)';g.fillRect(px-3*sc,py-6*sc+bob,6*sc,8*sc);g.beginPath();g.arc(px,py-8*sc+bob,2.4*sc,0,7);g.fill();
-       if((t+p*20+wi*9)%60<14){g.fillRect(px+3*sc,py-11*sc+bob,2*sc,4*sc);g.fillRect(px+2.4*sc,py-7*sc+bob,1.4*sc,3*sc)}}
-     g.restore()}
+   // ab und zu geht ein Gast hinter einem Tavernenfenster vorbei
+   {const P=55,slot=Math.floor(t/P),rr=Math.abs(Math.sin(slot*12.9898+78.233)*43758.5453)%1,wi=Math.floor((Math.abs(Math.sin(slot*39.3467+11.135)*24634.6345)%1)*dorfWins.length),off=0;if(rr<.5&&dorfWins[wi]){
+     const [x0,x1,y0,y1]=dorfWins[wi],w=x1-x0,h=y1-y0,u=((t+off)%P)/P,dir=hsh(slot,wi)<.5?1:-1,sc=Math.min(w,h)/10,px=dir>0?x0-4*sc+u*(w+8*sc):x1+4*sc-u*(w+8*sc),py=y1-h*.05,bob=Math.round(Math.sin(t/3)*sc*.3);
+     g.save();g.beginPath();g.rect(x0+1,y0+1,w-2,h-2);g.clip();g.fillStyle='rgba(70,36,10,.8)';g.fillRect(px-3*sc,py-6*sc+bob,6*sc,8*sc);g.beginPath();g.arc(px,py-8.5*sc+bob,2.4*sc,0,7);g.fill();
+     if(hsh(slot,wi*3)<.4){g.fillRect(px+dir*3*sc,py-11*sc+bob,2*sc,4*sc)}g.restore()}}
    {const b=dorfBox.kirche,fx=b[0]+b[2]*.8,fy=b[1]-2,fl=(t>>2)%3;R(fx,fy-3,1,4,'#070a24');R(fx+1,fy-3,4,1,'#6a36b0');R(fx+1,fy-2,fl?3:4,1,'#6a36b0')}
    for(let i=0;i<3;i++){const ph=(t+i*37)%120,px=120+i*24+(ph<60?Math.round(ph/6):10-Math.round((ph-60)/6)),py=170-(i%2)*6,hop=(t+i)%8<2?1:0;R(px,py-hop,4,3,'#2e4ab8');R(px+3,py-1-hop,2,2,'#4a68d4');R(px+4,py-1-hop,1,1,'#070a24');R(px+1,py+3-hop,1,1,'#ffb83c')}
    if(first&&!RM){clearInterval(dorfTimer);let k=0;dorfTimer=setInterval(()=>{if(scene!=='dorf'){clearInterval(dorfTimer);return}SCN.dorf(++k)},110)}
@@ -976,16 +976,16 @@ const ENTER={
   const at=(x,fn)=>()=>walkTo(x,fn);
   const ground=hot(0,140,320,40,'Hierhin gehen',()=>{});ground.classList.add('ground');ground.addEventListener('click',e=>{const r=ground.getBoundingClientRect();walkTo(Math.max(14,Math.min(306,(e.clientX-r.left)/r.width*320)))});
   const B=dorfBox,cxm=b=>Math.max(14,Math.min(306,b[0]+b[2]/2)),hb=(b,l,fn)=>hot(b[0],b[1],Math.max(10,b[2]),b[3],l,fn);
-  hb(B.taverne,'Zur Taverne',at(22,()=>say(N,_`Über der Tür hängt ein Schild: <b>«Zum Rostigen Anker»</b>. Drinnen hört man Stimmen, Lachen und Gläserklirren. Die Tür ist noch verschlossen. Komm später wieder!`)));
+  hb(B.taverne,'Zur Taverne',at(250,()=>say(N,_`Über der Tür hängt ein Schild: <b>«Zum Rostigen Anker»</b>. Drinnen hört man Stimmen, Lachen und Gläserklirren. Die Tür ist noch verschlossen. Komm später wieder!`)));
   hb(B.zimmerei,'Zur Zimmerei',at(cxm(B.zimmerei),()=>say(me(),_`Eine <b>Zimmerei</b>! Überall liegen Bretter und Balken. Ein Zettel an der Tür: «Heute geschlossen.» Ob der Zimmermann mir wohl helfen könnte, das Wrack zu reparieren?`)));
   hb(B.kirche,'Zur Kirche',at(cxm(B.kirche),()=>say(N,_`Die <b>Kirche</b> ist still. Hoch oben im Turm hängt eine alte Glocke. Die Tür ist verschlossen.`)));
-  hb(B.laden,'Zum Kartenladen',at(250,()=>say(me(),_`Ein <b>Kartenladen</b>! Im Schaufenster liegen alte Seekarten. An der Tür: «Bin gleich zurück.» Vielleicht weiss hier jemand mehr über meine Schatzkarte...`)));
+  hb(B.laden,'Zum Kartenladen',at(22,()=>say(me(),_`Ein <b>Kartenladen</b>! Im Schaufenster liegen alte Seekarten. An der Tür: «Bin gleich zurück.» Vielleicht weiss hier jemand mehr über meine Schatzkarte...`)));
   const alley=x=>at(x,()=>say(me(),_`Eine enge <b>Gasse</b> führt tiefer ins Dorf. Hier war ich noch nie... Vielleicht ein andermal.`));
   hb(B.gasseL,'Zur Gasse',alley(cxm(B.gasseL)));hb(B.gasseR,'Zur Gasse',alley(cxm(B.gasseR)));
   hb(B.brunnen,'Zum Brunnen',at(cxm(B.brunnen)-20,()=>say(me(),_`Ein alter <b>Brunnen</b>. Tief unten glitzert das Wasser. Ob da unten wohl etwas liegt?`)));
   hb(B.brett,'Zum Anschlagbrett',at(cxm(B.brett),()=>say(N,_`Am <b>Anschlagbrett</b> hängen drei Zettel:<br>«Gesucht: kräftige Hände für die Zimmerei.»<br>«<b>Bekanntmachung des Gouverneurs:</b> Wer ohne Erlaubnis eine Crew anheuert, kommt in den Kerker!»<br>«Frischer Fisch jeden Morgen am Hafen.»`)));
   hot(0,152,14,28,'Zurück zur Karte',at(10,()=>go('karte')));tag(16,166,_`← Karte`);
-  tag(Math.max(20,B.taverne[0]+B.taverne[2]/2),B.taverne[1]+16,_`Taverne`);tag(cxm(B.zimmerei),B.zimmerei[1]+4,_`Zimmerei`);tag(cxm(B.kirche),B.kirche[1]-4,_`Kirche`);tag(250,24,_`Kartenladen`);
+  tag(34,74,_`Kartenladen`);tag(cxm(B.zimmerei),B.zimmerei[1]+4,_`Zimmerei`);tag(cxm(B.kirche),B.kirche[1]-4,_`Kirche`);tag(250,24,_`Taverne`);
   if(!s.dorf){s.dorf=true;save();say(N,_`Das <b>Dorf</b>! Rund um den Brunnen stehen die Häuser dicht beieinander, enge Gassen führen zwischen ihnen hindurch. <i>Tipp: Klicke auf den Boden, um herumzulaufen, und auf Häuser, um sie anzusehen.</i>`)}
   else say(N,_`Das Dorf. Wohin möchtest du?`);
  },
