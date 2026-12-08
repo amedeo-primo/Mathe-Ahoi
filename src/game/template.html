@@ -973,11 +973,15 @@ function schedule(){
 }
 // Geräusche (nur wenn Musik an ist)
 function sfx(kind){if(!MUS.on||!MUS.ctx)return;const c=MUS.ctx,t=c.currentTime;
-  if(kind==='meow'){const o=c.createOscillator(),o2=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o2.type='triangle';
-    o.frequency.setValueAtTime(520,t);o.frequency.linearRampToValueAtTime(820,t+.18);o.frequency.linearRampToValueAtTime(430,t+.6);o2.frequency.setValueAtTime(1040,t);o2.frequency.linearRampToValueAtTime(1600,t+.18);o2.frequency.linearRampToValueAtTime(860,t+.6);
-    f.type='bandpass';f.frequency.setValueAtTime(900,t);f.frequency.linearRampToValueAtTime(1500,t+.2);f.frequency.linearRampToValueAtTime(800,t+.6);f.Q.value=3;
-    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.05);g.gain.setValueAtTime(.3,t+.4);g.gain.exponentialRampToValueAtTime(.0001,t+.7);
-    o.connect(f);o2.connect(f);f.connect(g).connect(c.destination);o.start(t);o2.start(t);o.stop(t+.75);o2.stop(t+.75);return}
+  if(kind==='meow'){const r=.9+Math.random()*.25,D=.75+Math.random()*.25,o=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain(),src=c.createGain(),out=c.createGain(),lp=c.createBiquadFilter();
+    o.type='sawtooth';const f0=o.frequency;f0.setValueAtTime(560*r,t);f0.linearRampToValueAtTime(820*r,t+D*.28);f0.linearRampToValueAtTime(760*r,t+D*.5);f0.exponentialRampToValueAtTime(430*r,t+D);
+    lfo.frequency.value=6.5;lg.gain.value=14;lfo.connect(lg).connect(f0);o.connect(src);
+    const nb=c.createBuffer(1,c.sampleRate*1.2,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;const ns=c.createBufferSource(),ng=c.createGain();ns.buffer=nb;ng.gain.value=.05;ns.connect(ng).connect(src);
+    const form=(F,Q,gv)=>{const f=c.createBiquadFilter(),g=c.createGain();f.type='bandpass';f.Q.value=Q;F.forEach(([fr,tt],i)=>i?f.frequency.linearRampToValueAtTime(fr,t+tt*D):f.frequency.setValueAtTime(fr,t));g.gain.value=gv;src.connect(f).connect(g).connect(lp)};
+    form([[420,0],[700,.25],[950,.5],[560,1]],5,1.1);form([[2300,0],[1900,.25],[1350,.55],[850,1]],7,.7);form([[3200,0],[2900,.4],[2500,1]],9,.25);
+    lp.type='lowpass';lp.frequency.value=4500;lp.connect(out);out.connect(c.destination);
+    out.gain.setValueAtTime(.0001,t);out.gain.exponentialRampToValueAtTime(.5,t+.07);out.gain.setValueAtTime(.45,t+D*.6);out.gain.exponentialRampToValueAtTime(.0001,t+D);
+    o.start(t);lfo.start(t);ns.start(t);o.stop(t+D+.05);lfo.stop(t+D+.05);ns.stop(t+D+.05);return}
   if(kind==='crackle'){const n=Math.floor(c.sampleRate*.06),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,6);
     const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='highpass';f.frequency.value=1200+Math.random()*2500;g.gain.value=.08+Math.random()*.12;s.connect(f).connect(g).connect(c.destination);s.start(t);return}
   const nb=c.createBuffer(1,c.sampleRate*1.2,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
