@@ -54,7 +54,7 @@
 @keyframes pf{to{transform:translate(-20%,-260%) scale(2.4);opacity:0}}
 .boom{position:absolute;width:10%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.3);pointer-events:none;background:radial-gradient(circle,#fff3b0 0 25%,#ffb347 26% 45%,#e0343c 46% 60%,transparent 61%);image-rendering:pixelated;animation:bm .6s ease-out forwards}
 @keyframes bm{50%{transform:translate(-50%,-50%) scale(1.2);opacity:1}100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
-.quest{position:absolute;left:1.2%;top:2%;max-width:62%;display:flex;gap:8px;align-items:center;font:400 10px/1.5 var(--px);color:#fff3d6;background:#140a04d9;border:2px solid var(--gold);border-radius:4px;padding:6px 8px;pointer-events:none;z-index:2}
+.quest{position:absolute;left:1.2%;top:2%;max-width:62%;display:flex;gap:8px;align-items:center;font:400 10px/1.5 var(--px);color:#fff3d6;background:#140a04d9;border:2px solid var(--gold);border-radius:4px;padding:6px 8px;z-index:4;cursor:pointer;text-align:left;min-height:0;box-shadow:none}.quest:hover{background:#2a1a10e6;transform:none}.quest.min{padding:4px}.quest.min span{display:none}.quest.new{animation:qpulse 1.2s infinite}@keyframes qpulse{50%{box-shadow:0 0 0 3px #ffd34d,0 0 14px #ffd34d}}
 .quest img{width:24px;height:24px;image-rendering:pixelated;flex:none}
 .quest b{color:var(--gold);font-weight:400}
 .torchgoal{display:flex;align-items:center;gap:8px;font:400 15px var(--ui);margin:4px 0 10px}
@@ -924,8 +924,13 @@ function sprite(eq,x,y,cls='',mood){ // x,y in Bühnen-Pixeln (Fussmitte)
   if(LPC.ok)d.style.backgroundImage=`url(${strip(e,mood)})`;return d;
 }
 // ---------- Auftrag oben links und Meldungen ----------
-function quest(){let q=document.getElementById('quest');if(!q){q=document.createElement('div');q.className='quest';q.id='quest';$('stage').appendChild(q)}
+// Auftrag: auf dem Handy als kleines Symbol, ein Tipp klappt den Text auf
+let QMIN=null;try{const v=localStorage.getItem('pinsel_qmin');if(v)QMIN=v==='1'}catch(e){}
+function quest(){let q=document.getElementById('quest');if(!q){q=document.createElement('button');q.type='button';q.className='quest';q.id='quest';$('stage').appendChild(q);
+    q.onclick=e=>{e.stopPropagation();QMIN=!q.classList.contains('min');try{localStorage.setItem('pinsel_qmin',QMIN?'1':'0')}catch(_e){}q.classList.toggle('min',QMIN);q.classList.remove('new');q.setAttribute('aria-expanded',String(!QMIN))}}
   const p=P(),s=S();if(!p){q.style.display='none';return}q.style.display='';
+  const mini=QMIN===null?($('stage').clientWidth<700):QMIN;q.classList.toggle('min',mini);q.setAttribute('aria-expanded',String(!mini));q.title=_`Auftrag ein- oder ausblenden`;
+  const old=q.dataset.k;queueMicrotask(()=>{const sp=q.querySelector('span');if(sp)sp.className='qt';const k=q.textContent;if(old!==undefined&&old!==k&&q.classList.contains('min'))q.classList.add('new');q.dataset.k=k});
   if(!s.strand)q.innerHTML=`<img src="${ICON.kompass}" alt=""><span>${_`<b>Auftrag:</b> Sieh dich am Strand um.`}</span>`;
   else if(!s.jakob)q.innerHTML=`<img src="${ICON.kompass}" alt=""><span>${_`<b>Auftrag:</b> Bitte im Leuchtturm um Hilfe.`}</span>`;
   else if(!s.mara&&!s.fernrohr)q.innerHTML=`<img src="${ICON.fackel}" alt=""><span>${_`<b>Auftrag:</b> Der Wärter braucht Feuer. Wer auf der Insel könnte welches haben?`}</span>`;
@@ -1314,7 +1319,7 @@ function runTour(done){const p=P();if(!p||p.tour){done&&done();return}
   if(!$('intro').classList.contains('hide')||document.querySelector('.ov.show')){clearTimeout(runTour.w);runTour.w=setTimeout(()=>runTour(done),500);return}
   if(!$('tour').hidden)return;
   const st=[['#avHead',_`Das ist deine <b>Figur</b>. Klicke darauf, um sie jederzeit zu verändern.`],['#tokens',_`Für jede gelöste Aufgabe bekommst du <b>Dublonen</b>.`],['#shopBtn',_`Im <b>Laden</b> kaufst du mit deinen Dublonen coole Extras für deine Figur.`],
-    ['#logBtn',_`Im <b>Logbuch</b> siehst du deine Fortschritte in allen Kapiteln.`],['#inv',_`Im <b>Beutel</b> sind alle Gegenstände, die du findest. Klicke darauf, um sie anzusehen.`],['#chatBtn',_`Hast du ein Problem oder eine Frage? Hier schreibst du deiner <b>Lehrperson</b>.`]]
+    ['#quest',_`Hier steht dein aktueller <b>Auftrag</b>. Tippe auf das Symbol, um ihn auf- oder zuzuklappen.`],['#logBtn',_`Im <b>Logbuch</b> siehst du deine Fortschritte in allen Kapiteln.`],['#inv',_`Im <b>Beutel</b> sind alle Gegenstände, die du findest. Klicke darauf, um sie anzusehen.`],['#chatBtn',_`Hast du ein Problem oder eine Frage? Hier schreibst du deiner <b>Lehrperson</b>.`]]
     .filter(([q])=>{const e=document.querySelector(q);return e&&e.offsetParent!==null});
   const T=$('tour'),ring=T.querySelector('.tring'),bub=T.querySelector('.tbub');let i=0;
   const place=()=>{if(T.hidden||i>=st.length)return;const e=document.querySelector(st[i][0]);if(!e)return;const r=(e.closest('.chip,.avhead')||e).getBoundingClientRect();
