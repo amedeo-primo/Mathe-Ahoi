@@ -210,7 +210,7 @@ header .hud .hudr{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:10px}header .hu
 const CONFIG={{CONFIG}};
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const START=20;
+const START=5;
 // ---------- Sprachen: Deutsch, Englisch, Italienisch ----------
 let LANG='de';try{LANG=localStorage.getItem('pinsel_lang')||(/^it/.test(navigator.language)?'it':/^en/.test(navigator.language)?'en':'de')}catch(e){}
 const I18N={{I18N}};
@@ -846,7 +846,7 @@ const ENTER={
   const me=()=>P()?esc(db.cur):_`Du`;
   const think=()=>say(me(),_`Ein altes Wrack! Der Rumpf hat Löcher, der Mast ist gebrochen, das Segel zerrissen. Aber das Holz ist gut... Wenn man es <b>reparieren</b> könnte, wäre das mein eigenes <b>Schiff</b>! Damit könnte ich zum Schatz segeln. Allein schaffe ich das aber nicht.`,[[_`Zum Leuchtturm gehen`,toTurm],[_`Weiter umsehen`,()=>say(me(),_`Dort hinten steht ein <b>Leuchtturm</b>. Vielleicht wohnt dort jemand, der mir helfen kann.`,[[_`Zum Leuchtturm gehen`,toTurm]])]]);
   const toTurm=()=>{if(!P()){openWho();return}S().strand=true;save();quest();go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zum Leuchtturm"]');b&&b.click()},200)};
-  const pick=()=>{if(!P()){openWho();return}const st=S();if(st.zirkel)return;st.zirkel=true;save();hud();zh.remove();toast(ICON.zirkel,_`Neuer Gegenstand`,_`Zirkel`);
+  const pick=()=>{if(!P()){openWho();return}const st=S();if(st.zirkel)return;st.zirkel=true;P().t+=2;save();hud();zh.remove();toast(ICON.zirkel,_`Neuer Gegenstand`,_`Zirkel und 2 Dublonen`);
     say(me(),_`Ein <b>Zirkel</b>! Damit kann man Kreise zeichnen und Abstände auf Seekarten abmessen. Den nehme ich mit, der wird bestimmt noch nützlich. Und was ist das Grosse dort im Sand?`,[[_`Wrack ansehen`,think]])};
   hot(106,40,146,108,'Untersuche das Wrack',think);
   const zh=s.zirkel?{remove(){}}:hot(194,146,26,26,'Etwas glitzert im Sand',pick);

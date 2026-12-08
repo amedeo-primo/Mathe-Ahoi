@@ -440,7 +440,7 @@ begin
     if coalesce(p_pin,'') !~ '^[0-9]{4}$' then raise exception 'pin'; end if;
     update students set pin_hash = _hash_pin(p_pin), failed_pins = 0, lock_level = 0, locked_until = null where id = p_id;
   elsif p_action = 'reset_progress' then
-    update students set progress = jsonb_build_object('t', 20, 'eq', coalesce(progress->'eq','{}'::jsonb), 'inv', '{}'::jsonb, 'score', 0), ver = ver + 1 where id = p_id;
+    update students set progress = jsonb_build_object('t', 5, 'eq', coalesce(progress->'eq','{}'::jsonb), 'inv', '{}'::jsonb, 'score', 0), ver = ver + 1 where id = p_id;
     delete from chapter_progress where student_id = p_id;
   elsif p_action = 'unlock' then
     update students set failed_pins = 0, lock_level = 0, locked_until = null where id = p_id;
