@@ -59,7 +59,7 @@ if(ONLINE){(function(){
     $('lgGo').disabled=false;
     if(r.error){$('lgErr').textContent=errText(r);$('lgPin').value='';return}
     try{localStorage.setItem(CACHE,code)}catch(e){}
-    ses={token:r.token,name:r.name,cls:r.class,ver:r.ver,dirty:false,p:fixP(r.progress)};store();
+    ses={token:r.token,name:r.name,cls:r.class,ver:r.ver,dirty:false,slot:!!r.slot,p:fixP(r.progress)};SLOT_ON=ses.slot;store();
     adopt();$('loginOv').classList.remove('show');banner('');chatReset();pollChat(false);
     const figur=()=>{shopTab='figur';openShop('figur');$('buyMsg').textContent=_`Gestalte zuerst deine Figur: Figur, Haut, Frisur, Haarfarbe und Bart sind gratis.`};
     if(!r.new)toast(ICON.kompass,_`Willkommen zurück`,esc(r.name)+' · '+esc(r.class));
@@ -71,7 +71,8 @@ if(ONLINE){(function(){
 
   // ---- Speichern: lokal sofort, Server mit Verzögerung ----
   save=()=>{if(!ses)return;ses.p=db.p[db.cur]||ses.p;ses.dirty=true;store();clearTimeout(pushT);pushT=setTimeout(push,2500)};
-  const chapters=()=>{try{return logChapters().map(c=>({id:c.k,open:!!c.open,done:!!c.done,n:c.n|0,z:c.z|0,r:c.rf[0]|0,f:c.rf[1]|0}))}catch(e){return[]}};
+  const chapters=()=>{let a=[];try{a=logChapters().map(c=>({id:c.k,open:!!c.open,done:!!c.done,n:c.n|0,z:c.z|0,r:c.rf[0]|0,f:c.rf[1]|0}))}catch(e){}
+    try{const q=slotStats();if(q.n||q.r||q.f)a.push({id:'slot',open:true,done:false,n:q.n,z:50,r:q.r,f:q.f})}catch(e){}return a};
   async function push(){
     if(!ses||!ses.dirty||pushing)return;pushing=true;clearTimeout(retryT);
     const sent=JSON.stringify(ses.p);
@@ -164,7 +165,8 @@ if(ONLINE){(function(){
   if(ses&&ses.token){
     ses.p=fixP(ses.p);db={cur:ses.name,p:{[ses.name]:ses.p}};
     setTimeout(()=>pollChat(false),1500);
-    rpc('s_load',{p_token:ses.token}).then(r=>{
+    SLOT_ON=!!ses.slot;
+    rpc('s_load',{p_token:ses.token}).then(r=>{ses.slot=!!r.slot;SLOT_ON=ses.slot;store();
       if(ses.dirty)push();
       else if(r.ver!==ses.ver){ses.p=fixP(r.progress);ses.ver=r.ver;store();adopt()}
     }).catch(e=>{if(e.offline){netDown=true;banner(offlineMsg())}else if(/session/.test(e.message))sessionLost()});

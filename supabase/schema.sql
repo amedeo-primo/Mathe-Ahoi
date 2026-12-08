@@ -86,6 +86,7 @@ create index if not exists sessions_student on public.sessions(student_id);
 
 -- Nachrichten zwischen Lehrperson und Schüler/innen
 alter table public.classes add column if not exists chat_enabled boolean not null default true;
+alter table public.classes add column if not exists slot_enabled boolean not null default false;
 alter table public.students add column if not exists chat_seen timestamptz not null default now();
 alter table public.students add column if not exists teacher_seen timestamptz not null default now();
 create table if not exists public.messages(
@@ -128,6 +129,7 @@ grant select, delete on public.chapter_progress to authenticated;
 grant select, insert, delete on public.messages to authenticated;
 grant usage on sequence public.messages_id_seq to authenticated;
 grant update (chat_enabled) on public.classes to authenticated;
+grant update (slot_enabled) on public.classes to authenticated;
 grant update (teacher_seen) on public.students to authenticated;
 grant select (chat_seen, teacher_seen) on public.students to authenticated;
 grant select (student_id), delete on public.sessions to authenticated;
@@ -250,17 +252,17 @@ begin
   tok := encode(gen_random_bytes(24), 'hex');
   insert into sessions(token_hash, student_id) values (encode(digest(tok,'sha256'),'hex'), st.id);
   update students set last_seen = now() where id = st.id;
-  return json_build_object('token', tok, 'name', st.name, 'class', cls.name, 'new', is_new, 'progress', st.progress, 'ver', st.ver);
+  return json_build_object('token', tok, 'name', st.name, 'class', cls.name, 'new', is_new, 'progress', st.progress, 'ver', st.ver, 'slot', cls.slot_enabled);
 end $$;
 
 create or replace function public.s_load(p_token text) returns json
 language plpgsql security definer set search_path = public, extensions as $$
-declare sid uuid := _token_student(p_token); st students; cname text;
+declare sid uuid := _token_student(p_token); st students; cname text; slot boolean;
 begin
   select * into st from students where id = sid;
-  select name into cname from classes where id = st.class_id;
+  select name, slot_enabled into cname, slot from classes where id = st.class_id;
   update students set last_seen = now() where id = sid;
-  return json_build_object('name', st.name, 'class', cname, 'progress', st.progress, 'ver', st.ver);
+  return json_build_object('name', st.name, 'class', cname, 'progress', st.progress, 'ver', st.ver, 'slot', slot);
 end $$;
 
 create or replace function public.s_save(p_token text, p_progress jsonb, p_chapters jsonb, p_ver int) returns json
@@ -370,7 +372,7 @@ end $$;
 create or replace function public.t_classes() returns json
 language sql stable security invoker set search_path = public as $$
   select coalesce(json_agg(x order by x.archived_at nulls first, x.created_at), '[]') from (
-    select c.id, c.name, c.code, c.archived_at, c.created_at, c.chat_enabled,
+    select c.id, c.name, c.code, c.archived_at, c.created_at, c.chat_enabled, c.slot_enabled,
       (select count(*) from messages m join students s on s.id = m.student_id where m.class_id = c.id and not m.from_teacher and m.created_at > s.teacher_seen) as unread,
       (select count(*) from students s where s.class_id = c.id) as students,
       (select max(last_seen) from students s where s.class_id = c.id) as last_seen,
@@ -411,6 +413,8 @@ begin
     end loop;
   elsif p_action in ('chat_on','chat_off') then
     update classes set chat_enabled = (p_action = 'chat_on') where id = p_id returning * into r;
+  elsif p_action in ('slot_on','slot_off') then
+    update classes set slot_enabled = (p_action = 'slot_on') where id = p_id returning * into r;
   elsif p_action = 'archive' then
     update classes set archived_at = now(), code = null where id = p_id returning * into r;
     delete from sessions where student_id in (select id from students where class_id = p_id);

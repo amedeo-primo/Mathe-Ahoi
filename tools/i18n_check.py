@@ -31,7 +31,7 @@ def keys_in(js):
 
 def main():
     d = json.load(open(os.path.join(ROOT, 'src', 'i18n.json'), encoding='utf-8'))
-    files = ['src/game/template.html', 'src/game/online.js', 'src/game/avatar.js']
+    files = ['src/game/template.html', 'src/game/online.js', 'src/game/avatar.js', 'src/game/slot.js']
     miss = []
     for f in files:
         s = open(os.path.join(ROOT, f), encoding='utf-8').read()

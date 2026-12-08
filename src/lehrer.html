@@ -81,6 +81,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:18px;max-width:52
       <div><button id="back" class="noprint">← Alle Klassen</button> <h2 id="cName" style="display:inline-block;margin:0 0 0 8px"></h2> <span id="cCode"></span></div>
       <div class="row noprint"><button id="reload">Aktualisieren</button><button id="csv">CSV exportieren</button><button id="cardBtn">Code-Karte drucken</button></div></div>
       <p class="small muted" id="cInfo"></p>
+      <p class="row noprint" style="gap:8px"><span>Spielautomat «Funktionen-Schatz» in der Taverne:</span><span id="slotState" class="pill"></span><button id="slotToggle"></button></p>
       <div class="tw"><table><thead id="hStudents"></thead><tbody id="tStudents"></tbody></table></div>
     </div>
     <div class="card" id="chatCard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Nachrichten</h3><div class="row"><span id="chatState" class="pill"></span><button id="chatToggle"></button></div></div>
@@ -99,7 +100,7 @@ const CONFIG={{CONFIG}};
 {{NET}}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CHAP={jo:'K1 Geraden',mara:'K2 Parabeln',turm:'K3 Trigonometrie',gal:'K4 Sinus-/Kosinussatz',ben:'Schatzhöhle'};
+const CHAP={jo:'K1 Geraden',mara:'K2 Parabeln',turm:'K3 Trigonometrie',gal:'K4 Sinus-/Kosinussatz',ben:'Schatzhöhle',slot:'Funktionen-Schatz'};
 const rank=s=>Math.min(5,Math.floor((s||0)/6));
 const fmt=d=>d?new Date(d).toLocaleString('de-CH',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'–';
 const pct=(r,f)=>r+f?Math.round(100*r/(r+f))+' %':'–';
@@ -160,7 +161,7 @@ async function loadSettings(){$('pm').innerHTML=[1,2,3,6,9,12,18,24,36].map(m=>`
 $('fSet').onsubmit=async e=>{e.preventDefault();try{await trpc('t_settings',{p_purge_months:+$('pm').value});toast('Gespeichert.');loadClasses()}catch(err){toast('Fehler: '+err.message)}};
 
 // ---------- Schülerinnen und Schüler einer Klasse ----------
-async function openClass(c,toChat){curClass=c;view('vClass');$('cName').textContent=c.name;$('cCode').innerHTML=c.code?`<span class="code">${c.code}</span>`:'<span class="muted">(Code deaktiviert)</span>';
+async function openClass(c,toChat){curClass=c;view('vClass');slotUI();$('cName').textContent=c.name;$('cCode').innerHTML=c.code?`<span class="code">${c.code}</span>`:'<span class="muted">(Code deaktiviert)</span>';
   $('cardBtn').disabled=!c.code;thSel=null;await loadStudents();
   if(toChat){try{const th=await trpc('t_chat_threads',{p_class:c.id});const u=th.find(t=>t.unread>0);if(u)thSel=u.id}catch(e){}}
   await loadChat();if(toChat)$('chatCard').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -196,6 +197,8 @@ $('thList').onclick=e=>{const b=e.target.closest('button[data-s]');if(!b)return;
 $('cmList').onclick=async e=>{const b=e.target.closest('[data-del]');if(!b)return;if(!await ask('Nachricht löschen?','Die Nachricht wird für alle gelöscht.'))return;try{await trpc('t_chat_delete',{p_id:+b.dataset.del});loadChat()}catch(err){toast('Fehler: '+err.message)}};
 $('cmForm').onsubmit=async e=>{e.preventDefault();const v=$('cmTxt').value.trim();if(!v)return;try{await trpc('t_chat_send',{p_class:curClass.id,p_student:thSel,p_body:v});$('cmTxt').value='';loadChat()}catch(err){toast('Fehler: '+err.message)}};
 $('chatToggle').onclick=async()=>{const on=curClass.chat_enabled!==false;try{const r=await trpc('t_update_class',{p_id:curClass.id,p_action:on?'chat_off':'chat_on',p_name:null});curClass.chat_enabled=r.chat_enabled;toast(r.chat_enabled?'Chat eingeschaltet.':'Chat ausgeschaltet. Schüler/innen können nicht mehr schreiben.');loadChat()}catch(err){toast('Fehler: '+err.message)}};
+function slotUI(){const en=!!curClass.slot_enabled;$('slotState').textContent=en?'freigeschaltet':'gesperrt';$('slotState').className='pill '+(en?'ok':'arch');$('slotToggle').textContent=en?'Sperren':'Freischalten'}
+$('slotToggle').onclick=async()=>{const on=!!curClass.slot_enabled;try{const r=await trpc('t_update_class',{p_id:curClass.id,p_action:on?'slot_off':'slot_on',p_name:null});curClass.slot_enabled=r.slot_enabled;slotUI();toast(r.slot_enabled?'Spielautomat freigeschaltet. Die Klasse sieht ihn nach dem nächsten Laden.':'Spielautomat gesperrt.')}catch(err){toast('Fehler: '+err.message)}};
 $('back').onclick=home;$('reload').onclick=()=>{loadStudents();loadChat()};
 $('csv').onclick=()=>{const ids=chapIds(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const head=['Pseudonym','Letzter Zugriff','Dublonen','Rang','Aufgaben','Orte',...ids.flatMap(k=>[(CHAP[k]||k)+' geschafft',(CHAP[k]||k)+' Ziel',(CHAP[k]||k)+' erledigt',(CHAP[k]||k)+' richtig',(CHAP[k]||k)+' falsch'])];

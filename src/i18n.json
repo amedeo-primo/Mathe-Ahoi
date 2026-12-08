@@ -1724,7 +1724,7 @@
 "Buona fortuna, "
 ],
 "Volltreffer!": [
-"Direct hit!",
+"Bullseye!",
 "Centro!"
 ],
 "Vom Boot aus sieht man die {0} m hohe Lampe unter dem Höhenwinkel {1}°. Wie lang ist die Sichtlinie <i>s</i> vom Boot zur Lampe?": [
@@ -1792,7 +1792,7 @@
 "Disegna la traiettoria nel sistema di coordinate:"
 ],
 "Zeichnung genau": [
-"Drawing precise",
+"Drawing accurate",
 "Disegno preciso"
 ],
 "Zu Jo": [
@@ -3002,5 +3002,181 @@
 "<b>Auch noch:</b> Werde die Läuse los! Es juckt so sehr, dass ich kaum denken kann.": [
 "<b>Also:</b> Get rid of the lice! It itches so much I can hardly think.",
 "<b>E poi:</b> liberati dei pidocchi! Prude così tanto che non riesco quasi a pensare."
+],
+"Der alte Spielautomat? Den habe ich abgeschlossen. Vielleicht schliesse ich ihn ein andermal wieder auf.": [
+"The old slot machine? I've locked it up. Maybe I'll unlock it again another time.",
+"La vecchia slot machine? L'ho chiusa a chiave. Forse un giorno la riaprirò."
+],
+"Den Automaten hat ein Seeräuber hiergelassen, als er seine Zeche nicht bezahlen konnte. Wer die Graphen richtig zeichnet, gewinnt Dublonen. Aber pass auf: Jede Drehung kostet eine Dublone, und mehr als {0} am Tag spuckt die alte Kiste nicht aus!": [
+"A pirate left this machine here when he couldn't pay his bill. Whoever draws the graphs correctly wins doubloons. But careful: every spin costs a doubloon, and the old box won't pay out more than {0} a day!",
+"Questa macchina l'ha lasciata qui un pirata che non poteva pagare il conto. Chi disegna i grafici giusti vince dobloni. Ma attento: ogni giro costa un doblone, e la vecchia cassa non ne sputa più di {0} al giorno!"
+],
+"Spielen": [
+"Play",
+"Gioca"
+],
+"Lieber nicht": [
+"Better not",
+"Meglio di no"
+],
+"Wie du willst.": [
+"As you wish.",
+"Come vuoi."
+],
+"Spielautomat": [
+"Slot machine",
+"Slot machine"
+],
+"Funktionen-Schatz": [
+"Function Treasure",
+"Tesoro delle funzioni"
+],
+"Zurück in die Taverne": [
+"Back to the tavern",
+"Torna alla taverna"
+],
+"Steuerrad drehen": [
+"Turn the wheel",
+"Gira il timone"
+],
+"Grundfunktionen": [
+"Basic functions",
+"Funzioni base"
+],
+"mit Parametern": [
+"with parameters",
+"con parametri"
+],
+"Handballen ignorieren: an": [
+"Ignore palm: on",
+"Ignora il palmo: sì"
+],
+"Handballen ignorieren: aus": [
+"Ignore palm: off",
+"Ignora il palmo: no"
+],
+"Definitions- und Wertebereich": [
+"Domain and range",
+"Dominio e codominio"
+],
+"Definitionsbereich": [
+"Domain",
+"Dominio"
+],
+"Wertebereich": [
+"Range",
+"Insieme immagine"
+],
+"Kontrollieren": [
+"Check",
+"Controlla"
+],
+"Tippe auf 𝔻 oder 𝕎 und schreibe mit den Tasten. Offene Intervalle mit runden Klammern und Strichpunkt, z. B. (0; +∞).": [
+"Tap 𝔻 or 𝕎 and type with the keys. Open intervals with round brackets and a semicolon, e.g. (0; +∞).",
+"Tocca 𝔻 o 𝕎 e scrivi con i tasti. Intervalli aperti con parentesi tonde e punto e virgola, p. es. (0; +∞)."
+],
+"Schatzkarte der Graphen": [
+"Treasure map of graphs",
+"Mappa del tesoro dei grafici"
+],
+"Jeder ganz richtig gelöste Graph ist ein gefundener Schatz.": [
+"Every completely correct graph is a treasure found.",
+"Ogni grafico risolto completamente è un tesoro trovato."
+],
+"Zeichen löschen": [
+"Delete character",
+"Cancella carattere"
+],
+"Einsatz: 1 Dublone pro Drehung. Gewinn: Graph +1, 𝔻 und 𝕎 je +1 (Grundfunktion: zusammen +1), neuer Schatz +1. Heute noch {0} Dublonen zu gewinnen.": [
+"Stake: 1 doubloon per spin. Win: graph +1, 𝔻 and 𝕎 +1 each (basic function: +1 together), new treasure +1. {0} doubloons left to win today.",
+"Puntata: 1 doblone per giro. Vincita: grafico +1, 𝔻 e 𝕎 +1 ciascuno (funzione base: +1 insieme), nuovo tesoro +1. Oggi puoi ancora vincere {0} dobloni."
+],
+"Die Schatzkiste ist für heute leer: Du kannst gratis weiterüben, gewinnst aber bis morgen keine Dublonen mehr.": [
+"The treasure chest is empty for today: you can keep practising for free, but you won't win any more doubloons until tomorrow.",
+"Il forziere per oggi è vuoto: puoi continuare a esercitarti gratis, ma fino a domani non vinci più dobloni."
+],
+"Bitte mindestens eine Kategorie wählen.": [
+"Please choose at least one category.",
+"Scegli almeno una categoria."
+],
+"Keine Dublonen mehr. Verdiene neue mit den Aufgaben auf der Insel!": [
+"No doubloons left. Earn new ones with the tasks on the island!",
+"Niente più dobloni. Guadagnane di nuovi con gli esercizi sull'isola!"
+],
+"Zuerst am Steuerrad drehen!": [
+"Turn the wheel first!",
+"Prima gira il timone!"
+],
+"Zeichne zuerst den Graphen.": [
+"Draw the graph first.",
+"Prima disegna il grafico."
+],
+"𝔻 richtig.": [
+"𝔻 correct.",
+"𝔻 giusto."
+],
+"𝔻 falsch.": [
+"𝔻 wrong.",
+"𝔻 sbagliato."
+],
+"𝕎 richtig.": [
+"𝕎 correct.",
+"𝕎 giusto."
+],
+"𝕎 falsch.": [
+"𝕎 wrong.",
+"𝕎 sbagliato."
+],
+"Verlauf stimmt.": [
+"The curve is right.",
+"L'andamento è giusto."
+],
+"Verlauf stimmt noch nicht.": [
+"The curve is not right yet.",
+"L'andamento non è ancora giusto."
+],
+"Es fehlen Teile des Graphen.": [
+"Parts of the graph are missing.",
+"Mancano parti del grafico."
+],
+"Teile deiner Zeichnung liegen neben dem Graphen.": [
+"Parts of your drawing lie off the graph.",
+"Parti del tuo disegno sono fuori dal grafico."
+],
+"Graph abgedeckt": [
+"Graph covered",
+"Grafico coperto"
+],
+"Dublone": [
+"doubloon",
+"doblone"
+],
+"Heute gibt es keine Dublonen mehr, aber gut geübt!": [
+"No more doubloons today, but good practice!",
+"Oggi niente più dobloni, ma ti sei esercitato bene!"
+],
+"Neuer Schatz auf der Karte!": [
+"New treasure on the map!",
+"Nuovo tesoro sulla mappa!"
+],
+"Schon auf der Karte": [
+"Already on the map",
+"Già sulla mappa"
+],
+"Oje...": [
+"Oh dear...",
+"Ahia..."
+],
+"Fast!": [
+"Almost!",
+"Quasi!"
+],
+"Dreh am Steuerrad und öffne die Schatzkiste.": [
+"Turn the wheel and open the treasure chest.",
+"Gira il timone e apri il forziere."
+],
+"Ahoi!": [
+"Ahoy!",
+"Ahoi!"
 ]
 }
