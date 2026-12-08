@@ -3338,5 +3338,61 @@
 "Die Geschichte lesen": [
 "Read the story",
 "Leggi la storia"
+],
+"Senkrecht zu <i>g</i>: {0} durch <i>P</i>({1} | {2})": [
+"Perpendicular to <i>g</i>: {0} through <i>P</i>({1} | {2})",
+"Perpendicolare a <i>g</i>: {0} per <i>P</i>({1} | {2})"
+],
+"<p class=\"goal\">{0} · Senkrechte Gerade</p>": [
+"<p class=\"goal\">{0} · Perpendicular line</p>",
+"<p class=\"goal\">{0} · Retta perpendicolare</p>"
+],
+"Ein Rettungsboot fährt senkrecht zum Kurs <i>g</i> (blau) und durch den Punkt <i>P</i>. Zeichne seinen Kurs <b>und</b> bestimme die Gleichung <i>y</i> = <i>m</i><i>x</i> + <i>q</i>:": [
+"A lifeboat sails perpendicular to the course <i>g</i> (blue) and through the point <i>P</i>. Draw its course <b>and</b> find the equation <i>y</i> = <i>m</i><i>x</i> + <i>q</i>:",
+"Una scialuppa naviga perpendicolare alla rotta <i>g</i> (blu) e passa per il punto <i>P</i>. Disegna la sua rotta <b>e</b> trova l'equazione <i>y</i> = <i>m</i><i>x</i> + <i>q</i>:"
+],
+"Senkrecht heisst: Die neue Steigung ist der negative Kehrwert, also <i>m</i> = −1/<i>m<sub>g</sub></i>. Dann setzt du <i>P</i> ein und bekommst <i>q</i>.": [
+"Perpendicular means: the new slope is the negative reciprocal, so <i>m</i> = −1/<i>m<sub>g</sub></i>. Then substitute <i>P</i> to get <i>q</i>.",
+"Perpendicolare significa: la nuova pendenza è l'opposto del reciproco, cioè <i>m</i> = −1/<i>m<sub>g</sub></i>. Poi sostituisci <i>P</i> e trovi <i>q</i>."
+],
+"Landratte": [
+"Landlubber",
+"Topo di terra"
+],
+"Frischling": [
+"Greenhorn",
+"Recluta"
+],
+"Deckhand": [
+"Deckhand",
+"Mano di coperta"
+],
+"Teerjacke": [
+"Old salt",
+"Pelle salata"
+],
+"Seebär": [
+"Sea dog",
+"Lupo di mare"
+],
+"Seewolf": [
+"Sea wolf",
+"Squalo dei mari"
+],
+"Sturmvogel": [
+"Storm petrel",
+"Procellaria"
+],
+"Meeresfuchs": [
+"Sea fox",
+"Volpe dei mari"
+],
+"Legende der Meere": [
+"Legend of the seas",
+"Leggenda dei mari"
+],
+"Schrecken der sieben Meere": [
+"Terror of the seven seas",
+"Terrore dei sette mari"
 ]
 }
