@@ -2974,5 +2974,29 @@
 "Du streichelst die schwarze Katze. Sie schnurrt... und plötzlich hüpfen ein paar <b>Flöhe</b> auf deine Hand! Schnell fängst du sie in einer leeren Streichholzschachtel. Wer weiss, wofür die noch gut sind?": [
 "You pet the black cat. It purrs... and suddenly a few <b>fleas</b> jump onto your hand! Quickly you catch them in an empty matchbox. Who knows what they might be good for?",
 "Accarezzi il gatto nero. Fa le fusa... e all'improvviso alcune <b>pulci</b> ti saltano sulla mano! Le catturi in fretta in una scatola di fiammiferi vuota. Chissà a cosa potranno servire?"
+],
+"Die Katze schnurrt und reibt sich an deinem Bein. Am Kopf juckt es dich immer noch...": [
+"The cat purrs and rubs against your leg. Your head is still itching...",
+"Il gatto fa le fusa e si struscia contro la tua gamba. La testa ti prude ancora..."
+],
+"Du streichelst die Katze. Sie schnurrt zufrieden... Moment, warum juckt es plötzlich so am Kopf? Igitt, <b>Läuse</b>! Sobald ich Zeit habe, sollte ich wohl zum <b>Barbier</b> gehen.": [
+"You pet the cat. It purrs happily... Wait, why is my head suddenly itching so much? Yuck, <b>lice</b>! As soon as I have time, I should probably go to the <b>barber</b>.",
+"Accarezzi il gatto. Fa le fusa contento... Un momento, perché all'improvviso mi prude così la testa? Che schifo, <b>pidocchi</b>! Appena ho tempo dovrei proprio andare dal <b>barbiere</b>."
+],
+"Der <b>Barbier</b> ist noch geschlossen. Versuch es später noch einmal.": [
+"The <b>barber</b> is still closed. Try again later.",
+"Il <b>barbiere</b> è ancora chiuso. Riprova più tardi."
+],
+"Barbier": [
+"Barber",
+"Barbiere"
+],
+"Zum Barbier": [
+"To the barber",
+"Dal barbiere"
+],
+"Streichle die rote Katze": [
+"Pet the ginger cat",
+"Accarezza il gatto rosso"
 ]
 }
