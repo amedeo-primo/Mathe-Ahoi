@@ -67,13 +67,16 @@ window.slotStats=()=>{const p=P(),s=p&&p.slot;return s?{n:Object.keys(s.a||{}).l
 const css=`#slotOv .dlg{width:min(1100px,100%);max-height:94vh;overflow:auto;padding:14px 16px}
 #slotOv .fs-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}#slotOv .fs-top h2{margin:0;flex:1}
 #slotOv .fs-chip{display:flex;align-items:center;gap:6px;padding:4px 10px;border:2px solid var(--gold,#f2c94c);border-radius:4px;background:#140a04;color:#fff3d6;font:400 11px var(--px)}#slotOv .fs-chip b{color:#f2c94c;font-size:14px}
-#slotOv .fs-cab{position:relative;display:grid;grid-template:"t t t" 16px "l m r" auto "b b b" 16px/16px minmax(0,1fr) 16px;border:4px solid #454552;border-radius:12px 12px 6px 6px;padding:6px;background:repeating-linear-gradient(0deg,#7a4a24 0 18px,#5a3618 18px 20px);box-shadow:0 0 0 3px #140a04,inset 0 0 0 3px #f2c94c;margin-bottom:12px}
+#slotOv .fs-cab{position:relative;display:grid;grid-template:"t t t" 26px "l m r" auto "b b b" 26px/26px minmax(0,1fr) 26px;border:4px solid #454552;border-radius:12px 12px 6px 6px;padding:6px;background:repeating-linear-gradient(0deg,#7a4a24 0 18px,#5a3618 18px 20px);box-shadow:0 0 0 3px #140a04,inset 0 0 0 3px #f2c94c;margin-bottom:12px}
 #slotOv .fs-row{display:flex;justify-content:space-around;align-items:center}#slotOv .fs-col{display:flex;flex-direction:column;justify-content:space-around;align-items:center}
 #slotOv .fs-lt{grid-area:t}#slotOv .fs-lb{grid-area:b}#slotOv .fs-ll{grid-area:l}#slotOv .fs-lr{grid-area:r}#slotOv .fs-mid{grid-area:m;padding:6px 4px}
-#slotOv .bl{width:8px;height:8px;background:#ffe066;box-shadow:0 0 0 2px #140a04,0 0 8px #ffe066;animation:fsbl 1s steps(1) infinite}#slotOv .bl:nth-child(even){animation-delay:-.5s}
-@keyframes fsbl{0%{background:#ffe066;box-shadow:0 0 0 2px #140a04,0 0 9px #ffe066}50%{background:#c0242c;box-shadow:0 0 0 2px #140a04,0 0 6px #e0343c}}
-#slotOv .fs-cab.spin .bl{animation-duration:.18s}#slotOv .fs-cab.win .bl{animation:fsall .25s steps(1) 6}@keyframes fsall{0%{background:#fff;box-shadow:0 0 0 2px #140a04,0 0 14px #fff}50%{background:#ffe066}}
-#slotOv .fs-marq{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 10px;width:fit-content;max-width:100%;padding:8px 18px;background:#8e1c22;border:3px solid #f2c94c;border-radius:6px;box-shadow:0 0 0 3px #140a04,inset 0 3px 0 #b8323a;font:400 clamp(13px,2vw,18px) var(--px);color:#ffe066;text-shadow:2px 2px 0 #140a04;letter-spacing:2px;white-space:nowrap}
+#slotOv .bl{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#6b5a2a 0 25%,#3a2e14 70%);box-shadow:0 0 0 2px #140a04;animation:fsbl 1.2s steps(1) infinite}
+#slotOv .bl:nth-child(3n+1){animation-delay:-.4s}#slotOv .bl:nth-child(3n+2){animation-delay:-.8s}
+#slotOv .bl:nth-child(even){--on:#ff5a5a;--glow:#ff3030}#slotOv .bl{--on:#ffe066;--glow:#ffc800}
+@keyframes fsbl{0%{background:radial-gradient(circle at 35% 32%,#fff 0 22%,var(--on) 48%,var(--glow) 100%);box-shadow:0 0 0 2px #140a04,0 0 10px 3px var(--glow),0 0 22px 6px color-mix(in srgb,var(--glow) 45%,transparent)}33.4%{background:radial-gradient(circle at 35% 32%,#6b5a2a 0 25%,#3a2e14 70%);box-shadow:0 0 0 2px #140a04}}
+#slotOv .fs-cab.spin .bl{animation-duration:.3s}#slotOv .fs-cab.win .bl{animation:fsall .3s steps(1) 8}
+@keyframes fsall{0%{background:radial-gradient(circle at 35% 32%,#fff 0 40%,#fff6c0 70%,#ffe066 100%);box-shadow:0 0 0 2px #140a04,0 0 16px 6px #fff2a0,0 0 30px 10px #ffe06688}50%{background:radial-gradient(circle at 35% 32%,#6b5a2a 0 25%,#3a2e14 70%);box-shadow:0 0 0 2px #140a04}}
+#slotOv .fs-marq{display:flex;align-items:center;justify-content:center;gap:16px;margin:2px auto 14px;width:fit-content;max-width:100%;padding:12px 24px;background:#8e1c22;border:4px solid #f2c94c;border-radius:8px;box-shadow:0 0 0 3px #140a04,inset 0 4px 0 #b8323a,0 0 24px #ff303066;font:400 clamp(18px,3.4vw,34px) var(--px);color:#ffe066;text-shadow:3px 3px 0 #140a04,0 0 12px #ffc80088;letter-spacing:2px;white-space:nowrap}#slotOv .fs-marq .st{font-size:1.1em}
 #slotOv .fs-marq .st{animation:fsst 1.2s steps(1) infinite}#slotOv .fs-marq .st:nth-of-type(2n){animation-delay:-.6s}@keyframes fsst{50%{color:#fff;text-shadow:0 0 8px #ffe066,2px 2px 0 #140a04}}
 #slotOv .fs-win{position:relative;flex:1;padding:6px;background:#454552;border-radius:6px;box-shadow:0 0 0 3px #140a04,inset 0 3px 0 #6a6a78}
 #slotOv .fs-win:before,#slotOv .fs-win:after{content:'';position:absolute;top:50%;width:0;height:0;border:9px solid transparent;transform:translateY(-50%);z-index:2}#slotOv .fs-win:before{left:-2px;border-left-color:#e0343c}#slotOv .fs-win:after{right:-2px;border-right-color:#e0343c}
@@ -83,13 +86,13 @@ const css=`#slotOv .dlg{width:min(1100px,100%);max-height:94vh;overflow:auto;pad
 #slotOv .fs-slot{flex:1;height:84px;overflow:hidden;position:relative;border-radius:4px;background:#f6e8c4;box-shadow:0 0 0 3px #140a04,0 0 0 6px #f2c94c,inset 0 4px 0 #0002}
 #slotOv .fs-reel{will-change:transform}#slotOv .fs-it{height:84px;display:flex;align-items:center;gap:14px;padding:0 14px;color:#2b1d0e}
 #slotOv .fs-led{font:400 22px/1 var(--px);color:#f2c94c;background:#140a04;border-radius:2px;padding:7px 8px;min-width:3ch;text-align:center}
-#slotOv .fs-t{font:400 clamp(20px,2.8vw,27px)/1.2 "STIX Two Text",serif;white-space:nowrap}#slotOv .fs-t i{font-style:italic}#slotOv .fs-msg{font:700 16px var(--ui);color:#4a3b25;white-space:normal}
+#slotOv .fs-t{font:400 clamp(24px,3.4vw,34px)/1.2 "STIX Two Text",serif;white-space:nowrap}#slotOv .fs-t i{font-style:italic}#slotOv .fs-msg{font:700 16px var(--ui);color:#4a3b25;white-space:normal}
 #slotOv .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.1;margin:0 .1em}#slotOv .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .15em}#slotOv .rad{border-top:1px solid currentColor;padding:0 .1em}
 #slotOv .fs-lever{width:72px;flex:none;border:0;background:none;box-shadow:none;padding:0;min-height:120px;cursor:pointer;align-self:stretch}#slotOv .fs-lever:hover,#slotOv .fs-lever:active{background:none;transform:none}#slotOv .fs-lever svg{width:72px;height:160px;display:block;margin:auto;filter:drop-shadow(3px 3px 0 #0007);overflow:visible}
 #slotOv .fs-lever .fs-arm{transform-box:view-box;transform-origin:20px 84px}#slotOv .fs-lever .fs-ball{transform-box:view-box}
 #slotOv .fs-lever.pull .fs-arm{animation:fsarm .9s ease-in-out}#slotOv .fs-lever.pull .fs-ball{animation:fsball .9s ease-in-out}
 @keyframes fsarm{35%,50%{transform:scaleY(-.55)}}@keyframes fsball{35%,50%{transform:translateY(106px)}}
-#slotOv .fs-cost{color:#fff3d6;font-size:15px;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#slotOv .fs-cost{color:#fff3d6;font-size:17px;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 #slotOv .fs-cats label{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:4px;background:#0004;color:#fff3d6;margin-right:6px;cursor:pointer}
 #slotOv .fs-grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:860px){#slotOv .fs-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
 #slotOv .fs-panel{background:#fbf1d6;color:#2b1d0e;border:3px solid #b8862a;border-radius:6px;box-shadow:0 0 0 3px #140a04;padding:12px}
@@ -117,9 +120,9 @@ const $s=id=>document.getElementById(id);
 function build(){if(built)return;built=true;
   const sty=document.createElement('style');sty.textContent=css;document.head.appendChild(sty);
   const ov=document.createElement('div');ov.className='ov';ov.id='slotOv';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','fsT');
-  ov.innerHTML=`<div class="dlg"><div class="fs-top"><h2 id="fsT">${_`Funktionen-Schatz`}</h2><span class="fs-chip"><span>${_`Dublonen`}</span><b id="fsTok">0</b></span><span class="fs-chip"><span>${_`Schatzkarte`}</span><b id="fsAlbN">0</b>/${N}</span><button class="main" id="fsClose">${_`Zurück in die Taverne`}</button></div>
-   <section class="fs-cab" id="fsCab"><div class="fs-row fs-lt">${bulbs(22)}</div><div class="fs-row fs-lb">${bulbs(22)}</div><div class="fs-col fs-ll">${bulbs(7)}</div><div class="fs-col fs-lr">${bulbs(7)}</div>
-    <div class="fs-mid"><div class="fs-marq"><span class="st">★</span><span class="st">★</span><span>JACKPOT</span><span class="st">★</span><span class="st">★</span></div>
+  ov.innerHTML=`<div class="dlg"><div class="fs-top"><h2 id="fsT" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${_`Funktionen-Jackpot`}</h2><span style="flex:1"></span><span class="fs-chip"><span>${_`Dublonen`}</span><b id="fsTok">0</b></span><span class="fs-chip"><span>${_`Schatzkarte`}</span><b id="fsAlbN">0</b>/${N}</span><button class="main" id="fsClose">${_`Zurück in die Taverne`}</button></div>
+   <section class="fs-cab" id="fsCab"><div class="fs-row fs-lt">${bulbs(26)}</div><div class="fs-row fs-lb">${bulbs(26)}</div><div class="fs-col fs-ll">${bulbs(8)}</div><div class="fs-col fs-lr">${bulbs(8)}</div>
+    <div class="fs-mid"><div class="fs-marq"><span class="st">★</span><span>${_`FUNKTIONEN-JACKPOT`}</span><span class="st">★</span></div>
     <div class="fs-mach"><div class="fs-buddy" id="fsBuddy"><span id="fsAv"></span><span class="fs-bub" id="fsBub"></span></div>
      <div class="fs-win"><div class="fs-slot"><div class="fs-reel" id="fsReel"></div></div></div><button class="fs-lever" id="fsSpin" aria-label="${_`Hebel ziehen`}">${LEVER}</button></div>
     <div class="fs-cost"><span class="fs-cats" id="fsCats"><label><input type="checkbox" value="G" checked> ${_`Grundfunktionen`}</label><label><input type="checkbox" value="P" checked> ${_`mit Parametern`}</label></span><span id="fsInfo"></span></div></div></section>

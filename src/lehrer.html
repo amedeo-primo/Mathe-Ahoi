@@ -81,7 +81,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:18px;max-width:52
       <div><button id="back" class="noprint">← Alle Klassen</button> <h2 id="cName" style="display:inline-block;margin:0 0 0 8px"></h2> <span id="cCode"></span></div>
       <div class="row noprint"><button id="reload">Aktualisieren</button><button id="csv">CSV exportieren</button><button id="cardBtn">Code-Karte drucken</button></div></div>
       <p class="small muted" id="cInfo"></p>
-      <p class="row noprint" style="gap:8px"><span>Spielautomat «Funktionen-Schatz» in der Taverne:</span><span id="slotState" class="pill"></span><button id="slotToggle"></button></p>
+      <p class="row noprint" style="gap:8px"><span>Spielautomat «Funktionen-Jackpot» in der Taverne:</span><span id="slotState" class="pill"></span><button id="slotToggle"></button></p>
       <div class="tw"><table><thead id="hStudents"></thead><tbody id="tStudents"></tbody></table></div>
     </div>
     <div class="card" id="chatCard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Nachrichten</h3><div class="row"><span id="chatState" class="pill"></span><button id="chatToggle"></button></div></div>
@@ -100,7 +100,7 @@ const CONFIG={{CONFIG}};
 {{NET}}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CHAP={jo:'K1 Geraden',mara:'K2 Parabeln',turm:'K3 Trigonometrie',gal:'K4 Sinus-/Kosinussatz',ben:'Schatzhöhle',slot:'Funktionen-Schatz'};
+const CHAP={jo:'K1 Geraden',mara:'K2 Parabeln',turm:'K3 Trigonometrie',gal:'K4 Sinus-/Kosinussatz',ben:'Schatzhöhle',slot:'Funktionen-Jackpot'};
 const rank=s=>Math.min(5,Math.floor((s||0)/6));
 const fmt=d=>d?new Date(d).toLocaleString('de-CH',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'–';
 const pct=(r,f)=>r+f?Math.round(100*r/(r+f))+' %':'–';
