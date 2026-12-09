@@ -1489,9 +1489,9 @@ const ENTER={
   intro();
  },
  turm(){
-  const s=S();boatAt='turm';player(64,176);const jk=sprite(NPC.jakob.eq,150,172);jk.id='jakob';layer.appendChild(jk);const walked=!RM&&LPC.ok&&LPC.okR&&jakobWalk(jk);
+  const s=S();boatAt='turm';player(64,176);const jk=sprite(NPC.jakob.eq,150,172);jk.id='jakob';layer.appendChild(jk);const walked=!RM&&LPC.ok&&LPC.okR&&jakobWalk(jk);if(typeof jakobAnim==='function')jakobAnim(jk,walked?2900:0);
   if(s.licht){const bm=document.createElement('div');bm.className='beam';layer.appendChild(bm)}
-  hot(124,110,44,66,'Rede mit dem alten Wärter Jakob',talkJakob);
+  hot(124,110,44,66,'Rede mit dem alten Wärter Jakob',()=>{if(typeof jakobGeste==='function')jakobGeste();talkJakob()});
   hot(212,0,42,30,'Die Lampe des Leuchtturms',useLamp);hot(222,124,22,26,'Die Tür des Leuchtturms',()=>S().laterne?go('galerie'):useLamp());if(s.laterne)tag(232,120,_`↑ Galerie`);
   hot(0,30,40,60,'Zurück zur Karte',()=>go('karte'));tag(20,30,_`← Karte`);
   if(walked)setTimeout(()=>{if(scene==='turm')talkJakob()},2900);else talkJakob();
