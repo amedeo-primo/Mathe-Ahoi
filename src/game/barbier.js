@@ -250,8 +250,8 @@ SCN.barbier=function(t,force){const first=t===undefined;t=t||0;sd=61;const kamm=
    R(0,0,320,10,'#4a2c16');for(let k=0;k<7;k++){const x0=-40+k*66,x1=x0+(x0-160)*.35;for(let y=0;y<18;y++){const xx=Math.round(x0+(x1-x0)*y/18);R(xx,y,10,1,y===17?'#2a180c':'#6a4024');R(xx,y,2,1,'#8a5a30')}}
    R(0,10,320,3,'#3a2414');R(0,13,320,2,'#7a4a28');for(let x=0;x<320;x+=3)R(x,15,1,1,'#00000033');
    // Steinbogen links: Durchgang ins Hinterzimmer
-   {const cx=86,cy=66,r=22;for(let y=cy-r;y<120;y++)for(let x=cx-r;x<cx+r;x++){if(y<cy&&Math.hypot(x-cx,y-cy)>r)continue;const d=(y-(cy-r))/(120-(cy-r));R(x,y,1,1,y>104?(hsh(x,y)<.5?'#8a5a34':'#7e5230'):d<.3?'#f6c878':'#e8a860')}
-     R(cx-20,62,40,2,'#6a4426');R(cx-20,76,40,2,'#6a4426');for(let k=0;k<5;k++){R(cx-18+k*7,56,6,6,k%2?'#f4f0e8':'#e8e0d0');R(cx-18+k*7,58,6,1,'#c83a3a')}for(let k=0;k<4;k++){R(cx-16+k*9,69,7,7,['#c87a3a','#e8e0d0','#4a7a9a','#c8a050'][k]);R(cx-16+k*9,69,7,1,'#ffffff55')}R(cx-6,98,16,6,'#3a2a22');R(cx-4,96,12,2,'#5a4030');R(cx-3,101,10,2,'#ff9a30');R(cx-1,101,6,1,'#ffe080');R(cx-4,90,12,6,'#b8642a');R(cx-5,89,14,2,'#d8843a');R(cx-2,91,8,1,'#e8a060');R(cx-13,80,6,24,'#8a2a20');R(cx-13,80,6,1,'#a83a2a');
+   {const cx=86,cy=52,r=22;for(let y=cy-r;y<120;y++)for(let x=cx-r;x<cx+r;x++){if(y<cy&&Math.hypot(x-cx,y-cy)>r)continue;const d=(y-(cy-r))/(120-(cy-r));R(x,y,1,1,y>104?(hsh(x,y)<.5?'#8a5a34':'#7e5230'):d<.3?'#f6c878':'#e8a860')}
+     R(cx-20,62,40,2,'#6a4426');R(cx-20,76,40,2,'#6a4426');for(let k=0;k<5;k++){R(cx-18+k*7,56,6,6,k%2?'#f4f0e8':'#e8e0d0');R(cx-18+k*7,58,6,1,'#c83a3a')}for(let k=0;k<4;k++){R(cx-16+k*9,69,7,7,['#c87a3a','#e8e0d0','#4a7a9a','#c8a050'][k]);R(cx-16+k*9,69,7,1,'#ffffff55')}R(cx-20,48,40,2,'#6a4426');for(let k=0;k<6;k++){R(cx-18+k*6,40,5,8,['#2a4ab8','#4a8a3a','#2a4ab8','#c0242c','#2a4ab8','#c8a050'][k]);R(cx-17+k*6,38,3,2,'#c8a888')}for(let y=32;y<104;y++){const w=Math.max(2,Math.round(9-Math.abs(y-78)*.12));for(let x=0;x<w;x++)R(cx-21+x,y,1,1,(x+((y>>2)&1))%3===0?'#e8dcc0':'#a82a24')}R(cx-21,76,10,2,'#c8a050');ell(cx+8,100,9,4,'#7a5030');R(cx-1,92,18,8,'#8a5a30');for(let k=0;k<4;k++)R(cx+k*4,89-(k%2),4,4,k%2?'#f4f0e8':'#e8e0d0');R(cx-1,94,18,1,'#5a3a1e');R(cx-1,97,18,1,'#5a3a1e');
      for(let i=0;i<9;i++){const a0=Math.PI+i*Math.PI/9,a1=a0+Math.PI/9;for(let rr=r;rr<r+8;rr++)for(let a=a0;a<a1;a+=.02){const x=Math.round(cx+Math.cos(a)*rr),y=Math.round(cy+Math.sin(a)*rr);R(x,y,1,1,(rr===r||rr===r+7||a-a0<.03)?'#4a4048':(hsh(i,rr)<.5?'#9a8e94':'#8a7e86'))}}
      for(const sx of [cx-r-8,cx+r])for(let y=cy,k=0;y<120;y+=10,k++){const w=8+(k%2?2:0),x=sx-(sx<cx&&k%2?2:0);R(x,y,w,10,'#4a4048');R(x+1,y+1,w-2,8,k%2?'#8a7e86':'#9a8e94');R(x+1,y+1,w-2,1,'#b0a6ac')}}
    // kleines Fenster mit Blick auf die Gasse und die Barbierstange
@@ -299,7 +299,7 @@ SCN.barbier=function(t,force){const first=t===undefined;t=t||0;sd=61;const kamm=
    for(let k=0;k<26;k++){const x=96+Math.round(hsh(k,3)*120),y=150+Math.round(hsh(k,7)*22);R(x,y,2,1,['#e8c050','#2a1a10','#8a3a1a','#5a5a5a'][k%4])}
    // Theke an der Rückwand: Marmorplatte, Becken, Flaschen
    R(150,102,112,18,'#6b4220');R(148,99,116,4,'#e8e0d8');R(148,99,116,1,'#ffffff');for(let k=0;k<12;k++)R(150+k*9,100+(k%2),3,1,'#b8b0b8');R(150,103,112,1,'#3a2414');for(let k=154;k<258;k+=21){R(k,106,17,12,'#5e3a1a');R(k+7,110,2,2,'#c8a050')}
-   R(152,94,16,5,'#f4f0e8');R(154,94,12,1,'#c8d8e0');R(172,93,4,6,'#e8e0d0');R(172,90,4,3,'#c8a050');R(212,95,10,1,'#d8d8e0');R(212,96,4,1,'#5e3a1a');for(const [x,h,cl] of [[218,14,'#2a4ab8'],[223,11,'#4a8a3a'],[228,15,'#2a4ab8']]){R(x,99-h,4,h,cl);R(x+1,99-h-3,2,3,cl);R(x+1,99-h-5,2,2,'#c8a888');R(x+1,99-h+2,1,h-4,'#ffffff55')}R(256,92,5,7,'#c8a050');R(256,88,5,4,'#f8f8f8');
+   R(152,94,16,5,'#f4f0e8');R(154,94,12,1,'#c8d8e0');R(172,93,4,6,'#e8e0d0');R(172,90,4,3,'#c8a050');R(212,95,10,1,'#d8d8e0');R(212,96,4,1,'#5e3a1a');for(const [x,h,cl] of [[186,14,'#2a4ab8'],[191,11,'#4a8a3a'],[196,15,'#2a4ab8']]){R(x,99-h,4,h,cl);R(x+1,99-h-3,2,3,cl);R(x+1,99-h-5,2,2,'#c8a888');R(x+1,99-h+2,1,h-4,'#ffffff55')}R(256,92,5,7,'#c8a050');R(256,88,5,4,'#f8f8f8');
    if(!kamm){R(240,97,14,3,'#a8a8b4');R(240,97,14,1,'#e8e8f0');for(let k=0;k<7;k++)R(240+k*2,100,1,2,'#8a8a96');R(243,99,1,1,'#2a1a0a');R(249,99,1,1,'#2a1a0a')}
    // zwei vergoldete Thronstühle mit rotem Samt
    const chair=(cx,cy)=>{ell(cx,cy+15,16,3,'#00000055');R(cx-2,cy+2,4,12,'#c8a050');R(cx-1,cy+2,1,12,'#f0d080');R(cx-10,cy+12,20,3,'#a88a3a');R(cx-12,cy+14,4,2,'#c8a050');R(cx+8,cy+14,4,2,'#c8a050');
@@ -311,6 +311,17 @@ SCN.barbier=function(t,force){const first=t===undefined;t=t||0;sd=61;const kamm=
      // Sitz und Armlehnen mit Schnecken
      R(cx-18,cy-12,36,10,'#a88a3a');R(cx-16,cy-14,32,10,'#b8281e');R(cx-16,cy-14,32,2,'#d8483a');R(cx-14,cy-4,28,4,'#c8a050');
      for(const sx of [-22,16]){R(cx+sx,cy-22,6,4,'#c8a050');R(cx+sx,cy-18,6,3,'#a01e1a');R(cx+sx+1,cy-15,4,10,'#c8a050');ell(cx+sx+3,cy-4,3,2,'#f0d080');ell(cx+sx+3,cy-22,3,2,'#f0d080')}};chair(120,152);chair(184,152);
+   // Wartebank unter dem kleinen Fenster, mit Zeitung und Hut
+   R(6,104,48,4,'#8a5a30');R(6,104,48,1,'#b07840');R(8,108,3,12,'#5a3a1e');R(49,108,3,12,'#5a3a1e');R(6,92,48,3,'#7a4a24');R(8,95,2,9,'#5a3a1e');R(50,95,2,9,'#5a3a1e');
+   R(14,101,12,3,'#ece4d0');R(15,102,9,1,'#7a7a7a');R(36,99,12,3,'#2a2a3a');R(38,96,8,3,'#2a2a3a');R(37,99,10,1,'#8a1e1a');
+   // Garderobe mit Mantel zwischen Fenster und Bogen
+   R(57,58,2,62,'#5a3a1e');R(52,58,12,2,'#5a3a1e');R(52,118,12,2,'#5a3a1e');R(52,60,10,22,'#2a3a6a');R(53,60,8,2,'#3a4a8a');R(54,82,6,10,'#2a3a6a');R(55,54,6,4,'#8a1e1a');R(54,57,8,1,'#8a1e1a');
+   // Preisliste neben dem Bogen
+   R(120,76,26,22,'#f0e0b8');R(120,76,26,1,'#c8b088');R(122,78,22,3,'#8a2a24');for(let k=0;k<3;k++){const y=83+k*5;R(123,y,4,3,['#c0c0cc','#a8a8b4','#f4f4f4'][k]);R(129,y+1,9,1,'#8a7a68');ell(141,y+1,1,1,'#e8c040')}R(132,74,2,2,'#5a5a5a');
+   // Handtücher an Haken rechts vom Fenster
+   R(214,80,44,2,'#7a5030');for(const [x,cl] of [[217,'#f4f0e8'],[229,'#e8e0d0'],[241,'#f4f0e8']]){R(x,82,9,14,cl);R(x,89,9,2,'#c83a3a');R(x+3,80,3,2,'#c8a050');R(x,95,9,1,'#00000022')}
+   // Rasierschaum, Schere und Kamm auf dem Bänkchen vor dem Spiegel
+   R(268,128,26,4,'#8a5a30');R(268,128,26,1,'#b07840');R(270,132,3,12,'#5a3a1e');R(289,132,3,10,'#5a3a1e');R(272,123,6,5,'#f4f0e8');R(273,121,4,2,'#ffffff');R(282,126,8,1,'#c0c0cc');R(282,127,3,1,'#c0c0cc');
    // Vordergrund links: Flaschen und Pinsel
    for(const [x,h,cl] of [[2,22,'#2a4ab8'],[9,16,'#3a5ac8'],[15,26,'#5a3a1e']]){R(x,180-h,6,h,cl);R(x+2,180-h-4,2,4,cl);R(x+1,180-h+2,1,h-4,'#ffffff44')}for(let k=0;k<5;k++)R(22+k,152,1,10,'#3a2a1a');R(21,162,8,18,'#7a5030');
    // Licht: Sonne durchs Bogenfenster, warmes Licht aus dem Hinterzimmer, gerastert
@@ -322,9 +333,11 @@ SCN.barbier=function(t,force){const first=t===undefined;t=t||0;sd=61;const kamm=
    G=g}
   g.drawImage(barbBG,0,0);
   // Barbierstange draussen in der Gasse, dreht sich schnell, sobald die Lotion fertig ist
-  {const sp=S().stange?t*.6:t*.08;for(let y=40;y<60;y++)for(let x=0;x<3;x++){const k=((y+x*1.2+sp)%9+9)%9;R(24+x,y,1,1,k<3?'#b02a34':k<4.5?'#e8e8f0':k<7.5?'#2e4ab8':'#e8e8f0')}R(23,38,5,2,'#c8a050');R(23,60,5,2,'#c8a050')}
-  // Dampf aus dem Topf im Hinterzimmer
-  for(let k=0;k<4;k++){const ph=(t*.15+k*.25)%1,y=Math.round(88-ph*20),x=Math.round(88+Math.sin(ph*6+k)*3);if(ph<.85)R(x,y,2,2,'#fff8e8'+(ph<.5?'88':'44'))}
+  {const sp=S().stange?t*.6:t*.08;for(let y=46;y<66;y++)for(let x=0;x<2;x++){const k=((y+x*1.2+sp)%9+9)%9;R(25+x,y,1,1,k<3?'#a83a3a':k<4.5?'#d8d8e0':k<7.5?'#3a50a8':'#d8d8e0')}R(24,44,4,2,'#b89048');R(24,66,4,2,'#b89048');R(25,68,2,4,'#6a5a4a');R(25,46,2,20,'#ffffff22');R(32,38,2,34,'#3a2414');R(18,56,30,2,'#3a2414')}
+  // Kanarienvogel im Käfig an der Decke
+  {const cx=262,cy=44,ell=(a,b,rx,ry,col)=>{for(let y=-ry;y<=ry;y++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(y*y)/(ry*ry))));R(a-w,b+y,2*w,1,col)}};
+   R(cx,0,1,cy-12,'#3a3a44');for(let k=-8;k<=8;k+=4)R(cx+k,cy-9+Math.abs(k)/4,1,17-Math.abs(k)/4,'#c8a050');ell(cx,cy-9,9,3,'#c8a050');R(cx-9,cy+8,19,2,'#a88a3a');R(cx-6,cy+3,13,1,'#8a6a2a');
+   const hop=(t>>3)%5===0?-2:0,fl=(t>>2)%9===0,turn=(t>>4)%2;R(cx-2,cy-1+hop,4,3,'#f0d020');R(cx+(turn?1:-3),cy-2+hop,2,2,'#f0d020');R(cx+(turn?3:-4),cy-1+hop,1,1,'#e87020');R(cx+(turn?1:-2),cy-2+hop,1,1,'#1a1a1a');R(cx+(turn?-3:2),cy+hop,1+(fl?1:0),fl?1:2,'#d0b010')}
   // Staub im Sonnenstrahl
   for(let k=0;k<16;k++){const ph=t*.04+k*1.9,y=Math.round(40+((k*37+t*.25)%130)),hw=y>120?24+(y-120)*.5:20,x=Math.round(188-(y>120?(y-120)*.2:0)+(((k*29)%40)/40*2-1)*hw*.8+Math.sin(ph)*3);R(x,y,1,1,k%3?'#fff6d866':'#ffffffaa')}
   if(first&&!RM){clearInterval(barbTimer);let k=0;barbTimer=setInterval(()=>{if(scene!=='barbier'){clearInterval(barbTimer);return}SCN.barbier(++k)},120)}
