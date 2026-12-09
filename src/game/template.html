@@ -356,11 +356,14 @@ const SCN={
   // Fischernetz am Geländer
   for(let k=0;k<36;k++)for(let yy=0;yy<12;yy++){const y=101+Math.round(Math.sin(k/36*Math.PI)*3)+yy;if((k+yy)%4===0||(k-yy+40)%4===0)R(234+k,y,1,1,'#d8c08a')}
   for(let k=2;k<36;k+=6){const y=113+Math.round(Math.sin(k/36*Math.PI)*3);R(234+k,y,3,2,'#f08a3a');R(234+k,y,1,1,'#ffc070')}
-  // Planken mit Maserung, Fugen und Nägeln
-  const PL=['#a8703a','#9a6534','#b07a40','#a06a36'];
-  for(let r=0;r<11;r++){const y=118+r*6;R(0,y,320,6,PL[r%4]);R(0,y+5,320,1,'#5e3a1a');let x=(r*37)%60;while(x<320){R(x,y,1,5,'#6b4220');R(x+3,y+2,1,1,'#3a2414');R(x+3+((r%2)?48:30),y+2,1,1,'#3a2414');x+=r%2?62:54}
-    for(let i=0;i<10;i++)R(rnd()*316,y+1+(rnd()*3|0),4+(rnd()*8|0),1,'#00000014')}
-  R(0,110,320,8,'#7a4a24');R(0,116,320,2,'#3a2414');
+  // Planken laufen in die Tiefe auf einen Fluchtpunkt zu, mit Maserung, versetzten Stössen und Nägeln
+  {const PL=['#a8703a','#9a6534','#b07a40','#a06a36','#946030'];
+   for(let y=118;y<180;y++){const sc=(y-40)/140;for(let x=0;x<320;x++){const xb=160+(x-160)/sc,bi=Math.floor((xb+600)/22),u=((xb+600)%22)/22,cj=Math.abs(((y-118)*(1+hsh(bi,2)*2.5)+bi*13)%(26*sc+12))<1;let c=PL[(hsh(bi,7)*5)|0];
+     if(u<.06/sc*.4+.03)c='#4a2c14';else if(cj)c='#5e3a1a';else if(((u*9)%1)<.1&&hsh(x>>2,y)<.6)c='#8a5a2e';else if(hsh(x,y)>.988)c='#c89058';if(u>.92)c='#7a4a24';
+     if(!cj&&Math.abs(((y-118)*(1+hsh(bi,2)*2.5)+bi*13)%(26*sc+12)-2)<.6&&(u<.25||u>.7))c='#2a1a0a';R(x,y,1,1,c)}}}
+  R(0,110,320,8,'#7a4a24');R(0,110,320,1,'#a8703a');R(0,116,320,2,'#3a2414');for(let x=6;x<320;x+=19)R(x,112,1,1,'#2a1a0a');
+  // Leiter hinunter zu den Booten
+  R(196,98,2,20,'#5e3a1a');R(206,98,2,20,'#5e3a1a');R(196,98,1,20,'#8a5a2b');R(206,98,1,20,'#8a5a2b');for(let y=101;y<117;y+=4)R(196,y,12,1,'#7a4a24');R(195,96,4,2,'#3a3a44');R(205,96,4,2,'#3a3a44');
   // Moos und Pfütze auf den Planken
   for(let i=0;i<14;i++)R(rnd()*316,119+rnd()*58,2+(rnd()*3|0),1,'#5e7a3a55');R(150,168,14,2,'#8fc0d8');R(152,167,10,1,'#b8dcec');R(153,168,3,1,'#e6f6ff');
   // Seestern und Muschel
