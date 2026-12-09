@@ -823,15 +823,25 @@ const SCN={
    if(dorfPole){const [px,y0,y1,pw]=dorfPole,w=Math.max(3,Math.round(pw)),x0=Math.round(px-w/2);R(x0-1,y0-2,w+2,2,'#c8a050');R(x0-1,y1,w+2,2,'#c8a050');
     for(let y=Math.round(y0);y<y1;y++)for(let x=0;x<w;x++){const k=((y+x*1.2+t*.6)%9+9)%9;R(x0+x,y,1,1,k<3?'#b02a34':k<4.5?'#d0d8e8':k<7.5?'#2e4ab8':'#d0d8e8')}R(x0+w-1,y0,1,y1-y0,'#00000044')}
    // zwei Katzen: schwarze läuft über den Gehsteig, rote sitzt und schwingt den Schwanz
-   const catW=(x,y,dir,walk,c1,c2,eye,tip)=>{const C=(cx,cy,w,h,c)=>R(dir>0?x+cx*2:x-(cx+w)*2,y+cy*2,w*2,h*2,c),lg=(t>>1)%2;
-     C(0,2,7,3,c1);C(1,4,5,1,c2);C(6,0,3,3,c1);C(6,-1,1,1,c1);C(8,-1,1,1,c1);C(7,1,1,1,eye);C(9,2,1,1,c1);
-     if(walk){C(1+lg,5,1,2,c1);C(3-lg,5,1,2,c1);C(4+lg,5,1,2,c1);C(6-lg,5,1,2,c1)}else C(1,5,6,1,c1);
-     const sw=Math.round(Math.sin(t/4)*1.5);C(-1,1,1,2,c1);C(-2,0+sw*0,1,2,c1);C(-2,-2+(sw>0?1:0),1,2,c1);C(-1+(sw>0?0:-1),-3,1,1,tip||c1)};
+   // Katzen in feinerem Pixelstil: Mondlicht auf dem Rücken, leuchtende Augen, Laufzyklus, Schwanz in S-Form
+   const ell=(cx,cy,rx,ry,fn)=>{for(let yy=-ry;yy<=ry;yy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(yy/ry)**2)));for(let xx=-w;xx<=w;xx++)fn(cx+xx,cy+yy,yy,ry)}};
+   const catW=(x,y,dir,walk)=>{const Pt=(cx,cy,c)=>R(dir>0?x+cx:x-cx,y+cy,1,1,c),K='#070a24',RIM='#2e3c8a',EY='#ffe066',ph=walk?(t>>1)%4:0;
+     const legs=[[-6,0],[-3,2],[4,1],[7,3]];legs.forEach(([lx,o])=>{const st=(ph+o)%4,dx=walk?[0,1,0,-1][st]:0,lift=walk&&st===1?1:0;for(let k=0;k<5-lift;k++)Pt(lx+dx,-1-k-lift,K);Pt(lx+dx+1,-1-lift,K)});
+     ell(0,-8,9,4,(px,py,yy)=>Pt(px,py-(Math.abs(px)<5?1:0),yy===-4||(yy===-3&&Math.abs(px)<6)?RIM:K));
+     ell(10,-12,4,4,(px,py,yy)=>Pt(px,py,yy<=-3?RIM:K));for(const ex of [8,12]){Pt(ex,-16,K);Pt(ex,-17,K);Pt(ex+(ex>10?0:1),-16,RIM)}Pt(13,-17,K);Pt(7,-17,K);
+     if((t%70)>3){Pt(11,-12,EY);Pt(12,-12,EY);Pt(12,-12,'#a8800a')}Pt(14,-11,'#4a5ab0');Pt(15,-10,'#4a6ab0');Pt(15,-12,'#4a6ab0');
+     const sw=Math.sin(t/5);for(let k=0;k<14;k++){const u=k/13,tx=-9-Math.round(3*Math.sin(u*Math.PI)+sw*u*u*3),ty=-9-Math.round(u*12);Pt(tx,ty,K);Pt(tx-1,ty,k<10?K:RIM)}};
    {const ph=t%260,walk=ph<200,cx0=walk?Math.round(206+(ph<100?ph:200-ph)*.85):292,dir=walk?(ph<100?1:-1):1;dorfCat=cx0;{const h=document.querySelector('[data-k="Streichle die Katze"]');if(h)h.style.left=((cx0-14)/3.2)+'%'}
-    catW(cx0-8*dir,152,dir,walk,'#070a24','#0e1446','#ffe066')}
-   {const x=152,y=164,lick=(t%120)<24,sw=Math.round(Math.sin(t/5)*2),O='#b8662a',O2='#7a3a1a',W='#d8e0f0';
-    R(x,y,14,8,O);R(x+2,y+2,2,6,O2);R(x+6,y+2,2,6,O2);R(x+12,y-8,10,10,O);R(x+12,y-11,2,3,O);R(x+19,y-11,2,3,O);R(x+14,y-5,2,2,lick?O2:'#ffe066');R(x+18,y-5,2,2,lick?O2:'#ffe066');R(x+16,y-2,2,1,'#e88aa0');
-    R(x+12,y+6,10,2,O);if(lick)R(x+20,y-1,3,5,O);for(let k=0;k<8;k++)R(x-2-k,y+6-Math.round(Math.sin(k/3+t/6)*sw*.6)-(k>4?k-4:0),2,2,k>5?W:O)}
+    catW(cx0,166,dir,walk)}
+   {const x=150,y=172,lick=(t%140)<30,blink=(t%90)<3,O='#b8662a',O2='#7a3a1a',OL='#d88a4a',W='#d8e0f0',PK='#e88aa0';
+    // Schwanz liegt um die Pfoten, Spitze weiss und zuckt
+    const sw=Math.sin(t/6);for(let k=0;k<16;k++){const u=k/15,tx=x+2-Math.round(u*12),ty=y-1-Math.round(Math.sin(u*Math.PI*.8)*2+(k>11?sw*(k-11):0));R(tx,ty,2,2,k>12?W:(k%4===0?O2:O))}
+    ell(x+8,y-7,7,7,(px,py,yy)=>R(px,py,1,1,yy<-5?OL:(Math.abs(px-(x+4))<1&&yy>-4)?O2:O));for(const sy2 of [-9,-6,-3])R(x+2,y+sy2,3,1,O2);
+    ell(x+11,y-6,3,5,(px,py)=>R(px,py,1,1,W));R(x+9,y-1,3,2,W);R(x+13,y-1,3,2,W);if(lick){R(x+13,y-11,3,5,W);R(x+13,y-11,3,1,O)}
+    ell(x+11,y-16,5,4,(px,py,yy)=>R(px,py,1,1,yy<-3?OL:O));for(const [ex,d] of [[x+7,-1],[x+14,1]]){R(ex,y-21,2,2,O);R(ex+(d>0?1:0),y-22,1,1,O);R(ex+(d>0?0:1),y-20,1,1,PK)}
+    R(x+9,y-18,1,1,O2);R(x+11,y-19,1,2,O2);R(x+13,y-18,1,1,O2);
+    if(blink||lick){R(x+8,y-16,2,1,O2);R(x+13,y-16,2,1,O2)}else{R(x+8,y-17,2,2,'#ffe066');R(x+13,y-17,2,2,'#ffe066');R(x+9,y-17,1,2,'#2a1a0a');R(x+14,y-17,1,2,'#2a1a0a')}
+    R(x+11,y-14,2,1,PK);if(lick)R(x+11,y-12,1,1,PK);R(x+5,y-14,3,1,'#c8d0e0');R(x+15,y-14,3,1,'#c8d0e0');R(x+5,y-13,3,1,'#a8b0c8');R(x+15,y-13,3,1,'#a8b0c8')}
    // ab und zu geht ein Gast hinter einem Tavernenfenster vorbei
    {const P=55,slot=Math.floor(t/P),rr=Math.abs(Math.sin(slot*12.9898+78.233)*43758.5453)%1,wi=Math.floor((Math.abs(Math.sin(slot*39.3467+11.135)*24634.6345)%1)*dorfWins.length),off=0;if(rr<.5&&dorfWins[wi]){
      const [x0,x1,y0,y1]=dorfWins[wi],w=x1-x0,h=y1-y0,u=((t+off)%P)/P,dir=hsh(slot,wi)<.5?1:-1,sc=Math.min(w,h)/10,px=dir>0?x0-4*sc+u*(w+8*sc):x1+4*sc-u*(w+8*sc),py=y1-h*.05,bob=Math.round(Math.sin(t/3)*sc*.3);
@@ -841,60 +851,58 @@ const SCN={
    if(first&&!RM){clearInterval(dorfTimer);let k=0;dorfTimer=setInterval(()=>{if(scene!=='dorf'){clearInterval(dorfTimer);return}SCN.dorf(++k)},110)}
   },
  galerie(t){const first=t===undefined;t=t||0;sd=21;
-  const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],dth=(x,y)=>B4[(y&3)*4+(x&3)]/16,vg=(x0,x1,y0,y1,cols,cond)=>{for(let y=y0;y<y1;y++){const u=(y-y0)/Math.max(1,y1-y0-1)*(cols.length-1),k=Math.min(cols.length-2,Math.floor(u)),f=u-k;for(let x=x0;x<x1;x++){if(cond&&!cond(x,y))continue;R(x,y,1,1,f>dth(x,y)?cols[k+1]:cols[k])}}};
-  const SUN=[252,56],cs=y=>Math.round(-60+(y-80)*2.6+Math.sin(y/5)*2);   // Küstenlinie unten links (von oben gesehen)
+  const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],dth=(x,y)=>B4[(y&3)*4+(x&3)]/16,HZ=74,SUN=[262,64],LX=58,LR=46,FX=58,FY=128,FRX=122,FRY=40;
   if(!galBG){const c=document.createElement('canvas');c.width=320;c.height=180;galBG=c;G=c.getContext('2d');
-   // Sonnenuntergang
-   vg(0,0+320,0,57,['#262458','#36306e','#523882','#7a4284','#a44e78','#cc5e68','#ea7c5a','#f8a458','#fcc864']);
-   for(let y=26;y<57;y++)for(let x=SUN[0]-40;x<SUN[0]+40;x++){const d=Math.hypot(x-SUN[0],(y-SUN[1])*1.3);if(d<11)R(x,y,1,1,d<7?'#fff4c0':'#ffd880');else if(d<38&&(1-(d-11)/27)*.85>dth(x,y)+.15)R(x,y,1,1,d<22?'#ffc070':'#f8a860')}
-   // ferne Küste mit dem Dorf: Häuser stehen auf dem Land, Kirche mit Turm, erste Lichter
-   const ch=x=>Math.round(5+3*Math.sin(x/23)+2*Math.sin(x/7)+(x<40?6*Math.exp(-(((x-18)/12)**2)):0)+(x>86&&x<140?2:0));
-   for(let x=0;x<190;x++){const h=ch(x);for(let y=57-h;y<57;y++)R(x,y,1,1,dth(x,y)<.5?'#3e3460':'#463a68')}
-   galBG.lights=[];const HS=[[88,7,5],[96,6,7],[103,7,4],[111,5,9,1],[117,8,6],[126,6,4],[133,7,6]];
-   for(const [x,w,hh,ki] of HS){const base=57-ch(x+(w>>1));for(let y=base-hh;y<=base;y++)R(x,y,w,1,'#2e2850');const rh=ki?0:Math.ceil(w/2);for(let r=0;r<rh;r++)R(x+r,base-hh-1-r,w-2*r,1,'#2e2850');R(x+w-1,base-hh,1,hh,'#3a3060');
-     if(ki){for(let y=base-hh-12;y<base-hh;y++)R(x+1,y,3,1,'#2e2850');for(let r=0;r<6;r++)R(x+2,base-hh-13-r,1,1,'#2e2850');galBG.lights.push([x+2,base-hh-8])}
-     else{galBG.lights.push([x+1+(w>4?1:0),base-hh+2]);if(hh>5)galBG.lights.push([x+w-2,base-2])}}
-   R(150,57-ch(152)-6,2,6,'#2e2850');R(149,57-ch(152)-7,4,1,'#2e2850');galBG.lights.push([150,57-ch(152)-5]);
-   // Meer im Abendlicht
-   vg(0,320,57,180,['#f8b070','#d88e78','#a87686','#7c628c','#58548a','#424880','#323c72','#283264','#222c58']);R(0,56,320,1,'#ffe0a0');
-   // Küste unten links: Klippe, Strand mit winzigem Wrack
-   for(let y=80;y<180;y++){const xs=cs(y);for(let x=0;x<Math.min(320,xs+6);x++){const o=xs-x;let c;if(o<0)c=hsh(x,y)<.6?'#f8e0c8':'#e8c4a8';else if(o<5)c=dth(x,y)<.5?'#e4a878':'#d49a70';else c=((x+y)%7===0)?'#4e6644':dth(x,y)<.4?'#5a7448':'#4a6a42';R(x,y,1,1,c)}}
-   {const wx=cs(118)-14,wy=118;R(wx,wy,12,3,'#4a2c16');R(wx+1,wy+3,10,1,'#3a2414');R(wx+6,wy-7,1,7,'#3a2414');R(wx+3,wy-5,3,4,'#d8c8b0')}
-   for(let k=0;k<5;k++){const y=150+k*6,x=cs(y)+8+(k%2)*3;R(x,y,5,2,'#3a3048');R(x+1,y,2,1,'#5a4a68')}
+   const vg=(x0,x1,y0,y1,cols)=>{for(let y=y0;y<y1;y++){const u=(y-y0)/Math.max(1,y1-y0-1)*(cols.length-1),k=Math.min(cols.length-2,Math.floor(u)),f=u-k;for(let x=x0;x<x1;x++)R(x,y,1,1,f>dth(x,y)?cols[k+1]:cols[k])}};
+   // Abendhimmel und Sonne
+   vg(0,320,0,HZ+1,['#262458','#36306e','#523882','#7a4284','#a44e78','#cc5e68','#ea7c5a','#f8a458','#fcc864']);
+   for(let y=30;y<=HZ;y++)for(let x=SUN[0]-44;x<SUN[0]+44;x++){const d=Math.hypot(x-SUN[0],(y-SUN[1])*1.3);if(d<10)R(x,y,1,1,d<6?'#fff4c0':'#ffd880');else if(d<40&&(1-(d-10)/30)*.85>dth(x,y)+.15)R(x,y,1,1,d<22?'#ffc070':'#f8a860')}
+   for(const [cx,cy,w] of [[200,30,70],[290,44,50],[140,52,60]])for(let y=-2;y<=2;y++){const ww=Math.round(w/2*Math.sqrt(1-(y/2.6)**2));for(let x=cx-ww;x<cx+ww;x++)if(dth(x,cy+y)<(y<0?.5:.85))R(x,cy+y,1,1,y<0?'#7a4282':y<1?'#d06c78':'#f49a6a')}
+   // Meer
+   vg(0,320,HZ+1,180,['#f6ae6e','#d68a76','#a87286','#7a5e8a','#585088','#40447e','#323a70','#283262','#202a56']);R(0,HZ,320,1,'#ffe0a0');
+   // ferne Küste mit dem Dorf rechts, Kirche, erste Lichter
+   const ch=x=>x<214?0:Math.round(Math.min(14,(x-214)*.22)+2*Math.sin(x/9));galBG.lights=[];
+   for(let x=214;x<320;x++){const h=ch(x);for(let y=HZ-h;y<=HZ+1;y++)R(x,y,1,1,dth(x,y)<.5?'#3e3460':'#463a68')}
+   for(const [x,w,hh] of [[236,6,5],[244,7,7],[252,5,4],[262,8,6],[272,6,8],[282,7,5],[292,6,7],[302,8,5]]){const base=HZ-ch(x+(w>>1))+1;for(let y=base-hh;y<=base;y++)R(x,y,w,1,'#2e2850');for(let r=0;r<Math.ceil(w/2);r++)R(x+r,base-hh-1-r,w-2*r,1,'#2e2850');galBG.lights.push([x+1+(w>5?1:0),base-hh+2]);if(hh>5)galBG.lights.push([x+w-2,base-2])}
+   {const x=268,base=HZ-ch(270)+1;for(let y=base-16;y<=base;y++)R(x,y,4,1,'#2e2850');for(let r=0;r<4;r++)R(x+1,base-17-r,2,1,'#2e2850');R(x+1,base-22,2,2,'#2e2850');galBG.lights.push([x+1,base-12])}
+   // Insel in der Ferne
+   for(let x=150;x<196;x++){const h=Math.round(5*Math.sin((x-150)/46*Math.PI)+Math.sin(x/4)*.6);for(let y=HZ-h;y<HZ;y++)R(x,y,1,1,'#5a4478')}
    G=g}
   g.drawImage(galBG,0,0);
-  for(let i=0;i<28;i++){const x=rnd()*320,y=rnd()*24;if((i*5+(t>>2))%9)R(x,y,1,1,y<12?'#ffffff':'#ffffff88')}
-  // Lichter im Dorf blinken an
+  for(let i=0;i<26;i++){const x=(i*71)%320,y=(i*23)%26;if((i*5+(t>>2))%9)R(x,y,1,1,y<12?'#ffffff':'#ffffff88')}
   galBG.lights.forEach(([x,y],k)=>{if(((t>>4)+k*3)%11)R(x,y,1,1,'#ffe066')});
   // Wellen und Sonnenpfad
-  for(let i=0;i<110;i++){const y=58+Math.floor(rnd()*120),x0=rnd()*330,w=2+(y-56)/14,x=Math.round((x0+t*(.06+(y-56)/400))%336)-8;if((i*7+(t>>2))%11===0||x<cs(y)+8)continue;R(x,y+((t+i)%16<8?0:1),w,1,y<90?'#ffd0a0':'#7a6aa4')}
-  for(let k=0;k<26;k++){const y=58+k*3,spr=3+k*1.4,x=Math.round(SUN[0]+(rnd()-.5)*2*spr);if((k+(t>>1))%4===0)continue;R(x,y,4+k%3*2,1,k<10?'#fff0c0':'#ffd090')}
-  // Schiffe weit unten, mit Laternen
+  for(let i=0;i<110;i++){const y=HZ+2+((i*37)%104),x0=(i*89)%330,w=2+(y-HZ)/12,x=Math.round((x0+t*(.06+(y-HZ)/400))%336)-8;if((i*7+(t>>2))%11===0)continue;R(x,y+((t+i)%16<8?0:1),w,1,y<110?'#ffd0a0':'#7a6aa4')}
+  for(let k=0;k<32;k++){const y=HZ+2+k*3.2,spr=3+k*1.5,x=Math.round(SUN[0]+Math.sin(k*2.3+t*.05)*spr);if((k+(t>>1))%4===0)continue;R(x,y,4+k%3*2,1,k<10?'#fff0c0':'#ffd090')}
   const ship=(x,y,sc,c)=>{x=Math.round(x);R(x,y,9*sc,2*sc,'#3a2440');R(x+sc,y-5*sc,1,5*sc,'#2a1a30');R(x+2*sc,y-5*sc,4*sc,4*sc,c);R(x+2*sc,y+2*sc,7*sc,1,'#ffd0a0');if((t>>3)%6)R(x+8*sc,y-2*sc,1,1,'#ffe066')};
-  ship((90+t*.12)%360-20,92,1,'#f0d8c0');ship((200+t*.07)%360-20,74,1,'#3a2a40');ship((280-t*.09+720)%360-20,124,2,'#f0d8c0');
-  // Lichtkegel des Leuchtturms streicht übers Meer
-  {const a=(t*.045)%(Math.PI*2),c=Math.cos(a);if(c>0){const ang=-.18+Math.sin(a)*.55,L=340,w=.07,ox=24,oy=58;const gr=g.createLinearGradient(ox,oy,ox+Math.cos(ang)*L,oy+Math.sin(ang)*L*.45);gr.addColorStop(0,`rgba(255,240,170,${(.45*c).toFixed(3)})`);gr.addColorStop(1,'rgba(255,240,170,0)');g.fillStyle=gr;g.beginPath();g.moveTo(ox,oy);g.lineTo(ox+Math.cos(ang-w)*L,oy+Math.sin(ang-w)*L*.45);g.lineTo(ox+Math.cos(ang+w)*L,oy+Math.sin(ang+w)*L*.45);g.closePath();g.fill()}}
-  // Möwen als Silhouetten
-  [[60,30,.4],[180,20,.3]].forEach(([x0,y0,sp],i)=>{const bx=Math.round((x0+t*sp)%340)-20,by=Math.round(y0+Math.sin(t/7+i)*2),up=((t+i)>>2)%2,c='#2a1a3a';R(bx+3,by,1,1,c);if(up){R(bx,by-2,1,1,c);R(bx+1,by-1,2,1,c);R(bx+4,by-1,2,1,c);R(bx+6,by-2,1,1,c)}else{R(bx,by,3,1,c);R(bx+4,by,3,1,c)}});
-  // Vordergrund: Laternenraum, Geländer, Eisenboden
+  ship(180+((t*.08)%160),88,1,'#f0d8c0');ship(320-((t*.05)%180),80,1,'#3a2a40');ship(200+((t*.1)%140),120,2,'#f0d8c0');
+  [[200,30,.4],[260,22,.3]].forEach(([x0,y0,sp],i)=>{const bx=Math.round(150+((x0+t*sp)%190)),by=Math.round(y0+Math.sin(t/7+i)*2),up=((t+i)>>2)%2,c='#2a1a3a';R(bx+3,by,1,1,c);if(up){R(bx,by-2,1,1,c);R(bx+1,by-1,2,1,c);R(bx+4,by-1,2,1,c);R(bx+6,by-2,1,1,c)}else{R(bx,by,3,1,c);R(bx+4,by,3,1,c)}});
+  // Lichtkegel über das Meer nach rechts
+  {const a=(t*.045)%(Math.PI*2),cs=Math.cos(a);if(cs>0){const ang=-.12+Math.sin(a)*.35,L=320,w=.07,ox=LX,oy=58;const gr=g.createLinearGradient(ox,oy,ox+Math.cos(ang)*L,oy+Math.sin(ang)*L*.4);gr.addColorStop(0,`rgba(255,240,170,${(.42*cs).toFixed(3)})`);gr.addColorStop(1,'rgba(255,240,170,0)');g.fillStyle=gr;g.beginPath();g.moveTo(ox,oy);g.lineTo(ox+Math.cos(ang-w)*L,oy+Math.sin(ang-w)*L*.4);g.lineTo(ox+Math.cos(ang+w)*L,oy+Math.sin(ang+w)*L*.4);g.closePath();g.fill()}}
+  // runde Galerie um die Laterne, Laterne, Geländer
   if(!galFG){const c=document.createElement('canvas');c.width=320;c.height=180;galFG={c};G=c.getContext('2d');
-    // Laternenraum mit Fresnel-Linse
-    R(0,22,44,120,'#2a2a34');R(0,22,44,2,'#4a4a56');for(let k=0;k<44;k+=11)R(k,22,2,118,'#1a1a22');
-    for(let y=26;y<96;y++)for(let x=3;x<41;x++){if(x%11<2)continue;const d=Math.hypot(x-22,(y-60)*.7),ring=Math.floor(d/4)%2;R(x,y,1,1,d<6?'#fffbe8':ring?(d<20?'#ffe680':'#f8d060'):(d<20?'#fff2b0':'#ffe48a'))}
-    for(let k=0;k<10;k++)R(6+k,30+k,1,1,'#ffffff');R(0,96,44,4,'#1a1a22');R(0,100,44,40,'#3a3a46');for(let y=104;y<140;y+=6)R(0,y,44,1,'#2a2a34');
-    R(0,16,46,6,'#7a1e1a');R(0,16,46,1,'#b84a3a');R(4,10,36,6,'#7a1e1a');R(4,10,36,1,'#b84a3a');R(12,4,20,6,'#6a1a16');R(20,0,4,4,'#2a2a34');
-    // Eisenboden mit Platten, Nieten, warmem Licht vom Geländer her
-    vg(0,320,140,180,['#7a6870','#6a5c66','#5a505c','#4a4452','#3e3a48']);
-    for(const y of [146,154,165])R(0,y,320,1,'#2e2a36');for(let k=-10;k<12;k++){for(let y=140;y<180;y++){const x=Math.round(160+(k*30-0)*(1+(y-140)/40*.8));if(x>=0&&x<320)R(x,y,1,1,'#2e2a36')}}
-    for(let x=4;x<320;x+=12){R(x,143,1,1,'#9a8890');R(x+3,150,1,1,'#9a8890')}R(0,140,320,2,'#c89878');
-    // Geländer mit Abendglanz und Rost
-    const rail=(y,h)=>{R(0,y,320,h,'#1e1a24');R(0,y,320,1,'#f0a070');for(let x=0;x<320;x+=9)if(hsh(x,y)<.3)R(x,y+1,2,1,'#8a4a2a')};
-    rail(116,3);rail(128,2);for(let x=50;x<320;x+=18){R(x,116,3,26,'#1e1a24');R(x,116,1,26,'#e89068');R(x-1,114,5,2,'#2e2a36');R(x,113,3,1,'#f0a070');if(hsh(x,5)<.4)R(x+1,124,1,2,'#8a4a2a')}
-    for(let x=0;x<320;x+=6)R(x+(x%12?0:1),136+(x%12?0:0),1,4,'#1e1a24');
+    const rail=(back)=>{let prev=null;for(let a=0;a<=360;a+=2){const th=a*Math.PI/180,sn=Math.sin(th);if(back?sn>0:sn<=0)continue;const x=FX+FRX*Math.cos(th),y=FY+FRY*sn,h=Math.round(18*(.65+.35*(sn+1)/2)),top=Math.round(y-h);
+       if(prev){const [px,pt,pb]=prev,n=Math.max(1,Math.abs(Math.round(x)-px));for(let k=0;k<=n;k++){const xx=Math.round(px+(x-px)*k/n),tt=Math.round(pt+(top-pt)*k/n),bb=Math.round(pb+(y-pb)*k/n);R(xx,tt,1,2,'#1e1a24');R(xx,tt,1,1,xx>110?'#f0a070':'#8a6a6a');R(xx,Math.round((tt+bb)/2),1,1,'#1e1a24')}}
+       if(a%12===0){R(Math.round(x),top,back?1:2,Math.round(y)-top,'#1e1a24');if(!back&&x>110)R(Math.round(x),top,1,Math.round(y)-top,'#c87a5a')}prev=[Math.round(x),top,Math.round(y)]}};
+    rail(true);
+    // Boden: Ring aus Eisenplatten mit Abendglanz rechts
+    for(let y=FY-FRY;y<=FY+FRY;y++)for(let x=FX-FRX;x<=FX+FRX;x++){if(x<0||x>319)continue;const dx=(x-FX)/FRX,dy=(y-FY)/FRY,r=dx*dx+dy*dy;if(r>1)continue;const ang=Math.atan2(dy,dx),seam=Math.abs(((ang/(Math.PI/10))%1+1)%1-.5)>.47||Math.abs(Math.sqrt(r)-.62)<.02||Math.abs(Math.sqrt(r)-.82)<.015;const warm=Math.max(0,dx)*.9;
+       R(x,y,1,1,seam?'#2e2a36':warm>dth(x,y)+.25?(dth(x,y)<.5?'#b08478':'#9c7470'):(dth(x,y)<.5?'#6a5c66':'#5e5260'))}
+    // Laterne: Sockel, Glas, Fresnel-Linse, Messingsprossen, Kuppel
+    for(let y=96;y<=124;y++){const yy=y-110;for(let x=LX-LR-2;x<=LX+LR+2;x++){const u=(x-(LX-LR-2))/(2*LR+4);R(x,y,1,1,u<.15?'#4a4452':u>.8?'#2a2630':'#3a3644')}}for(let x=LX-LR-2;x<=LX+LR+2;x++){const e=Math.round(4*Math.sqrt(Math.max(0,1-((x-LX)/(LR+2))**2)));R(x,124+e,1,1,'#2a2630');R(x,96-e,1,2,'#5a5462')}
+    for(let k=0;k<9;k++)R(LX-38+k*9,104,1,1,'#8a8494');R(LX-34,102,12,22,'#2a1a10');R(LX-33,103,10,21,'#5e3a1a');R(LX-25,113,1,2,'#d9a441');
+    for(let y=8;y<96;y++)for(let x=LX-LR;x<=LX+LR;x++){const u=(x-LX)/LR,d=Math.hypot(x-LX,(y-56)*.75),ring=Math.floor(d/4)%2;let c=d<6?'#fffbe8':d<30?(ring?'#ffe680':'#fff2b0'):(ring?'#f0c860':'#f8d878');if(Math.abs(u)>.8)c=u>0?'#f8b070':'#a87060';R(x,y,1,1,c)}
+    for(let k=-4;k<=4;k++){const xx=Math.round(LX+LR*Math.sin(k*Math.PI/10));R(xx,8,k===0?2:1+(Math.abs(k)<3?1:0),88,'#5a4a2a');R(xx,8,1,88,'#c8a050')}for(const y of [8,40,72,94])R(LX-LR,y,2*LR+1,2,'#5a4a2a');
+    for(let k=0;k<14;k++)R(LX-30+k,14+k*2,1,2,'#ffffff');
+    for(let y=0;y<8;y++)R(LX-LR-4+y,y,2*LR+8-2*y,1,y%2?'#7a1e1a':'#9a2e24');R(LX-LR-6,7,2*LR+12,2,'#3a1a14');
     G=g}
   g.drawImage(galFG.c,0,0);
-  // Lampe flackert leicht
-  if((t%37)<2){g.fillStyle='rgba(255,255,255,.12)';g.fillRect(3,26,38,70)}
+  if((t%37)<2){g.fillStyle='rgba(255,255,255,.12)';g.fillRect(LX-LR,8,2*LR,88)}
+  if(!galFG.front){const c=document.createElement('canvas');c.width=320;c.height=180;galFG.front=c;G=c.getContext('2d');
+    let prev=null;for(let a=0;a<=180;a+=2){const th=a*Math.PI/180,sn=Math.sin(th),x=FX+FRX*Math.cos(th),y=FY+FRY*sn,h=Math.round(18*(.65+.35*(sn+1)/2)),top=Math.round(y-h);
+     if(prev){const [px,pt,pb]=prev,n=Math.max(1,Math.abs(Math.round(x)-px));for(let k=0;k<=n;k++){const xx=Math.round(px+(x-px)*k/n),tt=Math.round(pt+(top-pt)*k/n),bb=Math.round(pb+(y-pb)*k/n);R(xx,tt,1,3,'#1e1a24');R(xx,tt,1,1,xx>100?'#f0a070':'#9a7070');R(xx,Math.round((tt+bb)/2),1,2,'#1e1a24')}}
+     if(a%10===0){R(Math.round(x),top,3,Math.round(y)-top,'#1e1a24');if(x>100)R(Math.round(x)+2,top,1,Math.round(y)-top,'#c87a5a')}prev=[Math.round(x),top,Math.round(y)]}
+    G=g}
   ambLoop('surf',.18);if(t%150===80&&Math.random()<.5)sfx('gull');
   if(first&&!RM){clearInterval(galTimer);let k=0;galTimer=setInterval(()=>{if(scene!=='galerie'){clearInterval(galTimer);ambLoop(null);return}SCN.galerie(++k)},120)}
  },
@@ -1325,8 +1333,8 @@ const ENTER={
   const jo=sprite(NPC.jo.eq,284,170);jo.style.transform='translateX(-50%) scaleX(-1)';layer.appendChild(jo);
   const mx=150,m=sprite(NPC.mara.eq,mx,170);m.id='mara';layer.appendChild(m);
   const en=document.createElement('img');en.className='enemy';en.id='enemy';en.alt='';en.src=enemyImg;en.style.left='70%';en.style.top='26%';if(!s.fernrohr){en.style.opacity=0;en.dataset.hidden=1}layer.appendChild(en);
-  const cc=document.createElement('img');cc.className='ccar';cc.src=carImg;cc.alt='';layer.appendChild(cc);
-  const cb=document.createElement('img');cb.className='cbar';cb.id='cbar';cb.src=barrelImg;cb.alt='';layer.appendChild(cb);
+  const cc=document.createElement('img');cc.className='ccar';cc.src=carImg;cc.alt='';
+  const cb=document.createElement('img');cb.className='cbar';cb.id='cbar';cb.src=barrelImg;cb.alt='';layer.insertBefore(cb,layer.firstChild);layer.insertBefore(cc,layer.firstChild);
   hot(266,108,40,66,'Rede mit Ausguck Jo',()=>walkTo(JO_STAND,talkJo));
   hot(mx-20,108,40,66,'Rede mit Kanonierin Mara',()=>walkTo(MARA_STAND,talkMara)).id='maraHs';
   hot(196,128,50,30,'Benutze die Kanone',()=>{if(!P()){openWho();return}if(!S().fernrohr){talkMara();return}startHafen()});
@@ -1376,8 +1384,8 @@ const ENTER={
   hb(B.brett,'Zum Anschlagbrett',at(cxm(B.brett),()=>say(N,_`Am <b>Anschlagbrett</b> hängen drei Zettel:<br>«Gesucht: kräftige Hände für die Zimmerei.»<br>«<b>Bekanntmachung des Gouverneurs: Illegale Crews sind verboten!</b> Wer ohne Erlaubnis eine Crew anheuert, kommt in den Kerker!»<br>«Frischer Fisch jeden Morgen am Hafen.»`)));
   const pet=()=>{sfx('meow');const st=S();if(!P())return;if(st.laeuse){say(N,_`Die Katze schnurrt und reibt sich an deinem Bein. Am Kopf juckt es dich immer noch...`);return}
     st.laeuse=true;save();quest();say(me(),_`Du streichelst die Katze. Sie schnurrt zufrieden... Moment, warum juckt es plötzlich so am Kopf? Igitt, <b>Läuse</b>! Sobald ich Zeit habe, sollte ich wohl zum <b>Barbier</b> gehen.`)};
-  hot(dorfCat-14,144,28,22,'Streichle die Katze',()=>walkTo(Math.max(14,dorfCat-26),pet));
-  hot(146,150,32,24,'Streichle die rote Katze',at(134,pet));
+  hot(dorfCat-14,146,30,22,'Streichle die Katze',()=>walkTo(Math.max(14,dorfCat-26),pet));
+  hot(138,148,32,26,'Streichle die rote Katze',at(134,pet));
   if(B.barbier)hb(B.barbier,'Zum Barbier',at(cxm(B.barbier),()=>say(N,_`Der <b>Barbier</b> ist noch geschlossen. Versuch es später noch einmal.`)));
   hot(0,144,36,36,'Zurück zur Karte',at(10,()=>go('karte')));tag(16,166,_`← Karte`);
   tag(34,74,_`Kartenladen`);if(B.barbier)tag(cxm(B.barbier),B.barbier[1]+6,_`Barbier`);tag(cxm(B.zimmerei),B.zimmerei[1]+4,_`Zimmerei`);tag(cxm(B.kirche),B.kirche[1]+B.kirche[3]*.62,_`Kirche`);tag(250,24,_`Taverne`);
@@ -1412,9 +1420,12 @@ const ENTER={
  },
  galerie(){
   boatAt='turm';
-  const s=S();player(70,176);const a=sprite(NPC.jakob.eq,190,172);a.id='jakobG';layer.appendChild(a);
-  hot(170,108,40,66,'Rede mit dem alten Wärter Jakob',talkAda);
-  hot(0,96,40,50,'Hinunter zum Leuchtturm',()=>go('turm'));tag(22,100,_`↓ Leuchtturm`);
+  const s=S(),pl=player(146,142),a=sprite(NPC.jakob.eq,112,140);a.id='jakobG';layer.appendChild(a);
+  const side=(d,eq)=>{if(!LPC.okR)return;const e=Object.assign({},DEF,eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];d.style.backgroundImage=`url(${stripR(e)})`;d.style.backgroundPosition='0 0'};
+  side(a,NPC.jakob.eq);setTimeout(()=>{if(scene==='galerie'&&P())side(pl,P().eq)},1600);
+  {const fr=document.createElement('canvas');fr.width=320;fr.height=180;fr.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated';SCN.galerie();if(galFG&&galFG.front)fr.getContext('2d').drawImage(galFG.front,0,0);layer.appendChild(fr)}
+  hot(96,98,34,44,'Rede mit dem alten Wärter Jakob',talkAda);
+  hot(20,100,22,26,'Hinunter zum Leuchtturm',()=>go('turm'));tag(30,96,_`↓ Leuchtturm`);
   talkAda();
  },
  grotte(){
