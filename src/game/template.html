@@ -1491,7 +1491,7 @@ const ENTER={
   intro();
  },
  turm(){
-  const s=S();boatAt='turm';player(64,176);const jk=sprite(NPC.jakob.eq,150,172);jk.id='jakob';layer.appendChild(jk);const walked=!RM&&LPC.ok&&LPC.okR&&jakobWalk(jk);if(typeof jakobAnim==='function')jakobAnim(jk,walked?2900:0);
+  const s=S();boatAt='turm';const pt=player(64,176);const jk=sprite(NPC.jakob.eq,150,172);jk.id='jakob';layer.appendChild(jk);layer.appendChild(pt);const walked=!RM&&LPC.ok&&LPC.okR&&jakobWalk(jk);if(typeof jakobAnim==='function')jakobAnim(jk,walked?2900:0);
   if(s.licht){const bm=document.createElement('div');bm.className='beam';layer.appendChild(bm)}
   hot(124,110,44,66,'Rede mit dem alten Wärter Jakob',()=>{if(typeof jakobGeste==='function')jakobGeste();talkJakob()});
   hot(212,0,42,30,'Die Lampe des Leuchtturms',useLamp);hot(222,124,22,26,'Die Tür des Leuchtturms',()=>S().laterne?go('galerie'):useLamp());if(s.laterne)tag(232,120,_`↑ Galerie`);
@@ -1500,7 +1500,7 @@ const ENTER={
  },
  galerie(){
   boatAt='turm';
-  const s=S(),pl=player(150,166),a=sprite(NPC.jakob.eq,104,160);a.id='jakobG';layer.appendChild(a);
+  const s=S(),pl=player(150,166),a=sprite(NPC.jakob.eq,104,160);a.id='jakobG';layer.appendChild(a);layer.appendChild(pl);
   const side=(d,eq)=>{if(!LPC.okR)return;const e=Object.assign({},DEF,eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];d.style.backgroundImage=`url(${stripR(e)})`;d.style.backgroundPosition='0 0'};
   side(a,NPC.jakob.eq);if(typeof npcAnim==='function')npcAnim(a,'jakobR',{scene:'galerie',watch:()=>S().laterne?1:0});setTimeout(()=>{if(scene==='galerie'&&P())side(pl,P().eq)},1600);
   {const fr=document.createElement('canvas');fr.width=320;fr.height=180;fr.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated';SCN.galerie();if(galFG&&galFG.front)fr.getContext('2d').drawImage(galFG.front,0,0);layer.appendChild(fr)}
