@@ -412,3 +412,36 @@ ENTER.barbier=function(){layer.classList.add('warm');const s=S();boatAt='dorf';P
   if(s.barbFertig&&!s.kamm){say(NPC.fidelio.name,_`Ah, du schon wieder! Moment, ich hole nur schnell etwas aus dem Keller...`);setTimeout(()=>{if(scene!=='barbier')return;f.style.display='none';barbKammHot();setTimeout(()=>{if(scene==='barbier'&&f.style.display==='none'&&!S().kamm)fidelioZurueck()},9000)},1800)}
   else setTimeout(()=>{if(scene==='barbier')walkTo(206,talkFigaro)},1600);
 };
+
+// ---- Taverne nach dem Barbier: voll mit Gästen ----
+ICON.krug=pix(6,7,R=>{R(0,1,5,6,'#a8a8b4');R(1,2,3,4,'#d8c890');R(0,0,5,2,'#f4f0e8');R(5,2,1,3,'#8a8a96')});
+ICON.flasche=pix(4,10,R=>{R(1,0,2,3,'#3a8a3a');R(0,3,4,7,'#2a7a2a');R(1,4,1,4,'#8ae08a')});
+(()=>{const st=document.createElement('style');st.textContent=`
+.gast .krug{position:absolute;left:62%;top:46%;width:12%;aspect-ratio:6/7;background-size:100% 100%;image-rendering:pixelated;animation:gKrug 3.6s infinite;transform-origin:20% 80%}
+@keyframes gKrug{0%,60%,100%{transform:none}70%,85%{transform:translate(-60%,-170%) rotate(-55deg)}}
+.gast.lach{animation:gLach 2.8s infinite}@keyframes gLach{0%,70%,100%{transform:translateX(-50%)}75%,85%{transform:translateX(-50%) translateY(-2%)}80%,90%{transform:translateX(-50%) translateY(1%)}}
+.gast.schaukel{transform-origin:50% 0;animation:gSchaukel 2.4s ease-in-out infinite alternate}
+@keyframes gSchaukel{from{transform:translateX(-50%) rotate(-16deg)}to{transform:translateX(-50%) rotate(16deg)}}
+.gast .seil{position:absolute;left:34%;top:-30%;width:2.5%;height:40%;z-index:-1;background:#2a1a10;box-shadow:14px 0 #2a1a10}
+.gast .fl{position:absolute;left:70%;top:40%;width:8%;aspect-ratio:4/10;background-size:100% 100%;image-rendering:pixelated;transform:rotate(30deg)}
+.gast.liegt{transform:translateX(-50%) rotate(-90deg);transform-origin:50% 85%}
+.gast .zzz{position:absolute;left:30%;top:10%;font:400 8px var(--px);color:#fff3d6;animation:gZ 2.4s infinite;transform:rotate(90deg)}
+.gast .zzz:nth-child(2){animation-delay:.8s}.gast .zzz:nth-child(3){animation-delay:1.6s}
+@keyframes gZ{0%{opacity:0;translate:0 0}30%{opacity:1}100%{opacity:0;translate:-30px -10px}}`;document.head.appendChild(st)})();
+const GAESTE=[
+  {x:22,y:150,eq:{figur:'A',haut:'light',frisur:'long',haar:'ginger',bart:'beard',kopf:'kapitaen',shirt:'jacke',farbe:'maroon',schultern:'epgold',guertel:'leder',hose:'dunkel',schuhe:'stiefel',waffe:'degen'},a:'lach',krug:1,t:()=>_`Ich bin Kapitän Rotbart! Na ja, eigentlich nur Matrose Rotbart. Aber der Bart ist echt.`},
+  {x:50,y:146,eq:{figur:'B',haut:'brown',frisur:'none',haar:'black',bart:'trimmed',kopf:'piratentuch',auge:'links',shirt:'hemd',farbe:'navy',guertel:'scharot',hose:'pluder',schuhe:'stiefel',ohr:'ringl'},a:'',krug:1,t:()=>_`Seit Figaro uns entlaust hat, juckt nichts mehr. Darauf trinken wir!`},
+  {x:118,y:152,eq:{figur:'A',haut:'olive',frisur:'messy1',haar:'black',bart:'stoppel',kopf:'tuchblau',shirt:'tank',farbe:'white',guertel:'leder',hose:'streifen',schuhe:'none'},a:'lach',krug:1,t:()=>_`Hast du die Wachen gesehen? Alle frisch rasiert! Sie sehen aus wie gerupfte Hühner.`},
+  {x:164,y:150,eq:{figur:'B',haut:'amber',frisur:'wavy',haar:'chestnut',kopf:'tuchrot',shirt:'scoop',farbe:'teal',guertel:'scharot',hose:'rock',schuhe:'schuhe',ohr:'beide',hals:'perlen'},a:'',krug:1,t:()=>_`Ich segle seit zehn Jahren. Wer mir eine Rechnung vorrechnet, die nicht aufgeht, fliegt über Bord.`},
+  {x:204,y:134,eq:{figur:'A',haut:'taupe',frisur:'buzzcut',haar:'gray',bart:'walrus',kopf:'muetze',shirt:'hemd',farbe:'red',guertel:'leder',hose:'braun',schuhe:'stiefel'},a:'',krug:1,bar:1,t:()=>_`Pssst. Man sagt, im Gefängnis des Gouverneurs sitzt einer, der den Weg zum Schatz kennt.`},
+  {x:300,y:134,eq:{figur:'A',haut:'bronze',frisur:'dreadlocks_long',haar:'black',bart:'medium',kopf:'totenkopftuch',shirt:'weste',farbe:'black',guertel:'doppel',hose:'dunkel',schuhe:'stiefel',ohr:'silber'},a:'lach',krug:1,bar:1,t:()=>_`Noch ein Rum, Wirt! Und einen für meinen Papagei. Der ist leider unsichtbar.`},
+  {x:124,y:100,eq:{figur:'A',haut:'light',frisur:'bedhead',haar:'blonde',bart:'none',kopf:'feder',shirt:'hemd',farbe:'sky',guertel:'leder',hose:'leinen',schuhe:'stiefel'},a:'schaukel',fl:1,t:()=>_`Juhuu! Von hier oben sieht die Welt viel runder aus!`},
+  {x:236,y:168,eq:{figur:'A',haut:'olive',frisur:'curly_short',haar:'dark_brown',bart:'beard',kopf:'dreispitzbraun',shirt:'jacke',farbe:'forest',guertel:'leder',hose:'braun',schuhe:'stiefel'},a:'liegt',zzz:1,t:()=>_`Chrrr... noch... fünf Minuten... Mama...`}];
+function tavVoll(cover){
+  GAESTE.forEach((g,i)=>{const f=sprite(g.eq,g.x,g.y,'gast '+(g.a||''));f.style.animationDelay=(i*.7)+'s';
+    if(g.krug){const k=document.createElement('i');k.className='krug';k.style.backgroundImage=`url(${ICON.krug})`;k.style.animationDelay=(i*.9)+'s';f.appendChild(k)}
+    if(g.fl){const sl=document.createElement('i');sl.className='seil';f.appendChild(sl);const k=document.createElement('i');k.className='fl';k.style.backgroundImage=`url(${ICON.flasche})`;f.appendChild(k)}
+    if(g.zzz)for(let j=0;j<3;j++){const z=document.createElement('span');z.className='zzz';z.textContent='z';f.appendChild(z)}
+    if(g.bar)layer.insertBefore(f,cover);else layer.appendChild(f);
+    const hx=g.a==='liegt'?g.x-24:g.x-12,hy=g.a==='liegt'?g.y-16:g.y-50;
+    hot(hx,hy,g.a==='liegt'?48:24,g.a==='liegt'?16:50,'Gast',()=>walkTo(Math.max(14,Math.min(150,g.x)),()=>say(_`Gast`,g.t())))})}

@@ -1436,13 +1436,13 @@ const ENTER={
    P(160,122,160,44,'#5a3820');P(160,118,160,6,'#7a5030');P(160,124,160,2,'#2a1a0c');for(let k=166;k<320;k+=26){P(k,130,20,30,'#4a2e18');P(k+2,132,16,26,'#5a3820')}P(160,160,160,4,'#24140a');
    for(let i=0;i<260;i++){const xx=160+Math.random()*160,yy=118+Math.random()*46;P(xx,yy,1+(Math.random()*3|0),1,Math.random()<.5?'#3a2414':'#6a4a2a')}for(let i=0;i<8;i++){const xx=166+Math.random()*150;P(xx,119,6+Math.random()*10,1,'#8a6a2a')}P(240,116,8,3,'#a0a8b8');P(248,117,10,2,'#8a6a2a');P(300,113,3,5,'#2f6a32');
    P(262,108,7,10,'#c8d0e0');P(262,107,7,2,'#f0f2fa');P(200,110,6,8,'#c8d0e0');P(220,112,10,6,'#f0e8d0');
-   const im=document.createElement('img');im.src=c.toDataURL();im.alt='';im.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;filter:brightness(.62) sepia(.25)';layer.appendChild(im)}
+   const im=document.createElement('img');im.src=c.toDataURL();im.alt='';im.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;filter:brightness(.62) sepia(.25)';layer.appendChild(im);if(S().barbFertig&&typeof tavVoll==='function')tavVoll(im)}
   hot(212,90,50,60,'Rede mit dem Wirt',()=>walkTo(150,talk));
   hot(60,62,40,64,'Spielautomat',()=>walkTo(96,()=>{if(!SLOT_ON){say(W,_`Der alte Spielautomat? Den habe ich abgeschlossen. Vielleicht schliesse ich ihn ein andermal wieder auf.`);return}
     const st=S();if(!st.slotSeen){st.slotSeen=true;save();say(W,_`Spiel ruhig, wenn du willst. Aber meine Gäste haben den Kopf zu sehr im Nebel, um daraus schlau zu werden. Eine Drehung kostet eine Dublone, und mehr als ${SLOT_CAP} am Tag spuckt die alte Kiste nicht aus.`,[[_`Spielen`,openSlot],[_`Lieber nicht`,()=>say(W,_`Wie du willst.`)]]);return}openSlot()}));tag(80,58,_`Spielautomat`);
   hot(0,40,22,120,'Zurück ins Dorf',()=>walkTo(14,()=>go('dorf')));tag(20,24,_`← Dorf`);
   const ground=hot(0,150,320,30,'Hierhin gehen',()=>{});ground.classList.add('ground');ground.addEventListener('click',e=>{const r=ground.getBoundingClientRect();walkTo(Math.max(14,Math.min(150,(e.clientX-r.left)/r.width*320)))});
-  if(!s.tavBesucht){setTimeout(()=>{if(scene!=='taverne')return;walkTo(150,()=>{talk();s.tavBesucht=true;save();quest()})},1600)}else say(_`Erzähler`,_`Die Taverne ist fast leer. Nur der Wirt poliert seine Krüge.`);
+  if(!s.tavBesucht){setTimeout(()=>{if(scene!=='taverne')return;walkTo(150,()=>{talk();s.tavBesucht=true;save();quest()})},1600)}else if(s.barbFertig)say(_`Erzähler`,_`Die Taverne ist brechend voll. Es wird gesungen, getrunken und gestritten.`);else say(_`Erzähler`,_`Die Taverne ist fast leer. Nur der Wirt poliert seine Krüge.`);
  },
  dorf(){
   const s=S();boatAt='dorf';PL=player(100,176);PL._x=100;layer.classList.add('night');
