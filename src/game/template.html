@@ -413,16 +413,28 @@ const SCN={
   // ferne Schiffe
   const sh=(x,y)=>{if((t>>3)%5)R(x+12,y-3,1,1,'#ffe066');R(x,y,14,3,'#2a1a2a');R(x+6,y-10,1,10,'#2a1a2a');R(x+2,y-8,4,6,'#e8d8c0');R(x+7,y-9,5,7,'#e8d8c0')};const bob=k=>Math.sin(t/9+k)>0?1:0;sh(Math.round((110+t*.1)%360)-20,96+bob(0));sh(Math.round((30+t*.06)%360)-20,112+bob(2));
   const lt=!!S().licht;if(!turmFG||turmFG.lt!==lt){const c=document.createElement('canvas');c.width=320;c.height=180;turmFG={c,lt};G=c.getContext('2d');
-  // Felsklippe rechts
+  // Ferne Landzungen links im Abenddunst: je weiter weg, desto heller und rosiger
+  {const far=x=>Math.round(93-17*Math.exp(-(((x-34)/30)**2))-9*Math.exp(-(((x-96)/18)**2))+Math.sin(x/5)*.8),mid=x=>Math.round(107-20*Math.exp(-(((x-8)/24)**2))-7*Math.exp(-(((x-52)/13)**2))+Math.sin(x/4)*1.2);
+   for(let x=0;x<140;x++){if(far(x)>=91)continue;for(let y=far(x);y<92;y++)R(x,y,1,1,y<far(x)+1?'#d8909a':dth(x,y)<.5?'#a8788e':'#9c7088');R(x,92,1,1,hsh(x,9)<.6?'#f8d0c0':'#c8a0b0')}
+   for(let x=0;x<104;x++){const t0=mid(x);if(t0>=106)continue;for(let y=t0;y<106;y++){const lit=(mid(x-1)>mid(x+1));R(x,y,1,1,y<t0+2?(lit?'#e89070':'#8a6078'):(lit&&dth(x,y)<.5?'#7a5470':'#664864'))}R(x,106,1,1,hsh(x,7)<.7?'#fff0e0':'#d8b0c0')}}
+  // Felsklippe rechts: Kante mit Grasüberhang, Felswand aus Pfeilern mit Licht- und Schattenseiten, unten dunkler
   const ctop=x=>Math.round(118-Math.max(0,(x-150))*.35+Math.sin(x/7)*2);
-  for(let x=150;x<320;x++){const top=ctop(x);for(let y=top;y<180;y++){const n=hsh(x,y),st=((y+Math.sin(x/9)*3+Math.sin(x/23)*4)|0)%9,lit=Math.max(0,(205-x)/45-(y-top)/90)>dth(x,y)+.1;let c=lit?(n<.15?'#8a6870':'#9a7478'):(n<.15?'#5a5060':'#6a6070');if(st===0)c=lit?'#6e5664':'#4e4656';else if(st===1&&n<.6)c=lit?'#b08a84':'#7a7080';if(x<156)c=n<.5?'#4e4656':'#5a5060';if(y<top+2)c='#7aa056';else if(y<top+4)c=n<.5?'#5a7a42':'#4e6a3a';R(x,y,1,1,c)}}
-  for(let i=0;i<10;i++){let x=160+rnd()*150|0,y=ctop(x)+8+rnd()*20|0;for(let k=0;k<8;k++){R(x,y,1,1,'#3e3646');x+=rnd()<.5?1:0;y++}}
+  for(let x=150;x<320;x++){const top=ctop(x),col=Math.floor((x+Math.sin(x/13)*4)/9),cu=((x+Math.sin(x/13)*4)%9)/9,colLit=hsh(col,4)<.55;for(let y=top;y<180;y++){const n=hsh(x,y),depth=(y-top)/(180-top),sunL=Math.max(0,(215-x)/60);
+     let lit=colLit?cu<.55:cu<.25;let cc,k=lit?(.75-depth*.6+sunL*.4):(.3-depth*.25);if(k>dth(x,y)+.3)cc='#b88470';else if(k>dth(x,y))cc='#8e6668';else cc=depth>.6?'#3e3448':'#54465a';
+     if(Math.abs(cu-.55)<.06&&colLit)cc='#3a3044';if(n<.04)cc='#2e2638';if(((y*.6+x*.2)|0)%13===0&&n<.5)cc=lit?'#a07070':'#463c50';
+     if(y<top+2)cc='#8ab05e';else if(y<top+4)cc=n<.5?'#5a7a42':'#4e6a3a';else if(y<top+6&&hsh(x,y)<.45)cc='#3e5a32';R(x,y,1,1,cc)}}
+  // vorgelagerter dunkler Felsen unten links an der Klippe, gibt Tiefe
   for(let x=158;x<316;x+=11+(hsh(x,1)*6|0)){const y=ctop(x)-2;R(x-3,y,8,3,'#3f6a32');R(x-2,y-2,6,2,'#4f8a3c');R(x-1,y-3,3,1,'#5fa048');if(hsh(x,2)<.5){R(x-1,y-1,1,1,'#f4f4f4');R(x+2,y,1,1,'#ffd34d')}else R(x+1,y-1,1,1,'#e86a9a')}
-  // Wiese auf der Klippe mit Pfad
-  R(0,148,320,32,'#5a7a42');for(let i=0;i<120;i++)R(rnd()*318,150+rnd()*28,2,1,rnd()<.5?'#6a9a4a':'#4a6a36');for(let x=0;x<320;x+=2)R(x,148,1,1,'#7aa056');
-  for(let i=0;i<40;i++){const x=rnd()*316,y=150+rnd()*28;R(x,y-2,1,3,'#7ab05a');R(x+1,y-3,1,4,'#5a8a46');R(x+2,y-1,1,2,'#7ab05a')}
-  for(let i=0;i<46;i++){const x=rnd()*318,y=151+rnd()*27,c=['#f4f4f4','#ffd34d','#e86a9a','#a88ae8'][rnd()*4|0];R(x,y,1,1,c);if(rnd()<.4){R(x-1,y,1,1,c);R(x+1,y,1,1,c);R(x,y-1,1,1,c);R(x,y,1,1,'#ffd34d')}}
-  for(let k=0;k<13;k++){const x=56+k*8+(hsh(k,3)*3|0),y=165+(k%2)+(hsh(k,4)*2|0),w=5+(hsh(k,5)*3|0);R(x,y+1,w,3,'#6a5a48');R(x,y,w,3,'#b8a080');R(x+1,y,w-2,1,'#d0b898');R(x+w-1,y+1,1,2,'#8a7660')}
+  // Wiese in Perspektive: hinten feine Halme, vorne grosse Büschel und Blüten
+  for(let y=148;y<180;y++){const d=(y-148)/32;for(let x=0;x<320;x++){const n=hsh(x,y);R(x,y,1,1,d<.15?(n<.5?'#7a9a52':'#6a8a4a'):(n<.3?'#4a6a36':n<.7?'#5a7a42':'#5e8044'))}}
+  for(let x=0;x<320;x+=2)R(x,148,1,1,'#9ab868');
+  for(let i=0;i<70;i++){const y=150+Math.floor(rnd()*28),d=(y-148)/32,x=rnd()*316,h=1+Math.round(d*5);for(let k=0;k<h;k++){R(x,y-k,1,1,k===h-1?'#8ac060':'#5a8a46');if(d>.5){R(x+1,y-k+1,1,1,'#4a7a3a');R(x-1,y-k+1,1,1,'#6aa04a')}}}
+  for(let i=0;i<50;i++){const y=150+Math.floor(rnd()*28),d=(y-148)/32,x=rnd()*318,c2=['#f4f4f4','#ffd34d','#e86a9a','#a88ae8'][rnd()*4|0];R(x,y,1,1,c2);if(d>.45){R(x-1,y,1,1,c2);R(x+1,y,1,1,c2);R(x,y-1,1,1,c2);R(x,y,1,1,'#ffd34d');R(x,y+1,1,2,'#4a7a3a')}}
+  // Pfad schlängelt sich zur Tür, vorne breit, hinten schmal
+  {const pts=[[24,180],[70,172],[120,164],[170,157],[205,152],[232,149]];for(let i=0;i<pts.length-1;i++){const [a,b]=pts[i],[c3,d3]=pts[i+1];const n=Math.ceil(Math.hypot(c3-a,d3-b));for(let k=0;k<=n;k++){const x=a+(c3-a)*k/n,y=b+(d3-b)*k/n,w=Math.round(2+(y-148)*.5);for(let q=-w;q<=w;q++){const yy=Math.round(y+q*.5),xx=Math.round(x+q*.15);const e=Math.abs(q)>w-1;R(xx,yy,2,1,e?'#8a7660':hsh(xx,yy)<.15?'#a89070':hsh(xx,yy)<.6?'#c8ae88':'#bca27e')}}}
+   for(let i=0;i<14;i++){const k=rnd();const seg=Math.min(pts.length-2,Math.floor(k*(pts.length-1))),u=k*(pts.length-1)-seg,[a,b]=pts[seg],[c3,d3]=pts[seg+1],x=a+(c3-a)*u,y=b+(d3-b)*u,sz=1+Math.round((y-148)/12);R(x,y,sz+1,sz,'#8a7a68');R(x,y,sz,1,'#e0ccaa')}}
+  // Zaunpfähle am Klippenrand in Perspektive
+  for(let k=0;k<7;k++){const x=150+k*12,y=148-Math.round(k*.6),h=10-k;R(x,y-h,2,h,'#5e3a1a');R(x,y-h,1,h,'#8a5a2b');if(k<6){for(let q=0;q<12;q++)R(x+q,y-h+2-Math.round(q*.05),1,1,'#7a4a24')}}
   // Leuchtturm
   const tx=232;
   for(let y=30;y<148;y++){const w=Math.round(13+(y-30)*.09);const band=Math.floor((y-30)/16)%2;for(let x=-w;x<w;x++){const u=(x+w)/(2*w),d=dth(tx+x,y);let c=band?(u<.18?(u<.08?'#ffe8d0':'#fbd8c0'):u>.62?(u>.8?(u>.92?'#8a8090':'#a8a0a8'):(d<.5?'#c8c0bc':'#d6d0c8')):'#ece4da'):(u<.18?(u<.08?'#ff8870':'#f06a60'):u>.62?(u>.8?(u>.92?'#5a1820':'#781e28'):(d<.5?'#98262e':'#a82c34')):'#c8343c');if((y-30)%4===3&&band)c=u>.62?'#b0a8a8':'#d8d0c6';if(hsh(tx+x,y)<.012)c=band?'#9a9090':'#6a1820';R(tx+x,y,1,1,c)}}
