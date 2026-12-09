@@ -3718,5 +3718,241 @@
 "Faktorisieren, Bruchterme, Bruchgleichungen": [
 "Factorising, rational expressions, rational equations",
 "Fattorizzare, frazioni algebriche, equazioni fratte"
+],
+"Faktorisieren, Bruchterme, Gleichungssysteme, Bruchgleichungen": [
+"Factorising, rational expressions, systems of equations, rational equations",
+"Fattorizzare, frazioni algebriche, sistemi lineari, equazioni fratte"
+],
+"einsetzen:": [
+"substitute:",
+"sostituire:"
+],
+"gleichsetzen:": [
+"equate:",
+"uguagliare:"
+],
+"in I einsetzen:": [
+"substitute into I:",
+"sostituire in I:"
+],
+"II durch": [
+"II divided by",
+"II diviso"
+],
+"Gleiche Steigung, anderer y-Achsenabschnitt: parallele Geraden, 𝕃 = { }.": [
+"Same slope, different y-intercept: parallel lines, 𝕃 = { }.",
+"Stessa pendenza, intercetta diversa: rette parallele, 𝕃 = { }."
+],
+"Beide Gleichungen beschreiben dieselbe Gerade: unendlich viele Lösungen.": [
+"Both equations describe the same line: infinitely many solutions.",
+"Le due equazioni descrivono la stessa retta: infinite soluzioni."
+],
+"z. B. mit I x eliminieren:": [
+"e.g. eliminate x using I:",
+"p. es. eliminare x con I:"
+],
+"Einsetzungsverfahren": [
+"Substitution method",
+"Metodo di sostituzione"
+],
+"Gleichsetzungsverfahren": [
+"Equating method",
+"Metodo del confronto"
+],
+"Additionsverfahren": [
+"Elimination method",
+"Metodo di riduzione"
+],
+"Gleichungssystem mit Brüchen": [
+"System with fractions",
+"Sistema con frazioni"
+],
+"Sonderfall": [
+"Special case",
+"Caso speciale"
+],
+"Drei Unbekannte": [
+"Three unknowns",
+"Tre incognite"
+],
+"Die Läuse sind weg, aber jetzt das nächste Unglück: Meine <b>Preisliste</b> ist mit Wundermittel verschmiert, und ohne Preise dreht sich nicht einmal meine <b>Barbierstange</b>. Lesbar sind nur noch die Summen. Das sind lauter <b>Gleichungssysteme</b>!": [
+"The lice are gone, but now the next disaster: my <b>price list</b> is smeared with miracle tonic, and without prices not even my <b>barber pole</b> turns. Only the totals are still readable. They are all <b>systems of equations</b>!",
+"I pidocchi sono spariti, ma ecco la prossima disgrazia: il mio <b>listino prezzi</b> è macchiato di intruglio, e senza prezzi non gira nemmeno il mio <b>palo da barbiere</b>. Si leggono solo le somme. Sono tutti <b>sistemi di equazioni</b>!"
+],
+"Noch {0} Zeilen der Preisliste.": [
+"{0} more lines of the price list.",
+"Ancora {0} righe del listino."
+],
+"Auf der Preisliste steht noch (<i>x</i>: Rasur, <i>y</i>: Haarschnitt, in Silberstücken):": [
+"The price list still says (<i>x</i>: shave, <i>y</i>: haircut, in pieces of silver):",
+"Sul listino si legge ancora (<i>x</i>: rasatura, <i>y</i>: taglio, in monete d'argento):"
+],
+"Zwei Lehrlinge haben den Preis eines Zahnziehens notiert, jeder auf seine Art:": [
+"Two apprentices noted the price of pulling a tooth, each in their own way:",
+"Due apprendisti hanno annotato il prezzo di un'estrazione, ognuno a modo suo:"
+],
+"Diese zwei Zeilen sind noch lesbar:": [
+"These two lines are still readable:",
+"Queste due righe si leggono ancora:"
+],
+"Figaros Rezept mit Mischverhältnissen. Bring zuerst beide Gleichungen in die Form <i>ax</i> + <i>by</i> = <i>c</i>:": [
+"Figaro's recipe with mixing ratios. First bring both equations into the form <i>ax</i> + <i>by</i> = <i>c</i>:",
+"La ricetta di Figaro con i rapporti di miscela. Porta prima le due equazioni nella forma <i>ax</i> + <i>by</i> = <i>c</i>:"
+],
+"Zwei Kopien der Preisliste. Eine davon ist geschummelt... oder doch nicht?": [
+"Two copies of the price list. One of them is fake... or is it?",
+"Due copie del listino. Una è truccata... o forse no?"
+],
+"Rasur (<i>x</i>), Haarschnitt (<i>y</i>) und Zahnziehen (<i>z</i>):": [
+"Shave (<i>x</i>), haircut (<i>y</i>) and tooth pulling (<i>z</i>):",
+"Rasatura (<i>x</i>), taglio (<i>y</i>) ed estrazione (<i>z</i>):"
+],
+"1. Setze ein. Welche Gleichung mit nur <i>x</i> entsteht?": [
+"1. Substitute. Which equation with only <i>x</i> do you get?",
+"1. Sostituisci. Quale equazione con sola <i>x</i> ottieni?"
+],
+"Gleichung:": [
+"Equation:",
+"Equazione:"
+],
+"z. B. 3x + 2(2x − 1) = 12": [
+"e.g. 3x + 2(2x − 1) = 12",
+"p. es. 3x + 2(2x − 1) = 12"
+],
+"2. Löse das System.": [
+"2. Solve the system.",
+"2. Risolvi il sistema."
+],
+"1. Setze gleich. Welche Gleichung mit nur <i>x</i> entsteht?": [
+"1. Equate. Which equation with only <i>x</i> do you get?",
+"1. Uguaglia. Quale equazione con sola <i>x</i> ottieni?"
+],
+"z. B. 2x + 1 = −x + 7": [
+"e.g. 2x + 1 = −x + 7",
+"p. es. 2x + 1 = −x + 7"
+],
+"1. Womit multiplizierst du die Gleichungen, damit beim Addieren <i>x</i> oder <i>y</i> wegfällt?": [
+"1. By what do you multiply the equations so that <i>x</i> or <i>y</i> cancels when adding?",
+"1. Per quanto moltiplichi le equazioni perché sommando sparisca <i>x</i> o <i>y</i>?"
+],
+"Negative Zahlen sind erlaubt. 2. Löse das System.": [
+"Negative numbers are allowed. 2. Solve the system.",
+"Sono ammessi numeri negativi. 2. Risolvi il sistema."
+],
+"z. B. 3x + 2y = 18": [
+"e.g. 3x + 2y = 18",
+"p. es. 3x + 2y = 18"
+],
+"Löse das System.": [
+"Solve the system.",
+"Risolvi il sistema."
+],
+"1. Eliminiere eine Unbekannte. Welche zwei Gleichungen mit nur zwei Unbekannten erhältst du?": [
+"1. Eliminate one unknown. Which two equations with only two unknowns do you get?",
+"1. Elimina un'incognita. Quali due equazioni con due sole incognite ottieni?"
+],
+"z. B. 3y − z = 4": [
+"e.g. 3y − z = 4",
+"p. es. 3y − z = 4"
+],
+"Wie viele Lösungen hat das System?": [
+"How many solutions does the system have?",
+"Quante soluzioni ha il sistema?"
+],
+"genau eine": [
+"exactly one",
+"esattamente una"
+],
+"keine": [
+"none",
+"nessuna"
+],
+"unendlich viele": [
+"infinitely many",
+"infinite"
+],
+"Schau genau hin: Forme beide Gleichungen nach <i>y</i> um.": [
+"Look closely: solve both equations for <i>y</i>.",
+"Guarda bene: esplicita entrambe le equazioni rispetto a <i>y</i>."
+],
+"Fast: Vergleiche auch den <i>y</i>-Achsenabschnitt.": [
+"Almost: compare the <i>y</i>-intercept too.",
+"Quasi: confronta anche l'intercetta sull'asse <i>y</i>."
+],
+"Die Gleichung kann ich nicht lesen. Sie braucht genau ein =.": [
+"I cannot read the equation. It needs exactly one =.",
+"Non riesco a leggere l'equazione. Serve esattamente un =."
+],
+"Schreib zuerst die Gleichung mit nur <i>x</i> auf.": [
+"First write down the equation with only <i>x</i>.",
+"Scrivi prima l'equazione con sola <i>x</i>."
+],
+"In deiner Gleichung kommt noch <i>y</i> vor.": [
+"Your equation still contains <i>y</i>.",
+"Nella tua equazione c'è ancora <i>y</i>."
+],
+"Deine Gleichung mit <i>x</i> stimmt nicht.": [
+"Your equation in <i>x</i> is not right.",
+"La tua equazione in <i>x</i> non è giusta."
+],
+"Gib bei I und II je eine Zahl ein.": [
+"Enter a number for both I and II.",
+"Inserisci un numero sia per I sia per II."
+],
+"Fast: Beim Addieren musst du ein Vorzeichen umdrehen, sonst verdoppelt sich die Unbekannte.": [
+"Almost: you must flip a sign before adding, otherwise the unknown doubles.",
+"Quasi: prima di sommare devi cambiare un segno, altrimenti l'incognita raddoppia."
+],
+"Mit diesen Faktoren fällt beim Addieren keine Unbekannte weg.": [
+"With these factors no unknown cancels when adding.",
+"Con questi fattori sommando non sparisce nessuna incognita."
+],
+"Eine Gleichung kann ich nicht lesen. Jede braucht genau ein =.": [
+"I cannot read one of the equations. Each needs exactly one =.",
+"Non riesco a leggere un'equazione. Ognuna ha bisogno di esattamente un =."
+],
+"Schreib zuerst beide Gleichungen ohne Brüche auf.": [
+"First write both equations without fractions.",
+"Scrivi prima entrambe le equazioni senza frazioni."
+],
+"Eine deiner Gleichungen ohne Brüche ist nicht gleichwertig.": [
+"One of your equations without fractions is not equivalent.",
+"Una delle tue equazioni senza frazioni non è equivalente."
+],
+"Schreib zuerst die zwei Gleichungen mit zwei Unbekannten auf.": [
+"First write down the two equations with two unknowns.",
+"Scrivi prima le due equazioni con due incognite."
+],
+"In beiden Gleichungen muss dieselbe Unbekannte fehlen.": [
+"The same unknown must be missing in both equations.",
+"In entrambe le equazioni deve mancare la stessa incognita."
+],
+"Deine zwei Gleichungen sagen dasselbe aus.": [
+"Your two equations say the same thing.",
+"Le tue due equazioni dicono la stessa cosa."
+],
+"Beim Eliminieren ist ein Fehler passiert.": [
+"Something went wrong while eliminating.",
+"Nell'eliminazione c'è un errore."
+],
+"Gib <i>x</i>, <i>y</i> und <i>z</i> als Zahlen ein.": [
+"Enter <i>x</i>, <i>y</i> and <i>z</i> as numbers.",
+"Inserisci <i>x</i>, <i>y</i> e <i>z</i> come numeri."
+],
+"Gib <i>x</i> und <i>y</i> als Zahlen ein.": [
+"Enter <i>x</i> and <i>y</i> as numbers.",
+"Inserisci <i>x</i> e <i>y</i> come numeri."
+],
+"Diese Werte liegen nicht in 𝔻, dort wäre ein Nenner null!": [
+"These values are not in 𝔻, a denominator would be zero there!",
+"Questi valori non sono in 𝔻, lì un denominatore sarebbe zero!"
+],
+"Die Lösung stimmt nicht. Setze zur Kontrolle in beide Gleichungen ein.": [
+"The solution is not right. Check by substituting into both equations.",
+"La soluzione non è giusta. Verifica sostituendo in entrambe le equazioni."
+],
+"Auch die Lösung stimmt nicht.": [
+"The solution is not right either.",
+"Anche la soluzione non è giusta."
 ]
 }

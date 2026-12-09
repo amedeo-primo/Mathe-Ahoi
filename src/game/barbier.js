@@ -1,9 +1,11 @@
 // ---------- Kapitel 5: Barbier Figaro (Faktorisieren, Bruchterme kürzen, Bogenmass, Sinus/Kosinus, Bruchgleichungen) ----------
-// Phase 1 Läuse loswerden: fak, kuerz · Phase 2 Barbierstange: bog, sin · Phase 3 Wachen des Gouverneurs: bgl, text
+// Phase 1 Läuse loswerden: fak, kuerz · Phase 2 Preisliste/Barbierstange: Gleichungssysteme · Phase 3 Wachen des Gouverneurs: bgl, text
 // Danach geht Figaro in den Keller, und der stählerne Läusekamm liegt auf der Theke.
 NPC.fidelio={name:_`Barbier Figaro`,eq:{figur:'A',haut:'olive',frisur:'messy1',haar:'black',bart:'walrus',shirt:'weste',farbe:'maroon',guertel:'leder',hose:'streifen',schuhe:'stiefel'}};
 ICON.kamm=pix(16,16,R=>{R(2,4,12,3,'#8a8a96');R(2,4,12,1,'#d8d8e0');for(let k=0;k<6;k++)R(3+k*2,7,1,6,k%2?'#6a6a76':'#a8a8b4');R(2,4,1,9,'#6a6a76');R(13,4,1,9,'#6a6a76');R(5,9,1,1,'#2a1a0a');R(9,11,1,1,'#2a1a0a')});
-const BARB_ZIEL=4,BARB_ORDER=['fak','kuerz','bgl','text']; // Trigo (bog, sin) vorerst ausgeschaltet
+const BARB_GLSCSS=(()=>{const st=document.createElement('style');st.textContent='.gls{display:inline-flex;flex-direction:column;gap:6px;border-left:2px solid currentColor;padding:2px 0 2px 12px;text-align:left}.gls .fr{vertical-align:middle}';document.head.appendChild(st)})();
+const BARB_ZIEL=10,BARB_ORDER=['fak','kuerz','ein','gleich','add','gbr','sond','g3','bgl','text']; // Trigo (bog, sin) vorerst ausgeschaltet
+const BARB_GLS=['ein','gleich','add','gbr','sond','g3'];
 TRACKS.barbier=TRACKS.taverne;
 let barbBG=null,barbTimer=0,BQ=null;
 
@@ -12,17 +14,17 @@ function bParse(src){
   let s=String(src).replace(/[−–]/g,'-').replace(/[·×∙*]/g,'*').replace(/:/g,'/').replace(/,/g,'.').replace(/²/g,'^2').replace(/³/g,'^3').replace(/pi/gi,'π').replace(/\s+/g,'');
   if(!s)return null;const tk=[];let i=0;
   while(i<s.length){const ch=s[i];if(/[0-9.]/.test(ch)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;tk.push({t:'n',v:parseFloat(s.slice(i,j))});i=j;continue}
-    if(ch==='x'||ch==='X'){tk.push({t:'x'});i++;continue}if(ch==='π'){tk.push({t:'n',v:Math.PI,pi:1});i++;continue}if('+-*/^()'.includes(ch)){tk.push({t:ch});i++;continue}return null}
+    if(/[xyzXYZ]/.test(ch)){tk.push({t:'x',n:ch.toLowerCase()});i++;continue}if(ch==='π'){tk.push({t:'n',v:Math.PI,pi:1});i++;continue}if('+-*/^()'.includes(ch)){tk.push({t:ch});i++;continue}return null}
   const out=[];for(let k=0;k<tk.length;k++){const a=tk[k],b=tk[k+1];out.push(a);if(b&&(a.t==='n'||a.t==='x'||a.t===')')&&(b.t==='n'||b.t==='x'||b.t==='('))out.push({t:'*',imp:1})}
   let p=0;const peek=()=>out[p],eat=t=>{if(out[p]&&out[p].t===t){p++;return true}return false};
   function E(){let n=T();while(peek()&&(peek().t==='+'||peek().t==='-')){const o=out[p++].t;n={t:o,a:n,b:T()}}return n}
   function T(){let n=F();while(peek()&&(peek().t==='*'||peek().t==='/')){const o=out[p++].t;n={t:o,a:n,b:F()}}return n}
   function F(){const b=U_();if(eat('^'))return{t:'^',a:b,b:F()};return b}
   function U_(){if(eat('-'))return{t:'neg',a:U_()};if(eat('+'))return U_();return Pr()}
-  function Pr(){const k=out[p];if(!k)throw 0;if(k.t==='n'){p++;return{t:'n',v:k.v,pi:k.pi}}if(k.t==='x'){p++;return{t:'x'}}if(eat('(')){const n=E();if(!eat(')'))throw 0;return n}throw 0}
+  function Pr(){const k=out[p];if(!k)throw 0;if(k.t==='n'){p++;return{t:'n',v:k.v,pi:k.pi}}if(k.t==='x'){p++;return{t:'x',n:k.n}}if(eat('(')){const n=E();if(!eat(')'))throw 0;return n}throw 0}
   try{const ast=E();if(p!==out.length)return null;return ast}catch(e){return null}}
-function bEval(n,x){switch(n.t){case 'n':return n.v;case 'x':return x;case 'neg':return -bEval(n.a,x);case '+':return bEval(n.a,x)+bEval(n.b,x);case '-':return bEval(n.a,x)-bEval(n.b,x);case '*':return bEval(n.a,x)*bEval(n.b,x);case '/':return bEval(n.a,x)/bEval(n.b,x);case '^':return Math.pow(bEval(n.a,x),bEval(n.b,x))}return NaN}
-const bHasX=n=>n.t==='x'||(n.a&&bHasX(n.a))||(n.b&&bHasX(n.b));
+function bEval(n,x){switch(n.t){case 'n':return n.v;case 'x':return typeof x==='object'?x[n.n]:x;case 'neg':return -bEval(n.a,x);case '+':return bEval(n.a,x)+bEval(n.b,x);case '-':return bEval(n.a,x)-bEval(n.b,x);case '*':return bEval(n.a,x)*bEval(n.b,x);case '/':return bEval(n.a,x)/bEval(n.b,x);case '^':return Math.pow(bEval(n.a,x),bEval(n.b,x))}return NaN}
+const bHasX=n=>(n.t==='x'&&n.n==='x')||(n.a&&bHasX(n.a))||(n.b&&bHasX(n.b));
 const bHasPi=n=>(n.t==='n'&&n.pi)||(n.a&&bHasPi(n.a))||(n.b&&bHasPi(n.b));
 // Produkt aus mindestens zwei Faktoren mit x, oder Konstante mal Faktor, oder Potenz eines Faktors
 const bIsProduct=n=>{if(n.t==='neg')return bIsProduct(n.a);if(n.t==='^')return bHasX(n.a);if(n.t==='*')return bHasX(n.a)||bHasX(n.b);return false};
@@ -32,8 +34,61 @@ const sgn=(v,first)=>v<0?(first?'−':' − ')+Math.abs(v):(first?''+v:' + '+v);
 const lin=(c)=>c===0?'<i>x</i>':`(<i>x</i>${sgn(c)})`;
 const poly2=(b,c)=>`<i>x</i><sup>2</sup>${b?(b<0?' − ':' + ')+(Math.abs(b)===1?'':Math.abs(b))+'<i>x</i>':''}${c?sgn(c):''}`;
 
+// ---- Gleichungssysteme ----
+const bHasV=(n,v)=>(n.t==='x'&&n.n===v)||(n.a&&bHasV(n.a,v))||(n.b&&bHasV(n.b,v));
+// Gleichung "L = R" → AST von L − R
+function bEq(src){const t=String(src).split('=');if(t.length!==2)return null;const a=bParse(t[0]),b=bParse(t[1]);return a&&b?{t:'-',a,b}:null}
+// lineare Form [a,b,c,d] mit a·x + b·y + c·z + d, oder null wenn nicht linear
+function bLin(ast){const f=(x,y,z)=>bEval(ast,{x,y,z}),d=f(0,0,0),a=f(1,0,0)-d,b=f(0,1,0)-d,c=f(0,0,1)-d;if(![a,b,c,d].every(isFinite))return null;
+  for(const [x,y,z] of [[1.7,-2.3,.6],[-3.1,.9,2.2],[4.4,3.3,-1.8],[-.7,-4.1,3.9]]){const v=f(x,y,z);if(!isFinite(v)||Math.abs(v-(a*x+b*y+c*z+d))>1e-6*Math.max(1,Math.abs(v)))return null}return [a,b,c,d]}
+// gleichwertige lineare Gleichungen: Vielfache voneinander
+const bProp=(u,v)=>{let k=null;for(let i=0;i<4;i++){if(Math.abs(v[i])>1e-9){k=u[i]/v[i];break}}if(k===null||Math.abs(k)<1e-9)return false;return u.every((w,i)=>Math.abs(w-k*v[i])<1e-6*Math.max(1,Math.abs(w)))};
+const bVal=src=>{const a=bParse(src);if(!a||bHasV(a,'x')||bHasV(a,'y')||bHasV(a,'z'))return NaN;return bEval(a,0)};
+// Term a·x + b·y + c·z hübsch schreiben
+function lt(cs,vs){let o='';cs.forEach((c,i)=>{if(!c)return;const a=Math.abs(c),co=a===1&&vs[i]?'':a;o+=(o?(c<0?' − ':' + '):(c<0?'−':''))+co+(vs[i]?`<i>${vs[i]}</i>`:'')});return o||'0'}
+const leq=(a,b,c,k)=>`${lt([a,b],['x','y'])} = ${k<0?'−'+Math.abs(k):k}`;
+const sys=rows=>`<span class="gls">${rows.map(r=>`<span>${r}</span>`).join('')}</span>`;
+const nz=(lo,hi)=>{let v=0;while(!v)v=ri(lo,hi);return v};
+const bnum=v=>v<0?'−'+Math.abs(v):''+v;
+
 function genBarb(kind){
-  for(let tries=0;tries<200;tries++){
+  for(let tries=0;tries<300;tries++){
+    if(kind==='ein'){const x0=ri(-4,5),y0=ri(-4,5),m=nz(-3,3),q=y0-m*x0,a=nz(-4,5),b=nz(-4,5);if(Math.abs(q)>9||a+b*m===0)continue;const c=a*x0+b*y0;
+      return{kind,t:sys([`<i>y</i> = ${lt([m,q],['x',''])}`,leq(a,b,0,c)]),sx:[x0,y0],mid:[a+b*m,0,0,b*q-c],
+        sol:`${_`einsetzen:`} ${lt([a],['x'])} ${b<0?'−':'+'} ${Math.abs(b)===1?'':Math.abs(b)}(${lt([m,q],['x',''])}) = ${bnum(c)}<br>${a+b*m===1?'':`${lt([a+b*m],['x'])} = ${bnum(c-b*q)}<br>`}<i>x</i> = ${bnum(x0)}<br><i>y</i> = ${m===1?'':m===-1?'−':bnum(m)}·(${bnum(x0)})${q?(q<0?' − ':' + ')+Math.abs(q):''} = ${bnum(y0)}`}}
+    if(kind==='gleich'){const x0=ri(-4,5),y0=ri(-4,5),m1=nz(-3,3),m2=nz(-3,3);if(m1===m2)continue;const q1=y0-m1*x0,q2=y0-m2*x0;if(Math.abs(q1)>9||Math.abs(q2)>9)continue;
+      return{kind,t:sys([`<i>y</i> = ${lt([m1,q1],['x',''])}`,`<i>y</i> = ${lt([m2,q2],['x',''])}`]),sx:[x0,y0],mid:[m1-m2,0,0,q1-q2],
+        sol:`${_`gleichsetzen:`} ${lt([m1,q1],['x',''])} = ${lt([m2,q2],['x',''])}<br>${m1-m2===1?'':`${lt([m1-m2],['x'])} = ${bnum(q2-q1)}<br>`}<i>x</i> = ${bnum(x0)}<br><i>y</i> = ${bnum(y0)}`}}
+    if(kind==='add'){const x0=ri(-4,5),y0=ri(-4,5),a1=nz(-5,5),b1=nz(-5,5),a2=nz(-5,5),b2=nz(-5,5);
+      if(Math.abs(a1)===Math.abs(a2)||Math.abs(b1)===Math.abs(b2)||a1*b2-a2*b1===0||[a1,a2,b1,b2].filter(v=>Math.abs(v)===1).length>1)continue;
+      const c1=a1*x0+b1*y0,c2=a2*x0+b2*y0,l=Math.abs(a1*a2)/gcd(Math.abs(a1),Math.abs(a2)),m1=l/Math.abs(a1),m2=-Math.sign(a1*a2)*l/Math.abs(a2);
+      return{kind,t:sys([leq(a1,b1,0,c1),leq(a2,b2,0,c2)]),sx:[x0,y0],A:[[a1,b1],[a2,b2]],
+        sol:`I · ${m1} + II · (${bnum(m2)}): ${lt([b1*m1+b2*m2],['y'])} = ${bnum(c1*m1+c2*m2)}<br><i>y</i> = ${bnum(y0)}<br>${_`in I einsetzen:`} <i>x</i> = ${bnum(x0)}`}}
+    if(kind==='gbr'){const x0=ri(-4,6),y0=ri(-4,6);
+      if(pick([0,1])){// Brüche als Koeffizienten
+        const d1=pick([2,3,4]),d2=pick([2,3,5]),e1=pick([2,3,4]),e2=pick([2,3]);if(d1===d2||e1===e2)continue;
+        const p=((-x0)%d1+d1)%d1+d1*ri(-1,1),r=((-y0)%d2+d2)%d2+d2*ri(-1,1),p2=((-x0)%e1+e1)%e1,r2=((-y0)%e2+e2)%e2;
+        const s1=(x0+p)/d1+(y0+r)/d2,s2=(x0+p2)/e1-(y0+r2)/e2,bx=(v,c)=>c?`<i>${v}</i>${c<0?' − ':' + '}${Math.abs(c)}`:`<i>${v}</i>`;
+        const L1=[1/d1,1/d2,0,p/d1+r/d2-s1],L2=[1/e1,-1/e2,0,p2/e1-r2/e2-s2];
+        return{kind,typ:'koef',t:sys([`${fr(bx('x',p),d1)} + ${fr(bx('y',r),d2)} = ${bnum(s1)}`,`${fr(bx('x',p2),e1)} − ${fr(bx('y',r2),e2)} = ${bnum(s2)}`]),sx:[x0,y0],L:[L1,L2],
+          sol:`I · ${d1*d2/gcd(d1,d2)}: ${leq(d1*d2/gcd(d1,d2)/d1,d1*d2/gcd(d1,d2)/d2,0,Math.round(d1*d2/gcd(d1,d2)*(s1-p/d1-r/d2)))}<br>II · ${e1*e2/gcd(e1,e2)}: ${leq(e1*e2/gcd(e1,e2)/e1,-e1*e2/gcd(e1,e2)/e2,0,Math.round(e1*e2/gcd(e1,e2)*(s2-p2/e1+r2/e2)))}<br><i>x</i> = ${bnum(x0)}, <i>y</i> = ${bnum(y0)}`}}
+      // Variablen im Nenner: u/(x+p) = v/(y+r)
+      const u1=ri(1,6),v1=ri(1,6),u2=ri(1,6),v2=ri(1,6);if(u1===v1||u2===v2||u1*v2===u2*v1)continue;
+      const sg=()=>pick([1,-1]),U1=u1*sg(),V1=v1*Math.sign(U1),U2=u2*sg(),V2=v2*Math.sign(U2),p1=U1-x0,r1=V1-y0,p2=U2-x0,r2=V2-y0;
+      if([p1,r1,p2,r2].some(v=>Math.abs(v)>7)||p1===p2&&r1===r2)continue;
+      const den=(v,c)=>c?`<i>${v}</i>${c<0?' − ':' + '}${Math.abs(c)}`:`<i>${v}</i>`;
+      // u·(y+r) − v·(x+p) = 0
+      const L1=[-v1,u1,0,u1*r1-v1*p1],L2=[-v2,u2,0,u2*r2-v2*p2];
+      return{kind,typ:'nenner',t:sys([`${fr(u1,den('x',p1))} = ${fr(v1,den('y',r1))}`,`${fr(u2,den('x',p2))} = ${fr(v2,den('y',r2))}`]),sx:[x0,y0],L:[L1,L2],exx:[-p1,-p2],exy:[-r1,-r2],
+        sol:`${u1}(${den('y',r1)}) = ${v1}(${den('x',p1)})<br>${u2}(${den('y',r2)}) = ${v2}(${den('x',p2)})<br>${leq(-v1,u1,0,-(u1*r1-v1*p1))}<br>${leq(-v2,u2,0,-(u2*r2-v2*p2))}<br><i>x</i> = ${bnum(x0)}, <i>y</i> = ${bnum(y0)}`}}
+    if(kind==='sond'){const m=nz(-3,3),q=ri(-5,5),k=pick([2,3,-2]),keine=pick([0,1]),c2=k*q+(keine?nz(-4,4):0);
+      // y = m·x + q  und  −k·m·x + k·y = c2
+      return{kind,t:sys([`<i>y</i> = ${lt([m,q],['x',''])}`,leq(-k*m,k,0,c2)]),art:keine?'keine':'unendlich',
+        sol:`${_`II durch`} ${k}: <i>y</i> = ${lt([m],['x'])}${c2/k?(c2/k<0?' − ':' + ')+(Number.isInteger(c2/k)?Math.abs(c2/k):fr(Math.abs(c2),Math.abs(k))):''}<br>`+(keine?_`Gleiche Steigung, anderer y-Achsenabschnitt: parallele Geraden, 𝕃 = { }.`:_`Beide Gleichungen beschreiben dieselbe Gerade: unendlich viele Lösungen.`)}}
+    if(kind==='g3'){const x0=ri(-3,4),y0=ri(-3,4),z0=ri(-3,4),M=[[1,nz(-2,2),nz(-2,2)],[nz(-3,3),nz(-3,3),nz(-3,3)],[nz(-3,3),nz(-3,3),nz(-3,3)]];
+      if(pick([0,1]))M[2][ri(0,2)]=0;const det=M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);if(!det)continue;
+      const c=M.map(r=>r[0]*x0+r[1]*y0+r[2]*z0),q=(r,k)=>`${lt(r,['x','y','z'])} = ${bnum(k)}`;
+      return{kind,t:sys(M.map((r,i)=>q(r,c[i]))),sx:[x0,y0,z0],M,c,sol:`${_`z. B. mit I x eliminieren:`}<br>II − (${bnum(M[1][0])})·I: ${q([0,M[1][1]-M[1][0]*M[0][1],M[1][2]-M[1][0]*M[0][2]],c[1]-M[1][0]*c[0])}<br>III − (${bnum(M[2][0])})·I: ${q([0,M[2][1]-M[2][0]*M[0][1],M[2][2]-M[2][0]*M[0][2]],c[2]-M[2][0]*c[0])}<br><i>x</i> = ${bnum(x0)}, <i>y</i> = ${bnum(y0)}, <i>z</i> = ${bnum(z0)}`}}
     if(kind==='fak'){const typ=pick(['gem','bin','quad','tri']);
       if(typ==='gem'){const a=pick([2,3,4,5]),b=pick([1,2,3,-1,-2,-3]);const t=`${a}<i>x</i><sup>2</sup>${sgn(a*b)}<i>x</i>`;return{kind,t,f:x=>a*x*x+a*b*x,sol:`${a}<i>x</i>(<i>x</i>${sgn(b)})`}}
       if(typ==='bin'){const k=pick([2,3,4,5,6,7]);return{kind,t:`<i>x</i><sup>2</sup> − ${k*k}`,f:x=>x*x-k*k,sol:`(<i>x</i> + ${k})(<i>x</i> − ${k})`}}
@@ -56,11 +111,12 @@ function genBarb(kind){
       return{kind,ctx:_`Das Wundermittel enthält ${g} g Kräuter in ${V} ml Rum. Damit es die Haut der Wachen nicht verbrennt, darf der Anteil der Kräuter nur noch ${c} % betragen. Wie viel Rum <i>x</i> (in ml) muss Figaro dazugiessen?`,ans:x,u:'ml',sol:`${fr(g,`${g} + ${V} + <i>x</i>`)} = ${c/100}<br><i>x</i> = ${x}`}}
   }}
 
-const BI={fak:_`Faktorisieren`,kuerz:_`Bruchterm kürzen`,bog:_`Bogenmass`,sin:_`Sinus- und Kosinusfunktion`,bgl:_`Bruchgleichung`,text:_`Textaufgabe`};
+const BI={ein:_`Einsetzungsverfahren`,gleich:_`Gleichsetzungsverfahren`,add:_`Additionsverfahren`,gbr:_`Gleichungssystem mit Brüchen`,sond:_`Sonderfall`,g3:_`Drei Unbekannte`,fak:_`Faktorisieren`,kuerz:_`Bruchterm kürzen`,bog:_`Bogenmass`,sin:_`Sinus- und Kosinusfunktion`,bgl:_`Bruchgleichung`,text:_`Textaufgabe`};
 function talkFigaro(){const s=S(),n=s.barb||0,F=NPC.fidelio.name;
   if(!P()){openWho();return}
   if(n===0&&!s.barbHi){s.barbHi=true;save();say(F,_`Ah, ein Kunde! Figaro, Barbier, Bader und Zahnzieher, zu Diensten. Lass sehen... Bei allen Seeschlangen, <b>Läuse</b>! Die kriegen wir weg. Aber mein <b>Wundermittel</b> wirkt nur, wenn die Rezeptur stimmt, und die ist leider in meiner krakeligen Schrift notiert. Hilf mir, sie zu entwirren: <b>Faktorisieren</b> und <b>Kürzen</b>!`,[[_`Los geht's`,startBarb],[_`Später`,()=>say(F,_`Kratz dich nicht zu sehr!`)]]);return}
   if(n<2)say(F,_`Noch ${2-n} Rezeptzeilen, dann sind die Läuse Geschichte.`,[[_`Weiter`,startBarb]]);
+  else if(n<8)say(F,n===2?_`Die Läuse sind weg, aber jetzt das nächste Unglück: Meine <b>Preisliste</b> ist mit Wundermittel verschmiert, und ohne Preise dreht sich nicht einmal meine <b>Barbierstange</b>. Lesbar sind nur noch die Summen. Das sind lauter <b>Gleichungssysteme</b>!`:_`Noch ${8-n} Zeilen der Preisliste.`,[[_`Weiter`,startBarb]]);
   else if(false)say(F,_`Meine <b>Barbierstange</b> dreht sich nicht mehr richtig. Wie weit sie sich dreht, misst man im <b>Bogenmass</b>, und wie die roten Streifen auf und ab wandern, zeigt eine <b>Sinuskurve</b>. Hilf mir, sie einzustellen!`,[[_`Weiter`,startBarb]]);
   else if(n<BARB_ZIEL)say(F,_`Morgen früh kommt die ganze <b>Wache des Gouverneurs</b> zum Entlausen, dreissig Mann! Hilf mir mit der Rechnung, das sind lauter <b>Bruchgleichungen</b>.`,[[_`Weiter`,startBarb]]);
   else say(F,_`Danke für deine Hilfe! Jede weitere Aufgabe bringt eine Dublone.`,[[_`Weiter üben`,startBarb],[_`Zurück ins Dorf`,()=>go('dorf')]]);
@@ -75,6 +131,17 @@ function startBarb(keep){keep=keep===true;const s=S(),n=s.barb||0,seed=newSeed(k
   if(kind==='kuerz')body=`<p>${_`Gib die Definitionsmenge an und kürze den Bruchterm so weit wie möglich:`}</p><div class="term">${BQ.t}</div><form class="ans" id="bF" style="flex-wrap:wrap">${inp('b2','𝔻 = ℝ \\ {',_`z. B. −2; 3`)}<span class="unit">}</span>${inp('b1',_`gekürzt:`,_`z. B. (x−2)/(x+2)`)}<button class="main">${_`Prüfen`}</button></form>`;
   if(kind==='bog')body=BQ.dir==='d2r'?`<p>${_`Die Barbierstange soll sich um ${BQ.deg}° drehen. Wie viel ist das im Bogenmass?`}</p><form class="ans" id="bF">${inp('b1','=',_`z. B. 3π/4`)}<button class="main">${_`Prüfen`}</button></form><p class="hint" style="margin:0">${_`Mit π schreiben, z. B. 2π/3 oder π/6.`}</p>`
     :`<p>${_`Die Barbierstange hat sich um ${BQ.rad} gedreht. Wie viele Grad sind das?`}</p><form class="ans" id="bF">${inp('b1','=','')}<span class="unit">°</span><button class="main">${_`Prüfen`}</button></form>`;
+  const xy=(z)=>`<div class="ans" style="flex-wrap:wrap;margin-top:6px">${inp('b1','<i>x</i> =','')}${inp('b2','<i>y</i> =','')}${z?inp('b3','<i>z</i> =',''):''}</div>`;
+  const step=(lab,id,ph)=>`<div class="ans" style="flex-wrap:wrap">${inp(id,lab,ph).replace('<input','<input style="flex:1;min-width:240px"')}</div>`;
+  const ctx={ein:_`Auf der Preisliste steht noch (<i>x</i>: Rasur, <i>y</i>: Haarschnitt, in Silberstücken):`,gleich:_`Zwei Lehrlinge haben den Preis eines Zahnziehens notiert, jeder auf seine Art:`,add:_`Diese zwei Zeilen sind noch lesbar:`,
+    gbr:_`Figaros Rezept mit Mischverhältnissen. Bring zuerst beide Gleichungen in die Form <i>ax</i> + <i>by</i> = <i>c</i>:`,sond:_`Zwei Kopien der Preisliste. Eine davon ist geschummelt... oder doch nicht?`,g3:_`Rasur (<i>x</i>), Haarschnitt (<i>y</i>) und Zahnziehen (<i>z</i>):`}[kind];
+  const btn=`<button class="main">${_`Prüfen`}</button>`;
+  if(kind==='ein')body=`<p>${ctx}</p><div class="term">${BQ.t}</div><form id="bF"><p class="hint" style="margin:4px 0">${_`1. Setze ein. Welche Gleichung mit nur <i>x</i> entsteht?`}</p>${step(_`Gleichung:`,'b4',_`z. B. 3x + 2(2x − 1) = 12`)}<p class="hint" style="margin:4px 0">${_`2. Löse das System.`}</p>${xy()}${btn}</form>`;
+  if(kind==='gleich')body=`<p>${ctx}</p><div class="term">${BQ.t}</div><form id="bF"><p class="hint" style="margin:4px 0">${_`1. Setze gleich. Welche Gleichung mit nur <i>x</i> entsteht?`}</p>${step(_`Gleichung:`,'b4',_`z. B. 2x + 1 = −x + 7`)}<p class="hint" style="margin:4px 0">${_`2. Löse das System.`}</p>${xy()}${btn}</form>`;
+  if(kind==='add')body=`<p>${ctx}</p><div class="term">${BQ.t}</div><form id="bF"><p class="hint" style="margin:4px 0">${_`1. Womit multiplizierst du die Gleichungen, damit beim Addieren <i>x</i> oder <i>y</i> wegfällt?`}</p><div class="ans" style="flex-wrap:wrap">${inp('b4','I ·','')}${inp('b5','+ II ·','')}</div><p class="hint" style="margin:4px 0">${_`Negative Zahlen sind erlaubt. 2. Löse das System.`}</p>${xy()}${btn}</form>`;
+  if(kind==='gbr')body=`<p>${ctx}</p><div class="term">${BQ.t}</div><form id="bF">${step('I:','b4',_`z. B. 3x + 2y = 18`)}${step('II:','b5','')}<p class="hint" style="margin:4px 0">${_`Löse das System.`}</p>${xy()}${btn}</form>`;
+  if(kind==='g3')body=`<p>${ctx}</p><div class="term">${BQ.t}</div><form id="bF"><p class="hint" style="margin:4px 0">${_`1. Eliminiere eine Unbekannte. Welche zwei Gleichungen mit nur zwei Unbekannten erhältst du?`}</p>${step('A:','b4',_`z. B. 3y − z = 4`)}${step('B:','b5','')}<p class="hint" style="margin:4px 0">${_`2. Löse das System.`}</p>${xy(1)}${btn}</form>`;
+  if(kind==='sond')body=`<p>${ctx}</p><div class="term">${BQ.t}</div><p>${_`Wie viele Lösungen hat das System?`}</p><div class="ans" style="flex-wrap:wrap;gap:8px"><button class="sb" data-a="eine">${_`genau eine`}</button><button class="sb" data-a="keine">${_`keine`}</button><button class="sb" data-a="unendlich">${_`unendlich viele`}</button></div>`;
   if(kind==='bgl')body=`<p>${_`Löse die Bruchgleichung. Gib zuerst die Definitionsmenge an.`}</p><div class="term">${BQ.t}</div><form class="ans" id="bF" style="flex-wrap:wrap">${inp('b2','𝔻 = ℝ \\ {',_`z. B. 1; −1`)}<span class="unit">}</span>${inp('b1','𝕃 = {',_`leer lassen, wenn keine`)}<span class="unit">}</span><button class="main">${_`Prüfen`}</button></form>`;
   if(kind==='text')body=`<p>${BQ.ctx}</p><form class="ans" id="bF">${inp('b1','<i>x</i> =','')}<span class="unit">${BQ.u}</span><button class="main">${_`Prüfen`}</button></form><p class="hint" style="margin:0">${_`Stelle eine Bruchgleichung auf.`}</p>`;
   if(kind==='sin'){H.cur=BQ;JQ=BQ;if(!keep){H.strokes=[];H.live=null}H.checked=false;H.show=false;
@@ -83,11 +150,33 @@ function startBarb(keep){keep=keep===true;const s=S(),n=s.barb||0,seed=newSeed(k
     setupFig();$('bDraw').onclick=()=>{if(H.checked)return;const ink=inkPts();if(ink.length<5){$('bRes').innerHTML=_`<p class="verdict no">Zeichne zuerst den Graphen.</p>`;return}H.checked=true;sol();const g=grade(ink);
       barbDone(g.ok,`<div class="sol">${BQ.t}</div>`+(g.ok?'':(g.cov<NEED_COV?_`<p>Es fehlen Teile des Graphen.</p>`:'')+(g.prec<NEED_PREC?_`<p>Teile deiner Zeichnung liegen neben dem Graphen.</p>`:'')))};
   }else{t.innerHTML=`<div class="panel order" style="grid-column:1/-1"><p class="goal">${head}</p>${body}${prog}<div id="bRes"></div></div>`;
-    $('bF').onsubmit=e=>{e.preventDefault();if(BQ.done)return;const r=checkBarb();if(r===null)return;BQ.done=true;barbDone(r,`<div class="sol">${BQ.sol||(BQ.dir==='d2r'?`${BQ.deg}° = ${BQ.rad}`:`${BQ.rad} = ${BQ.deg}°`)}</div>`)};$('b1').focus({preventScroll:true})}
+    if(kind==='sond')document.querySelectorAll('.sb').forEach(b=>b.onclick=()=>{if(BQ.done)return;BQ.done=true;const ok=b.dataset.a===BQ.art;if(!ok)BQ.why=b.dataset.a==='eine'?_`Schau genau hin: Forme beide Gleichungen nach <i>y</i> um.`:_`Fast: Vergleiche auch den <i>y</i>-Achsenabschnitt.`;barbDone(ok,`<div class="sol">${BQ.sol}</div>`)});
+    else $('bF').onsubmit=e=>{e.preventDefault();if(BQ.done)return;const r=checkBarb();if(r===null)return;BQ.done=true;barbDone(r,`<div class="sol">${BQ.sol||(BQ.dir==='d2r'?`${BQ.deg}° = ${BQ.rad}`:`${BQ.rad} = ${BQ.deg}°`)}</div>`)};const f0=$('b4')||$('b1');if(f0)f0.focus({preventScroll:true})}
   t.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function checkBarb(){const q=BQ,v1=$('b1').value,msg=m=>{$('bRes').innerHTML=`<p class="verdict no">${m}</p>`;return null};
   const xs=[-3.7,-1.3,.4,1.9,2.6,4.3,5.9];
+  if(BARB_GLS.includes(q.kind)){const n=q.kind==='g3'?3:2,X=[$('b1').value,$('b2').value,n===3?$('b3').value:''].slice(0,n).map(bVal);
+    const E=id=>{const v=$(id).value;if(!v.trim())return 'leer';const a=bEq(v);if(!a)return null;return bLin(a)};
+    let stepOk=true,why='';
+    if(q.kind==='ein'||q.kind==='gleich'){const L=E('b4');if(L===null)return msg(_`Die Gleichung kann ich nicht lesen. Sie braucht genau ein =.`);
+      stepOk=L!=='leer'&&Math.abs(L[1])<1e-9&&Math.abs(L[2])<1e-9&&bProp(L,q.mid);if(!stepOk)why=L==='leer'?_`Schreib zuerst die Gleichung mit nur <i>x</i> auf.`:(Math.abs(L[1])>1e-9?_`In deiner Gleichung kommt noch <i>y</i> vor.`:_`Deine Gleichung mit <i>x</i> stimmt nicht.`)}
+    if(q.kind==='add'){const m1=bVal($('b4').value),m2=bVal($('b5').value);if(!isFinite(m1)||!isFinite(m2))return msg(_`Gib bei I und II je eine Zahl ein.`);
+      const [[a1,b1],[a2,b2]]=q.A;stepOk=!!m1&&!!m2&&(Math.abs(m1*a1+m2*a2)<1e-9||Math.abs(m1*b1+m2*b2)<1e-9);if(!stepOk)why=(Math.abs(m1*a1-m2*a2)<1e-9||Math.abs(m1*b1-m2*b2)<1e-9)?_`Fast: Beim Addieren musst du ein Vorzeichen umdrehen, sonst verdoppelt sich die Unbekannte.`:_`Mit diesen Faktoren fällt beim Addieren keine Unbekannte weg.`}
+    if(q.kind==='gbr'){const A=E('b4'),B=E('b5');if(A===null||B===null)return msg(_`Eine Gleichung kann ich nicht lesen. Jede braucht genau ein =.`);
+      if(A==='leer'||B==='leer')stepOk=false,why=_`Schreib zuerst beide Gleichungen ohne Brüche auf.`;
+      else{const ok2=(u,v)=>bProp(u,v);stepOk=(ok2(A,q.L[0])&&ok2(B,q.L[1]))||(ok2(A,q.L[1])&&ok2(B,q.L[0]));if(!stepOk)why=_`Eine deiner Gleichungen ohne Brüche ist nicht gleichwertig.`}}
+    if(q.kind==='g3'){const A=E('b4'),B=E('b5');if(A===null||B===null)return msg(_`Eine Gleichung kann ich nicht lesen. Jede braucht genau ein =.`);
+      if(A==='leer'||B==='leer')stepOk=false,why=_`Schreib zuerst die zwei Gleichungen mit zwei Unbekannten auf.`;
+      else{const [x0,y0,z0]=q.sx,true_=L=>Math.abs(L[0]*x0+L[1]*y0+L[2]*z0+L[3])<1e-6,miss=L=>[0,1,2].filter(i=>Math.abs(L[i])<1e-9),cm=miss(A).filter(i=>miss(B).includes(i));
+        const indep=Math.abs(A[0]*B[1]-A[1]*B[0])+Math.abs(A[0]*B[2]-A[2]*B[0])+Math.abs(A[1]*B[2]-A[2]*B[1])>1e-9;
+        stepOk=true_(A)&&true_(B)&&cm.length===1&&indep;if(!stepOk)why=!cm.length?_`In beiden Gleichungen muss dieselbe Unbekannte fehlen.`:!indep?_`Deine zwei Gleichungen sagen dasselbe aus.`:_`Beim Eliminieren ist ein Fehler passiert.`}}
+    if(X.some(v=>!isFinite(v)))return msg(n===3?_`Gib <i>x</i>, <i>y</i> und <i>z</i> als Zahlen ein.`:_`Gib <i>x</i> und <i>y</i> als Zahlen ein.`);
+    const solOk=X.every((v,i)=>Math.abs(v-q.sx[i])<1e-6);
+    if(!solOk&&q.typ==='nenner'&&(q.exx.some(v=>Math.abs(v-X[0])<1e-9)||q.exy.some(v=>Math.abs(v-X[1])<1e-9)))why=_`Diese Werte liegen nicht in 𝔻, dort wäre ein Nenner null!`;
+    else if(!solOk&&!why)why=_`Die Lösung stimmt nicht. Setze zur Kontrolle in beide Gleichungen ein.`;
+    else if(!solOk)why+=' '+_`Auch die Lösung stimmt nicht.`;
+    q.why=why;return stepOk&&solOk}
   if(q.kind==='fak'){const a=bParse(v1);if(!a)return msg(_`Das kann ich nicht lesen. Prüfe Klammern und Zeichen.`);if(!bSame(a,q.f,xs)){q.why=_`Der Term ist nicht gleichwertig.`;return false}if(!bIsProduct(a)){q.why=_`Gleichwertig, aber noch kein Produkt.`;return false}return true}
   if(q.kind==='kuerz'){const D=bNums($('b2').value),a=bParse(v1);if(!a)return msg(_`Den gekürzten Term kann ich nicht lesen.`);
     const dOk=D.length===q.ex.length&&D.slice().sort((u,v)=>u-v).every((v,i)=>Math.abs(v-q.ex[i])<1e-9),eq=bSame(a,q.f,xs),red=isFinite(bEval(a,q.cut));
@@ -101,8 +190,8 @@ function checkBarb(){const q=BQ,v1=$('b1').value,msg=m=>{$('bRes').innerHTML=`<p
 }
 function barbDone(ok,solHtml){const s=S(),p=P(),F=NPC.fidelio.name;let extra='';stat('barb',ok);
   if(ok){p.t+=1;p.score=(p.score||0)+1;if((s.barb||0)<BARB_ZIEL){s.barb=(s.barb||0)+1;
-      if(s.barb===2){s.laeuseWeg=true;s.stange=true;extra=_` Die <b>Läuse</b> sind weg!`;setTimeout(()=>toast(ICON.kamm,_`Endlich`,_`Keine Läuse mehr`),700);quest()}
-      if(false){p.t+=3;extra=_` Die <b>Barbierstange</b> dreht sich wieder, +3 Dublonen!`}
+      if(s.barb===2){s.laeuseWeg=true;extra=_` Die <b>Läuse</b> sind weg!`;setTimeout(()=>toast(ICON.kamm,_`Endlich`,_`Keine Läuse mehr`),700);quest()}
+      if(s.barb===8){s.stange=true;p.t+=3;extra=_` Die <b>Barbierstange</b> dreht sich wieder, +3 Dublonen!`}
       if(s.barb>=BARB_ZIEL){s.barbFertig=true;p.t+=5;extra=_` Figaro ist gerettet, +5 Dublonen!`}}
     save();hud();document.querySelectorAll('.prog i').forEach((b,i)=>b.classList.toggle('on',i<Math.min(s.barb,BARB_ZIEL)));
     if(s.barbFertig&&!s.kamm&&extra)setTimeout(fidelioKeller,1200);
