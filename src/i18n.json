@@ -3407,13 +3407,13 @@
 "The <b>barber</b> has no customers right now and is dozing behind the door. Come back when something itches.",
 "Il <b>barbiere</b> non ha clienti e sonnecchia dietro la porta. Torna quando ti prude qualcosa."
 ],
-"Fidelios stählerner Läusekamm. Er riecht nach Wundermittel, und ein paar Läuse zappeln noch darin. Ob er noch zu etwas gut ist?": [
-"Fidelio's steel lice comb. It smells of miracle tonic, and a few lice are still wriggling in it. Might it still be good for something?",
-"Il pettine d'acciaio di Fidelio. Puzza di intruglio miracoloso e qualche pidocchio ci si dimena ancora. Servirà a qualcosa?"
+"Figaros stählerner Läusekamm. Er riecht nach Wundermittel, und ein paar Läuse zappeln noch darin. Ob er noch zu etwas gut ist?": [
+"Figaro's steel lice comb. It smells of miracle tonic, and a few lice are still wriggling in it. Might it still be good for something?",
+"Il pettine d'acciaio di Figaro. Puzza di intruglio miracoloso e qualche pidocchio ci si dimena ancora. Servirà a qualcosa?"
 ],
-"Kapitel 5 · Dorf: Barbier Fidelio": [
-"Chapter 5 · Village: Fidelio the barber",
-"Capitolo 5 · Villaggio: il barbiere Fidelio"
+"Kapitel 5 · Dorf: Barbier Figaro": [
+"Chapter 5 · Village: Figaro the barber",
+"Capitolo 5 · Villaggio: il barbiere Figaro"
 ],
 "Faktorisieren, Bruchterme, Bogenmass, Sinusfunktion, Bruchgleichungen": [
 "Factorising, rational expressions, radians, sine function, rational equations",
@@ -3431,25 +3431,25 @@
 "Chapter 6 · ???",
 "Capitolo 6 · ???"
 ],
-"Barbier Fidelio": [
-"Fidelio the barber",
-"Il barbiere Fidelio"
+"Barbier Figaro": [
+"Figaro the barber",
+"Il barbiere Figaro"
 ],
 "<i>x</i><sup>2</sup> = {0}, also <i>x</i> = {1} oder <i>x</i> = {2}.<br><i>x</i> = {3} liegt nicht in 𝔻 (Scheinlösung).": [
 "<i>x</i><sup>2</sup> = {0}, so <i>x</i> = {1} or <i>x</i> = {2}.<br><i>x</i> = {3} is not in 𝔻 (extraneous solution).",
 "<i>x</i><sup>2</sup> = {0}, quindi <i>x</i> = {1} oppure <i>x</i> = {2}.<br><i>x</i> = {3} non è in 𝔻 (soluzione apparente)."
 ],
-"Fidelio allein entlaust die ganze Wache in {0} Stunden. Mit deiner Hilfe schafft ihr es zusammen in {1} Stunden. Wie lange <i>x</i> bräuchtest du allein?": [
-"Alone, Fidelio delouses the whole guard in {0} hours. With your help you manage it together in {1} hours. How long <i>x</i> would you need alone?",
-"Da solo Fidelio spidocchia tutta la guardia in {0} ore. Con il tuo aiuto ce la fate insieme in {1} ore. Quanto tempo <i>x</i> ci metteresti tu da solo?"
+"Figaro allein entlaust die ganze Wache in {0} Stunden. Mit deiner Hilfe schafft ihr es zusammen in {1} Stunden. Wie lange <i>x</i> bräuchtest du allein?": [
+"Alone, Figaro delouses the whole guard in {0} hours. With your help you manage it together in {1} hours. How long <i>x</i> would you need alone?",
+"Da solo Figaro spidocchia tutta la guardia in {0} ore. Con il tuo aiuto ce la fate insieme in {1} ore. Quanto tempo <i>x</i> ci metteresti tu da solo?"
 ],
 "Stunden": [
 "hours",
 "ore"
 ],
-"Das Wundermittel enthält {0} g Kräuter in {1} ml Rum. Damit es die Haut der Wachen nicht verbrennt, darf der Anteil der Kräuter nur noch {2} % betragen. Wie viel Rum <i>x</i> (in ml) muss Fidelio dazugiessen?": [
-"The miracle tonic contains {0} g of herbs in {1} ml of rum. So it does not burn the guards' skin, the share of herbs may only be {2} %. How much rum <i>x</i> (in ml) must Fidelio add?",
-"L'intruglio contiene {0} g di erbe in {1} ml di rum. Per non bruciare la pelle delle guardie la parte di erbe deve scendere al {2} %. Quanto rum <i>x</i> (in ml) deve aggiungere Fidelio?"
+"Das Wundermittel enthält {0} g Kräuter in {1} ml Rum. Damit es die Haut der Wachen nicht verbrennt, darf der Anteil der Kräuter nur noch {2} % betragen. Wie viel Rum <i>x</i> (in ml) muss Figaro dazugiessen?": [
+"The miracle tonic contains {0} g of herbs in {1} ml of rum. So it does not burn the guards' skin, the share of herbs may only be {2} %. How much rum <i>x</i> (in ml) must Figaro add?",
+"L'intruglio contiene {0} g di erbe in {1} ml di rum. Per non bruciare la pelle delle guardie la parte di erbe deve scendere al {2} %. Quanto rum <i>x</i> (in ml) deve aggiungere Figaro?"
 ],
 "Faktorisieren": [
 "Factorising",
@@ -3475,9 +3475,9 @@
 "Word problem",
 "Problema"
 ],
-"Ah, ein Kunde! Fidelio, Barbier, Bader und Zahnzieher, zu Diensten. Lass sehen... Bei allen Seeschlangen, <b>Läuse</b>! Die kriegen wir weg. Aber mein <b>Wundermittel</b> wirkt nur, wenn die Rezeptur stimmt, und die ist leider in meiner krakeligen Schrift notiert. Hilf mir, sie zu entwirren: <b>Faktorisieren</b> und <b>Kürzen</b>!": [
-"Ah, a customer! Fidelio, barber, bath keeper and tooth puller, at your service. Let me see... By all sea serpents, <b>lice</b>! We'll get rid of them. But my <b>miracle tonic</b> only works if the recipe is right, and sadly it is written in my scrawly hand. Help me untangle it: <b>factorise</b> and <b>simplify</b>!",
-"Ah, un cliente! Fidelio, barbiere, bagnino e cavadenti, al tuo servizio. Fammi vedere... Per tutti i serpenti marini, <b>pidocchi</b>! Li mandiamo via. Ma il mio <b>intruglio</b> funziona solo se la ricetta è giusta, e purtroppo è scritta con la mia calligrafia illeggibile. Aiutami a decifrarla: <b>fattorizzare</b> e <b>semplificare</b>!"
+"Ah, ein Kunde! Figaro, Barbier, Bader und Zahnzieher, zu Diensten. Lass sehen... Bei allen Seeschlangen, <b>Läuse</b>! Die kriegen wir weg. Aber mein <b>Wundermittel</b> wirkt nur, wenn die Rezeptur stimmt, und die ist leider in meiner krakeligen Schrift notiert. Hilf mir, sie zu entwirren: <b>Faktorisieren</b> und <b>Kürzen</b>!": [
+"Ah, a customer! Figaro, barber, bath keeper and tooth puller, at your service. Let me see... By all sea serpents, <b>lice</b>! We'll get rid of them. But my <b>miracle tonic</b> only works if the recipe is right, and sadly it is written in my scrawly hand. Help me untangle it: <b>factorise</b> and <b>simplify</b>!",
+"Ah, un cliente! Figaro, barbiere, bagnino e cavadenti, al tuo servizio. Fammi vedere... Per tutti i serpenti marini, <b>pidocchi</b>! Li mandiamo via. Ma il mio <b>intruglio</b> funziona solo se la ricetta è giusta, e purtroppo è scritta con la mia calligrafia illeggibile. Aiutami a decifrarla: <b>fattorizzare</b> e <b>semplificare</b>!"
 ],
 "Los geht's": [
 "Let's go",
@@ -3643,9 +3643,9 @@
 " The <b>barber pole</b> turns again, +3 doubloons!",
 " Il <b>palo</b> gira di nuovo, +3 dobloni!"
 ],
-" Fidelio ist gerettet, +5 Dublonen!": [
-" Fidelio is saved, +5 doubloons!",
-" Fidelio è salvo, +5 dobloni!"
+" Figaro ist gerettet, +5 Dublonen!": [
+" Figaro is saved, +5 doubloons!",
+" Figaro è salvo, +5 dobloni!"
 ],
 "Bravissimo!": [
 "Bravissimo!",
@@ -3675,9 +3675,9 @@
 "Done, the sums work out! But the rum will never be enough for thirty guards... I'll fetch more from the cellar. And <b>don't touch anything</b>, you hear?",
 "Fatto, i conti tornano! Ma il rum non basterà mai per trenta guardie... Vado a prenderne in cantina. E <b>non toccare niente</b>, capito?"
 ],
-"Da liegt Fidelios stählerner <b>Läusekamm</b>. Er hat gesagt, die Zähne verbiegen sich nie... und ein paar Läuse zappeln noch darin.": [
-"There lies Fidelio's steel <b>lice comb</b>. He said its teeth never bend... and a few lice are still wriggling in it.",
-"Lì c'è il <b>pettine d'acciaio</b> di Fidelio. Ha detto che i denti non si piegano mai... e qualche pidocchio ci si dimena ancora."
+"Da liegt Figaros stählerner <b>Läusekamm</b>. Er hat gesagt, die Zähne verbiegen sich nie... und ein paar Läuse zappeln noch darin.": [
+"There lies Figaro's steel <b>lice comb</b>. He said its teeth never bend... and a few lice are still wriggling in it.",
+"Lì c'è il <b>pettine d'acciaio</b> di Figaro. Ha detto che i denti non si piegano mai... e qualche pidocchio ci si dimena ancora."
 ],
 "Den Läusekamm einstecken": [
 "Pocket the lice comb",
@@ -3711,8 +3711,12 @@
 "Ah, you again! One moment, I'll just fetch something from the cellar...",
 "Ah, di nuovo tu! Un momento, vado a prendere una cosa in cantina..."
 ],
-"Rede mit Barbier Fidelio": [
-"Talk to Fidelio the barber",
-"Parla con il barbiere Fidelio"
+"Rede mit Barbier Figaro": [
+"Talk to Figaro the barber",
+"Parla con il barbiere Figaro"
+],
+"Faktorisieren, Bruchterme, Bruchgleichungen": [
+"Factorising, rational expressions, rational equations",
+"Fattorizzare, frazioni algebriche, equazioni fratte"
 ]
 }

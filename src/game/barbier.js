@@ -1,9 +1,9 @@
-// ---------- Kapitel 5: Barbier Fidelio (Faktorisieren, Bruchterme kürzen, Bogenmass, Sinus/Kosinus, Bruchgleichungen) ----------
+// ---------- Kapitel 5: Barbier Figaro (Faktorisieren, Bruchterme kürzen, Bogenmass, Sinus/Kosinus, Bruchgleichungen) ----------
 // Phase 1 Läuse loswerden: fak, kuerz · Phase 2 Barbierstange: bog, sin · Phase 3 Wachen des Gouverneurs: bgl, text
-// Danach geht Fidelio in den Keller, und der stählerne Läusekamm liegt auf der Theke.
-NPC.fidelio={name:_`Barbier Fidelio`,eq:{figur:'A',haut:'olive',frisur:'messy1',haar:'black',bart:'walrus',shirt:'weste',farbe:'maroon',guertel:'leder',hose:'streifen',schuhe:'stiefel'}};
+// Danach geht Figaro in den Keller, und der stählerne Läusekamm liegt auf der Theke.
+NPC.fidelio={name:_`Barbier Figaro`,eq:{figur:'A',haut:'olive',frisur:'messy1',haar:'black',bart:'walrus',shirt:'weste',farbe:'maroon',guertel:'leder',hose:'streifen',schuhe:'stiefel'}};
 ICON.kamm=pix(16,16,R=>{R(2,4,12,3,'#8a8a96');R(2,4,12,1,'#d8d8e0');for(let k=0;k<6;k++)R(3+k*2,7,1,6,k%2?'#6a6a76':'#a8a8b4');R(2,4,1,9,'#6a6a76');R(13,4,1,9,'#6a6a76');R(5,9,1,1,'#2a1a0a');R(9,11,1,1,'#2a1a0a')});
-const BARB_ZIEL=6,BARB_ORDER=['fak','kuerz','bog','sin','bgl','text'];
+const BARB_ZIEL=4,BARB_ORDER=['fak','kuerz','bgl','text']; // Trigo (bog, sin) vorerst ausgeschaltet
 TRACKS.barbier=TRACKS.taverne;
 let barbBG=null,barbTimer=0,BQ=null;
 
@@ -51,22 +51,22 @@ function genBarb(kind){
         return{kind,t:`<span class="fr"><span>${a}</span><span>${lin(-p)}</span></span> = <span class="fr"><span>${b}</span><span>${lin(-q)}</span></span>`,ex:[p,q].sort((u,v)=>u-v),L:[x],sol:`${a}·${lin(-q)} = ${b}·${lin(-p)}<br><i>x</i> = ${x}`}}
       const p=pick([2,3,4,5,-2,-3]);return{kind,t:`<span class="fr"><span><i>x</i><sup>2</sup></span><span>${lin(-p)}</span></span> = <span class="fr"><span>${p*p}</span><span>${lin(-p)}</span></span>`,ex:[p],L:[-p],sol:_`<i>x</i><sup>2</sup> = ${p*p}, also <i>x</i> = ${p} oder <i>x</i> = ${-p}.<br><i>x</i> = ${p} liegt nicht in 𝔻 (Scheinlösung).`}}
     if(kind==='text'){const typ=pick(['arbeit','misch']);
-      if(typ==='arbeit'){const [T1,Tt]=pick([[10,6],[12,4],[6,4],[20,12],[15,10],[12,8]]),x=T1*Tt/(T1-Tt);return{kind,ctx:_`Fidelio allein entlaust die ganze Wache in ${T1} Stunden. Mit deiner Hilfe schafft ihr es zusammen in ${Tt} Stunden. Wie lange <i>x</i> bräuchtest du allein?`,ans:x,u:_`Stunden`,sol:`${fr(1,T1)} + ${fr(1,'<i>x</i>')} = ${fr(1,Tt)}<br><i>x</i> = ${x}`}}
+      if(typ==='arbeit'){const [T1,Tt]=pick([[10,6],[12,4],[6,4],[20,12],[15,10],[12,8]]),x=T1*Tt/(T1-Tt);return{kind,ctx:_`Figaro allein entlaust die ganze Wache in ${T1} Stunden. Mit deiner Hilfe schafft ihr es zusammen in ${Tt} Stunden. Wie lange <i>x</i> bräuchtest du allein?`,ans:x,u:_`Stunden`,sol:`${fr(1,T1)} + ${fr(1,'<i>x</i>')} = ${fr(1,Tt)}<br><i>x</i> = ${x}`}}
       const [g,V,c]=pick([[30,120,15],[20,80,10],[40,160,16],[25,100,10],[30,90,12]]),x=g/(c/100)-g-V;if(x<=0)continue;
-      return{kind,ctx:_`Das Wundermittel enthält ${g} g Kräuter in ${V} ml Rum. Damit es die Haut der Wachen nicht verbrennt, darf der Anteil der Kräuter nur noch ${c} % betragen. Wie viel Rum <i>x</i> (in ml) muss Fidelio dazugiessen?`,ans:x,u:'ml',sol:`${fr(g,`${g} + ${V} + <i>x</i>`)} = ${c/100}<br><i>x</i> = ${x}`}}
+      return{kind,ctx:_`Das Wundermittel enthält ${g} g Kräuter in ${V} ml Rum. Damit es die Haut der Wachen nicht verbrennt, darf der Anteil der Kräuter nur noch ${c} % betragen. Wie viel Rum <i>x</i> (in ml) muss Figaro dazugiessen?`,ans:x,u:'ml',sol:`${fr(g,`${g} + ${V} + <i>x</i>`)} = ${c/100}<br><i>x</i> = ${x}`}}
   }}
 
 const BI={fak:_`Faktorisieren`,kuerz:_`Bruchterm kürzen`,bog:_`Bogenmass`,sin:_`Sinus- und Kosinusfunktion`,bgl:_`Bruchgleichung`,text:_`Textaufgabe`};
-function talkFidelio(){const s=S(),n=s.barb||0,F=NPC.fidelio.name;
+function talkFigaro(){const s=S(),n=s.barb||0,F=NPC.fidelio.name;
   if(!P()){openWho();return}
-  if(n===0&&!s.barbHi){s.barbHi=true;save();say(F,_`Ah, ein Kunde! Fidelio, Barbier, Bader und Zahnzieher, zu Diensten. Lass sehen... Bei allen Seeschlangen, <b>Läuse</b>! Die kriegen wir weg. Aber mein <b>Wundermittel</b> wirkt nur, wenn die Rezeptur stimmt, und die ist leider in meiner krakeligen Schrift notiert. Hilf mir, sie zu entwirren: <b>Faktorisieren</b> und <b>Kürzen</b>!`,[[_`Los geht's`,startBarb],[_`Später`,()=>say(F,_`Kratz dich nicht zu sehr!`)]]);return}
+  if(n===0&&!s.barbHi){s.barbHi=true;save();say(F,_`Ah, ein Kunde! Figaro, Barbier, Bader und Zahnzieher, zu Diensten. Lass sehen... Bei allen Seeschlangen, <b>Läuse</b>! Die kriegen wir weg. Aber mein <b>Wundermittel</b> wirkt nur, wenn die Rezeptur stimmt, und die ist leider in meiner krakeligen Schrift notiert. Hilf mir, sie zu entwirren: <b>Faktorisieren</b> und <b>Kürzen</b>!`,[[_`Los geht's`,startBarb],[_`Später`,()=>say(F,_`Kratz dich nicht zu sehr!`)]]);return}
   if(n<2)say(F,_`Noch ${2-n} Rezeptzeilen, dann sind die Läuse Geschichte.`,[[_`Weiter`,startBarb]]);
-  else if(n<4)say(F,_`Meine <b>Barbierstange</b> dreht sich nicht mehr richtig. Wie weit sie sich dreht, misst man im <b>Bogenmass</b>, und wie die roten Streifen auf und ab wandern, zeigt eine <b>Sinuskurve</b>. Hilf mir, sie einzustellen!`,[[_`Weiter`,startBarb]]);
+  else if(false)say(F,_`Meine <b>Barbierstange</b> dreht sich nicht mehr richtig. Wie weit sie sich dreht, misst man im <b>Bogenmass</b>, und wie die roten Streifen auf und ab wandern, zeigt eine <b>Sinuskurve</b>. Hilf mir, sie einzustellen!`,[[_`Weiter`,startBarb]]);
   else if(n<BARB_ZIEL)say(F,_`Morgen früh kommt die ganze <b>Wache des Gouverneurs</b> zum Entlausen, dreissig Mann! Hilf mir mit der Rechnung, das sind lauter <b>Bruchgleichungen</b>.`,[[_`Weiter`,startBarb]]);
   else say(F,_`Danke für deine Hilfe! Jede weitere Aufgabe bringt eine Dublone.`,[[_`Weiter üben`,startBarb],[_`Zurück ins Dorf`,()=>go('dorf')]]);
 }
 function startBarb(keep){keep=keep===true;const s=S(),n=s.barb||0,seed=newSeed(keep),done=n>=BARB_ZIEL;
-  const kind=seeded(seed,()=>!done?BARB_ORDER[n]:pick(['fak','kuerz','bog','sin','bgl','text']));BQ=seeded(seed+1,()=>genBarb(kind));CUR={f:startBarb,seed};
+  const kind=seeded(seed,()=>!done?BARB_ORDER[n]:pick(BARB_ORDER));BQ=seeded(seed+1,()=>genBarb(kind));CUR={f:startBarb,seed};
   const t=$('task');t.classList.add('show');const head=(done?_`FREIES ÜBEN`:_`AUFGABE ${n+1} VON ${BARB_ZIEL}`)+' · '+BI[kind];
   const prog=`<div class="prog">${Array.from({length:BARB_ZIEL},(_,i)=>`<i class="${i<Math.min(n,BARB_ZIEL)?'on':''}"></i>`).join('')}</div>`;
   const inp=(id,lab,ph)=>`<span class="unit">${lab}</span><input id="${id}" inputmode="text" autocomplete="off" aria-label="${lab.replace(/<[^>]+>/g,'')}" placeholder="${ph||''}">`;
@@ -101,9 +101,9 @@ function checkBarb(){const q=BQ,v1=$('b1').value,msg=m=>{$('bRes').innerHTML=`<p
 }
 function barbDone(ok,solHtml){const s=S(),p=P(),F=NPC.fidelio.name;let extra='';stat('barb',ok);
   if(ok){p.t+=1;p.score=(p.score||0)+1;if((s.barb||0)<BARB_ZIEL){s.barb=(s.barb||0)+1;
-      if(s.barb===2){s.laeuseWeg=true;extra=_` Die <b>Läuse</b> sind weg!`;setTimeout(()=>toast(ICON.kamm,_`Endlich`,_`Keine Läuse mehr`),700);quest()}
-      if(s.barb===4){s.stange=true;p.t+=3;extra=_` Die <b>Barbierstange</b> dreht sich wieder, +3 Dublonen!`}
-      if(s.barb>=BARB_ZIEL){s.barbFertig=true;p.t+=5;extra=_` Fidelio ist gerettet, +5 Dublonen!`}}
+      if(s.barb===2){s.laeuseWeg=true;s.stange=true;extra=_` Die <b>Läuse</b> sind weg!`;setTimeout(()=>toast(ICON.kamm,_`Endlich`,_`Keine Läuse mehr`),700);quest()}
+      if(false){p.t+=3;extra=_` Die <b>Barbierstange</b> dreht sich wieder, +3 Dublonen!`}
+      if(s.barb>=BARB_ZIEL){s.barbFertig=true;p.t+=5;extra=_` Figaro ist gerettet, +5 Dublonen!`}}
     save();hud();document.querySelectorAll('.prog i').forEach((b,i)=>b.classList.toggle('on',i<Math.min(s.barb,BARB_ZIEL)));
     if(s.barbFertig&&!s.kamm&&extra)setTimeout(fidelioKeller,1200);
     else say(F,pick([_`Bravissimo!`,_`Haarscharf richtig!`,_`So glatt wie eine frische Rasur!`])+(s.barb<BARB_ZIEL?_` Noch ${BARB_ZIEL-s.barb}.`:''));
@@ -111,12 +111,12 @@ function barbDone(ok,solHtml){const s=S(),p=P(),F=NPC.fidelio.name;let extra='';
   $('bRes').innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?_`Richtig! +1 Dublone.`+extra:_`Leider falsch.`+(BQ&&BQ.why?' '+BQ.why:'')}</p>${solHtml}<p style="margin-top:12px"><button class="main" id="bNx">${_`Nächste Aufgabe`}</button> <button id="bDf">${_`Zurück ins Dorf`}</button></p>`;
   $('bNx').onclick=()=>startBarb();$('bDf').onclick=()=>go('dorf');
 }
-// Fidelio geht in den Keller: Gelegenheit, den Läusekamm einzustecken
+// Figaro geht in den Keller: Gelegenheit, den Läusekamm einzustecken
 function fidelioKeller(){const F=NPC.fidelio.name;$('task').classList.remove('show');
   say(F,_`Geschafft, die Rechnung geht auf! Aber der Rum reicht nie im Leben für dreissig Wachen... Ich hole Nachschub aus dem Keller. Und <b>nichts anfassen</b>, hörst du?`);
   setTimeout(()=>{const f=$('fidelio');if(f)f.style.display='none';barbKammHot()},2200)}
 function barbKammHot(){const s=S();if(s.kamm||!$('stage'))return;const old=document.querySelector('[data-k="Läusekamm"]');if(old)old.remove();
-  hot(238,104,26,14,'Läusekamm',()=>walkTo(228,()=>say(me_(),_`Da liegt Fidelios stählerner <b>Läusekamm</b>. Er hat gesagt, die Zähne verbiegen sich nie... und ein paar Läuse zappeln noch darin.`,[[_`Den Läusekamm einstecken`,()=>{s.kamm=true;save();SCN.barbier(0,true);const h=document.querySelector('[data-k="Läusekamm"]');if(h)h.remove();toast(ICON.kamm,_`Eingesteckt`,_`Läusekamm`);say(me_(),_`Psst... Wer weiss, wofür der noch gut ist.`);setTimeout(fidelioZurueck,2600)}],[_`Lieber liegen lassen`,()=>{say(me_(),_`Besser nicht.`);setTimeout(fidelioZurueck,1600)}]])));
+  hot(238,104,26,14,'Läusekamm',()=>walkTo(228,()=>say(me_(),_`Da liegt Figaros stählerner <b>Läusekamm</b>. Er hat gesagt, die Zähne verbiegen sich nie... und ein paar Läuse zappeln noch darin.`,[[_`Den Läusekamm einstecken`,()=>{s.kamm=true;save();SCN.barbier(0,true);const h=document.querySelector('[data-k="Läusekamm"]');if(h)h.remove();toast(ICON.kamm,_`Eingesteckt`,_`Läusekamm`);say(me_(),_`Psst... Wer weiss, wofür der noch gut ist.`);setTimeout(fidelioZurueck,2600)}],[_`Lieber liegen lassen`,()=>{say(me_(),_`Besser nicht.`);setTimeout(fidelioZurueck,1600)}]])));
 }
 function fidelioZurueck(){const f=$('fidelio');if(f)f.style.display='';say(NPC.fidelio.name,S().kamm?_`So, der Rum ist da! Hm, wo habe ich bloss meinen Kamm hingelegt? Egal, ich habe noch einen alten. Danke für alles, komm jederzeit wieder!`:_`So, der Rum ist da! Danke für alles, komm jederzeit wieder!`,[[_`Weiter üben`,startBarb],[_`Zurück ins Dorf`,()=>go('dorf')]])}
 const me_=()=>P()?esc(db.cur):_`Du`;
@@ -162,8 +162,8 @@ SCN.barbier=function(t,force){const first=t===undefined;t=t||0;sd=61;const kamm=
 };
 ENTER.barbier=function(){layer.classList.add('warm');const s=S();boatAt='dorf';PL=player(90,170);PL._x=90;
   const f=sprite(NPC.fidelio.eq,204,160);f.id='fidelio';layer.appendChild(f);
-  hot(186,100,36,64,'Rede mit Barbier Fidelio',()=>walkTo(170,talkFidelio));
+  hot(186,100,36,64,'Rede mit Barbier Figaro',()=>walkTo(170,talkFigaro));
   hot(0,130,40,50,'Zurück ins Dorf',()=>go('dorf'));tag(18,134,_`← Dorf`);
   if(s.barbFertig&&!s.kamm){say(NPC.fidelio.name,_`Ah, du schon wieder! Moment, ich hole nur schnell etwas aus dem Keller...`);setTimeout(()=>{if(scene!=='barbier')return;f.style.display='none';barbKammHot();setTimeout(()=>{if(scene==='barbier'&&f.style.display==='none'&&!S().kamm)fidelioZurueck()},9000)},1800)}
-  else setTimeout(()=>{if(scene==='barbier')walkTo(170,talkFidelio)},1600);
+  else setTimeout(()=>{if(scene==='barbier')walkTo(170,talkFigaro)},1600);
 };
