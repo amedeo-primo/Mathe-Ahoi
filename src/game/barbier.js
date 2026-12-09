@@ -263,13 +263,13 @@ function barbKammHot(){const s=S();if(s.kamm||!$('stage'))return;const old=docum
 // Figaro geht durch den Bogen die Kellertreppe hinunter und kommt wieder herauf
 function figWalk(f,x1,dur,cb,y1){const x0=parseFloat(f.style.left)*3.2,left=x1<x0;f.style.transform=left?'translateX(-50%) scaleX(-1)':'';f.classList.add('walk');f.style.transition=`left ${dur}ms linear, bottom ${dur}ms linear`;f.style.left=(x1/3.2)+'%';if(y1)f.style.bottom=((180-y1)/1.8)+'%';
   setTimeout(()=>{f.classList.remove('walk');f.style.transition='';f.style.transform='';f.style.backgroundPosition='0 0';cb&&cb()},dur)}
-function figTreppe(f,down,cb){f.style.transition='bottom .9s linear, clip-path .9s linear';requestAnimationFrame(()=>{f.style.bottom=(down?(180-128)/1.8:(180-120)/1.8)+'%';f.style.clipPath=down?'inset(0 0 100% 0)':'inset(0 0 0 0)'});setTimeout(()=>{f.style.transition='';cb&&cb()},950)}
+function figTreppe(f,down,cb){f.style.transition='bottom .9s linear, clip-path .9s linear';requestAnimationFrame(()=>{f.style.bottom=(down?(180-130)/1.8:(180-122)/1.8)+'%';f.style.clipPath=down?'inset(0 0 100% 0)':'inset(0 0 0 0)'});setTimeout(()=>{f.style.transition='';cb&&cb()},950)}
 function fidelioKeller(){const F=NPC.fidelio.name;$('task').classList.remove('show');
   say(F,_`Geschafft, die Rechnung geht auf! Aber der Essig reicht nie im Leben für die ganze Wache... Ich hole Nachschub aus dem Keller. Und <b>nichts anfassen</b>, hörst du?`);
-  setTimeout(()=>{const f=$('fidelio');if(!f){barbKammHot();return}busy=true;figWalk(f,92,1900,()=>{figTreppe(f,true,()=>{f.style.display='none';busy=false;barbKammHot()})},120)},2200)}
+  setTimeout(()=>{const f=$('fidelio');if(!f){barbKammHot();return}busy=true;figWalk(f,74,1500,()=>figWalk(f,88,700,()=>{figTreppe(f,true,()=>{f.style.display='none';busy=false;barbKammHot()})},122),170)},2200)}
 function fidelioZurueck(){const f=$('fidelio');const fin=()=>say(NPC.fidelio.name,S().kamm?_`So, der Essig ist da! Hm, wo habe ich bloss meinen Kamm hingelegt? Egal, ich habe noch einen alten. Danke für alles, komm jederzeit wieder!`:_`So, der Essig ist da! Danke für alles, komm jederzeit wieder!`,[[_`Weiter üben`,startBarb],[_`Zurück ins Dorf`,()=>go('dorf')]]);
-  if(!f||f.style.display!=='none'){fin();return}busy=true;f.style.display='';f.style.left=(92/3.2)+'%';f.style.bottom=((180-128)/1.8)+'%';f.style.clipPath='inset(0 0 100% 0)';
-  figTreppe(f,false,()=>{f.style.clipPath='';figWalk(f,236,1900,()=>{busy=false;fin()},160)})}
+  if(!f||f.style.display!=='none'){fin();return}busy=true;f.style.display='';f.style.left=(88/3.2)+'%';f.style.bottom=((180-130)/1.8)+'%';f.style.clipPath='inset(0 0 100% 0)';
+  figTreppe(f,false,()=>{f.style.clipPath='';figWalk(f,74,700,()=>figWalk(f,236,1500,()=>{busy=false;fin()},160),170)})}
 const me_=()=>P()?esc(db.cur):_`Du`;
 
 // ---- Szene: Barbierstube bei Nacht, warmes Lampenlicht, Spiegel, Stuhl, Theke mit Kamm ----
