@@ -750,7 +750,11 @@ const SCN={
     house('laden',EL(1.2),.9,1.52,150,50,'#c8d8e8','#3a6a9a',.05,{laden:1,chim:1});
     // Kartenladen vorne rechts, fast frontal
     {const cv=mk(320,180),G0=G;G=cv.getContext('2d');const x0=sx(ER(1.22),1.22),yb=sy(1.22),top=30;
-     R(x0,top,330-x0,yb-top,'#e8d8b8');timber(x0,top,330-x0,48);R(x0,top+48,330-x0,3,'#3a2414');for(let q=top+52;q<yb;q+=7)for(let k2=x0+((q/7|0)%2)*7;k2<330;k2+=14)R(k2,q,1,7,'#d0c0a0');
+     R(x0,top,330-x0,yb-top,'#e8d8b8');
+     // Fachwerk passend zu den Fenstern: Ständer neben jedem Fenster, Riegel über und unter den Fenstern, Streben nur in den Feldern dazwischen
+     {const B='#3a2414',ws=[x0+14,x0+52,x0+90,x0+128],H=48;R(x0,top,330-x0,3,B);R(x0,top+H-3,330-x0,3,B);R(x0,top+10,330-x0,2,B);R(x0,top+35,330-x0,2,B);
+      const posts=[x0];for(const wx of ws){posts.push(wx-5,wx+16)}posts.push(330);for(const px of posts)R(px,top,3,H,B);
+      for(let i=1;i<posts.length-2;i+=2){const a=posts[i+1]+3,b=posts[i+2];if(b-a<6)continue;for(let q=0;q<H-6;q++){const u=q/(H-6);R(Math.round(a+u*(b-a-3)),top+3+q,3,1,B);R(Math.round(b-3-u*(b-a-3)),top+3+q,3,1,B)}}}R(x0,top+48,330-x0,3,'#3a2414');for(let q=top+52;q<yb;q+=7)for(let k2=x0+((q/7|0)%2)*7;k2<330;k2+=14)R(k2,q,1,7,'#d0c0a0');
      for(let r=0;r<40;r++){const half=Math.round(118*(1-r/40));R(282-half,top-r,2*half,1,r%3?'#8a3a2a':'#6a2a1a')}R(x0-4,top-2,330-x0+8,4,'#2a1a10');
      R(x0,top+51,330-x0,3,'#00000045');
      for(const wx of [x0+22,x0+58]){const wy=top+68,ww=22,wh=22;R(wx-2,wy-2,ww+4,wh+4,'#3a2414');R(wx,wy,ww,wh,'#ffe9a8');for(let k=1;k<3;k++)R(wx+k*ww/3|0,wy,1,wh,'#3a2414');R(wx,wy+wh/2|0,ww,1,'#3a2414');R(wx+3,wy+3,3,2,'#fff6d0');
