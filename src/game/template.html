@@ -893,9 +893,10 @@ const SCN={
     for(let y=FY-FRY;y<=FY+FRY;y++)for(let x=FX-FRX;x<=FX+FRX;x++){if(x<0||x>319)continue;const dx=(x-FX)/FRX,dy=(y-FY)/FRY,r=dx*dx+dy*dy;if(r>1)continue;const cx2=(x-LX)/FRX,cy2=(y-122)/(FRY*.8),rr=Math.sqrt(cx2*cx2+cy2*cy2),ang=Math.atan2(cy2,cx2),seam=Math.abs(((ang/(Math.PI/12))%1+1)%1-.5)>.47||Math.abs(rr-.5)<.012||Math.abs(rr-.75)<.01;const warm=Math.max(0,dx)*.9;
        R(x,y,1,1,seam?'#2e2a36':warm>dth(x,y)+.25?(dth(x,y)<.5?'#b08478':'#9c7470'):(dth(x,y)<.5?'#6a5c66':'#5e5260'))}
     // Laterne: Sockel, Glas, Fresnel-Linse, Messingsprossen, Kuppel
-    for(let y=96;y<=124;y++){const yy=y-110;for(let x=LX-LR-2;x<=LX+LR+2;x++){const u=(x-(LX-LR-2))/(2*LR+4);R(x,y,1,1,u<.15?'#4a4452':u>.8?'#2a2630':'#3a3644')}}for(let x=LX-LR-2;x<=LX+LR+2;x++){const e=Math.round(4*Math.sqrt(Math.max(0,1-((x-LX)/(LR+2))**2)));R(x,124+e,1,1,'#2a2630');R(x,96-e,1,2,'#5a5462')}
-    for(let k=0;k<9;k++)R(LX+4+k*6,100,1,1,'#8a8494');
-    {const dx0=LX+12,dw=20,dy0=94,dh=31;for(let y=dy0;y<dy0+dh;y++){const r=y-dy0,ins=r<dw/2?Math.round(dw/2-Math.sqrt((dw/2)**2-(dw/2-r)**2)):0;R(dx0+ins-1,y,dw-2*ins+2,1,'#1e1a24');if(r>0)R(dx0+ins+1,y,dw-2*ins-2,1,(dx0+ins+1+y)%9===0?'#3a2a20':'#4a3626')}
+    // Sockel der Laterne: unten gebogen wie der Rundgang, mit Schatten auf dem Boden
+    for(let x=Math.max(0,LX-LR-2);x<=LX+LR+2;x++){const q=Math.max(0,1-((x-LX)/(LR+2))**2),eb=Math.round(10*Math.sqrt(q)),et=Math.round(4*Math.sqrt(q)),u=(x-(LX-LR-2))/(2*LR+4);
+      for(let y=96+et;y<=116+eb;y++)R(x,y,1,1,u<.15?'#4a4452':u>.8?'#2a2630':'#3a3644');R(x,96+et,1,2,'#5a5462');R(x,116+eb,1,1,'#1e1a24');R(x,117+eb,1,2,'#00000040');if(x%7===0)R(x,104+Math.round(eb*.6),1,1,'#8a8494')}
+        {const dx0=LX+12,dw=20,dy0=94,dh=31;for(let y=dy0;y<dy0+dh;y++){const r=y-dy0,ins=r<dw/2?Math.round(dw/2-Math.sqrt((dw/2)**2-(dw/2-r)**2)):0;R(dx0+ins-1,y,dw-2*ins+2,1,'#1e1a24');if(r>0)R(dx0+ins+1,y,dw-2*ins-2,1,(dx0+ins+1+y)%9===0?'#3a2a20':'#4a3626')}
      for(let x=dx0+3;x<dx0+dw-2;x+=4)R(x,dy0+6,1,dh-6,'#3a2a1c');for(const yy of [dy0+10,dy0+24]){R(dx0+1,yy,dw-2,2,'#2a2a34');for(let x=dx0+2;x<dx0+dw-1;x+=3)R(x,yy,1,1,'#8a8494')}
      for(let a=0;a<16;a++){const u=a/16*Math.PI*2;R(dx0+10+Math.round(Math.cos(u)*3),dy0+16+Math.round(Math.sin(u)*3),1,1,'#c8a050')}R(dx0+9,dy0+15,3,3,'#ffd880');R(dx0+16,dy0+19,2,3,'#c8a050');R(dx0-1,dy0+dh,dw+2,2,'#6a6470')}
     for(let y=8;y<96;y++)for(let x=LX-LR;x<=LX+LR;x++){const u=(x-LX)/LR,d=Math.hypot(x-LX,(y-56)*.75),ring=Math.floor(d/4)%2;let c=d<6?'#fffbe8':d<30?(ring?'#ffe680':'#fff2b0'):(ring?'#f0c860':'#f8d878');if(Math.abs(u)>.8)c=u>0?'#f8b070':'#a87060';R(x,y,1,1,c)}
