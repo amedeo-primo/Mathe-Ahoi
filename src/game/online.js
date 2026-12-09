@@ -137,7 +137,7 @@ if(ONLINE){(function(){
     if(!force&&$('chatList')&&$('chatBody').dataset.en===String(chat.enabled)){const L=$('chatList'),atEnd=L.scrollHeight-L.scrollTop-L.clientHeight<30;L.innerHTML=listHtml;if(atEnd)L.scrollTop=L.scrollHeight;return}
     $('chatBody').dataset.en=String(chat.enabled);const keep=$('chatTxt')?$('chatTxt').value:'';
     $('chatBody').innerHTML=`<h2 id="chatT">${_`Nachrichten an deine Lehrperson`}</h2>
-      <p class="hint" style="margin:0">${_`Nur du und deine Lehrperson sehen diese Nachrichten. Schreib nichts Persönliches (keine echten Namen, Adressen, Telefonnummern).`}</p>
+      <p class="hint" style="margin:0">${_`Nur du und deine Lehrperson sehen diese Nachrichten.`}</p>
       <div id="chatList" aria-live="polite">${chat.msgs.length?chat.msgs.map(m=>`<div class="cm ${m.from_teacher?'t':'me'}${m.all_?' all':''}">${esc(m.body)}<small>${m.from_teacher?(m.all_?_`Lehrperson an alle`:_`Lehrperson`):_`Du`} · ${fmtT(m.at)}</small></div>`).join(''):`<p class="hint">${_`Noch keine Nachrichten.`}</p>`}</div>
       ${chat.enabled?`<form id="chatF"><label for="chatTxt" class="hint">${_`Deine Nachricht`}</label><textarea id="chatTxt" maxlength="500"></textarea><p id="chatErr" class="hint" style="color:#ffb38a;min-height:1.2em"></p><div class="row" style="display:flex;gap:10px"><button class="main">${_`Senden`}</button><button type="button" id="chatX">${_`Schliessen`}</button></div></form>`
         :`<p class="hint"><b>${_`Der Chat ist für deine Klasse gerade ausgeschaltet.`}</b></p><button id="chatX">${_`Schliessen`}</button>`}`;
