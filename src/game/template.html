@@ -414,7 +414,7 @@ const SCN={
   for(let i=0;i<90;i++){const y=82+rnd()*58,x0=rnd()*300,c=rnd()<.5?'#ffd8a0':'#8a7ab0';if((i*5+(t>>2))%10===0)continue;R((x0+t*(.08+(y-80)/90))%312-6,y+((t+i)%14<7?0:1),3+(y-80)/6,1,c)}
   for(let k=0;k<22;k++){const spr=3+k*1.2,x=Math.round(60+(rnd()-.5)*2*spr),w=3+(rnd()*6|0);if((k+(t>>1))%4===0)continue;R(x,82+k*3,w,1,k<8?'#fff0c0':'#ffd8a0')}
   // ferne Schiffe
-  const sh=(x,y)=>{if((t>>3)%5)R(x+12,y-3,1,1,'#ffe066');R(x,y,14,3,'#2a1a2a');R(x+6,y-10,1,10,'#2a1a2a');R(x+2,y-8,4,6,'#e8d8c0');R(x+7,y-9,5,7,'#e8d8c0')};const bob=k=>Math.sin(t/9+k)>0?1:0;sh(Math.round((110+t*.1)%360)-20,96+bob(0));sh(Math.round((30+t*.06)%360)-20,112+bob(2));
+  const sh=(x,y)=>{if((t>>3)%5)R(x+12,y-3,1,1,'#ffe066');R(x,y,14,3,'#2a1a2a');R(x+6,y-10,1,10,'#2a1a2a');R(x+2,y-8,4,6,'#e8d8c0');R(x+7,y-9,5,7,'#e8d8c0')};const bob=k=>Math.sin(t/9+k)>0?1:0;
   const lt=!!S().licht;if(!turmFG||turmFG.lt!==lt){const c=document.createElement('canvas');c.width=320;c.height=180;turmFG={c,lt};G=c.getContext('2d');
   // Ferne Landzungen links im Abenddunst: je weiter weg, desto heller und rosiger
   {const far=x=>Math.round(93-17*Math.exp(-(((x-34)/30)**2))-9*Math.exp(-(((x-96)/18)**2))+Math.sin(x/5)*.8),mid=x=>Math.round(107-20*Math.exp(-(((x-8)/24)**2))-7*Math.exp(-(((x-52)/13)**2))+Math.sin(x/4)*1.2);
@@ -484,6 +484,8 @@ const SCN={
   R(206,140,14,9,'#6b4220');for(let k=0;k<14;k+=3)R(206+k,140,1,9,'#c8a070');for(let y=141;y<149;y+=3)R(206,y,14,1,'#c8a070');R(206,139,14,1,'#8a5a2b');R(205,149,16,1,'#00000033');
   for(let r=6;r>1;r-=2)for(let a=0;a<36;a++){const u=a/36*Math.PI*2;R(158+Math.round(Math.cos(u)*r*1.4),158+Math.round(Math.sin(u)*r*.6),1,1,r%4===2?'#c8a870':'#a88850')}
   G=g}g.drawImage(turmFG.c,0,0);
+  // ferne Schiffe vor den Landzungen, nur auf dem offenen Meer
+  {const s1=Math.round((110+t*.1)%360)-20,s2=Math.round((30+t*.06)%360)-20;if(s1<130)sh(s1,120+bob(0));if(s2<126)sh(s2,132+bob(2))}
   {const ph=t%24;for(let k=0;k<4;k++){const y=140+k*2,w=4+((ph+k*5)%12);R(152-w,y,w,1,(ph+k*3)%8<4?'#ffe8d8':'#c8b0c8')}if(ph<6){R(148,134+ph,2,1,'#ffffff');R(152,132+ph,1,1,'#ffffff');R(145,136+ph,1,1,'#ffe8d8')}}
   // Brandung an der Klippe: Welle schlägt an, Gischt spritzt hoch
   {const P=46,ph=t%P;if(ph<16)for(let k=0;k<16;k++){const a=ph+k*.4,x=150-(k%5)*2+Math.round(Math.sin(k*2.3)*a*.5),y=Math.round(140-a*2.2+a*a*.11);if(y<146)R(x,y,1+(k%3===0?1:0),1,k%4?'#fff4ec':'#f8d0c0')}
@@ -1168,7 +1170,7 @@ function drawMap(){
 }
 // ---------- Figuren ----------
 const NPC={
- mara:{name:_`Kanonierin Mara`,eq:{figur:'B',haut:'bronze',frisur:'braid',haar:'black',kopf:'tuchrot',ohr:'ringl',shirt:'tank',farbe:'white',guertel:'scharot',hose:'pluder',schuhe:'stulpen',waffe:'entermesser'}},
+ mara:{name:_`Kanonierin Mara`,eq:{figur:'B',haut:'bronze',frisur:'braid',haar:'black',kopf:'tuchrot',ohr:'ringl',shirt:'tank',farbe:'white',guertel:'scharot',hose:'pluder',schuhe:'stulpen'}},
  jo:{name:_`Ausguck Jo`,eq:{figur:'C',haut:'taupe',frisur:'curly_short',haar:'ginger',kopf:'muetze',shirt:'hemd',farbe:'navy',guertel:'leder',hose:'leinen',schuhe:'stiefel',hals:'tuch'}},
  jakob:{name:_`Der alte Wärter Jakob`,eq:{figur:'A',haut:'light',frisur:'unkempt',haar:'white',bart:'winter',kopf:'muetze',shirt:'long',farbe:'navy',hose:'dunkel',schuhe:'stiefel',hals:'tuch'}},
  ada:{name:_`Navigatorin Ada`,eq:{figur:'B',haut:'olive',frisur:'high_ponytail',haar:'blonde',kopf:'dreispitz',shirt:'long',farbe:'white',guertel:'leder',hose:'leinen',schuhe:'stiefel',hals:'tuch'}},
@@ -1409,12 +1411,12 @@ const ENTER={
   const s=S();boatAt='hafen';
   const firstMara=!s.mara||s.fernrohr;PL=player(firstMara?MARA_STAND:JO_STAND,176);PL._x=firstMara?MARA_STAND:JO_STAND;
   const jo=sprite(NPC.jo.eq,284,170);jo.style.transform='translateX(-50%) scaleX(-1)';layer.appendChild(jo);
-  const mx=150,m=sprite(NPC.mara.eq,mx,170);m.id='mara';layer.appendChild(m);
+  const mx=150,m=sprite(NPC.mara.eq,mx,170);m.id='mara';layer.appendChild(m);if(typeof npcAnim==='function'){npcAnim(jo,'jo',{scene:'hafen',watch:()=>S().fernrohr?1:0});npcAnim(m,'mara',{scene:'hafen',watch:()=>S().hafen||0})}
   const en=document.createElement('img');en.className='enemy';en.id='enemy';en.alt='';en.src=enemyImg;en.style.left='70%';en.style.top='26%';if(!s.fernrohr){en.style.opacity=0;en.dataset.hidden=1}layer.appendChild(en);
   const cc=document.createElement('img');cc.className='ccar';cc.src=carImg;cc.alt='';
   const cb=document.createElement('img');cb.className='cbar';cb.id='cbar';cb.src=barrelImg;cb.alt='';layer.insertBefore(cb,layer.firstChild);layer.insertBefore(cc,layer.firstChild);
-  hot(266,108,40,66,'Rede mit Ausguck Jo',()=>walkTo(JO_STAND,talkJo));
-  hot(mx-20,108,40,66,'Rede mit Kanonierin Mara',()=>walkTo(MARA_STAND,talkMara)).id='maraHs';
+  hot(266,108,40,66,'Rede mit Ausguck Jo',()=>walkTo(JO_STAND,()=>{if(typeof npcGeste==='function')npcGeste('jo');talkJo()}));
+  hot(mx-20,108,40,66,'Rede mit Kanonierin Mara',()=>walkTo(MARA_STAND,()=>{if(typeof npcGeste==='function')npcGeste('mara');talkMara()})).id='maraHs';
   hot(196,128,50,30,'Benutze die Kanone',()=>{if(!P()){openWho();return}if(!S().fernrohr){talkMara();return}startHafen()});
   hot(14,128,36,24,'Untersuche die Fässer',()=>{const st=S();if(!P())return;if(!st.fass){st.fass=true;P().t+=2;save();hud();say(_`Erzähler`,_`Im Fass klimpert etwas: <b>2 Dublonen</b>! Wer hat die wohl vergessen?`)}else say(_`Erzähler`,_`Nur noch Orangensaft. Gut gegen Skorbut.`)});
   hot(0,40,60,64,'Zurück zur Karte',()=>go('karte'));tag(30,40,_`← Karte`);
@@ -1500,9 +1502,9 @@ const ENTER={
   boatAt='turm';
   const s=S(),pl=player(150,166),a=sprite(NPC.jakob.eq,104,160);a.id='jakobG';layer.appendChild(a);
   const side=(d,eq)=>{if(!LPC.okR)return;const e=Object.assign({},DEF,eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];d.style.backgroundImage=`url(${stripR(e)})`;d.style.backgroundPosition='0 0'};
-  side(a,NPC.jakob.eq);setTimeout(()=>{if(scene==='galerie'&&P())side(pl,P().eq)},1600);
+  side(a,NPC.jakob.eq);if(typeof npcAnim==='function')npcAnim(a,'jakobR',{scene:'galerie',watch:()=>S().laterne?1:0});setTimeout(()=>{if(scene==='galerie'&&P())side(pl,P().eq)},1600);
   {const fr=document.createElement('canvas');fr.width=320;fr.height=180;fr.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated';SCN.galerie();if(galFG&&galFG.front)fr.getContext('2d').drawImage(galFG.front,0,0);layer.appendChild(fr)}
-  hot(86,112,36,50,'Rede mit dem alten Wärter Jakob',talkAda);
+  hot(86,112,36,50,'Rede mit dem alten Wärter Jakob',()=>{if(typeof npcGeste==='function')npcGeste('jakobR');talkAda()});
   hot(12,98,22,28,'Hinunter zum Leuchtturm',()=>go('turm'));tag(24,94,_`↓ Leuchtturm`);
   talkAda();
  },
