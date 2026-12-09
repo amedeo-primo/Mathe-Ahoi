@@ -100,7 +100,7 @@ const CONFIG={{CONFIG}};
 {{NET}}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CHAP={jo:'K1 Geraden',mara:'K2 Parabeln',turm:'K3 Trigonometrie',gal:'K4 Sinus-/Kosinussatz',ben:'Schatzhöhle',slot:'Funktionen-Jackpot'};
+const CHAP={jo:'K1 Geraden',mara:'K2 Parabeln',turm:'K3 Trigonometrie',gal:'K4 Sinus-/Kosinussatz',barb:'K5 Barbier',ben:'Schatzhöhle',slot:'Funktionen-Jackpot'};
 const RANK_AT=[0,10,25,45,70,100,140,190,250,320],RANKS=['Landratte','Frischling','Deckhand','Teerjacke','Seebär','Seewolf','Sturmvogel','Meeresfuchs','Legende der Meere','Schrecken der sieben Meere'];
 const rank=s=>{let i=0;while(i+1<RANK_AT.length&&(s||0)>=RANK_AT[i+1])i++;return RANKS[i]};
 const fmt=d=>d?new Date(d).toLocaleString('de-CH',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'–';

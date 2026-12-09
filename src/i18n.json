@@ -3398,5 +3398,321 @@
 "Nur du und deine Lehrperson sehen diese Nachrichten.": [
 "Only you and your teacher can see these messages.",
 "Solo tu e il tuo docente vedete questi messaggi."
+],
+"Läusekamm": [
+"Lice comb",
+"Pettine per pidocchi"
+],
+"Der <b>Barbier</b> hat gerade keine Kundschaft und döst hinter der Tür. Komm wieder, wenn dich etwas juckt.": [
+"The <b>barber</b> has no customers right now and is dozing behind the door. Come back when something itches.",
+"Il <b>barbiere</b> non ha clienti e sonnecchia dietro la porta. Torna quando ti prude qualcosa."
+],
+"Fidelios stählerner Läusekamm. Er riecht nach Wundermittel, und ein paar Läuse zappeln noch darin. Ob er noch zu etwas gut ist?": [
+"Fidelio's steel lice comb. It smells of miracle tonic, and a few lice are still wriggling in it. Might it still be good for something?",
+"Il pettine d'acciaio di Fidelio. Puzza di intruglio miracoloso e qualche pidocchio ci si dimena ancora. Servirà a qualcosa?"
+],
+"Kapitel 5 · Dorf: Barbier Fidelio": [
+"Chapter 5 · Village: Fidelio the barber",
+"Capitolo 5 · Villaggio: il barbiere Fidelio"
+],
+"Faktorisieren, Bruchterme, Bogenmass, Sinusfunktion, Bruchgleichungen": [
+"Factorising, rational expressions, radians, sine function, rational equations",
+"Fattorizzare, frazioni algebriche, radianti, funzione seno, equazioni fratte"
+],
+"Keine Läuse mehr, Dublonen": [
+"No more lice, doubloons",
+"Niente più pidocchi, dobloni"
+],
+"Kapitel 6 · Schatzhöhle: Knochen-Ben": [
+"Chapter 6 · Treasure cave: Bones Ben",
+"Capitolo 6 · Grotta del tesoro: Ben Ossa"
+],
+"Kapitel 6 · ???": [
+"Chapter 6 · ???",
+"Capitolo 6 · ???"
+],
+"Barbier Fidelio": [
+"Fidelio the barber",
+"Il barbiere Fidelio"
+],
+"<i>x</i><sup>2</sup> = {0}, also <i>x</i> = {1} oder <i>x</i> = {2}.<br><i>x</i> = {3} liegt nicht in 𝔻 (Scheinlösung).": [
+"<i>x</i><sup>2</sup> = {0}, so <i>x</i> = {1} or <i>x</i> = {2}.<br><i>x</i> = {3} is not in 𝔻 (extraneous solution).",
+"<i>x</i><sup>2</sup> = {0}, quindi <i>x</i> = {1} oppure <i>x</i> = {2}.<br><i>x</i> = {3} non è in 𝔻 (soluzione apparente)."
+],
+"Fidelio allein entlaust die ganze Wache in {0} Stunden. Mit deiner Hilfe schafft ihr es zusammen in {1} Stunden. Wie lange <i>x</i> bräuchtest du allein?": [
+"Alone, Fidelio delouses the whole guard in {0} hours. With your help you manage it together in {1} hours. How long <i>x</i> would you need alone?",
+"Da solo Fidelio spidocchia tutta la guardia in {0} ore. Con il tuo aiuto ce la fate insieme in {1} ore. Quanto tempo <i>x</i> ci metteresti tu da solo?"
+],
+"Stunden": [
+"hours",
+"ore"
+],
+"Das Wundermittel enthält {0} g Kräuter in {1} ml Rum. Damit es die Haut der Wachen nicht verbrennt, darf der Anteil der Kräuter nur noch {2} % betragen. Wie viel Rum <i>x</i> (in ml) muss Fidelio dazugiessen?": [
+"The miracle tonic contains {0} g of herbs in {1} ml of rum. So it does not burn the guards' skin, the share of herbs may only be {2} %. How much rum <i>x</i> (in ml) must Fidelio add?",
+"L'intruglio contiene {0} g di erbe in {1} ml di rum. Per non bruciare la pelle delle guardie la parte di erbe deve scendere al {2} %. Quanto rum <i>x</i> (in ml) deve aggiungere Fidelio?"
+],
+"Faktorisieren": [
+"Factorising",
+"Fattorizzare"
+],
+"Bruchterm kürzen": [
+"Simplify a rational expression",
+"Semplificare una frazione algebrica"
+],
+"Bogenmass": [
+"Radians",
+"Radianti"
+],
+"Sinus- und Kosinusfunktion": [
+"Sine and cosine function",
+"Funzione seno e coseno"
+],
+"Bruchgleichung": [
+"Rational equation",
+"Equazione fratta"
+],
+"Textaufgabe": [
+"Word problem",
+"Problema"
+],
+"Ah, ein Kunde! Fidelio, Barbier, Bader und Zahnzieher, zu Diensten. Lass sehen... Bei allen Seeschlangen, <b>Läuse</b>! Die kriegen wir weg. Aber mein <b>Wundermittel</b> wirkt nur, wenn die Rezeptur stimmt, und die ist leider in meiner krakeligen Schrift notiert. Hilf mir, sie zu entwirren: <b>Faktorisieren</b> und <b>Kürzen</b>!": [
+"Ah, a customer! Fidelio, barber, bath keeper and tooth puller, at your service. Let me see... By all sea serpents, <b>lice</b>! We'll get rid of them. But my <b>miracle tonic</b> only works if the recipe is right, and sadly it is written in my scrawly hand. Help me untangle it: <b>factorise</b> and <b>simplify</b>!",
+"Ah, un cliente! Fidelio, barbiere, bagnino e cavadenti, al tuo servizio. Fammi vedere... Per tutti i serpenti marini, <b>pidocchi</b>! Li mandiamo via. Ma il mio <b>intruglio</b> funziona solo se la ricetta è giusta, e purtroppo è scritta con la mia calligrafia illeggibile. Aiutami a decifrarla: <b>fattorizzare</b> e <b>semplificare</b>!"
+],
+"Los geht's": [
+"Let's go",
+"Cominciamo"
+],
+"Kratz dich nicht zu sehr!": [
+"Don't scratch too much!",
+"Non grattarti troppo!"
+],
+"Noch {0} Rezeptzeilen, dann sind die Läuse Geschichte.": [
+"{0} more recipe lines, then the lice are history.",
+"Ancora {0} righe di ricetta e i pidocchi sono storia."
+],
+"Meine <b>Barbierstange</b> dreht sich nicht mehr richtig. Wie weit sie sich dreht, misst man im <b>Bogenmass</b>, und wie die roten Streifen auf und ab wandern, zeigt eine <b>Sinuskurve</b>. Hilf mir, sie einzustellen!": [
+"My <b>barber pole</b> no longer turns properly. How far it turns is measured in <b>radians</b>, and how the red stripes move up and down is shown by a <b>sine curve</b>. Help me adjust it!",
+"Il mio <b>palo da barbiere</b> non gira più bene. Di quanto gira si misura in <b>radianti</b>, e come le strisce rosse salgono e scendono lo mostra una <b>sinusoide</b>. Aiutami a regolarlo!"
+],
+"Morgen früh kommt die ganze <b>Wache des Gouverneurs</b> zum Entlausen, dreissig Mann! Hilf mir mit der Rechnung, das sind lauter <b>Bruchgleichungen</b>.": [
+"Tomorrow morning the whole <b>governor's guard</b> is coming to be deloused, thirty men! Help me with the sums, they are all <b>rational equations</b>.",
+"Domattina arriva tutta la <b>guardia del governatore</b> per la disinfestazione, trenta uomini! Aiutami con i conti, sono tutte <b>equazioni fratte</b>."
+],
+"Schreibe den Term als Produkt:": [
+"Write the expression as a product:",
+"Scrivi il termine come prodotto:"
+],
+"z. B. (x+3)(x−3)": [
+"e.g. (x+3)(x−3)",
+"p. es. (x+3)(x−3)"
+],
+"Klammern und x tippen, Potenzen mit ^ (z. B. (x−2)^2).": [
+"Type brackets and x, powers with ^ (e.g. (x−2)^2).",
+"Scrivi parentesi e x, le potenze con ^ (p. es. (x−2)^2)."
+],
+"Gib die Definitionsmenge an und kürze den Bruchterm so weit wie möglich:": [
+"State the domain and simplify the expression as far as possible:",
+"Indica il dominio e semplifica la frazione il più possibile:"
+],
+"z. B. −2; 3": [
+"e.g. −2; 3",
+"p. es. −2; 3"
+],
+"gekürzt:": [
+"simplified:",
+"semplificato:"
+],
+"z. B. (x−2)/(x+2)": [
+"e.g. (x−2)/(x+2)",
+"p. es. (x−2)/(x+2)"
+],
+"Die Barbierstange soll sich um {0}° drehen. Wie viel ist das im Bogenmass?": [
+"The barber pole should turn by {0}°. How much is that in radians?",
+"Il palo deve girare di {0}°. Quanto fa in radianti?"
+],
+"z. B. 3π/4": [
+"e.g. 3π/4",
+"p. es. 3π/4"
+],
+"Mit π schreiben, z. B. 2π/3 oder π/6.": [
+"Write it with π, e.g. 2π/3 or π/6.",
+"Scrivi con π, p. es. 2π/3 o π/6."
+],
+"Die Barbierstange hat sich um {0} gedreht. Wie viele Grad sind das?": [
+"The barber pole has turned by {0}. How many degrees is that?",
+"Il palo ha girato di {0}. Quanti gradi sono?"
+],
+"Löse die Bruchgleichung. Gib zuerst die Definitionsmenge an.": [
+"Solve the rational equation. First state the domain.",
+"Risolvi l'equazione fratta. Indica prima il dominio."
+],
+"z. B. 1; −1": [
+"e.g. 1; −1",
+"p. es. 1; −1"
+],
+"leer lassen, wenn keine": [
+"leave empty if none",
+"lascia vuoto se non ce ne sono"
+],
+"Stelle eine Bruchgleichung auf.": [
+"Set up a rational equation.",
+"Imposta un'equazione fratta."
+],
+"So wandert ein roter Streifen der Barbierstange auf und ab. Zeichne den Graphen:": [
+"This is how a red stripe of the barber pole moves up and down. Draw the graph:",
+"Così sale e scende una striscia rossa del palo. Disegna il grafico:"
+],
+"Stange einstellen": [
+"Adjust the pole",
+"Regola il palo"
+],
+"<p class=\"verdict no\">Zeichne zuerst den Graphen.</p>": [
+"<p class=\"verdict no\">Draw the graph first.</p>",
+"<p class=\"verdict no\">Prima disegna il grafico.</p>"
+],
+"<p>Es fehlen Teile des Graphen.</p>": [
+"<p>Parts of the graph are missing.</p>",
+"<p>Mancano parti del grafico.</p>"
+],
+"<p>Teile deiner Zeichnung liegen neben dem Graphen.</p>": [
+"<p>Parts of your drawing lie off the graph.</p>",
+"<p>Parti del tuo disegno sono fuori dal grafico.</p>"
+],
+"Das kann ich nicht lesen. Prüfe Klammern und Zeichen.": [
+"I cannot read that. Check brackets and signs.",
+"Non riesco a leggerlo. Controlla parentesi e segni."
+],
+"Der Term ist nicht gleichwertig.": [
+"The expression is not equivalent.",
+"Il termine non è equivalente."
+],
+"Gleichwertig, aber noch kein Produkt.": [
+"Equivalent, but not yet a product.",
+"Equivalente, ma non ancora un prodotto."
+],
+"Den gekürzten Term kann ich nicht lesen.": [
+"I cannot read the simplified expression.",
+"Non riesco a leggere la frazione semplificata."
+],
+"Die Definitionsmenge stimmt nicht.": [
+"The domain is not right.",
+"Il dominio non è giusto."
+],
+"Du kannst noch weiter kürzen.": [
+"You can simplify further.",
+"Puoi semplificare ancora."
+],
+"Schreibe das Ergebnis mit π, z. B. 3π/4.": [
+"Write the result with π, e.g. 3π/4.",
+"Scrivi il risultato con π, p. es. 3π/4."
+],
+"Bitte mit π schreiben, z. B. 3π/4.": [
+"Please write it with π, e.g. 3π/4.",
+"Per favore scrivi con π, p. es. 3π/4."
+],
+"Gib eine Zahl ein.": [
+"Enter a number.",
+"Inserisci un numero."
+],
+"Gib Zahlen ein, getrennt mit Strichpunkt.": [
+"Enter numbers separated by semicolons.",
+"Inserisci numeri separati da punto e virgola."
+],
+"Diese Zahl liegt nicht in 𝔻. Das ist eine Scheinlösung!": [
+"This number is not in 𝔻. It is an extraneous solution!",
+"Questo numero non è in 𝔻. È una soluzione apparente!"
+],
+"Die Lösungsmenge stimmt nicht.": [
+"The solution set is not right.",
+"L'insieme delle soluzioni non è giusto."
+],
+" Die <b>Läuse</b> sind weg!": [
+" The <b>lice</b> are gone!",
+" I <b>pidocchi</b> sono spariti!"
+],
+"Endlich": [
+"At last",
+"Finalmente"
+],
+"Keine Läuse mehr": [
+"No more lice",
+"Niente più pidocchi"
+],
+" Die <b>Barbierstange</b> dreht sich wieder, +3 Dublonen!": [
+" The <b>barber pole</b> turns again, +3 doubloons!",
+" Il <b>palo</b> gira di nuovo, +3 dobloni!"
+],
+" Fidelio ist gerettet, +5 Dublonen!": [
+" Fidelio is saved, +5 doubloons!",
+" Fidelio è salvo, +5 dobloni!"
+],
+"Bravissimo!": [
+"Bravissimo!",
+"Bravissimo!"
+],
+"Haarscharf richtig!": [
+"Right to a hair!",
+"Giusto al pelo!"
+],
+"So glatt wie eine frische Rasur!": [
+"As smooth as a fresh shave!",
+"Liscio come una rasatura fresca!"
+],
+" Noch {0}.": [
+" {0} more.",
+" Ancora {0}."
+],
+"Hm, das stimmt noch nicht. Schau dir die Lösung an.": [
+"Hm, that is not right yet. Look at the solution.",
+"Hm, non è ancora giusto. Guarda la soluzione."
+],
+"Daneben, wie ein zitternder Rasierer.": [
+"Missed, like a shaky razor.",
+"Mancato, come un rasoio tremolante."
+],
+"Geschafft, die Rechnung geht auf! Aber der Rum reicht nie im Leben für dreissig Wachen... Ich hole Nachschub aus dem Keller. Und <b>nichts anfassen</b>, hörst du?": [
+"Done, the sums work out! But the rum will never be enough for thirty guards... I'll fetch more from the cellar. And <b>don't touch anything</b>, you hear?",
+"Fatto, i conti tornano! Ma il rum non basterà mai per trenta guardie... Vado a prenderne in cantina. E <b>non toccare niente</b>, capito?"
+],
+"Da liegt Fidelios stählerner <b>Läusekamm</b>. Er hat gesagt, die Zähne verbiegen sich nie... und ein paar Läuse zappeln noch darin.": [
+"There lies Fidelio's steel <b>lice comb</b>. He said its teeth never bend... and a few lice are still wriggling in it.",
+"Lì c'è il <b>pettine d'acciaio</b> di Fidelio. Ha detto che i denti non si piegano mai... e qualche pidocchio ci si dimena ancora."
+],
+"Den Läusekamm einstecken": [
+"Pocket the lice comb",
+"Intascare il pettine"
+],
+"Eingesteckt": [
+"Pocketed",
+"Intascato"
+],
+"Psst... Wer weiss, wofür der noch gut ist.": [
+"Psst... Who knows what it might be good for.",
+"Psst... Chissà a cosa potrà servire."
+],
+"Lieber liegen lassen": [
+"Better leave it",
+"Meglio lasciarlo"
+],
+"Besser nicht.": [
+"Better not.",
+"Meglio di no."
+],
+"So, der Rum ist da! Hm, wo habe ich bloss meinen Kamm hingelegt? Egal, ich habe noch einen alten. Danke für alles, komm jederzeit wieder!": [
+"There, the rum is here! Hm, where did I put my comb? Never mind, I still have an old one. Thanks for everything, come back any time!",
+"Ecco il rum! Hm, dove ho messo il mio pettine? Pazienza, ne ho uno vecchio. Grazie di tutto, torna quando vuoi!"
+],
+"So, der Rum ist da! Danke für alles, komm jederzeit wieder!": [
+"There, the rum is here! Thanks for everything, come back any time!",
+"Ecco il rum! Grazie di tutto, torna quando vuoi!"
+],
+"Ah, du schon wieder! Moment, ich hole nur schnell etwas aus dem Keller...": [
+"Ah, you again! One moment, I'll just fetch something from the cellar...",
+"Ah, di nuovo tu! Un momento, vado a prendere una cosa in cantina..."
+],
+"Rede mit Barbier Fidelio": [
+"Talk to Fidelio the barber",
+"Parla con il barbiere Fidelio"
 ]
 }
