@@ -1411,7 +1411,7 @@ const ENTER={
   const s=S();boatAt='hafen';
   const firstMara=!s.mara||s.fernrohr;PL=player(firstMara?MARA_STAND:JO_STAND,176);PL._x=firstMara?MARA_STAND:JO_STAND;
   const jo=sprite(NPC.jo.eq,284,170);jo.style.transform='translateX(-50%) scaleX(-1)';layer.appendChild(jo);
-  const mx=150,m=sprite(NPC.mara.eq,mx,170);m.id='mara';layer.appendChild(m);if(typeof npcAnim==='function'){npcAnim(jo,'jo',{scene:'hafen',watch:()=>S().fernrohr?1:0});npcAnim(m,'mara',{scene:'hafen',watch:()=>S().hafen||0})}
+  const mx=150,m=sprite(NPC.mara.eq,mx,170);m.id='mara';layer.appendChild(m);layer.appendChild(PL);if(typeof npcAnim==='function'){npcAnim(jo,'jo',{scene:'hafen',watch:()=>S().fernrohr?1:0});npcAnim(m,'mara',{scene:'hafen',watch:()=>S().hafen||0})}
   const en=document.createElement('img');en.className='enemy';en.id='enemy';en.alt='';en.src=enemyImg;en.style.left='70%';en.style.top='26%';if(!s.fernrohr){en.style.opacity=0;en.dataset.hidden=1}layer.appendChild(en);
   const cc=document.createElement('img');cc.className='ccar';cc.src=carImg;cc.alt='';
   const cb=document.createElement('img');cb.className='cbar';cb.id='cbar';cb.src=barrelImg;cb.alt='';layer.insertBefore(cb,layer.firstChild);layer.insertBefore(cc,layer.firstChild);
