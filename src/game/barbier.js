@@ -1,11 +1,11 @@
 // ---------- Kapitel 5: Barbier Figaro (Faktorisieren, Bruchterme kürzen, Bogenmass, Sinus/Kosinus, Bruchgleichungen) ----------
-// Phase 1 Läuse loswerden: fak, kuerz · Phase 2 Preisliste/Barbierstange: Gleichungssysteme · Phase 3 Wachen des Gouverneurs: bgl, text
+// Phase 1 Läuse (Rezept): ein, gleich · Phase 2 Preisliste/Barbierstange: add, gbr, sond · Phase 3 Wachen des Gouverneurs: t3 (Textaufgabe 3×3)
 // Danach geht Figaro in den Keller, und der stählerne Läusekamm liegt auf der Theke.
 NPC.fidelio={name:_`Barbier Figaro`,eq:{figur:'A',haut:'olive',frisur:'messy1',haar:'black',bart:'walrus',shirt:'weste',farbe:'maroon',guertel:'leder',hose:'streifen',schuhe:'stiefel'}};
 ICON.kamm=pix(16,16,R=>{R(2,4,12,3,'#8a8a96');R(2,4,12,1,'#d8d8e0');for(let k=0;k<6;k++)R(3+k*2,7,1,6,k%2?'#6a6a76':'#a8a8b4');R(2,4,1,9,'#6a6a76');R(13,4,1,9,'#6a6a76');R(5,9,1,1,'#2a1a0a');R(9,11,1,1,'#2a1a0a')});
 const BARB_GLSCSS=(()=>{const st=document.createElement('style');st.textContent='.gls{display:inline-flex;flex-direction:column;gap:6px;border-left:2px solid currentColor;padding:2px 0 2px 12px;text-align:left}.gls .fr{vertical-align:middle}';document.head.appendChild(st)})();
-const BARB_ZIEL=10,BARB_ORDER=['fak','kuerz','ein','gleich','add','gbr','sond','g3','bgl','text']; // Trigo (bog, sin) vorerst ausgeschaltet
-const BARB_GLS=['ein','gleich','add','gbr','sond','g3'];
+const BARB_ZIEL=6,BARB_ORDER=['ein','gleich','add','gbr','sond','t3']; // nur Gleichungssysteme; fak, kuerz, bog, sin, bgl, text vorerst ausgeschaltet
+const BARB_GLS=['ein','gleich','add','gbr','sond','g3','t3'];
 TRACKS.barbier=TRACKS.taverne;
 let barbBG=null,barbTimer=0,BQ=null;
 
@@ -53,18 +53,18 @@ const bnum=v=>v<0?'−'+Math.abs(v):''+v;
 
 function genBarb(kind){
   for(let tries=0;tries<300;tries++){
-    if(kind==='ein'){const x0=ri(-4,5),y0=ri(-4,5),m=nz(-3,3),q=y0-m*x0,a=nz(-4,5),b=nz(-4,5);if(Math.abs(q)>9||a+b*m===0)continue;const c=a*x0+b*y0;
+    if(kind==='ein'){const x0=ri(1,8),y0=ri(1,9),m=nz(-3,3),q=y0-m*x0,a=nz(-4,5),b=nz(-4,5);if(Math.abs(q)>9||a+b*m===0)continue;const c=a*x0+b*y0;
       return{kind,t:sys([`<i>y</i> = ${lt([m,q],['x',''])}`,leq(a,b,0,c)]),sx:[x0,y0],mid:[a+b*m,0,0,b*q-c],
-        sol:`${_`einsetzen:`} ${lt([a],['x'])} ${b<0?'−':'+'} ${Math.abs(b)===1?'':Math.abs(b)}(${lt([m,q],['x',''])}) = ${bnum(c)}<br>${a+b*m===1?'':`${lt([a+b*m],['x'])} = ${bnum(c-b*q)}<br>`}<i>x</i> = ${bnum(x0)}<br><i>y</i> = ${m===1?'':m===-1?'−':bnum(m)}·(${bnum(x0)})${q?(q<0?' − ':' + ')+Math.abs(q):''} = ${bnum(y0)}`}}
-    if(kind==='gleich'){const x0=ri(-4,5),y0=ri(-4,5),m1=nz(-3,3),m2=nz(-3,3);if(m1===m2)continue;const q1=y0-m1*x0,q2=y0-m2*x0;if(Math.abs(q1)>9||Math.abs(q2)>9)continue;
+        sol:`${_`einsetzen:`} ${lt([a],['x'])} ${b<0?'−':'+'} ${Math.abs(b)===1?'':Math.abs(b)}(${lt([m,q],['x',''])}) = ${bnum(c)}<br>${a+b*m===1?'':`${lt([a+b*m],['x'])} = ${bnum(c-b*q)}<br>`}<i>x</i> = ${bnum(x0)}<br><i>y</i> = ${m===1?'':m===-1?'−':bnum(m)+'·'}(${bnum(x0)})${q?(q<0?' − ':' + ')+Math.abs(q):''} = ${bnum(y0)}`}}
+    if(kind==='gleich'){const x0=ri(1,8),y0=ri(1,9),m1=nz(-3,3),m2=nz(-3,3);if(m1===m2)continue;const q1=y0-m1*x0,q2=y0-m2*x0;if(Math.abs(q1)>9||Math.abs(q2)>9)continue;
       return{kind,t:sys([`<i>y</i> = ${lt([m1,q1],['x',''])}`,`<i>y</i> = ${lt([m2,q2],['x',''])}`]),sx:[x0,y0],mid:[m1-m2,0,0,q1-q2],
         sol:`${_`gleichsetzen:`} ${lt([m1,q1],['x',''])} = ${lt([m2,q2],['x',''])}<br>${m1-m2===1?'':`${lt([m1-m2],['x'])} = ${bnum(q2-q1)}<br>`}<i>x</i> = ${bnum(x0)}<br><i>y</i> = ${bnum(y0)}`}}
-    if(kind==='add'){const x0=ri(-4,5),y0=ri(-4,5),a1=nz(-5,5),b1=nz(-5,5),a2=nz(-5,5),b2=nz(-5,5);
+    if(kind==='add'){const x0=ri(1,9),y0=ri(1,9),a1=nz(-5,5),b1=nz(-5,5),a2=nz(-5,5),b2=nz(-5,5);
       if(Math.abs(a1)===Math.abs(a2)||Math.abs(b1)===Math.abs(b2)||a1*b2-a2*b1===0||[a1,a2,b1,b2].filter(v=>Math.abs(v)===1).length>1)continue;
       const c1=a1*x0+b1*y0,c2=a2*x0+b2*y0,l=Math.abs(a1*a2)/gcd(Math.abs(a1),Math.abs(a2)),m1=l/Math.abs(a1),m2=-Math.sign(a1*a2)*l/Math.abs(a2);
       return{kind,t:sys([leq(a1,b1,0,c1),leq(a2,b2,0,c2)]),sx:[x0,y0],A:[[a1,b1],[a2,b2]],
         sol:`I · ${m1} + II · (${bnum(m2)}): ${lt([b1*m1+b2*m2],['y'])} = ${bnum(c1*m1+c2*m2)}<br><i>y</i> = ${bnum(y0)}<br>${_`in I einsetzen:`} <i>x</i> = ${bnum(x0)}`}}
-    if(kind==='gbr'){const x0=ri(-4,6),y0=ri(-4,6);
+    if(kind==='gbr'){const x0=ri(1,8),y0=ri(1,8);
       if(pick([0,1])){// Brüche als Koeffizienten
         const d1=pick([2,3,4]),d2=pick([2,3,5]),e1=pick([2,3,4]),e2=pick([2,3]);if(d1===d2||e1===e2)continue;
         const p=((-x0)%d1+d1)%d1+d1*ri(-1,1),r=((-y0)%d2+d2)%d2+d2*ri(-1,1),p2=((-x0)%e1+e1)%e1,r2=((-y0)%e2+e2)%e2;
@@ -85,6 +85,14 @@ function genBarb(kind){
       // y = m·x + q  und  −k·m·x + k·y = c2
       return{kind,t:sys([`<i>y</i> = ${lt([m,q],['x',''])}`,leq(-k*m,k,0,c2)]),art:keine?'keine':'unendlich',
         sol:`${_`II durch`} ${k}: <i>y</i> = ${lt([m],['x'])}${c2/k?(c2/k<0?' − ':' + ')+(Number.isInteger(c2/k)?Math.abs(c2/k):fr(Math.abs(c2),Math.abs(k))):''}<br>`+(keine?_`Gleiche Steigung, anderer y-Achsenabschnitt: parallele Geraden, 𝕃 = { }.`:_`Beide Gleichungen beschreiben dieselbe Gerade: unendlich viele Lösungen.`)}}
+    if(kind==='t3'){const a=pick([2,3]),b=pick([4,5]),c=pick([6,7,8]),x0=ri(4,12),y0=ri(3,10),z0=ri(4,12),N=x0+y0+z0,K=a*x0+b*y0+c*z0;
+      const rel=pick(['dop','mehr','wen']);let R3,txt3,L3;
+      if(rel==='dop'){if(x0!==2*y0)continue;txt3=_`Es gibt doppelt so viele Rasuren wie Haarschnitte.`;L3=[1,-2,0,0];R3=`<i>x</i> = 2<i>y</i>`}
+      else if(rel==='mehr'){const d=z0-x0;if(d<1)continue;txt3=_`Es gibt ${d} Entlausungen mehr als Rasuren.`;L3=[-1,0,1,-d];R3=`<i>z</i> = <i>x</i> + ${d}`}
+      else{const d=x0-y0;if(d<1)continue;txt3=_`Es gibt ${d} Haarschnitte weniger als Rasuren.`;L3=[-1,1,0,d];R3=`<i>y</i> = <i>x</i> − ${d}`}
+      return{kind,ctx:_`Der Befehl des Gouverneurs: Alle ${N} Wachen werden behandelt, jede genau einmal. Eine Rasur (<i>x</i>) kostet ${a} Silberstücke, ein Haarschnitt (<i>y</i>) ${b}, eine Entlausung (<i>z</i>) ${c}. Zusammen bezahlt der Gouverneur ${K} Silberstücke.`+' '+txt3,
+        sx:[x0,y0,z0],L:[[1,1,1,-N],[a,b,c,-K],L3],
+        sol:sys([`<i>x</i> + <i>y</i> + <i>z</i> = ${N}`,`${a}<i>x</i> + ${b}<i>y</i> + ${c}<i>z</i> = ${K}`,R3])+`<br><i>x</i> = ${x0} ${_`Rasuren`}<br><i>y</i> = ${y0} ${_`Haarschnitte`}<br><i>z</i> = ${z0} ${_`Entlausungen`}`}}
     if(kind==='g3'){const x0=ri(-3,4),y0=ri(-3,4),z0=ri(-3,4),M=[[1,nz(-2,2),nz(-2,2)],[nz(-3,3),nz(-3,3),nz(-3,3)],[nz(-3,3),nz(-3,3),nz(-3,3)]];
       if(pick([0,1]))M[2][ri(0,2)]=0;const det=M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);if(!det)continue;
       const c=M.map(r=>r[0]*x0+r[1]*y0+r[2]*z0),q=(r,k)=>`${lt(r,['x','y','z'])} = ${bnum(k)}`;
@@ -111,14 +119,14 @@ function genBarb(kind){
       return{kind,ctx:_`Das Wundermittel enthält ${g} g Kräuter in ${V} ml Rum. Damit es die Haut der Wachen nicht verbrennt, darf der Anteil der Kräuter nur noch ${c} % betragen. Wie viel Rum <i>x</i> (in ml) muss Figaro dazugiessen?`,ans:x,u:'ml',sol:`${fr(g,`${g} + ${V} + <i>x</i>`)} = ${c/100}<br><i>x</i> = ${x}`}}
   }}
 
-const BI={ein:_`Einsetzungsverfahren`,gleich:_`Gleichsetzungsverfahren`,add:_`Additionsverfahren`,gbr:_`Gleichungssystem mit Brüchen`,sond:_`Sonderfall`,g3:_`Drei Unbekannte`,fak:_`Faktorisieren`,kuerz:_`Bruchterm kürzen`,bog:_`Bogenmass`,sin:_`Sinus- und Kosinusfunktion`,bgl:_`Bruchgleichung`,text:_`Textaufgabe`};
-function talkFigaro(){const s=S(),n=s.barb||0,F=NPC.fidelio.name;
+const BI={ein:_`Einsetzungsverfahren`,gleich:_`Gleichsetzungsverfahren`,add:_`Additionsverfahren`,gbr:_`Gleichungssystem mit Brüchen`,sond:_`Sonderfall`,g3:_`Drei Unbekannte`,t3:_`Textaufgabe mit drei Unbekannten`,fak:_`Faktorisieren`,kuerz:_`Bruchterm kürzen`,bog:_`Bogenmass`,sin:_`Sinus- und Kosinusfunktion`,bgl:_`Bruchgleichung`,text:_`Textaufgabe`};
+function talkFigaro(){const s=S(),F=NPC.fidelio.name;
   if(!P()){openWho();return}
-  if(n===0&&!s.barbHi){s.barbHi=true;save();say(F,_`Ah, ein Kunde! Figaro, Barbier, Bader und Zahnzieher, zu Diensten. Lass sehen... Bei allen Seeschlangen, <b>Läuse</b>! Die kriegen wir weg. Aber mein <b>Wundermittel</b> wirkt nur, wenn die Rezeptur stimmt, und die ist leider in meiner krakeligen Schrift notiert. Hilf mir, sie zu entwirren: <b>Faktorisieren</b> und <b>Kürzen</b>!`,[[_`Los geht's`,startBarb],[_`Später`,()=>say(F,_`Kratz dich nicht zu sehr!`)]]);return}
+  if(!s.barbFertig&&(s.barb||0)>=BARB_ZIEL)s.barb=BARB_ZIEL-1;const n=s.barb||0;
+  if(n===0&&!s.barbHi2){s.barbHi=s.barbHi2=true;save();say(F,_`Ah, ein Kunde! Figaro, Barbier, Bader und Zahnzieher, zu Diensten. Lass sehen... Bei allen Seeschlangen, <b>Läuse</b>! Mein <b>Wundermittel</b> hilft, aber das Rezept ist verschmiert. Lesbar sind nur noch ein paar Gleichungen, und jede hat zwei Unbekannte. Hilf mir, das <b>Gleichungssystem</b> zu lösen!`,[[_`Los geht's`,startBarb],[_`Später`,()=>say(F,_`Kratz dich nicht zu sehr!`)]]);return}
   if(n<2)say(F,_`Noch ${2-n} Rezeptzeilen, dann sind die Läuse Geschichte.`,[[_`Weiter`,startBarb]]);
-  else if(n<8)say(F,n===2?_`Die Läuse sind weg, aber jetzt das nächste Unglück: Meine <b>Preisliste</b> ist mit Wundermittel verschmiert, und ohne Preise dreht sich nicht einmal meine <b>Barbierstange</b>. Lesbar sind nur noch die Summen. Das sind lauter <b>Gleichungssysteme</b>!`:_`Noch ${8-n} Zeilen der Preisliste.`,[[_`Weiter`,startBarb]]);
-  else if(false)say(F,_`Meine <b>Barbierstange</b> dreht sich nicht mehr richtig. Wie weit sie sich dreht, misst man im <b>Bogenmass</b>, und wie die roten Streifen auf und ab wandern, zeigt eine <b>Sinuskurve</b>. Hilf mir, sie einzustellen!`,[[_`Weiter`,startBarb]]);
-  else if(n<BARB_ZIEL)say(F,_`Morgen früh kommt die ganze <b>Wache des Gouverneurs</b> zum Entlausen, dreissig Mann! Hilf mir mit der Rechnung, das sind lauter <b>Bruchgleichungen</b>.`,[[_`Weiter`,startBarb]]);
+  else if(n<5)say(F,n===2?_`Die Läuse sind weg, aber jetzt das nächste Unglück: Meine <b>Preisliste</b> ist mit Wundermittel verschmiert, und ohne Preise dreht sich nicht einmal meine <b>Barbierstange</b>. Lesbar sind nur noch die Summen. Das sind lauter <b>Gleichungssysteme</b>!`:_`Noch ${5-n} Zeilen der Preisliste.`,[[_`Weiter`,startBarb]]);
+  else if(n<BARB_ZIEL)say(F,_`Ein Bote des Gouverneurs! Morgen früh kommt die ganze <b>Wache</b>: rasieren, Haare schneiden, entlausen. Aber wie viele von jedem? Hilf mir, das <b>Gleichungssystem</b> aufzustellen.`,[[_`Weiter`,startBarb]]);
   else say(F,_`Danke für deine Hilfe! Jede weitere Aufgabe bringt eine Dublone.`,[[_`Weiter üben`,startBarb],[_`Zurück ins Dorf`,()=>go('dorf')]]);
 }
 function startBarb(keep){keep=keep===true;const s=S(),n=s.barb||0,seed=newSeed(keep),done=n>=BARB_ZIEL;
@@ -133,14 +141,15 @@ function startBarb(keep){keep=keep===true;const s=S(),n=s.barb||0,seed=newSeed(k
     :`<p>${_`Die Barbierstange hat sich um ${BQ.rad} gedreht. Wie viele Grad sind das?`}</p><form class="ans" id="bF">${inp('b1','=','')}<span class="unit">°</span><button class="main">${_`Prüfen`}</button></form>`;
   const xy=(z)=>`<div class="ans" style="flex-wrap:wrap;margin-top:6px">${inp('b1','<i>x</i> =','')}${inp('b2','<i>y</i> =','')}${z?inp('b3','<i>z</i> =',''):''}</div>`;
   const step=(lab,id,ph)=>`<div class="ans" style="flex-wrap:wrap">${inp(id,lab,ph).replace('<input','<input style="flex:1;min-width:240px"')}</div>`;
-  const ctx={ein:_`Auf der Preisliste steht noch (<i>x</i>: Rasur, <i>y</i>: Haarschnitt, in Silberstücken):`,gleich:_`Zwei Lehrlinge haben den Preis eines Zahnziehens notiert, jeder auf seine Art:`,add:_`Diese zwei Zeilen sind noch lesbar:`,
-    gbr:_`Figaros Rezept mit Mischverhältnissen. Bring zuerst beide Gleichungen in die Form <i>ax</i> + <i>by</i> = <i>c</i>:`,sond:_`Zwei Kopien der Preisliste. Eine davon ist geschummelt... oder doch nicht?`,g3:_`Rasur (<i>x</i>), Haarschnitt (<i>y</i>) und Zahnziehen (<i>z</i>):`}[kind];
+  const ctx={ein:_`Vom Rezept des Wundermittels ist noch lesbar (<i>x</i>: Löffel Salbei, <i>y</i>: Löffel Rosmarin):`,gleich:_`Zwei Lehrlinge haben das Rezept notiert, jeder auf seine Art (<i>x</i>: Tropfen Essig, <i>y</i>: Tropfen Lavendelöl):`,add:_`Diese zwei Zeilen der Preisliste sind noch lesbar (<i>x</i>: Rasur, <i>y</i>: Haarschnitt, in Silberstücken):`,
+    gbr:_`Die Dosen für Haarwasser stehen als Mischverhältnisse auf der Liste. Bring zuerst beide Gleichungen in die Form <i>ax</i> + <i>by</i> = <i>c</i>:`,sond:_`Zwei Kopien der Preisliste. Eine davon ist geschummelt... oder doch nicht?`,g3:_`Rasur (<i>x</i>), Haarschnitt (<i>y</i>) und Zahnziehen (<i>z</i>):`}[kind];
   const btn=`<button class="main">${_`Prüfen`}</button>`;
   if(kind==='ein')body=`<p>${ctx}</p><div class="term">${BQ.t}</div><form id="bF"><p class="hint" style="margin:4px 0">${_`1. Setze ein. Welche Gleichung mit nur <i>x</i> entsteht?`}</p>${step(_`Gleichung:`,'b4',_`z. B. 3x + 2(2x − 1) = 12`)}<p class="hint" style="margin:4px 0">${_`2. Löse das System.`}</p>${xy()}${btn}</form>`;
   if(kind==='gleich')body=`<p>${ctx}</p><div class="term">${BQ.t}</div><form id="bF"><p class="hint" style="margin:4px 0">${_`1. Setze gleich. Welche Gleichung mit nur <i>x</i> entsteht?`}</p>${step(_`Gleichung:`,'b4',_`z. B. 2x + 1 = −x + 7`)}<p class="hint" style="margin:4px 0">${_`2. Löse das System.`}</p>${xy()}${btn}</form>`;
   if(kind==='add')body=`<p>${ctx}</p><div class="term">${BQ.t}</div><form id="bF"><p class="hint" style="margin:4px 0">${_`1. Womit multiplizierst du die Gleichungen, damit beim Addieren <i>x</i> oder <i>y</i> wegfällt?`}</p><div class="ans" style="flex-wrap:wrap">${inp('b4','I ·','')}${inp('b5','+ II ·','')}</div><p class="hint" style="margin:4px 0">${_`Negative Zahlen sind erlaubt. 2. Löse das System.`}</p>${xy()}${btn}</form>`;
   if(kind==='gbr')body=`<p>${ctx}</p><div class="term">${BQ.t}</div><form id="bF">${step('I:','b4',_`z. B. 3x + 2y = 18`)}${step('II:','b5','')}<p class="hint" style="margin:4px 0">${_`Löse das System.`}</p>${xy()}${btn}</form>`;
   if(kind==='g3')body=`<p>${ctx}</p><div class="term">${BQ.t}</div><form id="bF"><p class="hint" style="margin:4px 0">${_`1. Eliminiere eine Unbekannte. Welche zwei Gleichungen mit nur zwei Unbekannten erhältst du?`}</p>${step('A:','b4',_`z. B. 3y − z = 4`)}${step('B:','b5','')}<p class="hint" style="margin:4px 0">${_`2. Löse das System.`}</p>${xy(1)}${btn}</form>`;
+  if(kind==='t3')body=`<p>${BQ.ctx}</p><form id="bF"><p class="hint" style="margin:4px 0">${_`1. Stelle das Gleichungssystem auf.`}</p>${step('I:','b4',_`z. B. x + y + z = 30`)}${step('II:','b5','')}${step('III:','b6','')}<p class="hint" style="margin:4px 0">${_`2. Löse das System.`}</p>${xy(1)}${btn}</form>`;
   if(kind==='sond')body=`<p>${ctx}</p><div class="term">${BQ.t}</div><p>${_`Wie viele Lösungen hat das System?`}</p><div class="ans" style="flex-wrap:wrap;gap:8px"><button class="sb" data-a="eine">${_`genau eine`}</button><button class="sb" data-a="keine">${_`keine`}</button><button class="sb" data-a="unendlich">${_`unendlich viele`}</button></div>`;
   if(kind==='bgl')body=`<p>${_`Löse die Bruchgleichung. Gib zuerst die Definitionsmenge an.`}</p><div class="term">${BQ.t}</div><form class="ans" id="bF" style="flex-wrap:wrap">${inp('b2','𝔻 = ℝ \\ {',_`z. B. 1; −1`)}<span class="unit">}</span>${inp('b1','𝕃 = {',_`leer lassen, wenn keine`)}<span class="unit">}</span><button class="main">${_`Prüfen`}</button></form>`;
   if(kind==='text')body=`<p>${BQ.ctx}</p><form class="ans" id="bF">${inp('b1','<i>x</i> =','')}<span class="unit">${BQ.u}</span><button class="main">${_`Prüfen`}</button></form><p class="hint" style="margin:0">${_`Stelle eine Bruchgleichung auf.`}</p>`;
@@ -156,7 +165,7 @@ function startBarb(keep){keep=keep===true;const s=S(),n=s.barb||0,seed=newSeed(k
 }
 function checkBarb(){const q=BQ,v1=$('b1').value,msg=m=>{$('bRes').innerHTML=`<p class="verdict no">${m}</p>`;return null};
   const xs=[-3.7,-1.3,.4,1.9,2.6,4.3,5.9];
-  if(BARB_GLS.includes(q.kind)){const n=q.kind==='g3'?3:2,X=[$('b1').value,$('b2').value,n===3?$('b3').value:''].slice(0,n).map(bVal);
+  if(BARB_GLS.includes(q.kind)){const n=(q.kind==='g3'||q.kind==='t3')?3:2,X=[$('b1').value,$('b2').value,n===3?$('b3').value:''].slice(0,n).map(bVal);
     const E=id=>{const v=$(id).value;if(!v.trim())return 'leer';const a=bEq(v);if(!a)return null;return bLin(a)};
     let stepOk=true,why='';
     if(q.kind==='ein'||q.kind==='gleich'){const L=E('b4');if(L===null)return msg(_`Die Gleichung kann ich nicht lesen. Sie braucht genau ein =.`);
@@ -171,6 +180,10 @@ function checkBarb(){const q=BQ,v1=$('b1').value,msg=m=>{$('bRes').innerHTML=`<p
       else{const [x0,y0,z0]=q.sx,true_=L=>Math.abs(L[0]*x0+L[1]*y0+L[2]*z0+L[3])<1e-6,miss=L=>[0,1,2].filter(i=>Math.abs(L[i])<1e-9),cm=miss(A).filter(i=>miss(B).includes(i));
         const indep=Math.abs(A[0]*B[1]-A[1]*B[0])+Math.abs(A[0]*B[2]-A[2]*B[0])+Math.abs(A[1]*B[2]-A[2]*B[1])>1e-9;
         stepOk=true_(A)&&true_(B)&&cm.length===1&&indep;if(!stepOk)why=!cm.length?_`In beiden Gleichungen muss dieselbe Unbekannte fehlen.`:!indep?_`Deine zwei Gleichungen sagen dasselbe aus.`:_`Beim Eliminieren ist ein Fehler passiert.`}}
+    if(q.kind==='t3'){const A=[E('b4'),E('b5'),E('b6')];if(A.includes(null))return msg(_`Eine Gleichung kann ich nicht lesen. Jede braucht genau ein =.`);
+      if(A.includes('leer'))stepOk=false,why=_`Stelle zuerst alle drei Gleichungen auf.`;
+      else{const P=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];stepOk=P.some(pp=>pp.every((j,i)=>bProp(A[i],q.L[j])));
+        if(!stepOk){const hit=q.L.filter(L=>A.some(a=>bProp(a,L))).length;why=hit?_`${hit} von 3 Gleichungen stimmen. Lies den Text noch einmal genau.`:_`Deine Gleichungen passen nicht zum Text.`}}}
     if(X.some(v=>!isFinite(v)))return msg(n===3?_`Gib <i>x</i>, <i>y</i> und <i>z</i> als Zahlen ein.`:_`Gib <i>x</i> und <i>y</i> als Zahlen ein.`);
     const solOk=X.every((v,i)=>Math.abs(v-q.sx[i])<1e-6);
     if(!solOk&&q.typ==='nenner'&&(q.exx.some(v=>Math.abs(v-X[0])<1e-9)||q.exy.some(v=>Math.abs(v-X[1])<1e-9)))why=_`Diese Werte liegen nicht in 𝔻, dort wäre ein Nenner null!`;
@@ -191,7 +204,7 @@ function checkBarb(){const q=BQ,v1=$('b1').value,msg=m=>{$('bRes').innerHTML=`<p
 function barbDone(ok,solHtml){const s=S(),p=P(),F=NPC.fidelio.name;let extra='';stat('barb',ok);
   if(ok){p.t+=1;p.score=(p.score||0)+1;if((s.barb||0)<BARB_ZIEL){s.barb=(s.barb||0)+1;
       if(s.barb===2){s.laeuseWeg=true;extra=_` Die <b>Läuse</b> sind weg!`;setTimeout(()=>toast(ICON.kamm,_`Endlich`,_`Keine Läuse mehr`),700);quest()}
-      if(s.barb===8){s.stange=true;p.t+=3;extra=_` Die <b>Barbierstange</b> dreht sich wieder, +3 Dublonen!`}
+      if(s.barb===5){s.stange=true;p.t+=3;extra=_` Die <b>Barbierstange</b> dreht sich wieder, +3 Dublonen!`}
       if(s.barb>=BARB_ZIEL){s.barbFertig=true;p.t+=5;extra=_` Figaro ist gerettet, +5 Dublonen!`}}
     save();hud();document.querySelectorAll('.prog i').forEach((b,i)=>b.classList.toggle('on',i<Math.min(s.barb,BARB_ZIEL)));
     if(s.barbFertig&&!s.kamm&&extra)setTimeout(fidelioKeller,1200);
@@ -202,7 +215,7 @@ function barbDone(ok,solHtml){const s=S(),p=P(),F=NPC.fidelio.name;let extra='';
 }
 // Figaro geht in den Keller: Gelegenheit, den Läusekamm einzustecken
 function fidelioKeller(){const F=NPC.fidelio.name;$('task').classList.remove('show');
-  say(F,_`Geschafft, die Rechnung geht auf! Aber der Rum reicht nie im Leben für dreissig Wachen... Ich hole Nachschub aus dem Keller. Und <b>nichts anfassen</b>, hörst du?`);
+  say(F,_`Geschafft, die Rechnung geht auf! Aber der Rum reicht nie im Leben für die ganze Wache... Ich hole Nachschub aus dem Keller. Und <b>nichts anfassen</b>, hörst du?`);
   setTimeout(()=>{const f=$('fidelio');if(f)f.style.display='none';barbKammHot()},2200)}
 function barbKammHot(){const s=S();if(s.kamm||!$('stage'))return;const old=document.querySelector('[data-k="Läusekamm"]');if(old)old.remove();
   hot(238,104,26,14,'Läusekamm',()=>walkTo(228,()=>say(me_(),_`Da liegt Figaros stählerner <b>Läusekamm</b>. Er hat gesagt, die Zähne verbiegen sich nie... und ein paar Läuse zappeln noch darin.`,[[_`Den Läusekamm einstecken`,()=>{s.kamm=true;save();SCN.barbier(0,true);const h=document.querySelector('[data-k="Läusekamm"]');if(h)h.remove();toast(ICON.kamm,_`Eingesteckt`,_`Läusekamm`);say(me_(),_`Psst... Wer weiss, wofür der noch gut ist.`);setTimeout(fidelioZurueck,2600)}],[_`Lieber liegen lassen`,()=>{say(me_(),_`Besser nicht.`);setTimeout(fidelioZurueck,1600)}]])));

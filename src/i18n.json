@@ -3954,5 +3954,89 @@
 "Auch die Lösung stimmt nicht.": [
 "The solution is not right either.",
 "Anche la soluzione non è giusta."
+],
+"Geschafft, die Rechnung geht auf! Aber der Rum reicht nie im Leben für die ganze Wache... Ich hole Nachschub aus dem Keller. Und <b>nichts anfassen</b>, hörst du?": [
+"Done, the sums work out! But the rum will never be enough for the whole guard... I'll fetch more from the cellar. And <b>don't touch anything</b>, you hear?",
+"Fatto, i conti tornano! Ma il rum non basterà mai per tutta la guardia... Vado a prenderne in cantina. E <b>non toccare niente</b>, capito?"
+],
+"Gleichungssysteme": [
+"Systems of equations",
+"Sistemi di equazioni"
+],
+"Es gibt doppelt so viele Rasuren wie Haarschnitte.": [
+"There are twice as many shaves as haircuts.",
+"Ci sono il doppio di rasature rispetto ai tagli."
+],
+"Es gibt {0} Entlausungen mehr als Rasuren.": [
+"There are {0} more delousings than shaves.",
+"Ci sono {0} disinfestazioni in più delle rasature."
+],
+"Es gibt {0} Haarschnitte weniger als Rasuren.": [
+"There are {0} fewer haircuts than shaves.",
+"Ci sono {0} tagli in meno delle rasature."
+],
+"Der Befehl des Gouverneurs: Alle {0} Wachen werden behandelt, jede genau einmal. Eine Rasur (<i>x</i>) kostet {1} Silberstücke, ein Haarschnitt (<i>y</i>) {2}, eine Entlausung (<i>z</i>) {3}. Zusammen bezahlt der Gouverneur {4} Silberstücke.": [
+"The governor's order: all {0} guards are treated, each exactly once. A shave (<i>x</i>) costs {1} pieces of silver, a haircut (<i>y</i>) {2}, a delousing (<i>z</i>) {3}. Altogether the governor pays {4} pieces of silver.",
+"L'ordine del governatore: tutte le {0} guardie vengono trattate, ognuna una sola volta. Una rasatura (<i>x</i>) costa {1} monete d'argento, un taglio (<i>y</i>) {2}, una disinfestazione (<i>z</i>) {3}. In tutto il governatore paga {4} monete d'argento."
+],
+"Rasuren": [
+"shaves",
+"rasature"
+],
+"Haarschnitte": [
+"haircuts",
+"tagli"
+],
+"Entlausungen": [
+"delousings",
+"disinfestazioni"
+],
+"Textaufgabe mit drei Unbekannten": [
+"Word problem with three unknowns",
+"Problema con tre incognite"
+],
+"Ah, ein Kunde! Figaro, Barbier, Bader und Zahnzieher, zu Diensten. Lass sehen... Bei allen Seeschlangen, <b>Läuse</b>! Mein <b>Wundermittel</b> hilft, aber das Rezept ist verschmiert. Lesbar sind nur noch ein paar Gleichungen, und jede hat zwei Unbekannte. Hilf mir, das <b>Gleichungssystem</b> zu lösen!": [
+"Ah, a customer! Figaro, barber, bath keeper and tooth puller, at your service. Let me see... By all sea serpents, <b>lice</b>! My <b>miracle tonic</b> helps, but the recipe is smeared. Only a few equations are still readable, and each has two unknowns. Help me solve the <b>system of equations</b>!",
+"Ah, un cliente! Figaro, barbiere, bagnino e cavadenti, al tuo servizio. Fammi vedere... Per tutti i serpenti marini, <b>pidocchi</b>! Il mio <b>intruglio</b> aiuta, ma la ricetta è macchiata. Si leggono solo poche equazioni, e ognuna ha due incognite. Aiutami a risolvere il <b>sistema</b>!"
+],
+"Ein Bote des Gouverneurs! Morgen früh kommt die ganze <b>Wache</b>: rasieren, Haare schneiden, entlausen. Aber wie viele von jedem? Hilf mir, das <b>Gleichungssystem</b> aufzustellen.": [
+"A messenger from the governor! Tomorrow morning the whole <b>guard</b> is coming: shaving, haircuts, delousing. But how many of each? Help me set up the <b>system of equations</b>.",
+"Un messaggero del governatore! Domattina arriva tutta la <b>guardia</b>: rasature, tagli, disinfestazioni. Ma quante di ciascuna? Aiutami a impostare il <b>sistema</b>."
+],
+"Vom Rezept des Wundermittels ist noch lesbar (<i>x</i>: Löffel Salbei, <i>y</i>: Löffel Rosmarin):": [
+"Of the miracle tonic recipe this is still readable (<i>x</i>: spoons of sage, <i>y</i>: spoons of rosemary):",
+"Della ricetta dell'intruglio si legge ancora (<i>x</i>: cucchiai di salvia, <i>y</i>: cucchiai di rosmarino):"
+],
+"Zwei Lehrlinge haben das Rezept notiert, jeder auf seine Art (<i>x</i>: Tropfen Essig, <i>y</i>: Tropfen Lavendelöl):": [
+"Two apprentices noted the recipe, each in their own way (<i>x</i>: drops of vinegar, <i>y</i>: drops of lavender oil):",
+"Due apprendisti hanno annotato la ricetta, ognuno a modo suo (<i>x</i>: gocce di aceto, <i>y</i>: gocce di olio di lavanda):"
+],
+"Diese zwei Zeilen der Preisliste sind noch lesbar (<i>x</i>: Rasur, <i>y</i>: Haarschnitt, in Silberstücken):": [
+"These two lines of the price list are still readable (<i>x</i>: shave, <i>y</i>: haircut, in pieces of silver):",
+"Queste due righe del listino si leggono ancora (<i>x</i>: rasatura, <i>y</i>: taglio, in monete d'argento):"
+],
+"Die Dosen für Haarwasser stehen als Mischverhältnisse auf der Liste. Bring zuerst beide Gleichungen in die Form <i>ax</i> + <i>by</i> = <i>c</i>:": [
+"The doses of hair tonic are listed as mixing ratios. First bring both equations into the form <i>ax</i> + <i>by</i> = <i>c</i>:",
+"Le dosi di lozione per capelli sono scritte come rapporti di miscela. Porta prima le due equazioni nella forma <i>ax</i> + <i>by</i> = <i>c</i>:"
+],
+"1. Stelle das Gleichungssystem auf.": [
+"1. Set up the system of equations.",
+"1. Imposta il sistema."
+],
+"z. B. x + y + z = 30": [
+"e.g. x + y + z = 30",
+"p. es. x + y + z = 30"
+],
+"Stelle zuerst alle drei Gleichungen auf.": [
+"First set up all three equations.",
+"Imposta prima tutte e tre le equazioni."
+],
+"{0} von 3 Gleichungen stimmen. Lies den Text noch einmal genau.": [
+"{0} of 3 equations are right. Read the text again carefully.",
+"{0} equazioni su 3 sono giuste. Rileggi bene il testo."
+],
+"Deine Gleichungen passen nicht zum Text.": [
+"Your equations do not match the text.",
+"Le tue equazioni non corrispondono al testo."
 ]
 }
