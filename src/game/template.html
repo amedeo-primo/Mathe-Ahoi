@@ -775,8 +775,13 @@ const SCN={
      for(let r=0;r<9;r++){const w=40-r*4.2;for(let x=0;x<w;x++)R(bx-20+r*2.1+x,by-35-r,1,1,(x+r)%4===0?'#4a1a10':r%2?'#8a3a2a':'#6a2a1a')}R(bx-21,by-35,42,2,'#3a1a10');
      R(bx-13,by-26,26,2,'#5e3a1a');R(bx+13,by-28,4,2,'#5e3a1a');R(bx+16,by-28,2,6,'#3a3a44');R(bx-1,by-24,1,10,'#c8a870');R(bx-4,by-14,8,6,'#8a5a2b');R(bx-4,by-14,8,1,'#454552');R(bx-4,by-10,8,1,'#454552');R(bx-3,by-15,6,1,'#c8a870');
      R(bx-19,by+12,38,3,'#00000033');R(bx+20,by+6,6,7,'#8a5a2b');R(bx+20,by+6,6,1,'#454552');dorfBox.brunnen=[bx-21,by-44,46,60]}
-    {const ax=190,ay=142;R(ax,ay,2,26,'#5e3a1a');R(ax+28,ay,2,26,'#5e3a1a');R(ax-2,ay,34,18,'#8a5a2b');R(ax-2,ay,34,1,'#a8703a');R(ax-3,ay-3,36,3,'#6a3e1e');
-     R(ax,ay+2,9,11,'#f4ecd8');R(ax+1,ay+4,7,1,'#8a7a68');R(ax+1,ay+7,6,1,'#8a7a68');R(ax+11,ay+3,9,12,'#f0e0b8');R(ax+12,ay+4,7,1,'#c8343c');R(ax+12,ay+8,7,1,'#8a7a68');R(ax+22,ay+2,8,9,'#f4ecd8');R(ax+23,ay+4,6,1,'#8a7a68');dorfBox.brett=[ax-4,ay-4,38,32]}
+    {const ax=178,ay=112,bw=56,bh=34;R(ax+2,ay,4,56,'#5e3a1a');R(ax+bw-6,ay,4,56,'#5e3a1a');R(ax+3,ay,1,56,'#8a5a2b');R(ax+bw-5,ay,1,56,'#8a5a2b');
+     R(ax-2,ay+4,bw+4,bh,'#6b4220');R(ax,ay+6,bw,bh-4,'#8a5a2b');for(let q=ay+10;q<ay+bh+2;q+=6)R(ax,q,bw,1,'#7a4a24');
+     for(let r=0;r<6;r++)R(ax-6+r*2,ay-r,bw+12-r*4,1,r%2?'#6a2a1a':'#8a3a2a');R(ax-7,ay+1,bw+14,2,'#3a1a10');
+     R(ax+3,ay+8,15,20,'#f4ecd8');for(let q=0;q<6;q++)R(ax+5,ay+11+q*3,10-(q%3)*2,1,'#8a7a68');R(ax+5,ay+9,11,1,'#c8343c');
+     R(ax+21,ay+7,16,24,'#f0e0b8');R(ax+23,ay+9,12,2,'#c8343c');R(ax+24,ay+13,10,8,'#d8c8a0');R(ax+26,ay+15,6,4,'#8a7a68');for(let q=0;q<3;q++)R(ax+23,ay+23+q*2,12,1,'#8a7a68');R(ax+28,ay+7,2,2,'#c8a050');
+     R(ax+40,ay+9,13,15,'#f4ecd8');for(let q=0;q<4;q++)R(ax+42,ay+12+q*3,9,1,'#8a7a68');R(ax+45,ay+8,2,2,'#c8a050');R(ax+18,ay+8,2,2,'#c8a050');
+     R(ax-2,ay+56,bw+6,2,'#00000033');dorfBox.brett=[ax-6,ay-6,bw+12,64]}
     {const bar=(x,y,w,h)=>{R(x+1,y,w-2,h,'#8a5a2b');R(x,y+2,w,h-4,'#8a5a2b');R(x+2,y,2,h,'#a8703a');R(x,y+3,w,1,'#454552');R(x,y+h-4,w,1,'#454552');R(x+1,y,w-2,1,'#6b4220')};
      bar(296,150,12,16);bar(308,152,11,14);bar(302,138,11,13);R(292,166,28,2,'#00000033');R(280,156,14,10,'#a8703a');R(280,156,14,1,'#c89050');R(286,156,1,10,'#6b4220');R(280,161,14,1,'#6b4220');
      for(let a=0;a<24;a++){const u=a/24*Math.PI*2;R(20+Math.round(Math.cos(u)*9),148+Math.round(Math.sin(u)*9),2,2,'#6b4220')}for(let a=0;a<6;a++){const u=a/6*Math.PI;for(let r=0;r<9;r++)R(20+Math.round(Math.cos(u)*r),148+Math.round(Math.sin(u)*r),1,1,'#8a5a2b');for(let r=0;r<9;r++)R(20-Math.round(Math.cos(u)*r),148-Math.round(Math.sin(u)*r),1,1,'#8a5a2b')}R(19,147,3,3,'#3a2414');
@@ -825,14 +830,13 @@ const SCN={
    // zwei Katzen: schwarze läuft über den Gehsteig, rote sitzt und schwingt den Schwanz
    // Katzen in feinerem Pixelstil: Mondlicht auf dem Rücken, leuchtende Augen, Laufzyklus, Schwanz in S-Form
    const ell=(cx,cy,rx,ry,fn)=>{for(let yy=-ry;yy<=ry;yy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(yy/ry)**2)));for(let xx=-w;xx<=w;xx++)fn(cx+xx,cy+yy,yy,ry)}};
-   const catW=(x,y,dir,walk)=>{const Pt=(cx,cy,c)=>R(dir>0?x+cx:x-cx,y+cy,1,1,c),K='#070a24',RIM='#2e3c8a',EY='#ffe066',ph=walk?(t>>1)%4:0;
-     const legs=[[-6,0],[-3,2],[4,1],[7,3]];legs.forEach(([lx,o])=>{const st=(ph+o)%4,dx=walk?[0,1,0,-1][st]:0,lift=walk&&st===1?1:0;for(let k=0;k<5-lift;k++)Pt(lx+dx,-1-k-lift,K);Pt(lx+dx+1,-1-lift,K)});
-     ell(0,-8,9,4,(px,py,yy)=>Pt(px,py-(Math.abs(px)<5?1:0),yy===-4||(yy===-3&&Math.abs(px)<6)?RIM:K));
-     ell(10,-12,4,4,(px,py,yy)=>Pt(px,py,yy<=-3?RIM:K));for(const ex of [8,12]){Pt(ex,-16,K);Pt(ex,-17,K);Pt(ex+(ex>10?0:1),-16,RIM)}Pt(13,-17,K);Pt(7,-17,K);
-     if((t%70)>3){Pt(11,-12,EY);Pt(12,-12,EY);Pt(12,-12,'#a8800a')}Pt(14,-11,'#4a5ab0');Pt(15,-10,'#4a6ab0');Pt(15,-12,'#4a6ab0');
-     const sw=Math.sin(t/5);for(let k=0;k<14;k++){const u=k/13,tx=-9-Math.round(3*Math.sin(u*Math.PI)+sw*u*u*3),ty=-9-Math.round(u*12);Pt(tx,ty,K);Pt(tx-1,ty,k<10?K:RIM)}};
+   const CATB=['....................K...K.','....................KK.KK.','..................KKKKKKK.','..................KKKYKKKK','.................KKKKKKKKK','........RRRRRRRRRKKKKKK...','.....RRKKKKKKKKKKKKKKKK...','....KKKKKKKKKKKKKKKKKKK...','....KKKKKKKKKKKKKKKKKK....','.....KKKKKKKKKKKKKKKKK....'],
+     CATL=[['.....KK.KK......KK.KK....','.....K...K......K...K....','.....K...K......K...K....','....KK..KK.....KK..KK....'],['......KKK........KKK.....','.....K..K.......K..K.....','....K....K.....K....K....','...KK...KK....KK...KK....']];
+   const catW=(x,y,dir,walk)=>{const col={K:'#070a24',R:'#2e3c8a',Y:'#ffe066'},rows=CATB.concat(CATL[walk?(t>>2)%2:0]),H=rows.length,Wd=26;
+     rows.forEach((r,yy)=>{for(let xx=0;xx<Wd;xx++){const ch=r[xx];if(!ch||ch==='.')continue;let c=col[ch];if(ch==='Y'&&(t%70)<3)c=col.K;R(dir>0?x-13+xx:x+12-xx,y-H+yy,1,1,c)}});
+     const sw=Math.round(Math.sin(t/5)*1.5);for(let k=0;k<9;k++){const tx=4-Math.round(Math.sin(k/8*Math.PI)*2)+(k>5?sw:0),ty=7-k;R(dir>0?x-13+tx:x+12-tx,y-H+ty,1,1,k>6?col.R:col.K);R(dir>0?x-14+tx:x+13-tx,y-H+ty,1,1,col.K)}};
    {const ph=t%260,walk=ph<200,cx0=walk?Math.round(206+(ph<100?ph:200-ph)*.85):292,dir=walk?(ph<100?1:-1):1;dorfCat=cx0;{const h=document.querySelector('[data-k="Streichle die Katze"]');if(h)h.style.left=((cx0-14)/3.2)+'%'}
-    catW(cx0,166,dir,walk)}
+    catW(cx0,168,dir,walk)}
    {const x=150,y=172,lick=(t%140)<30,blink=(t%90)<3,O='#b8662a',O2='#7a3a1a',OL='#d88a4a',W='#d8e0f0',PK='#e88aa0';
     // Schwanz liegt um die Pfoten, Spitze weiss und zuckt
     const sw=Math.sin(t/6);for(let k=0;k<16;k++){const u=k/15,tx=x+2-Math.round(u*12),ty=y-1-Math.round(Math.sin(u*Math.PI*.8)*2+(k>11?sw*(k-11):0));R(tx,ty,2,2,k>12?W:(k%4===0?O2:O))}
@@ -851,7 +855,7 @@ const SCN={
    if(first&&!RM){clearInterval(dorfTimer);let k=0;dorfTimer=setInterval(()=>{if(scene!=='dorf'){clearInterval(dorfTimer);return}SCN.dorf(++k)},110)}
   },
  galerie(t){const first=t===undefined;t=t||0;sd=21;
-  const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],dth=(x,y)=>B4[(y&3)*4+(x&3)]/16,HZ=74,SUN=[262,64],LX=58,LR=46,FX=58,FY=128,FRX=122,FRY=40;
+  const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],dth=(x,y)=>B4[(y&3)*4+(x&3)]/16,HZ=70,SUN=[262,60],LX=-2,LR=54,FX=-2,FY=152,FRX=200,FRY=58;
   if(!galBG){const c=document.createElement('canvas');c.width=320;c.height=180;galBG=c;G=c.getContext('2d');
    const vg=(x0,x1,y0,y1,cols)=>{for(let y=y0;y<y1;y++){const u=(y-y0)/Math.max(1,y1-y0-1)*(cols.length-1),k=Math.min(cols.length-2,Math.floor(u)),f=u-k;for(let x=x0;x<x1;x++)R(x,y,1,1,f>dth(x,y)?cols[k+1]:cols[k])}};
    // Abendhimmel und Sonne
@@ -890,7 +894,7 @@ const SCN={
        R(x,y,1,1,seam?'#2e2a36':warm>dth(x,y)+.25?(dth(x,y)<.5?'#b08478':'#9c7470'):(dth(x,y)<.5?'#6a5c66':'#5e5260'))}
     // Laterne: Sockel, Glas, Fresnel-Linse, Messingsprossen, Kuppel
     for(let y=96;y<=124;y++){const yy=y-110;for(let x=LX-LR-2;x<=LX+LR+2;x++){const u=(x-(LX-LR-2))/(2*LR+4);R(x,y,1,1,u<.15?'#4a4452':u>.8?'#2a2630':'#3a3644')}}for(let x=LX-LR-2;x<=LX+LR+2;x++){const e=Math.round(4*Math.sqrt(Math.max(0,1-((x-LX)/(LR+2))**2)));R(x,124+e,1,1,'#2a2630');R(x,96-e,1,2,'#5a5462')}
-    for(let k=0;k<9;k++)R(LX-38+k*9,104,1,1,'#8a8494');R(LX-34,102,12,22,'#2a1a10');R(LX-33,103,10,21,'#5e3a1a');R(LX-25,113,1,2,'#d9a441');
+    for(let k=0;k<9;k++)R(LX+4+k*6,104,1,1,'#8a8494');R(LX+16,101,13,23,'#2a1a10');R(LX+17,102,11,22,'#5e3a1a');R(LX+26,112,1,2,'#d9a441');
     for(let y=8;y<96;y++)for(let x=LX-LR;x<=LX+LR;x++){const u=(x-LX)/LR,d=Math.hypot(x-LX,(y-56)*.75),ring=Math.floor(d/4)%2;let c=d<6?'#fffbe8':d<30?(ring?'#ffe680':'#fff2b0'):(ring?'#f0c860':'#f8d878');if(Math.abs(u)>.8)c=u>0?'#f8b070':'#a87060';R(x,y,1,1,c)}
     for(let k=-4;k<=4;k++){const xx=Math.round(LX+LR*Math.sin(k*Math.PI/10));R(xx,8,k===0?2:1+(Math.abs(k)<3?1:0),88,'#5a4a2a');R(xx,8,1,88,'#c8a050')}for(const y of [8,40,72,94])R(LX-LR,y,2*LR+1,2,'#5a4a2a');
     for(let k=0;k<14;k++)R(LX-30+k,14+k*2,1,2,'#ffffff');
@@ -1420,12 +1424,12 @@ const ENTER={
  },
  galerie(){
   boatAt='turm';
-  const s=S(),pl=player(146,142),a=sprite(NPC.jakob.eq,112,140);a.id='jakobG';layer.appendChild(a);
+  const s=S(),pl=player(150,166),a=sprite(NPC.jakob.eq,104,160);a.id='jakobG';layer.appendChild(a);
   const side=(d,eq)=>{if(!LPC.okR)return;const e=Object.assign({},DEF,eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];d.style.backgroundImage=`url(${stripR(e)})`;d.style.backgroundPosition='0 0'};
   side(a,NPC.jakob.eq);setTimeout(()=>{if(scene==='galerie'&&P())side(pl,P().eq)},1600);
   {const fr=document.createElement('canvas');fr.width=320;fr.height=180;fr.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated';SCN.galerie();if(galFG&&galFG.front)fr.getContext('2d').drawImage(galFG.front,0,0);layer.appendChild(fr)}
-  hot(96,98,34,44,'Rede mit dem alten Wärter Jakob',talkAda);
-  hot(20,100,22,26,'Hinunter zum Leuchtturm',()=>go('turm'));tag(30,96,_`↓ Leuchtturm`);
+  hot(86,112,36,50,'Rede mit dem alten Wärter Jakob',talkAda);
+  hot(12,98,22,28,'Hinunter zum Leuchtturm',()=>go('turm'));tag(24,94,_`↓ Leuchtturm`);
   talkAda();
  },
  grotte(){
