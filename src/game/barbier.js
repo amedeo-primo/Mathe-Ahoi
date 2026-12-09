@@ -125,7 +125,7 @@ function talkFigaro(){const s=S(),F=NPC.fidelio.name;
   if(n===0&&!s.barbHi3){s.barbHi=s.barbHi2=s.barbHi3=true;save();say(F,_`Figaro qua, Figaro là! Figaro, der beste Barbier der Karibik, zu Diensten. Mamma mia, du hast ja <b>Läuse</b>! Dagegen hilft nur meine <b>Lotion</b>. Aber das Rezept ist verschmiert, lesbar sind nur noch ein paar Gleichungen. Hilf mir, die Mengen zu finden!`,[[_`Los geht's`,startBarb],[_`Später`,()=>say(F,_`Kratz dich nicht zu sehr!`)]]);return}
   if(n<2)say(F,_`Noch ${2-n} Zeilen, dann ist die Lotion fertig.`,[[_`Weiter`,startBarb]]);
   else if(n<5)say(F,n===2?_`Perfetto, die Läuse sind weg! Aber morgen kommt die ganze <b>Wache des Gouverneurs</b>, und alle haben Läuse. Ich brauche viel mehr Lotion!`:_`Noch ${5-n} Rezepte für den Vorrat.`,[[_`Weiter`,startBarb]]);
-  else if(n<BARB_ZIEL)say(F,_`Der Befehl des Gouverneurs ist da! Jede Wache bekommt eine Rasur, einen Haarschnitt oder eine Lotion. Aber wie viele von jedem? Stell das <b>Gleichungssystem</b> auf!`,[[_`Weiter`,startBarb]]);
+  else if(n<BARB_ZIEL){wachenZeigen();say(F,_`Die <b>Wache des Gouverneurs</b> ist schon da, mit ihrem Sergeanten! Und alle kratzen sich. Der Befehl des Gouverneurs: Jede Wache bekommt eine Rasur, einen Haarschnitt oder eine Lotion. Aber wie viele von jedem? Stell das <b>Gleichungssystem</b> auf!`,[[_`Weiter`,startBarb]]);}
   else say(F,_`Danke für deine Hilfe! Jede weitere Aufgabe bringt eine Dublone.`,[[_`Weiter üben`,startBarb],[_`Zurück ins Dorf`,()=>go('dorf')]]);
 }
 function startBarb(keep){keep=keep===true;const s=S(),n=s.barb||0,seed=newSeed(keep),done=n>=BARB_ZIEL;
@@ -214,6 +214,34 @@ function barbDone(ok,solHtml){const s=S(),p=P(),F=NPC.fidelio.name;let extra='';
 }
 // ---- Figaro-Animationen: Schere wirbeln, Schnurrbart funkelt, Verbeugung ----
 ICON.lotion=pix(12,12,R=>{R(4,0,4,2,'#c8a888');R(5,2,2,2,'#2a4ab8');R(3,4,6,8,'#2a4ab8');R(4,5,1,6,'#a8c0ff');R(4,7,4,3,'#f0e0b8');R(5,8,2,1,'#8a2a24')});
+// ---- Wachen des Gouverneurs: rote Uniform, Stahlhelm, Hellebarde ----
+const WACHE=[{figur:'B',haut:'bronze',frisur:'buzzcut',haar:'gray',bart:'walrus',kopf:'none',shirt:'jacke',farbe:'red',schultern:'epgold',guertel:'schagelb',hose:'leinen',schuhe:'stiefel',hals:'jabot',waffe:'degen'},
+  {figur:'A',haut:'light',frisur:'buzzcut',haar:'dark_brown',bart:'stache',kopf:'none',shirt:'jacke',farbe:'red',schultern:'epgold',guertel:'doppel',hose:'leinen',schuhe:'stulpen',hals:'krawatte',waffe:'none'},
+  {figur:'A',haut:'amber',frisur:'unkempt',haar:'ginger',bart:'stoppel',kopf:'none',shirt:'jacke',farbe:'red',schultern:'none',guertel:'doppel',hose:'leinen',schuhe:'stiefel',hals:'none',waffe:'none'}];
+ICON.helm=pix(27,22,R=>{const O='#28283a',S1='#c8c8d4',S2='#8c8c9a',H='#f4f4fa',ell=(cx,cy,rx,ry,col)=>{for(let y=-ry;y<=ry;y++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(y*y)/(ry*ry))));R(cx-w,cy+y,2*w,1,col)}};
+  ell(13,14,8,7,O);ell(13,14,7,6,S1);R(6,15,15,4,S2);for(let x=0;x<27;x++){const d=Math.abs(x-13),y=17+Math.round(d*d/60)-Math.round(d>10?(d-10)*1.2:0);R(x,y-1,1,1,O);R(x,y,1,1,d<12?S1:O);R(x,y+1,1,1,O)}
+  for(let k=0;k<6;k++)R(9+k,8-k,1,1,O),R(17-k,8-k,1,1,O);R(10,8,7,1,S2);for(let k=1;k<6;k++)R(13-(5-k),8-k+1,1+2*(5-k),1,S2);R(13,3,1,6,H);R(9,10,1,2,H);R(10,9,1,1,H);R(3,17,4,1,H)});
+ICON.feder2=pix(8,8,R=>{R(2,2,5,4,'#c81e1e');R(4,0,4,3,'#e83c32');R(1,4,2,3,'#a01414')});
+ICON.hellebarde=pix(10,54,R=>{R(4,7,1,47,'#5a3a1e');R(5,7,1,47,'#7a5028');R(2,1,5,5,'#c8c8d4');R(3,0,2,1,'#f0f0f8');R(6,3,4,4,'#a8a8b4');R(1,6,6,2,'#8a8a96');R(3,2,1,3,'#f0f0f8')});
+(()=>{const st=document.createElement('style');st.textContent=`
+.wache .helm{position:absolute;left:22.9%;top:0;width:56.3%;aspect-ratio:27/22;background-size:100% 100%;image-rendering:pixelated}
+.wache .fed{position:absolute;left:62%;top:-2%;width:16%;aspect-ratio:1;background-size:100% 100%;image-rendering:pixelated}
+.wache .hel{position:absolute;left:66%;top:5%;width:20.8%;aspect-ratio:10/54;background-size:100% 100%;image-rendering:pixelated}
+.wache .laus{position:absolute;width:3%;aspect-ratio:1;background:#2a1a0a;left:46%;top:6%;opacity:0;animation:wLaus 3.4s infinite}
+@keyframes wLaus{0%,70%{opacity:0;transform:translate(0,0)}74%{opacity:1}86%{opacity:1;transform:translate(var(--dx),-180%)}100%{opacity:0;transform:translate(calc(var(--dx)*2),40%)}}
+.wache.kratz{animation:wKratz 4.2s infinite}
+@keyframes wKratz{0%,80%,100%{transform:translateX(-50%)}84%{transform:translateX(-50%) rotate(-4deg)}88%{transform:translateX(-50%) rotate(3deg)}92%{transform:translateX(-50%) rotate(-3deg)}}
+.wache.stampf{animation:wStampf 2.6s infinite}
+@keyframes wStampf{0%,70%,100%{transform:translateX(-50%)}76%,88%{transform:translateX(-50%) translateY(-3%)}82%,94%{transform:translateX(-50%)}}`;document.head.appendChild(st)})();
+function wachenZeigen(){if(!$('stage')||document.getElementById('wache0'))return;
+  [[86,0],[60,1],[36,2]].forEach(([x,k],i)=>{const f=sprite(WACHE[k],x,166,'wache '+(k?'kratz':'stampf'));f.id='wache'+i;f.style.animationDelay=(i*1.3)+'s';
+    const h=document.createElement('i');h.className='helm';h.style.backgroundImage=`url(${ICON.helm})`;f.appendChild(h);
+    if(!k){const p=document.createElement('i');p.className='fed';p.style.backgroundImage=`url(${ICON.feder2})`;f.appendChild(p)}
+    else{const w=document.createElement('i');w.className='hel';w.style.backgroundImage=`url(${ICON.hellebarde})`;f.appendChild(w);
+      for(let j=0;j<2;j++){const l=document.createElement('i');l.className='laus';l.style.setProperty('--dx',(j?-1:1)*(120+i*40)+'%');l.style.animationDelay=(i*.9+j*1.6)+'s';f.appendChild(l)}}
+    layer.appendChild(f)})}
+function wachenGehen(cb){const ws=[0,1,2].map(i=>document.getElementById('wache'+i)).filter(Boolean);if(!ws.length){cb&&cb();return}
+  ws.forEach((f,i)=>{f.classList.remove('kratz','stampf');setTimeout(()=>figWalk(f,-30,1400,()=>f.remove()),i*150)});setTimeout(()=>cb&&cb(),1700)}
 // Vordergrund: Theke vor den Stühlen, wir stehen dahinter. Eigene Leinwand über den Figuren.
 function barbFG(){const st=$('stage');if(!st)return;let c=$('barbFG');if(!c){c=document.createElement('canvas');c.id='barbFG';c.width=320;c.height=180;c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;z-index:4';layer.appendChild(c)}
   const x=c.getContext('2d');x.clearRect(0,0,320,180);const keep=G;G=x;const s=S(),weg=!!s.kamm;const ell=(cx,cy,rx,ry,col)=>{for(let y=-ry;y<=ry;y++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(y*y)/(ry*ry))));R(cx-w,cy+y,2*w,1,col)}};
@@ -254,9 +282,6 @@ function figDeko(f){const sn=document.createElement('i');sn.className='schn';sn.
 const figAnim=c=>{const f=$('fidelio');if(!f)return;f.classList.remove('bow','sob');void f.offsetWidth;f.classList.add(c);setTimeout(()=>f.classList.remove(c),1300)};
 const figBow=()=>figAnim('bow'),figSob=()=>figAnim('sob');
 // Figaro geht in den Keller: Gelegenheit, den Läusekamm einzustecken
-function fidelioKeller(){const F=NPC.fidelio.name;$('task').classList.remove('show');
-  say(F,_`Geschafft, die Rechnung geht auf! Aber der Essig reicht nie im Leben für die ganze Wache... Ich hole Nachschub aus dem Keller. Und <b>nichts anfassen</b>, hörst du?`);
-  setTimeout(()=>{const f=$('fidelio');if(f)f.style.display='none';barbKammHot()},2200)}
 function barbKammHot(){const s=S();if(s.kamm||!$('stage'))return;const old=document.querySelector('[data-k="Läusekamm"]');if(old)old.remove();
   hot(140,132,40,26,'Läusekamm',()=>walkTo(150,()=>say(me_(),_`Da liegen Figaros stählerner <b>Läusekamm</b> und eine Flasche <b>Lotion</b>. Er hat gesagt, die Zähne des Kamms verbiegen sich nie... und ein paar Läuse zappeln noch darin.`,[[_`Kamm und Lotion einstecken`,()=>{s.kamm=true;s.lotion=true;save();barbFG();const h=document.querySelector('[data-k="Läusekamm"]');if(h)h.remove();toast(ICON.kamm,_`Eingesteckt`,_`Läusekamm und Lotion`);hud();say(me_(),_`Psst... Wer weiss, wofür die noch gut sind.`);setTimeout(fidelioZurueck,2600)}],[_`Lieber liegen lassen`,()=>{say(me_(),_`Besser nicht.`);setTimeout(fidelioZurueck,1600)}]])));
 }
@@ -265,7 +290,7 @@ function figWalk(f,x1,dur,cb,y1){const x0=parseFloat(f.style.left)*3.2,left=x1<x
   setTimeout(()=>{f.classList.remove('walk');f.style.transition='';f.style.transform='';f.style.backgroundPosition='0 0';cb&&cb()},dur)}
 function figTreppe(f,down,cb){f.style.transition='bottom .9s linear, clip-path .9s linear';requestAnimationFrame(()=>{f.style.bottom=(down?(180-130)/1.8:(180-122)/1.8)+'%';f.style.clipPath=down?'inset(0 0 100% 0)':'inset(0 0 0 0)'});setTimeout(()=>{f.style.transition='';cb&&cb()},950)}
 function fidelioKeller(){const F=NPC.fidelio.name;$('task').classList.remove('show');
-  say(F,_`Geschafft, die Rechnung geht auf! Aber der Essig reicht nie im Leben für die ganze Wache... Ich hole Nachschub aus dem Keller. Und <b>nichts anfassen</b>, hörst du?`);
+  say(F,_`Geschafft, die Rechnung geht auf! Aber der Essig reicht nie im Leben für die ganze Wache... Ich hole Nachschub aus dem Keller. Und <b>nichts anfassen</b>, hörst du?`);wachenGehen();
   setTimeout(()=>{const f=$('fidelio');if(!f){barbKammHot();return}busy=true;figWalk(f,74,1500,()=>figWalk(f,88,700,()=>{figTreppe(f,true,()=>{f.style.display='none';busy=false;barbKammHot()})},122),170)},2200)}
 function fidelioZurueck(){const f=$('fidelio');const fin=()=>say(NPC.fidelio.name,S().kamm?_`So, der Essig ist da! Hm, wo habe ich bloss meinen Kamm hingelegt? Egal, ich habe noch einen alten. Danke für alles, komm jederzeit wieder!`:_`So, der Essig ist da! Danke für alles, komm jederzeit wieder!`,[[_`Weiter üben`,startBarb],[_`Zurück ins Dorf`,()=>go('dorf')]]);
   if(!f||f.style.display!=='none'){fin();return}busy=true;f.style.display='';f.style.left=(88/3.2)+'%';f.style.bottom=((180-130)/1.8)+'%';f.style.clipPath='inset(0 0 100% 0)';
@@ -381,7 +406,7 @@ SCN.barbier=function(t,force){const first=t===undefined;t=t||0;sd=61;const kamm=
   if(first&&!RM){clearInterval(barbTimer);let k=0;barbTimer=setInterval(()=>{if(scene!=='barbier'){clearInterval(barbTimer);return}SCN.barbier(++k)},120)}
 };
 ENTER.barbier=function(){layer.classList.add('warm');const s=S();boatAt='dorf';PL=player(90,170);PL._x=90;
-  const f=sprite(NPC.fidelio.eq,236,160);f.id='fidelio';figDeko(f);layer.appendChild(f);barbFG();
+  const f=sprite(NPC.fidelio.eq,236,160);f.id='fidelio';figDeko(f);layer.appendChild(f);if(S().barb===BARB_ZIEL-1&&!S().barbFertig)wachenZeigen();barbFG();
   hot(218,100,36,64,'Rede mit Barbier Figaro',()=>walkTo(206,talkFigaro));
   hot(0,130,40,50,'Zurück ins Dorf',()=>go('dorf'));tag(18,134,_`← Dorf`);
   if(s.barbFertig&&!s.kamm){say(NPC.fidelio.name,_`Ah, du schon wieder! Moment, ich hole nur schnell etwas aus dem Keller...`);setTimeout(()=>{if(scene!=='barbier')return;f.style.display='none';barbKammHot();setTimeout(()=>{if(scene==='barbier'&&f.style.display==='none'&&!S().kamm)fidelioZurueck()},9000)},1800)}
