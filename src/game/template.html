@@ -1266,6 +1266,9 @@ function voice(inst,midi,t,dur,vol){
     const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=inst==='fisa'?2800:1300;lp.Q.value=.8;const pk=c.createBiquadFilter();pk.type='peaking';pk.frequency.value=1100;pk.gain.value=5;pk.Q.value=1.2;gn.connect(lp).connect(pk);out=pk;env(.03,.15,.78,.09,vol*(inst==='fisa'?.2:.13))}
   else if(inst==='skank'||inst==='pump'){o.type='square';o.frequency.value=f;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=inst==='skank'?2400:1400;gn.connect(lp);out=lp;env(.003,.08,.2,.04,vol*.5)}
   else if(inst==='pluck'){o.type='triangle';o.frequency.value=f;env(.003,.5,.15,.4,vol)}
+  else if(inst==='cembalo'){o.type='sawtooth';o.frequency.value=f;const o2=c.createOscillator(),g2=c.createGain();o2.type='square';o2.frequency.value=f*2;g2.gain.setValueAtTime(vol*.12,t);g2.gain.exponentialRampToValueAtTime(.0001,t+.18);o2.connect(g2).connect(MUS.master);o2.start(t);o2.stop(t+.25);const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=280;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;gn.connect(hp).connect(lp);out=lp;env(.002,.22,.05,.12,vol*.35)}
+  else if(inst==='violin'){o.type='sawtooth';o.frequency.value=f;const lf=c.createOscillator(),lg=c.createGain();lf.frequency.value=5.8;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.006,t+.15);lf.connect(lg).connect(o.frequency);lf.start(t);lf.stop(t+dur+.3);const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;lp.Q.value=1.5;gn.connect(lp);out=lp;env(.025,.08,.75,.07,vol*.32)}
+  else if(inst==='pizz'){o.type='triangle';o.frequency.value=f;env(.002,.18,.08,.1,vol)}
   else if(inst==='pad'){o.type='sawtooth';o.frequency.value=f;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=420;gn.connect(lp);out=lp;env(.8,.5,.8,1.2,vol)}
   else if(inst==='drip'){o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.6,t+.08);env(.002,.12,.1,.1,vol)}
   if(out===gn)gn.connect(MUS.master);else out.connect(MUS.master);
@@ -1339,6 +1342,13 @@ TRACKS.galerie=TRACKS.turm;TRACKS.strand=TRACKS.karte;TRACKS.taverne={bpm:150,sp
   {inst:'fisac',vol:.3,bar:6,hits:[0,3],chords:[[50,'m'],[55,'m'],[48,'M'],[50,'m'],[50,'m'],[55,'m'],[57,'M'],[50,'m'],[53,'M'],[55,'m'],[48,'M'],[50,'m'],[53,'M'],[55,'m'],[57,'M'],[50,'m']],len:96},
   {kicks:[0,3],bar:6,vol:.5,len:96}]};
 TRACKS.dorf=TRACKS.hafen;
+// Barbierstube: flinkes Opera-buffa-Stück im 6/8-Takt (eigene Komposition im Stil von Rossini)
+TRACKS.barbier={bpm:112,spb:3,parts:[
+  {inst:'violin',vol:.4,...parse(['72 . 67 72 . 67','72 . 76 79 - .','77 . 74 71 . 74','72 - - 67 . .','72 . 67 72 . 67','76 . 79 84 - .','83 81 79 77 76 74','72 - . 67 . .',
+    '79 79 79 79 79 79','81 79 77 76 74 72','77 77 77 77 77 77','79 77 76 74 72 71','72 . 76 79 . 84','83 . 79 77 . 74','72 . 74 76 . 71','72 - - . . .'])},
+  {inst:'pizz',vol:.5,...parse(['48 . . 43 . .','48 . . 43 . .','43 . . 50 . .','48 . . 43 . .','48 . . 43 . .','48 . . 43 . .','43 . . 50 . .','48 . . 43 . .',
+    '48 . . 43 . .','48 . . 43 . .','43 . . 50 . .','43 . . 47 . .','48 . . 43 . .','43 . . 50 . .','48 . . 43 . .','48 . . 36 . .'])},
+  {inst:'cembalo',vol:.32,bar:6,hits:[1,2,4,5],chords:[[60,'M'],[60,'M'],[55,'M'],[60,'M'],[60,'M'],[60,'M'],[55,'M'],[60,'M'],[60,'M'],[60,'M'],[55,'M'],[55,'M'],[60,'M'],[55,'M'],[60,'M'],[60,'M']],len:96}]};
 function musicPlay(sc){
   if(!MUS.on||!MUS.ctx)return;const T=TRACKS[sc];if(MUS.cur===sc)return;MUS.cur=sc;
   const c=MUS.ctx,old=MUS.master;if(old){old.gain.setTargetAtTime(0,c.currentTime,.15);setTimeout(()=>old.disconnect(),900)}

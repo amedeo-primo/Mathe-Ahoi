@@ -1,12 +1,11 @@
 // ---------- Kapitel 5: Barbier Figaro (Faktorisieren, Bruchterme kürzen, Bogenmass, Sinus/Kosinus, Bruchgleichungen) ----------
 // Phase 1 Läuse (Rezept): ein, gleich · Phase 2 Preisliste/Barbierstange: add, gbr, sond · Phase 3 Wachen des Gouverneurs: t3 (Textaufgabe 3×3)
 // Danach geht Figaro in den Keller, und der stählerne Läusekamm liegt auf der Theke.
-NPC.fidelio={name:_`Barbier Figaro`,eq:{figur:'A',haut:'olive',frisur:'messy1',haar:'black',bart:'walrus',shirt:'weste',farbe:'maroon',guertel:'leder',hose:'streifen',schuhe:'stiefel'}};
+NPC.fidelio={name:_`Barbier Figaro`,eq:{figur:'A',haut:'olive',frisur:'curly_long',haar:'blonde',bart:'none',kopf:'feder',hals:'tuch',shirt:'weste',farbe:'maroon',guertel:'leder',hose:'streifen',schuhe:'stiefel'}};
 ICON.kamm=pix(16,16,R=>{R(2,4,12,3,'#8a8a96');R(2,4,12,1,'#d8d8e0');for(let k=0;k<6;k++)R(3+k*2,7,1,6,k%2?'#6a6a76':'#a8a8b4');R(2,4,1,9,'#6a6a76');R(13,4,1,9,'#6a6a76');R(5,9,1,1,'#2a1a0a');R(9,11,1,1,'#2a1a0a')});
 const BARB_GLSCSS=(()=>{const st=document.createElement('style');st.textContent='.gls{display:inline-flex;flex-direction:column;gap:6px;border-left:2px solid currentColor;padding:2px 0 2px 12px;text-align:left}.gls .fr{vertical-align:middle}';document.head.appendChild(st)})();
 const BARB_ZIEL=6,BARB_ORDER=['ein','gleich','add','gbr','sond','t3']; // nur Gleichungssysteme; fak, kuerz, bog, sin, bgl, text vorerst ausgeschaltet
 const BARB_GLS=['ein','gleich','add','gbr','sond','g3','t3'];
-TRACKS.barbier=TRACKS.taverne;
 let barbBG=null,barbTimer=0,BQ=null;
 
 // ---- kleiner Termparser: Zahlen, x, π, + − · / ^, Klammern, implizite Multiplikation ----
@@ -55,7 +54,7 @@ function genBarb(kind){
   for(let tries=0;tries<300;tries++){
     if(kind==='ein'){const x0=ri(1,8),y0=ri(1,9),m=nz(-3,3),q=y0-m*x0,a=nz(-4,5),b=nz(-4,5);if(Math.abs(q)>9||a+b*m===0)continue;const c=a*x0+b*y0;
       return{kind,t:sys([`<i>y</i> = ${lt([m,q],['x',''])}`,leq(a,b,0,c)]),sx:[x0,y0],mid:[a+b*m,0,0,b*q-c],
-        sol:`${_`einsetzen:`} ${lt([a],['x'])} ${b<0?'−':'+'} ${Math.abs(b)===1?'':Math.abs(b)}(${lt([m,q],['x',''])}) = ${bnum(c)}<br>${a+b*m===1?'':`${lt([a+b*m],['x'])} = ${bnum(c-b*q)}<br>`}<i>x</i> = ${bnum(x0)}<br><i>y</i> = ${m===1?'':m===-1?'−':bnum(m)+'·'}(${bnum(x0)})${q?(q<0?' − ':' + ')+Math.abs(q):''} = ${bnum(y0)}`}}
+        sol:`${_`einsetzen:`} ${lt([a],['x'])} ${b<0?'−':'+'} ${Math.abs(b)===1?'':Math.abs(b)}(${lt([m,q],['x',''])}) = ${bnum(c)}<br>${a+b*m===1?'':`${lt([a+b*m],['x'])} = ${bnum(c-b*q)}<br>`}<i>x</i> = ${bnum(x0)}<br><i>y</i> = ${m===1?bnum(x0):(m===-1?'−':bnum(m)+'·')+'('+bnum(x0)+')'}${q?(q<0?' − ':' + ')+Math.abs(q):''} = ${bnum(y0)}`}}
     if(kind==='gleich'){const x0=ri(1,8),y0=ri(1,9),m1=nz(-3,3),m2=nz(-3,3);if(m1===m2)continue;const q1=y0-m1*x0,q2=y0-m2*x0;if(Math.abs(q1)>9||Math.abs(q2)>9)continue;
       return{kind,t:sys([`<i>y</i> = ${lt([m1,q1],['x',''])}`,`<i>y</i> = ${lt([m2,q2],['x',''])}`]),sx:[x0,y0],mid:[m1-m2,0,0,q1-q2],
         sol:`${_`gleichsetzen:`} ${lt([m1,q1],['x',''])} = ${lt([m2,q2],['x',''])}<br>${m1-m2===1?'':`${lt([m1-m2],['x'])} = ${bnum(q2-q1)}<br>`}<i>x</i> = ${bnum(x0)}<br><i>y</i> = ${bnum(y0)}`}}
@@ -88,11 +87,11 @@ function genBarb(kind){
     if(kind==='t3'){const a=pick([2,3]),b=pick([4,5]),c=pick([6,7,8]),x0=ri(4,12),y0=ri(3,10),z0=ri(4,12),N=x0+y0+z0,K=a*x0+b*y0+c*z0;
       const rel=pick(['dop','mehr','wen']);let R3,txt3,L3;
       if(rel==='dop'){if(x0!==2*y0)continue;txt3=_`Es gibt doppelt so viele Rasuren wie Haarschnitte.`;L3=[1,-2,0,0];R3=`<i>x</i> = 2<i>y</i>`}
-      else if(rel==='mehr'){const d=z0-x0;if(d<1)continue;txt3=_`Es gibt ${d} Entlausungen mehr als Rasuren.`;L3=[-1,0,1,-d];R3=`<i>z</i> = <i>x</i> + ${d}`}
+      else if(rel==='mehr'){const d=z0-x0;if(d<1)continue;txt3=_`Es gibt ${d} Lotionen mehr als Rasuren.`;L3=[-1,0,1,-d];R3=`<i>z</i> = <i>x</i> + ${d}`}
       else{const d=x0-y0;if(d<1)continue;txt3=_`Es gibt ${d} Haarschnitte weniger als Rasuren.`;L3=[-1,1,0,d];R3=`<i>y</i> = <i>x</i> − ${d}`}
-      return{kind,ctx:_`Der Befehl des Gouverneurs: Alle ${N} Wachen werden behandelt, jede genau einmal. Eine Rasur (<i>x</i>) kostet ${a} Silberstücke, ein Haarschnitt (<i>y</i>) ${b}, eine Entlausung (<i>z</i>) ${c}. Zusammen bezahlt der Gouverneur ${K} Silberstücke.`+' '+txt3,
+      return{kind,ctx:_`Der Befehl des Gouverneurs: Alle ${N} Wachen werden behandelt, jede genau einmal. Eine Rasur (<i>x</i>) kostet ${a} Silberstücke, ein Haarschnitt (<i>y</i>) ${b}, eine Lotion (<i>z</i>) ${c}. Zusammen bezahlt der Gouverneur ${K} Silberstücke.`+' '+txt3,
         sx:[x0,y0,z0],L:[[1,1,1,-N],[a,b,c,-K],L3],
-        sol:sys([`<i>x</i> + <i>y</i> + <i>z</i> = ${N}`,`${a}<i>x</i> + ${b}<i>y</i> + ${c}<i>z</i> = ${K}`,R3])+`<br><i>x</i> = ${x0} ${_`Rasuren`}<br><i>y</i> = ${y0} ${_`Haarschnitte`}<br><i>z</i> = ${z0} ${_`Entlausungen`}`}}
+        sol:sys([`<i>x</i> + <i>y</i> + <i>z</i> = ${N}`,`${a}<i>x</i> + ${b}<i>y</i> + ${c}<i>z</i> = ${K}`,R3])+`<br><i>x</i> = ${x0} ${_`Rasuren`}<br><i>y</i> = ${y0} ${_`Haarschnitte`}<br><i>z</i> = ${z0} ${_`Lotionen`}`}}
     if(kind==='g3'){const x0=ri(-3,4),y0=ri(-3,4),z0=ri(-3,4),M=[[1,nz(-2,2),nz(-2,2)],[nz(-3,3),nz(-3,3),nz(-3,3)],[nz(-3,3),nz(-3,3),nz(-3,3)]];
       if(pick([0,1]))M[2][ri(0,2)]=0;const det=M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);if(!det)continue;
       const c=M.map(r=>r[0]*x0+r[1]*y0+r[2]*z0),q=(r,k)=>`${lt(r,['x','y','z'])} = ${bnum(k)}`;
@@ -123,10 +122,10 @@ const BI={ein:_`Einsetzungsverfahren`,gleich:_`Gleichsetzungsverfahren`,add:_`Ad
 function talkFigaro(){const s=S(),F=NPC.fidelio.name;
   if(!P()){openWho();return}
   if(!s.barbFertig&&(s.barb||0)>=BARB_ZIEL)s.barb=BARB_ZIEL-1;const n=s.barb||0;
-  if(n===0&&!s.barbHi2){s.barbHi=s.barbHi2=true;save();say(F,_`Ah, ein Kunde! Figaro, Barbier, Bader und Zahnzieher, zu Diensten. Lass sehen... Bei allen Seeschlangen, <b>Läuse</b>! Mein <b>Wundermittel</b> hilft, aber das Rezept ist verschmiert. Lesbar sind nur noch ein paar Gleichungen, und jede hat zwei Unbekannte. Hilf mir, das <b>Gleichungssystem</b> zu lösen!`,[[_`Los geht's`,startBarb],[_`Später`,()=>say(F,_`Kratz dich nicht zu sehr!`)]]);return}
-  if(n<2)say(F,_`Noch ${2-n} Rezeptzeilen, dann sind die Läuse Geschichte.`,[[_`Weiter`,startBarb]]);
-  else if(n<5)say(F,n===2?_`Die Läuse sind weg, aber jetzt das nächste Unglück: Meine <b>Preisliste</b> ist mit Wundermittel verschmiert, und ohne Preise dreht sich nicht einmal meine <b>Barbierstange</b>. Lesbar sind nur noch die Summen. Das sind lauter <b>Gleichungssysteme</b>!`:_`Noch ${5-n} Zeilen der Preisliste.`,[[_`Weiter`,startBarb]]);
-  else if(n<BARB_ZIEL)say(F,_`Ein Bote des Gouverneurs! Morgen früh kommt die ganze <b>Wache</b>: rasieren, Haare schneiden, entlausen. Aber wie viele von jedem? Hilf mir, das <b>Gleichungssystem</b> aufzustellen.`,[[_`Weiter`,startBarb]]);
+  if(n===0&&!s.barbHi3){s.barbHi=s.barbHi2=s.barbHi3=true;save();say(F,_`Figaro qua, Figaro là! Figaro, der beste Barbier der Karibik, zu Diensten. Mamma mia, du hast ja <b>Läuse</b>! Dagegen hilft nur meine <b>Lotion</b>. Aber das Rezept ist verschmiert, lesbar sind nur noch ein paar Gleichungen. Hilf mir, die Mengen zu finden!`,[[_`Los geht's`,startBarb],[_`Später`,()=>say(F,_`Kratz dich nicht zu sehr!`)]]);return}
+  if(n<2)say(F,_`Noch ${2-n} Zeilen, dann ist die Lotion fertig.`,[[_`Weiter`,startBarb]]);
+  else if(n<5)say(F,n===2?_`Perfetto, die Läuse sind weg! Aber morgen kommt die ganze <b>Wache des Gouverneurs</b>, und alle haben Läuse. Ich brauche viel mehr Lotion!`:_`Noch ${5-n} Rezepte für den Vorrat.`,[[_`Weiter`,startBarb]]);
+  else if(n<BARB_ZIEL)say(F,_`Der Befehl des Gouverneurs ist da! Jede Wache bekommt eine Rasur, einen Haarschnitt oder eine Lotion. Aber wie viele von jedem? Stell das <b>Gleichungssystem</b> auf!`,[[_`Weiter`,startBarb]]);
   else say(F,_`Danke für deine Hilfe! Jede weitere Aufgabe bringt eine Dublone.`,[[_`Weiter üben`,startBarb],[_`Zurück ins Dorf`,()=>go('dorf')]]);
 }
 function startBarb(keep){keep=keep===true;const s=S(),n=s.barb||0,seed=newSeed(keep),done=n>=BARB_ZIEL;
@@ -141,8 +140,8 @@ function startBarb(keep){keep=keep===true;const s=S(),n=s.barb||0,seed=newSeed(k
     :`<p>${_`Die Barbierstange hat sich um ${BQ.rad} gedreht. Wie viele Grad sind das?`}</p><form class="ans" id="bF">${inp('b1','=','')}<span class="unit">°</span><button class="main">${_`Prüfen`}</button></form>`;
   const xy=(z)=>`<div class="ans" style="flex-wrap:wrap;margin-top:6px">${inp('b1','<i>x</i> =','')}${inp('b2','<i>y</i> =','')}${z?inp('b3','<i>z</i> =',''):''}</div>`;
   const step=(lab,id,ph)=>`<div class="ans" style="flex-wrap:wrap">${inp(id,lab,ph).replace('<input','<input style="flex:1;min-width:240px"')}</div>`;
-  const ctx={ein:_`Vom Rezept des Wundermittels ist noch lesbar (<i>x</i>: Löffel Salbei, <i>y</i>: Löffel Rosmarin):`,gleich:_`Zwei Lehrlinge haben das Rezept notiert, jeder auf seine Art (<i>x</i>: Tropfen Essig, <i>y</i>: Tropfen Lavendelöl):`,add:_`Diese zwei Zeilen der Preisliste sind noch lesbar (<i>x</i>: Rasur, <i>y</i>: Haarschnitt, in Silberstücken):`,
-    gbr:_`Die Dosen für Haarwasser stehen als Mischverhältnisse auf der Liste. Bring zuerst beide Gleichungen in die Form <i>ax</i> + <i>by</i> = <i>c</i>:`,sond:_`Zwei Kopien der Preisliste. Eine davon ist geschummelt... oder doch nicht?`,g3:_`Rasur (<i>x</i>), Haarschnitt (<i>y</i>) und Zahnziehen (<i>z</i>):`}[kind];
+  const ctx={ein:_`Vom Rezept der Lotion ist noch lesbar (<i>x</i>: Löffel Essig, <i>y</i>: Löffel Lavendelöl):`,gleich:_`Eine zweite Zeile des Rezepts (<i>x</i>: Löffel Essig, <i>y</i>: Löffel Lavendelöl):`,add:_`Rezept für einen grossen Topf Lotion (<i>x</i>: Löffel Essig, <i>y</i>: Löffel Lavendelöl):`,
+    gbr:_`Hier stehen die Mengen als Bruchteile. Bring zuerst beide Gleichungen in die Form <i>ax</i> + <i>by</i> = <i>c</i>:`,sond:_`Ein Lehrling hat das Rezept abgeschrieben. Passt es noch zusammen?`,g3:_`Rasur (<i>x</i>), Haarschnitt (<i>y</i>) und Zahnziehen (<i>z</i>):`}[kind];
   const btn=`<button class="main">${_`Prüfen`}</button>`;
   if(kind==='ein')body=`<p>${ctx}</p><div class="term">${BQ.t}</div><form id="bF"><p class="hint" style="margin:4px 0">${_`1. Setze ein. Welche Gleichung mit nur <i>x</i> entsteht?`}</p>${step(_`Gleichung:`,'b4',_`z. B. 3x + 2(2x − 1) = 12`)}<p class="hint" style="margin:4px 0">${_`2. Löse das System.`}</p>${xy()}${btn}</form>`;
   if(kind==='gleich')body=`<p>${ctx}</p><div class="term">${BQ.t}</div><form id="bF"><p class="hint" style="margin:4px 0">${_`1. Setze gleich. Welche Gleichung mit nur <i>x</i> entsteht?`}</p>${step(_`Gleichung:`,'b4',_`z. B. 2x + 1 = −x + 7`)}<p class="hint" style="margin:4px 0">${_`2. Löse das System.`}</p>${xy()}${btn}</form>`;
@@ -204,23 +203,41 @@ function checkBarb(){const q=BQ,v1=$('b1').value,msg=m=>{$('bRes').innerHTML=`<p
 function barbDone(ok,solHtml){const s=S(),p=P(),F=NPC.fidelio.name;let extra='';stat('barb',ok);
   if(ok){p.t+=1;p.score=(p.score||0)+1;if((s.barb||0)<BARB_ZIEL){s.barb=(s.barb||0)+1;
       if(s.barb===2){s.laeuseWeg=true;extra=_` Die <b>Läuse</b> sind weg!`;setTimeout(()=>toast(ICON.kamm,_`Endlich`,_`Keine Läuse mehr`),700);quest()}
-      if(s.barb===5){s.stange=true;p.t+=3;extra=_` Die <b>Barbierstange</b> dreht sich wieder, +3 Dublonen!`}
+      if(s.barb===5){s.stange=true;p.t+=3;extra=_` Der Vorrat an Lotion ist fertig, +3 Dublonen!`}
       if(s.barb>=BARB_ZIEL){s.barbFertig=true;p.t+=5;extra=_` Figaro ist gerettet, +5 Dublonen!`}}
     save();hud();document.querySelectorAll('.prog i').forEach((b,i)=>b.classList.toggle('on',i<Math.min(s.barb,BARB_ZIEL)));
     if(s.barbFertig&&!s.kamm&&extra)setTimeout(fidelioKeller,1200);
-    else say(F,pick([_`Bravissimo!`,_`Haarscharf richtig!`,_`So glatt wie eine frische Rasur!`])+(s.barb<BARB_ZIEL?_` Noch ${BARB_ZIEL-s.barb}.`:''));
-  }else say(F,BQ&&BQ.why?BQ.why:pick([_`Hm, das stimmt noch nicht. Schau dir die Lösung an.`,_`Daneben, wie ein zitternder Rasierer.`]));
+    else say(F,pick([_`Bravissimo!`,_`Perfetto!`,_`Magnifico!`,_`Bellissimo! Wie eine Rasur von Figaro persönlich!`,_`Haarscharf richtig!`,_`So glatt wie eine frische Rasur!`])+(s.barb<BARB_ZIEL?_` Noch ${BARB_ZIEL-s.barb}.`:''));
+    figBow();}else{say(F,pick([_`Mamma mia, mein Herz!`,_`Ahimè!`,_`Santo cielo!`,_`Oh no, no, no!`])+' '+(BQ&&BQ.why?BQ.why:pick([_`Das stimmt noch nicht. Schau dir die Lösung an.`,_`Daneben, wie ein zitternder Rasierer.`])));figSob()}
   $('bRes').innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?_`Richtig! +1 Dublone.`+extra:_`Leider falsch.`+(BQ&&BQ.why?' '+BQ.why:'')}</p>${solHtml}<p style="margin-top:12px"><button class="main" id="bNx">${_`Nächste Aufgabe`}</button> <button id="bDf">${_`Zurück ins Dorf`}</button></p>`;
   $('bNx').onclick=()=>startBarb();$('bDf').onclick=()=>go('dorf');
 }
+// ---- Figaro-Animationen: Schere wirbeln, Schnurrbart funkelt, Verbeugung ----
+ICON.schnauz=pix(12,4,R=>{const d='#4a2a06',m='#7a4a10',h='#b07a2a';R(0,0,1,2,d);R(11,0,1,2,d);R(1,1,1,2,m);R(10,1,1,2,m);R(2,2,3,1,m);R(7,2,3,1,m);R(3,3,6,1,d);R(4,2,4,1,h);R(5,1,2,1,m)});
+ICON.schere=pix(10,10,R=>{R(1,1,2,2,'#c0c0cc');R(1,7,2,2,'#c0c0cc');R(2,2,1,1,'#2a1a0a');R(2,7,1,1,'#2a1a0a');R(3,3,1,1,'#8a8a96');R(3,6,1,1,'#8a8a96');R(4,4,2,2,'#d8d8e0');for(let k=0;k<4;k++){R(6+k,4-((k/2)|0),1,1,'#e8e8f0');R(6+k,5+((k/2)|0),1,1,'#a8a8b4')}});
+(()=>{const st=document.createElement('style');st.textContent=`
+#fidelio .schn{position:absolute;left:35%;top:45%;width:30%;aspect-ratio:3;image-rendering:pixelated;background-size:100% 100%}
+#fidelio .sch{position:absolute;left:68%;top:56%;width:22%;aspect-ratio:1;image-rendering:pixelated;background-size:100% 100%;animation:figTw 5s infinite;transform-origin:30% 50%}
+@keyframes figTw{0%,62%{transform:rotate(-20deg)}66%{transform:rotate(160deg)}70%{transform:rotate(340deg)}74%{transform:rotate(520deg)}78%{transform:rotate(700deg)}80%,100%{transform:rotate(700deg)}}
+#fidelio .glanz{position:absolute;top:45%;width:5%;aspect-ratio:1;background:#fff8d0;opacity:0;animation:figGl 7s infinite}
+#fidelio .glanz.l{left:33.5%}#fidelio .glanz.r{left:62%;animation-delay:.25s}
+@keyframes figGl{0%,88%,100%{opacity:0;transform:scale(.5)}91%{opacity:1;transform:scale(1.4) rotate(45deg)}94%{opacity:0}}
+#fidelio.bow{animation:figBow 1.1s ease-in-out}
+@keyframes figBow{0%,100%{transform:translateX(-50%)}35%,65%{transform:translateX(-50%) translateY(4%) rotate(-9deg) scaleY(.94)}}
+#fidelio.sob{animation:figSob 1.2s ease-in-out}
+@keyframes figSob{0%,100%{transform:translateX(-50%)}20%{transform:translateX(-53%) rotate(5deg)}40%{transform:translateX(-47%) rotate(-5deg)}60%{transform:translateX(-52%) rotate(3deg)}80%{transform:translateX(-49%)}}`;document.head.appendChild(st)})();
+function figDeko(f){const sn=document.createElement('i');sn.className='schn';sn.style.backgroundImage=`url(${ICON.schnauz})`;f.appendChild(sn);const sc=document.createElement('i');sc.className='sch';sc.style.backgroundImage=`url(${ICON.schere})`;f.appendChild(sc);
+  for(const k of ['l','r']){const g=document.createElement('i');g.className='glanz '+k;f.appendChild(g)}}
+const figAnim=c=>{const f=$('fidelio');if(!f)return;f.classList.remove('bow','sob');void f.offsetWidth;f.classList.add(c);setTimeout(()=>f.classList.remove(c),1300)};
+const figBow=()=>figAnim('bow'),figSob=()=>figAnim('sob');
 // Figaro geht in den Keller: Gelegenheit, den Läusekamm einzustecken
 function fidelioKeller(){const F=NPC.fidelio.name;$('task').classList.remove('show');
-  say(F,_`Geschafft, die Rechnung geht auf! Aber der Rum reicht nie im Leben für die ganze Wache... Ich hole Nachschub aus dem Keller. Und <b>nichts anfassen</b>, hörst du?`);
+  say(F,_`Geschafft, die Rechnung geht auf! Aber der Essig reicht nie im Leben für die ganze Wache... Ich hole Nachschub aus dem Keller. Und <b>nichts anfassen</b>, hörst du?`);
   setTimeout(()=>{const f=$('fidelio');if(f)f.style.display='none';barbKammHot()},2200)}
 function barbKammHot(){const s=S();if(s.kamm||!$('stage'))return;const old=document.querySelector('[data-k="Läusekamm"]');if(old)old.remove();
   hot(238,104,26,14,'Läusekamm',()=>walkTo(228,()=>say(me_(),_`Da liegt Figaros stählerner <b>Läusekamm</b>. Er hat gesagt, die Zähne verbiegen sich nie... und ein paar Läuse zappeln noch darin.`,[[_`Den Läusekamm einstecken`,()=>{s.kamm=true;save();SCN.barbier(0,true);const h=document.querySelector('[data-k="Läusekamm"]');if(h)h.remove();toast(ICON.kamm,_`Eingesteckt`,_`Läusekamm`);say(me_(),_`Psst... Wer weiss, wofür der noch gut ist.`);setTimeout(fidelioZurueck,2600)}],[_`Lieber liegen lassen`,()=>{say(me_(),_`Besser nicht.`);setTimeout(fidelioZurueck,1600)}]])));
 }
-function fidelioZurueck(){const f=$('fidelio');if(f)f.style.display='';say(NPC.fidelio.name,S().kamm?_`So, der Rum ist da! Hm, wo habe ich bloss meinen Kamm hingelegt? Egal, ich habe noch einen alten. Danke für alles, komm jederzeit wieder!`:_`So, der Rum ist da! Danke für alles, komm jederzeit wieder!`,[[_`Weiter üben`,startBarb],[_`Zurück ins Dorf`,()=>go('dorf')]])}
+function fidelioZurueck(){const f=$('fidelio');if(f)f.style.display='';say(NPC.fidelio.name,S().kamm?_`So, der Essig ist da! Hm, wo habe ich bloss meinen Kamm hingelegt? Egal, ich habe noch einen alten. Danke für alles, komm jederzeit wieder!`:_`So, der Essig ist da! Danke für alles, komm jederzeit wieder!`,[[_`Weiter üben`,startBarb],[_`Zurück ins Dorf`,()=>go('dorf')]])}
 const me_=()=>P()?esc(db.cur):_`Du`;
 
 // ---- Szene: Barbierstube bei Nacht, warmes Lampenlicht, Spiegel, Stuhl, Theke mit Kamm ----
@@ -263,7 +280,7 @@ SCN.barbier=function(t,force){const first=t===undefined;t=t||0;sd=61;const kamm=
   if(first&&!RM){clearInterval(barbTimer);let k=0;barbTimer=setInterval(()=>{if(scene!=='barbier'){clearInterval(barbTimer);return}SCN.barbier(++k)},120)}
 };
 ENTER.barbier=function(){layer.classList.add('warm');const s=S();boatAt='dorf';PL=player(90,170);PL._x=90;
-  const f=sprite(NPC.fidelio.eq,204,160);f.id='fidelio';layer.appendChild(f);
+  const f=sprite(NPC.fidelio.eq,204,160);f.id='fidelio';figDeko(f);layer.appendChild(f);
   hot(186,100,36,64,'Rede mit Barbier Figaro',()=>walkTo(170,talkFigaro));
   hot(0,130,40,50,'Zurück ins Dorf',()=>go('dorf'));tag(18,134,_`← Dorf`);
   if(s.barbFertig&&!s.kamm){say(NPC.fidelio.name,_`Ah, du schon wieder! Moment, ich hole nur schnell etwas aus dem Keller...`);setTimeout(()=>{if(scene!=='barbier')return;f.style.display='none';barbKammHot();setTimeout(()=>{if(scene==='barbier'&&f.style.display==='none'&&!S().kamm)fidelioZurueck()},9000)},1800)}

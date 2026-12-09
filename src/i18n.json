@@ -4038,5 +4038,109 @@
 "Deine Gleichungen passen nicht zum Text.": [
 "Your equations do not match the text.",
 "Le tue equazioni non corrispondono al testo."
+],
+"Figaro qua, Figaro là! Ah, ein Kunde! Figaro, der beste Barbier der Karibik, zu Diensten. Lass sehen... Mamma mia, <b>Läuse</b>! Mein <b>Wundermittel</b> hilft, aber das Rezept ist verschmiert. Lesbar sind nur noch ein paar Gleichungen, und jede hat zwei Unbekannte. Hilf mir, das <b>Gleichungssystem</b> zu lösen!": [
+"Figaro qua, Figaro là! Ah, a customer! Figaro, the best barber in the Caribbean, at your service. Let me see... Mamma mia, <b>lice</b>! My <b>miracle tonic</b> helps, but the recipe is smeared. Only a few equations are still readable, and each has two unknowns. Help me solve the <b>system of equations</b>!",
+"Figaro qua, Figaro là! Ah, un cliente! Figaro, il miglior barbiere dei Caraibi, al tuo servizio. Fammi vedere... Mamma mia, <b>pidocchi</b>! Il mio <b>intruglio</b> aiuta, ma la ricetta è macchiata. Si leggono solo poche equazioni, e ognuna ha due incognite. Aiutami a risolvere il <b>sistema</b>!"
+],
+"Perfetto!": [
+"Perfetto!",
+"Perfetto!"
+],
+"Magnifico!": [
+"Magnifico!",
+"Magnifico!"
+],
+"Bellissimo! Wie eine Rasur von Figaro persönlich!": [
+"Bellissimo! Like a shave by Figaro himself!",
+"Bellissimo! Come una rasatura di Figaro in persona!"
+],
+"Mamma mia, mein Herz!": [
+"Mamma mia, my heart!",
+"Mamma mia, il mio cuore!"
+],
+"Ahimè!": [
+"Ahimè!",
+"Ahimè!"
+],
+"Santo cielo!": [
+"Santo cielo!",
+"Santo cielo!"
+],
+"Oh no, no, no!": [
+"Oh no, no, no!",
+"Oh no, no, no!"
+],
+"Das stimmt noch nicht. Schau dir die Lösung an.": [
+"That is not right yet. Look at the solution.",
+"Non è ancora giusto. Guarda la soluzione."
+],
+"Der Befehl des Gouverneurs: Alle {0} Wachen werden behandelt, jede genau einmal. Eine Rasur (<i>x</i>) kostet {1} Silberstücke, ein Haarschnitt (<i>y</i>) {2}, eine Lotion (<i>z</i>) {3}. Zusammen bezahlt der Gouverneur {4} Silberstücke.": [
+"The governor's order: all {0} guards are treated, each exactly once. A shave (<i>x</i>) costs {1} pieces of silver, a haircut (<i>y</i>) {2}, a lotion (<i>z</i>) {3}. Altogether the governor pays {4} pieces of silver.",
+"L'ordine del governatore: tutte le {0} guardie vengono trattate, ognuna una sola volta. Una rasatura (<i>x</i>) costa {1} monete d'argento, un taglio (<i>y</i>) {2}, una lozione (<i>z</i>) {3}. In tutto il governatore paga {4} monete d'argento."
+],
+"Lotionen": [
+"lotions",
+"lozioni"
+],
+"Es gibt {0} Lotionen mehr als Rasuren.": [
+"There are {0} more lotions than shaves.",
+"Ci sono {0} lozioni in più delle rasature."
+],
+"Figaro qua, Figaro là! Figaro, der beste Barbier der Karibik, zu Diensten. Mamma mia, du hast ja <b>Läuse</b>! Dagegen hilft nur meine <b>Lotion</b>. Aber das Rezept ist verschmiert, lesbar sind nur noch ein paar Gleichungen. Hilf mir, die Mengen zu finden!": [
+"Figaro qua, Figaro là! Figaro, the best barber in the Caribbean, at your service. Mamma mia, you have <b>lice</b>! Only my <b>lotion</b> helps. But the recipe is smeared, only a few equations are still readable. Help me find the amounts!",
+"Figaro qua, Figaro là! Figaro, il miglior barbiere dei Caraibi, al tuo servizio. Mamma mia, hai i <b>pidocchi</b>! Contro di loro serve solo la mia <b>lozione</b>. Ma la ricetta è macchiata, si leggono solo poche equazioni. Aiutami a trovare le dosi!"
+],
+"Noch {0} Zeilen, dann ist die Lotion fertig.": [
+"{0} more lines, then the lotion is ready.",
+"Ancora {0} righe e la lozione è pronta."
+],
+"Perfetto, die Läuse sind weg! Aber morgen kommt die ganze <b>Wache des Gouverneurs</b>, und alle haben Läuse. Ich brauche viel mehr Lotion!": [
+"Perfetto, the lice are gone! But tomorrow the whole <b>governor's guard</b> is coming, and they all have lice. I need much more lotion!",
+"Perfetto, i pidocchi sono spariti! Ma domani arriva tutta la <b>guardia del governatore</b>, e hanno tutti i pidocchi. Mi serve molta più lozione!"
+],
+"Noch {0} Rezepte für den Vorrat.": [
+"{0} more recipes for the stock.",
+"Ancora {0} ricette per la scorta."
+],
+"Der Befehl des Gouverneurs ist da! Jede Wache bekommt eine Rasur, einen Haarschnitt oder eine Lotion. Aber wie viele von jedem? Stell das <b>Gleichungssystem</b> auf!": [
+"The governor's order has arrived! Each guard gets a shave, a haircut or a lotion. But how many of each? Set up the <b>system of equations</b>!",
+"È arrivato l'ordine del governatore! Ogni guardia riceve una rasatura, un taglio o una lozione. Ma quante di ciascuna? Imposta il <b>sistema</b>!"
+],
+"Vom Rezept der Lotion ist noch lesbar (<i>x</i>: Löffel Essig, <i>y</i>: Löffel Lavendelöl):": [
+"Of the lotion recipe this is still readable (<i>x</i>: spoons of vinegar, <i>y</i>: spoons of lavender oil):",
+"Della ricetta della lozione si legge ancora (<i>x</i>: cucchiai di aceto, <i>y</i>: cucchiai di olio di lavanda):"
+],
+"Eine zweite Zeile des Rezepts (<i>x</i>: Löffel Essig, <i>y</i>: Löffel Lavendelöl):": [
+"A second line of the recipe (<i>x</i>: spoons of vinegar, <i>y</i>: spoons of lavender oil):",
+"Un'altra riga della ricetta (<i>x</i>: cucchiai di aceto, <i>y</i>: cucchiai di olio di lavanda):"
+],
+"Rezept für einen grossen Topf Lotion (<i>x</i>: Löffel Essig, <i>y</i>: Löffel Lavendelöl):": [
+"Recipe for a big pot of lotion (<i>x</i>: spoons of vinegar, <i>y</i>: spoons of lavender oil):",
+"Ricetta per una grande pentola di lozione (<i>x</i>: cucchiai di aceto, <i>y</i>: cucchiai di olio di lavanda):"
+],
+"Hier stehen die Mengen als Bruchteile. Bring zuerst beide Gleichungen in die Form <i>ax</i> + <i>by</i> = <i>c</i>:": [
+"Here the amounts are given as fractions. First bring both equations into the form <i>ax</i> + <i>by</i> = <i>c</i>:",
+"Qui le dosi sono scritte come frazioni. Porta prima le due equazioni nella forma <i>ax</i> + <i>by</i> = <i>c</i>:"
+],
+"Ein Lehrling hat das Rezept abgeschrieben. Passt es noch zusammen?": [
+"An apprentice copied the recipe. Does it still fit together?",
+"Un apprendista ha ricopiato la ricetta. Torna ancora?"
+],
+" Der Vorrat an Lotion ist fertig, +3 Dublonen!": [
+" The stock of lotion is ready, +3 doubloons!",
+" La scorta di lozione è pronta, +3 dobloni!"
+],
+"Geschafft, die Rechnung geht auf! Aber der Essig reicht nie im Leben für die ganze Wache... Ich hole Nachschub aus dem Keller. Und <b>nichts anfassen</b>, hörst du?": [
+"Done, the sums work out! But the vinegar will never be enough for the whole guard... I'll fetch more from the cellar. And <b>don't touch anything</b>, you hear?",
+"Fatto, i conti tornano! Ma l'aceto non basterà mai per tutta la guardia... Vado a prenderne in cantina. E <b>non toccare niente</b>, capito?"
+],
+"So, der Essig ist da! Hm, wo habe ich bloss meinen Kamm hingelegt? Egal, ich habe noch einen alten. Danke für alles, komm jederzeit wieder!": [
+"There, the vinegar is here! Hm, where did I put my comb? Never mind, I still have an old one. Thanks for everything, come back any time!",
+"Ecco l'aceto! Hm, dove ho messo il mio pettine? Pazienza, ne ho uno vecchio. Grazie di tutto, torna quando vuoi!"
+],
+"So, der Essig ist da! Danke für alles, komm jederzeit wieder!": [
+"There, the vinegar is here! Thanks for everything, come back any time!",
+"Ecco l'aceto! Grazie di tutto, torna quando vuoi!"
 ]
 }
