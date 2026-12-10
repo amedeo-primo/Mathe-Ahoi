@@ -4258,5 +4258,25 @@
 "Wo trifft das Rettungsboot auf den Kurs <i>g</i>? Berechne den Schnittpunkt <i>S</i> (Brüche erlaubt):": [
 "Where does the lifeboat meet course <i>g</i>? Calculate the intersection point <i>S</i> (fractions allowed):",
 "Dove incontra la scialuppa la rotta <i>g</i>? Calcola il punto di intersezione <i>S</i> (frazioni ammesse):"
+],
+"Skizze: Leuchtturm mit zwei rechtwinkligen Dreiecken": [
+"Sketch: lighthouse with two right triangles",
+"Schizzo: faro con due triangoli rettangoli"
+],
+"Von der {0} m hohen Galerie aus sieht Jakob ein Schiff unter dem Tiefenwinkel {1}°. Etwas später sieht er es unter dem Tiefenwinkel {2}°. Welche Strecke <i>s</i> ist das Schiff in dieser Zeit gefahren?": [
+"From the {0} m high gallery Jakob sees a ship at an angle of depression of {1}°. A little later he sees it at an angle of depression of {2}°. What distance <i>s</i> has the ship travelled in that time?",
+"Dalla galleria alta {0} m Jakob vede una nave con un angolo di depressione di {1}°. Poco dopo la vede con un angolo di depressione di {2}°. Quale distanza <i>s</i> ha percorso la nave nel frattempo?"
+],
+"Erste Entfernung:<br><i>d</i>₁ = {0}<br><i>d</i>₁ ≈ {1} m<br>Zweite Entfernung:<br><i>d</i>₂ = {2}<br><i>d</i>₂ ≈ {3} m<br>Gefahrene Strecke:<br><i>s</i> = <i>d</i>₁ − <i>d</i>₂<br><i>s</i> ≈ {4} m": [
+"First distance:<br><i>d</i>₁ = {0}<br><i>d</i>₁ ≈ {1} m<br>Second distance:<br><i>d</i>₂ = {2}<br><i>d</i>₂ ≈ {3} m<br>Distance travelled:<br><i>s</i> = <i>d</i>₁ − <i>d</i>₂<br><i>s</i> ≈ {4} m",
+"Prima distanza:<br><i>d</i>₁ = {0}<br><i>d</i>₁ ≈ {1} m<br>Seconda distanza:<br><i>d</i>₂ = {2}<br><i>d</i>₂ ≈ {3} m<br>Distanza percorsa:<br><i>s</i> = <i>d</i>₁ − <i>d</i>₂<br><i>s</i> ≈ {4} m"
+],
+"Zwei Boote <i>A</i> und <i>B</i> liegen auf einer Linie mit dem Leuchtturm, {0} m voneinander entfernt. Von <i>A</i> aus sieht man die Lampe unter dem Höhenwinkel {1}°, vom näheren Boot <i>B</i> aus unter {2}°. Wie hoch <i>h</i> liegt die Lampe?": [
+"Two boats <i>A</i> and <i>B</i> lie in a line with the lighthouse, {0} m apart. From <i>A</i> the lamp is seen at an angle of elevation of {1}°, from the nearer boat <i>B</i> at {2}°. How high <i>h</i> is the lamp?",
+"Due barche <i>A</i> e <i>B</i> sono allineate con il faro, a {0} m l'una dall'altra. Da <i>A</i> la lampada si vede con un angolo di elevazione di {1}°, dalla barca più vicina <i>B</i> con {2}°. A che altezza <i>h</i> si trova la lampada?"
+],
+"<i>x</i> = Entfernung von <i>B</i> zum Turm<br>tan({0}°) = {1}<br><i>x</i> = {2}<br>tan({3}°) = {4}<br><i>h</i> = (<i>x</i> + {5}) · tan({6}°)<br><i>h</i> = ({7} + {8}) · tan({9}°)<br><i>h</i> · (1 − {10}) = {11} · tan({12}°)<br><i>h</i> = {13}<br><i>h</i> ≈ {14} m": [
+"<i>x</i> = distance from <i>B</i> to the tower<br>tan({0}°) = {1}<br><i>x</i> = {2}<br>tan({3}°) = {4}<br><i>h</i> = (<i>x</i> + {5}) · tan({6}°)<br><i>h</i> = ({7} + {8}) · tan({9}°)<br><i>h</i> · (1 − {10}) = {11} · tan({12}°)<br><i>h</i> = {13}<br><i>h</i> ≈ {14} m",
+"<i>x</i> = distanza di <i>B</i> dal faro<br>tan({0}°) = {1}<br><i>x</i> = {2}<br>tan({3}°) = {4}<br><i>h</i> = (<i>x</i> + {5}) · tan({6}°)<br><i>h</i> = ({7} + {8}) · tan({9}°)<br><i>h</i> · (1 − {10}) = {11} · tan({12}°)<br><i>h</i> = {13}<br><i>h</i> ≈ {14} m"
 ]
 }

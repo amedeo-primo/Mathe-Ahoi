@@ -1925,7 +1925,29 @@ function sketchTurm(q){
    ${role('BC',Cx+bw+8,(Cy+By)/2-4,'start',_`Gegenkathete`)}
    ${role('AB',Math.max(88,mx+nx*26),my+ny*26-8,'end',_`Hypotenuse`)}</svg>`;
 }
-let TQ=null;const TURM_ZIEL=4;
+// Skizze mit zwei Punkten vor dem Turm (Aufgaben 5 und 6)
+function sketchTurm2(q){const F='STIX Two Text,serif',ink='#2b1d0e',red='#c0242c',halo='stroke="#fbf3df" stroke-width="4" paint-order="stroke" stroke-linejoin="round"';
+  const Ay=196,Cx=340,bw=22,a=q.A*deg,b=q.B*deg;let H=150;if(Cx-H/Math.tan(a)<34)H=(Cx-34)*Math.tan(a);const By=Ay-H,x1=Cx-H/Math.tan(a),x2=Cx-H/Math.tan(b);
+  let tower='';for(let y=Ay,i=0;y>By;y-=12,i++){const y2=Math.max(By,y-12);tower+=`<rect x="${Cx}" y="${y2}" width="${bw}" height="${y-y2}" fill="${i%2?'#f4ecd8':'#c8343c'}"/>`}
+  tower+=`<rect x="${Cx-3}" y="${By-14}" width="${bw+6}" height="14" fill="#3a2414"/><rect x="${Cx}" y="${By-12}" width="${bw}" height="10" fill="#ffd34d"/><path d="M${Cx-4} ${By-14}L${Cx+bw/2} ${By-25}L${Cx+bw+4} ${By-14}Z" fill="#7a1e1a"/>`;
+  const boat=x=>`<path d="M${x-11} ${Ay-4}H${x+11}L${x+7} ${Ay+3}H${x-7}Z" fill="#7a4a1e"/><path d="M${x} ${Ay-5}V${Ay-22}L${x+9} ${Ay-8}Z" fill="#f4ecd8" stroke="${ink}" stroke-width=".8"/>`;
+  const arc=(x,ang,r)=>`<path d="M${x+r} ${Ay} A${r} ${r} 0 0 0 ${x+r*Math.cos(ang)} ${Ay-r*Math.sin(ang)}" fill="none" stroke="${ink}" stroke-width="1.6"/>`;
+  const txt=(x,y,s,anc='middle',col=ink)=>`<text x="${x}" y="${y}" text-anchor="${anc}" font-family="${F}" font-size="18" fill="${col}" ${halo}>${s}</text>`;
+  const L1=q.k==='E'?q.P1:'A',L2=q.k==='E'?q.P2:'B';
+  return `<svg class="sketch" viewBox="0 0 440 250" role="img" aria-label="${_`Skizze: Leuchtturm mit zwei rechtwinkligen Dreiecken`}">
+   <rect width="440" height="${Ay}" fill="#f6e7c4"/><rect x="0" y="${Ay}" width="${Cx-6}" height="54" fill="#4a9fd8"/>
+   <path d="M${Cx-14} ${Ay}Q${Cx+bw/2} ${Ay-8} ${Cx+bw+40} ${Ay-2}L440 ${Ay}V250H${Cx-14}Z" fill="#8a7a64"/><g shape-rendering="crispEdges">${tower}</g>
+   ${q.k==='E'?`<path d="M${Cx} ${By}H${x1+20}" stroke="${ink}" stroke-width="1.2" stroke-dasharray="5 4"/>`:''}
+   <path d="M${x1} ${Ay}L${Cx} ${By}" stroke="${ink}" stroke-width="2"/><path d="M${x2} ${Ay}L${Cx} ${By}" stroke="${ink}" stroke-width="2"/>
+   <path d="M${x1} ${Ay}H${Cx}" stroke="${ink}" stroke-width="1.4" stroke-dasharray="5 4"/>
+   <path d="M${Cx} ${Ay}V${By}" stroke="${q.ask==='h'?red:ink}" stroke-width="3"/>
+   <path d="M${x1} ${Ay}H${x2}" stroke="${q.ask==='s'?red:ink}" stroke-width="3"/>
+   <path d="M${Cx-16} ${Ay}A16 16 0 0 1 ${Cx} ${Ay-16}" fill="none" stroke="${ink}" stroke-width="1.6"/><circle cx="${Cx-6}" cy="${Ay-6}" r="2" fill="${ink}"/>
+   ${boat(x1)}${boat(x2)}${q.k==='E'?`<path d="M${Cx-54} ${By} A54 54 0 0 0 ${Cx-54*Math.cos(a)} ${By+54*Math.sin(a)}" fill="none" stroke="${ink}" stroke-width="1.6"/><path d="M${Cx-30} ${By} A30 30 0 0 0 ${Cx-30*Math.cos(b)} ${By+30*Math.sin(b)}" fill="none" stroke="${ink}" stroke-width="1.6"/>`+txt(Cx-58,By-4,`α = ${q.A}°`,'end')+txt(Cx-30*Math.cos(b)-6,By+30*Math.sin(b)+16,`β = ${q.B}°`,'end'):arc(x1,a,34)+arc(x2,b,28)+txt(x1+40,Ay-12,`α = ${q.A}°`,'start')+txt(x2+32,Ay-12,`β = ${q.B}°`,'start')}
+   ${txt(x1,Ay+22,L1)}${txt(x2,Ay+22,L2)}
+   ${txt((x1+x2)/2,Ay+42,q.ask==='s'?`<tspan font-style="italic" fill="${red}">s = ?</tspan>`:`<tspan font-style="italic">d</tspan> = ${q.d} m`)}
+   ${txt(Cx+bw+6,(Ay+By)/2,q.ask==='h'?`<tspan font-style="italic" fill="${red}">h = ?</tspan>`:`<tspan font-style="italic">h</tspan> = ${q.h} m`,'start')}</svg>`}
+let TQ=null;const TURM_ZIEL=6;
 function genTurm(slot){
   const T=[
    ()=>{const d=ri(20,60),a=ri(25,60);return{ctx:_`Du stehst ${d} m vom Fuss des Leuchtturms entfernt und siehst die Lampe unter dem Höhenwinkel ${a}°. Wie hoch <i>h</i> liegt die Lampe?`,g:{AC:d+' m',al:a+'°'},ask:'BC',lab:'h',ans:d*Math.tan(a*deg),u:'m',sol:_`Gegenkathete = Ankathete · tan(α)<br><i>h</i> = ${d} · tan(${a}°) ≈ ${f1(d*Math.tan(a*deg))} m`,A:a}},
@@ -1941,10 +1963,20 @@ function genTurm(slot){
   ];
   const BEAM=[0,1,4,7,8];
   // 4 Pflichtaufgaben: A Seite direkt (sin/cos/tan), B Unbekannte im Nenner (d = h / tan(α)), D Hypotenuse aus Höhe und Winkel, C Winkel (arc)
+  // zwei schwierigere Aufgaben mit zwei rechtwinkligen Dreiecken
+  if(!slot&&Math.random()<.3)slot=pick(['E','F']);
+  if(slot==='E'){for(;;){const h=ri(30,50),a=ri(8,16),b=ri(22,38),d1=h/Math.tan(a*deg),d2=h/Math.tan(b*deg),s=d1-d2;
+      return{k:'E',ctx:_`Von der ${h} m hohen Galerie aus sieht Jakob ein Schiff unter dem Tiefenwinkel ${a}°. Etwas später sieht er es unter dem Tiefenwinkel ${b}°. Welche Strecke <i>s</i> ist das Schiff in dieser Zeit gefahren?`,
+        h,A:a,B:b,P1:'S₁',P2:'S₂',ask:'s',lab:'s',ans:s,u:'m',sk:sketchTurm2,
+        sol:_`Erste Entfernung:<br><i>d</i>₁ = ${fr(h,'tan('+a+'°)')}<br><i>d</i>₁ ≈ ${f1(d1)} m<br>Zweite Entfernung:<br><i>d</i>₂ = ${fr(h,'tan('+b+'°)')}<br><i>d</i>₂ ≈ ${f1(d2)} m<br>Gefahrene Strecke:<br><i>s</i> = <i>d</i>₁ − <i>d</i>₂<br><i>s</i> ≈ ${f1(s)} m`}}}
+  if(slot==='F'){for(;;){const d=ri(4,12)*10,a=ri(15,30),b=a+ri(10,24);if(b>65)continue;const ta=Math.tan(a*deg),tb=Math.tan(b*deg),h=d*ta/(1-ta/tb),x=h/tb;if(h<20||h>80)continue;
+      return{k:'F',ctx:_`Zwei Boote <i>A</i> und <i>B</i> liegen auf einer Linie mit dem Leuchtturm, ${d} m voneinander entfernt. Von <i>A</i> aus sieht man die Lampe unter dem Höhenwinkel ${a}°, vom näheren Boot <i>B</i> aus unter ${b}°. Wie hoch <i>h</i> liegt die Lampe?`,
+        d,A:a,B:b,ask:'h',lab:'h',ans:h,u:'m',sk:sketchTurm2,
+        sol:_`<i>x</i> = Entfernung von <i>B</i> zum Turm<br>tan(${b}°) = ${fr('<i>h</i>','<i>x</i>')}<br><i>x</i> = ${fr('<i>h</i>','tan('+b+'°)')}<br>tan(${a}°) = ${fr('<i>h</i>','<i>x</i> + '+d)}<br><i>h</i> = (<i>x</i> + ${d}) · tan(${a}°)<br><i>h</i> = (${fr('<i>h</i>','tan('+b+'°)')} + ${d}) · tan(${a}°)<br><i>h</i> · (1 − ${fr('tan('+a+'°)','tan('+b+'°)')}) = ${d} · tan(${a}°)<br><i>h</i> = ${fr(d+' · tan('+a+'°)','1 − '+fr('tan('+a+'°)','tan('+b+'°)'))}<br><i>h</i> ≈ ${f1(h)} m`}}}
   const SL={A:[0,2,3,6],B:[1,8],C:[4,5],D:[7,9]};
   const idx=pick(SL[slot]||Object.values(SL).flat()),q=T[idx]();q.beam=BEAM.includes(idx);q.mid=[5,6,9].includes(idx);return q;
 }
-const TURM_ORDER=['A','B','D','C'];
+const TURM_ORDER=['A','B','D','C','E','F'];
 function useLamp(){const s=S();if(!P()){openWho();return}
   if(s.licht){say(_`Erzähler`,_`Die Lampe brennt hell. Ihr Licht leitet die Schiffe sicher an den Felsen vorbei.`);return}
   if(!s.fackel){say(_`Erzähler`,_`Die Lampe ist erloschen. Ohne Feuer lässt sie sich nicht anzünden.`,[[_`Mit Jakob reden`,talkJakob]]);return}
