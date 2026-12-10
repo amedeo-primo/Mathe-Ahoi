@@ -252,7 +252,7 @@ if(TESTLAUF&&!db.p.Testlauf){db={cur:'Testlauf',p:{Testlauf:{t:20,eq:{},inv:{},s
 if(!db.p)db.p={};
 let save=()=>{try{localStorage.setItem(DBKEY,JSON.stringify(db))}catch(e){}};
 const P=()=>db.p[db.cur];
-const S=()=>{const p=P();if(!p)return{};p.isl=p.isl||{hafen:0,fackel:false,grotte:0,truhe:false,fass:false,kompass:false,jo:0,fernrohr:false};const s=p.isl;if(s.strandV===undefined){s.strandV=1;if(s.zirkel){s.flasche=true;s.fassD=true}}if(s.fernrohr===undefined){s.jo=s.jo||0;s.fernrohr=(s.hafen||0)>0||!!s.fackel}
+const S=()=>{const p=P();if(!p)return{};p.isl=p.isl||{hafen:0,fackel:false,grotte:0,truhe:false,fass:false,kompass:false,jo:0,fernrohr:false};const s=p.isl;if(s.fernrohr===undefined){s.jo=s.jo||0;s.fernrohr=(s.hafen||0)>0||!!s.fackel}
   if(s.turm===undefined){s.turm=Math.min(4,s.grotte||0);s.karte1=!!s.fackel;s.licht=!!s.fackel&&s.turm>0;s.laterne=s.turm>=4;s.karte2=s.turm>=4;s.final=s.truhe?3:0}
   if(s.floehe){s.laeuse=true;delete s.floehe}
   if(s.strand===undefined){const old=(s.jo||0)>0||!!s.fernrohr||(s.hafen||0)>0||!!s.fackel||(s.turm||0)>0;s.strand=old;s.jakob=old;s.mara=old}return s};
@@ -1326,15 +1326,7 @@ function sfx(kind){if(!MUS.on||!MUS.ctx)return;sLoadAll();const c=MUS.ctx,t=c.cu
   if(kind==='win'&&splay('coins',.8))return;
   if(kind==='lose'&&splay('lose',.6))return;
   if(kind==='gull'){splay('gull',.35,.95+Math.random()*.1);return}
-  if(kind==='segel'){// Schiffsglocke zweimal, dann Wind füllt das Segel mit Flattern
-    const out=c.createGain();out.gain.value=.5;out.connect(MUS.ctx.destination);
-    for(const [dt,f] of [[0,740],[.32,740]]){for(const [m,g] of [[1,.32],[2.76,.12],[5.4,.05]]){const o=c.createOscillator(),e=c.createGain();o.type='sine';o.frequency.value=f*m;e.gain.setValueAtTime(0,t+dt);e.gain.linearRampToValueAtTime(g,t+dt+.005);e.gain.exponentialRampToValueAtTime(.0005,t+dt+1.4/m+.3);o.connect(e).connect(out);o.start(t+dt);o.stop(t+dt+1.8)}}
-    const nb=c.createBuffer(1,c.sampleRate*2.2,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
-    const ns=c.createBufferSource(),bp=c.createBiquadFilter(),ng=c.createGain(),fl=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();ns.buffer=nb;bp.type='bandpass';bp.Q.value=.8;
-    bp.frequency.setValueAtTime(300,t+.5);bp.frequency.linearRampToValueAtTime(900,t+1.3);bp.frequency.linearRampToValueAtTime(400,t+2.6);
-    ng.gain.setValueAtTime(0,t+.5);ng.gain.linearRampToValueAtTime(.35,t+1.2);ng.gain.linearRampToValueAtTime(0,t+2.7);
-    lfo.frequency.setValueAtTime(14,t+.5);lfo.frequency.linearRampToValueAtTime(5,t+2.6);lg.gain.value=.5;fl.gain.value=.6;lfo.connect(lg).connect(fl.gain);
-    ns.connect(bp).connect(fl).connect(ng).connect(out);ns.start(t+.5);ns.stop(t+2.7);lfo.start(t+.5);lfo.stop(t+2.7);return}
+  if(kind==='segel'){splay('segel',.8);return}
   if(kind==='meow'){const r=.9+Math.random()*.25,D=.75+Math.random()*.25,o=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain(),src=c.createGain(),out=c.createGain(),lp=c.createBiquadFilter();
     o.type='sawtooth';const f0=o.frequency;f0.setValueAtTime(560*r,t);f0.linearRampToValueAtTime(820*r,t+D*.28);f0.linearRampToValueAtTime(760*r,t+D*.5);f0.exponentialRampToValueAtTime(430*r,t+D);
     lfo.frequency.value=6.5;lg.gain.value=14;lfo.connect(lg).connect(f0);o.connect(src);
@@ -1495,13 +1487,12 @@ const ENTER={
   const me=()=>P()?esc(db.cur):_`Du`;
   const think=()=>say(me(),_`Ein altes Wrack! Der Rumpf hat Löcher, der Mast ist gebrochen, das Segel zerrissen. Aber das Holz ist gut... Wenn man es <b>reparieren</b> könnte, wäre das mein eigenes <b>Schiff</b>! Damit könnte ich zum Schatz segeln. Allein schaffe ich das aber nicht.`,[[_`Zum Leuchtturm gehen`,toTurm],[_`Weiter umsehen`,()=>say(me(),_`Dort hinten steht ein <b>Leuchtturm</b>. Vielleicht wohnt dort jemand, der mir helfen kann.`,[[_`Zum Leuchtturm gehen`,toTurm]])]]);
   const toTurm=()=>{if(!P()){openWho();return}S().strand=true;save();quest();go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zum Leuchtturm"]');b&&b.click()},200)};
-  const more=()=>{const st=S(),r=[];if(!st.zirkel)r.push(_`Neben mir glitzert noch etwas im Sand.`);if(!st.flasche)r.push(_`Am Wasser liegt eine Flasche.`);if(!st.fassD)r.push(_`Und das Fass dort hinten?`);return r.length?' '+r[0]:_` Und was ist das Grosse dort im Sand?`};
   const pick=()=>{if(!P()){openWho();return}const st=S();if(st.zirkel)return;st.zirkel=true;save();hud();zh.remove();toast(ICON.zirkel,_`Neuer Gegenstand`,_`Zirkel`);
-    say(me(),_`Ein <b>Zirkel</b>! Damit kann man Kreise zeichnen und Abstände auf Seekarten abmessen.`+more(),[[_`Wrack ansehen`,think]])};
+    say(me(),_`Ein <b>Zirkel</b>! Damit kann man Kreise zeichnen und Abstände auf Seekarten abmessen.`+(S().strand?'':_` Und was ist das Grosse dort im Sand?`),[[_`Wrack ansehen`,think]])};
   const bottle=()=>{if(!P()){openWho();return}const st=S();if(st.flasche)return;st.flasche=true;save();hud();fh.remove();toast(ICON.karte,_`Neuer Gegenstand`,_`Kartenteil`);
-    say(me(),_`Eine Flaschenpost! Der Korken sitzt fest... geschafft. Drin steckt ein vergilbtes Stück Papier: ein <b>Teil einer Schatzkarte</b>! Das nehme ich mit.`+more(),[[_`Wrack ansehen`,think]])};
+    say(me(),_`Eine Flaschenpost! Der Korken sitzt fest... geschafft. Drin steckt ein vergilbtes Stück Papier: ein <b>Teil einer Schatzkarte</b>! Das nehme ich mit.`+(S().strand?'':_` Und was ist das Grosse dort im Sand?`),[[_`Wrack ansehen`,think]])};
   const fass=()=>{if(!P()){openWho();return}const st=S();if(st.fassD){say(me(),_`Das Fass ist leer.`);return}st.fassD=true;P().t+=2;save();hud();sfx('win');toast(ICON.dublone,_`Gefunden`,_`2 Dublonen`);
-    say(me(),_`Im angespülten Fass klimpert es: <b>2 Dublonen</b>! Wer die wohl verloren hat?`+more(),[[_`Wrack ansehen`,think]])};
+    say(me(),_`Im angespülten Fass klimpert es: <b>2 Dublonen</b>! Wer die wohl verloren hat?`+(S().strand?'':_` Und was ist das Grosse dort im Sand?`),[[_`Wrack ansehen`,think]])};
   hot(106,40,146,108,'Untersuche das Wrack',think);
   const zh=s.zirkel?{remove(){}}:hot(194,146,26,26,'Etwas glitzert im Sand',pick);
   const fh=s.flasche?{remove(){}}:hot(80,131,28,20,'Eine Flasche am Wasser',bottle);
