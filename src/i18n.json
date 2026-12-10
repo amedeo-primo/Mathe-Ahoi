@@ -4674,5 +4674,149 @@
 "Pssst, nicht stören, wir tanzen! Aber eins noch: Man sagt, im Gefängnis des Gouverneurs sitzt einer, der den Weg zum Schatz kennt.": [
 "Psst, don't disturb us, we're dancing! But one more thing: they say someone in the governor's prison knows the way to the treasure.",
 "Psst, non disturbare, stiamo ballando! Ma una cosa: dicono che nella prigione del governatore ci sia uno che conosce la strada per il tesoro."
+],
+"Neben mir glitzert noch etwas im Sand.": [
+"Something else is glittering in the sand next to me.",
+"Accanto a me luccica ancora qualcosa nella sabbia."
+],
+"Am Wasser liegt eine Flasche.": [
+"There's a bottle lying by the water.",
+"Vicino all'acqua c'è una bottiglia."
+],
+"Und das Fass dort hinten?": [
+"And what about that barrel over there?",
+"E quel barile laggiù?"
+],
+" Und was ist das Grosse dort im Sand?": [
+" And what's that big thing in the sand?",
+" E che cos'è quella cosa grande nella sabbia?"
+],
+"Ein <b>Zirkel</b>! Damit kann man Kreise zeichnen und Abstände auf Seekarten abmessen.": [
+"A <b>compass</b>! You can draw circles with it and measure distances on sea charts.",
+"Un <b>compasso</b>! Serve a disegnare cerchi e a misurare distanze sulle carte nautiche."
+],
+"Eine Flaschenpost! Der Korken sitzt fest... geschafft. Drin steckt ein vergilbtes Stück Papier: ein <b>Teil einer Schatzkarte</b>! Das nehme ich mit.": [
+"A message in a bottle! The cork is stuck... got it. Inside is a yellowed scrap of paper: a <b>piece of a treasure map</b>! I'll take it with me.",
+"Un messaggio in bottiglia! Il tappo è duro... fatto. Dentro c'è un pezzo di carta ingiallito: un <b>pezzo di una mappa del tesoro</b>! Lo porto con me."
+],
+"Das Fass ist leer.": [
+"The barrel is empty.",
+"Il barile è vuoto."
+],
+"Gefunden": [
+"Found",
+"Trovato"
+],
+"2 Dublonen": [
+"2 doubloons",
+"2 dobloni"
+],
+"Im angespülten Fass klimpert es: <b>2 Dublonen</b>! Wer die wohl verloren hat?": [
+"Something jingles in the washed-up barrel: <b>2 doubloons</b>! I wonder who lost them?",
+"Nel barile portato dal mare qualcosa tintinna: <b>2 dobloni</b>! Chissà chi li ha persi?"
+],
+"Eine Flasche am Wasser": [
+"A bottle by the water",
+"Una bottiglia vicino all'acqua"
+],
+"Ein angespültes Fass": [
+"A washed-up barrel",
+"Un barile portato dal mare"
+],
+"In deine Crew? Arrr, eine gute Kanonierin kann jede Crew gebrauchen. Aber zuerst muss das <b>feindliche Schiff</b> da draussen auf den Meeresgrund! Nur sehe ich es nicht: Ohne <b>Fernrohr</b> schiesse ich nicht ins Blaue. Geh zu <b>Ausguck Jo</b>, er hat eins.": [
+"Join your crew? Arrr, every crew can use a good gunner. But first that <b>enemy ship</b> out there has to go to the bottom of the sea! Only I can't see it: without a <b>telescope</b> I won't fire blindly. Go to <b>Lookout Jo</b>, he has one.",
+"Nella tua ciurma? Arrr, una brava cannoniera serve a ogni ciurma. Ma prima quella <b>nave nemica</b> laggiù deve finire in fondo al mare! Solo che non la vedo: senza <b>cannocchiale</b> non sparo alla cieca. Vai da <b>Jo, la vedetta</b>, lui ne ha uno."
+],
+"Und deine Fackel?": [
+"And your torch?",
+"E la tua torcia?"
+],
+"Meine <b>Fackel</b>? Die kannst du haben, wenn du mir hilfst, das feindliche Schiff zu versenken. Aber ohne <b>Fernrohr</b> sehe ich es nicht! <b>Ausguck Jo</b> hat eins, frag ihn.": [
+"My <b>torch</b>? You can have it if you help me sink the enemy ship. But without a <b>telescope</b> I can't see it! <b>Lookout Jo</b> has one, ask him.",
+"La mia <b>torcia</b>? Puoi averla se mi aiuti ad affondare la nave nemica. Ma senza <b>cannocchiale</b> non la vedo! <b>Jo, la vedetta</b>, ne ha uno: chiedilo a lui."
+],
+"Willst du in meine Crew?": [
+"Do you want to join my crew?",
+"Vuoi unirti alla mia ciurma?"
+],
+"Ahoi, Landratte! Ich bin Mara, die beste Kanonierin dieser Insel. Was führt dich an meine Kanone?": [
+"Ahoy, landlubber! I'm Mara, the best gunner on this island. What brings you to my cannon?",
+"Ahoy, marinaio d'acqua dolce! Sono Mara, la migliore cannoniera dell'isola. Cosa ti porta al mio cannone?"
+],
+"Ich brauche Feuer für den Leuchtturm.": [
+"I need fire for the lighthouse.",
+"Mi serve del fuoco per il faro."
+],
+"Hervorragend! Wer so gut kanoniert, mit dem segle ich überallhin: Ich komme in deine <b>Crew</b>! Hier, meine <b>Fackel</b>. Der alte Wärter im <b>Leuchtturm</b> braucht dringend Feuer. Bring ihm die Fackel!": [
+"Excellent! With someone who fires a cannon like that, I'll sail anywhere: I'm joining your <b>crew</b>! Here, my <b>torch</b>. The old keeper in the <b>lighthouse</b> urgently needs fire. Bring him the torch!",
+"Eccellente! Con chi cannoneggia così bene navigo ovunque: mi unisco alla tua <b>ciurma</b>! Ecco la mia <b>torcia</b>. Il vecchio guardiano del <b>faro</b> ha urgente bisogno di fuoco. Portagli la torcia!"
+],
+"Ah, du willst mein <b>Fernrohr</b>? Das gebe ich nicht einfach so her. Aber wenn du mir zuerst hilfst, gehört es dir. Jeder Kurs, den ich in die Seekarte eintrage, ist eine <b>Gerade</b>. <b>Dein Auftrag:</b> Bestimme mit mir <b>{0} Kurse</b>.": [
+"Ah, you want my <b>telescope</b>? I don't just give it away. But if you help me first, it's yours. Every course I enter on the sea chart is a <b>straight line</b>. <b>Your task:</b> determine <b>{0} courses</b> with me.",
+"Ah, vuoi il mio <b>cannocchiale</b>? Non lo regalo così. Ma se prima mi aiuti, è tuo. Ogni rotta che traccio sulla carta nautica è una <b>retta</b>. <b>Il tuo compito:</b> determina con me <b>{0} rotte</b>."
+],
+"Ahoi! Ich bin Jo, der Ausguck dieses Hafens. Hier oben entgeht mir kein Schiff.": [
+"Ahoy! I'm Jo, the lookout of this harbour. Up here no ship escapes me.",
+"Ahoy! Sono Jo, la vedetta di questo porto. Da quassù non mi sfugge nessuna nave."
+],
+"Mara schickt mich. Ich brauche dein Fernrohr.": [
+"Mara sent me. I need your telescope.",
+"Mi manda Mara. Mi serve il tuo cannocchiale."
+],
+"Was machst du hier oben?": [
+"What are you doing up here?",
+"Cosa fai quassù?"
+],
+"Ich beobachte mit meinem Fernrohr jedes Schiff, das vorbeifährt, und trage seinen Kurs in die Seekarte ein. So weiss der Hafen immer, wer kommt und wer geht.": [
+"With my telescope I watch every ship that passes and enter its course on the sea chart. That way the harbour always knows who comes and who goes.",
+"Con il mio cannocchiale osservo ogni nave che passa e traccio la sua rotta sulla carta nautica. Così il porto sa sempre chi arriva e chi parte."
+],
+"Ich brauche dein Fernrohr.": [
+"I need your telescope.",
+"Mi serve il tuo cannocchiale."
+],
+"Perfekt beobachtet! Hier, mein <b>Fernrohr</b>: Du hast es dir verdient! Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>.": [
+"Perfectly observed! Here, my <b>telescope</b>: you've earned it! Look: the enemy ship is out there! Now <b>Mara at the cannon</b> needs you.",
+"Osservato alla perfezione! Ecco il mio <b>cannocchiale</b>: te lo sei meritato! Guarda: laggiù c'è la nave nemica! Ora <b>Mara al cannone</b> ha bisogno di te."
+],
+"Komm mit hinauf auf die <b>Galerie</b>! Hilf mir dort oben, dann habe ich etwas für dich.": [
+"Come up to the <b>gallery</b> with me! Help me up there, and I'll have something for you.",
+"Vieni con me sulla <b>galleria</b>! Aiutami lassù e avrò qualcosa per te."
+],
+"Ausgezeichnet! Hier ist meine <b>Laterne</b>. Damit findest du auch nachts deinen Weg.": [
+"Excellent! Here is my <b>lantern</b>. With it you'll find your way even at night.",
+"Eccellente! Ecco la mia <b>lanterna</b>. Con lei troverai la strada anche di notte."
+],
+"Kommst du mit in meine Crew?": [
+"Will you join my crew?",
+"Vieni con me nella mia ciurma?"
+],
+"Ich? Auf Schatzsuche? Hoho, nein, mein Kind. Dafür bin ich zu alt, meine Knochen gehören zu diesem Leuchtturm. Aber wenn ihr eines Nachts ausläuft, leuchte ich euch sicher an den Felsen vorbei. Und hilfst du mir noch einmal, dann habe ich <b>etwas für dich</b>. Komm mit hinauf auf die <b>Galerie</b>: Meine Augen sind schwach.": [
+"Me? On a treasure hunt? Hoho, no, my child. I'm too old for that, my bones belong to this lighthouse. But when you set sail one night, I'll light your way safely past the rocks. And if you help me once more, I'll have <b>something for you</b>. Come up to the <b>gallery</b> with me: my eyes are weak.",
+"Io? A caccia di tesori? Ohoh, no, ragazzo mio. Sono troppo vecchio, le mie ossa appartengono a questo faro. Ma quando salperete una notte, vi farò luce oltre gli scogli. E se mi aiuti ancora una volta, ho <b>qualcosa per te</b>. Vieni con me sulla <b>galleria</b>: i miei occhi sono deboli."
+],
+"Viel Glück bei der Suche nach deiner Crew! Versuch es in der <b>Taverne</b> im Dorf! Dort sitzen immer ein paar zwielichtige Gestalten, die auf ein Abenteuer warten.": [
+"Good luck finding your crew! Try the <b>tavern</b> in the village! There are always a few shady characters there waiting for an adventure.",
+"In bocca al lupo con la ricerca della tua ciurma! Prova nella <b>taverna</b> del villaggio! Lì ci sono sempre un paio di loschi figuri in cerca di avventura."
+],
+"Und jetzt, mit deinem Permesso: Wenn sich das herumspricht, steht morgen das ganze Dorf vor meiner Tür. Dafür reicht dieses Fass nie. Ich hole Essig aus dem <b>Keller</b>. Und <b>nichts anfassen</b>, capito?": [
+"And now, with your permesso: once word gets around, the whole village will be at my door tomorrow. This barrel will never be enough. I'll fetch vinegar from the <b>cellar</b>. And <b>don't touch anything</b>, capito?",
+"E ora, con il tuo permesso: quando si spargerà la voce, domani tutto il villaggio sarà alla mia porta. Questo barile non basterà mai. Vado a prendere l'aceto in <b>cantina</b>. E <b>non toccare niente</b>, capito?"
+],
+"Va bene!": [
+"Va bene!",
+"Va bene!"
+],
+"Perfetto, die Läuse sind weg! Du hast meinen Laden gerettet.": [
+"Perfetto, the lice are gone! You saved my shop.",
+"Perfetto, i pidocchi sono spariti! Hai salvato la mia bottega."
+],
+"Io? Auf ein Piratenschiff? No, no, no! Mein Platz ist hier, bei Schere und Rasiermesser. Aber versuch es in der <b>Taverne</b>: Jetzt, wo niemand mehr Läuse hat, sitzen dort sicher Seeleute, die auf ein Abenteuer warten.": [
+"Io? On a pirate ship? No, no, no! My place is here, with scissors and razor. But try the <b>tavern</b>: now that nobody has lice any more, there are surely sailors there waiting for an adventure.",
+"Io? Su una nave pirata? No, no, no! Il mio posto è qui, tra forbici e rasoio. Ma prova nella <b>taverna</b>: ora che nessuno ha più i pidocchi, ci saranno di sicuro marinai in cerca di avventura."
+],
+"Grazie, Figaro!": [
+"Grazie, Figaro!",
+"Grazie, Figaro!"
 ]
 }

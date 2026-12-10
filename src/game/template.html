@@ -32,10 +32,10 @@
 .quest .q2{color:#ffb0a0;font-size:.92em}
 .walker{position:absolute;width:1.5%;aspect-ratio:6/13;transform:translate(-50%,-100%);image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 1px 0 #0006)}
 .boat{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-75%);transition:left 1.4s ease-in-out,top 1.4s ease-in-out;image-rendering:pixelated;pointer-events:none}
-.enemy{position:absolute;width:20%;aspect-ratio:60/40;animation:bob 3s ease-in-out infinite;clip-path:inset(0 0 14% 0);image-rendering:pixelated;pointer-events:none;transition:transform 1.6s ease-in,opacity 1.6s}
+.enemy{position:absolute;width:20%;aspect-ratio:60/40;animation:bob 3s ease-in-out infinite;clip-path:inset(0 0 14% 0);image-rendering:pixelated;pointer-events:none;transition:transform 1.6s ease-in,opacity 1.6s,clip-path 1.6s ease-in}
 .tbeam{animation:tpulse 2.6s ease-in-out infinite}.tglow{animation:tpulse 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes tpulse{50%{opacity:.12}}
-.enemy.sink{animation:none;transform:translateY(45%) rotate(18deg);opacity:0}
+.enemy.sink{animation:none;transform:translateY(45%) rotate(18deg);opacity:0;clip-path:inset(0 0 64% 0)}
 .splash{position:absolute;width:10%;aspect-ratio:1;transform:translate(-50%,-85%) scale(.2);pointer-events:none;background:radial-gradient(circle at 50% 100%,#fff 0 18%,#e6f6ff 19% 32%,#8fd0f2 33% 44%,transparent 45%);animation:splash .8s ease-out forwards}
 @keyframes splash{60%{transform:translate(-50%,-85%) scale(1.1);opacity:1}to{transform:translate(-50%,-60%) scale(1.3);opacity:0}}
 .ripple{position:absolute;width:3%;aspect-ratio:3/1;border:2px solid #ffffffee;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;animation:ripple 1.8s ease-out forwards}
@@ -252,7 +252,7 @@ if(TESTLAUF&&!db.p.Testlauf){db={cur:'Testlauf',p:{Testlauf:{t:20,eq:{},inv:{},s
 if(!db.p)db.p={};
 let save=()=>{try{localStorage.setItem(DBKEY,JSON.stringify(db))}catch(e){}};
 const P=()=>db.p[db.cur];
-const S=()=>{const p=P();if(!p)return{};p.isl=p.isl||{hafen:0,fackel:false,grotte:0,truhe:false,fass:false,kompass:false,jo:0,fernrohr:false};const s=p.isl;if(s.fernrohr===undefined){s.jo=s.jo||0;s.fernrohr=(s.hafen||0)>0||!!s.fackel}
+const S=()=>{const p=P();if(!p)return{};p.isl=p.isl||{hafen:0,fackel:false,grotte:0,truhe:false,fass:false,kompass:false,jo:0,fernrohr:false};const s=p.isl;if(s.strandV===undefined){s.strandV=1;if(s.zirkel){s.flasche=true;s.fassD=true}}if(s.fernrohr===undefined){s.jo=s.jo||0;s.fernrohr=(s.hafen||0)>0||!!s.fackel}
   if(s.turm===undefined){s.turm=Math.min(4,s.grotte||0);s.karte1=!!s.fackel;s.licht=!!s.fackel&&s.turm>0;s.laterne=s.turm>=4;s.karte2=s.turm>=4;s.final=s.truhe?3:0}
   if(s.floehe){s.laeuse=true;delete s.floehe}
   if(s.strand===undefined){const old=(s.jo||0)>0||!!s.fernrohr||(s.hafen||0)>0||!!s.fackel||(s.turm||0)>0;s.strand=old;s.jakob=old;s.mara=old}return s};
@@ -260,7 +260,7 @@ const startScene=()=>{if(TESTLAUF){let g=null;try{g=sessionStorage.getItem('tlGo
 const stat=(k,ok)=>{const s=S();if(!P())return;s.st=s.st||{};const a=s.st[k]=s.st[k]||[0,0];a[ok?0:1]++;save()};
 const SHOW_CAVE=false; // Schatzhöhle vorerst versteckt (kommt in einem späteren Kapitel)
 const found=()=>{const s=S();return SHOW_CAVE&&!!(s.karte1&&s.karte2)};
-const mapPieces=()=>{const s=S()||{};return (s.zirkel?1:0)+(s.sextant?1:0)};
+const mapPieces=()=>{const s=S()||{};return (s.flasche?1:0)+(s.sextant?1:0)};
 const crewList=()=>{const s=S()||{};return [s.fackel&&'mara'].filter(Boolean)};
 {{AVATAR}}
 function avHud(){if(scene&&scene!=='karte'&&!busy){const t=$('task').innerHTML,d=[$('dWho').textContent,$('dTxt').innerHTML,$('dOpts').innerHTML];/* Figur auf der Bühne neu zeichnen */const old=layer.querySelector('.spr.big');if(old&&P()){const n=sprite(P().eq,70,176,'big');old.replaceWith(n)}}}
@@ -273,6 +273,7 @@ const ICON={
  laterne:pix(16,16,R=>{R(6,0,4,2,'#3a3a44');R(5,2,6,1,'#3a3a44');R(4,3,8,10,'#3a3a44');R(5,4,6,8,'#ffe066');R(6,5,4,6,'#fff6c8');R(7,6,2,3,'#ffb347');R(4,13,8,2,'#3a3a44');R(5,3,1,10,'#5a5a66')}),
  karte:pix(16,16,R=>{R(1,2,14,12,'#e9d6a6');R(1,2,14,1,'#c9ad72');R(1,13,14,1,'#c9ad72');R(4,5,5,4,'#9cc87a');R(9,8,3,1,'#7a3a2a');R(11,9,1,1,'#7a3a2a');R(11,10,2,2,'#c0242c');R(12,2,3,4,'#140a04')}),
  floehe:pix(16,16,R=>{R(2,5,12,8,'#c8a050');R(2,5,12,2,'#e0c070');R(3,7,10,5,'#a8803a');R(2,12,12,1,'#7a5a2a');R(5,8,6,3,'#c8343c');R(4,2,1,1,'#3a2a1a');R(8,1,1,1,'#3a2a1a');R(12,3,1,1,'#3a2a1a');R(6,3,1,1,'#3a2a1a');R(10,14,1,1,'#3a2a1a')}),
+ dublone:pix(16,16,R=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++){const d=Math.hypot(x-7.5,y-7.5);if(d<7.2)R(x,y,1,1,d>6?'#a8701c':d>4.6?'#f2c94c':(x+y)%5===0?'#ffe48a':'#e0b030')}R(6,5,4,1,'#a8701c');R(6,10,4,1,'#a8701c');R(6,5,1,6,'#a8701c')}),
  zirkel:pix(16,16,R=>{R(7,0,2,2,'#d9a441');R(6,2,4,2,'#f2c94c');for(let k=0;k<11;k++){R(6-Math.round(k*.4),4+k,2,1,'#9aa4b0');R(9+Math.round(k*.4),4+k,2,1,'#c8d0d8')}R(2,15,1,1,'#3a3a44');R(13,15,1,1,'#3a3a44');R(5,9,6,1,'#7a8490')}),
  auftrag:pix(16,16,R=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++){const d=Math.hypot(x-7.5,y-7.5);if(d<7.8)R(x,y,1,1,d>6.8?'#140a04':d>5.6?'#f2c94c':(y<6?'#e0343c':'#c0242c'))}R(7,3,2,6,'#ffffff');R(7,3,1,6,'#fff3d6');R(7,11,2,2,'#ffffff')}),
  kompass:pix(16,16,R=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++){const d=Math.hypot(x-7.5,y-7.5);if(d<7.5)R(x,y,1,1,d>6.3?'#5a3a08':d>5.2?'#d9a441':'#fbf1d6')}R(7,3,2,5,'#c0242c');R(7,8,2,5,'#2a2a3a');R(7,7,2,2,'#f2c94c')}),
@@ -557,7 +558,7 @@ const SCN={
     g.fillStyle='rgba(120,206,214,.42)';for(let x=0;x<320;x++){const w=shy(x);if((x>112&&x<250)||x>=hx[w])continue;const yF=w+Math.round(f*(.75+.25*Math.sin(x/17+t/13)));if(yF>w)g.fillRect(x,w,1,yF-w);if(f>.5&&hsh(x,t>>1)<.8)R(x,yF,1,1,'#ffffff');if(p<.42&&f>2&&hsh(x+3,t>>1)<.35)R(x,yF-2,1,1,'#e2f6fa')}
     // Gischt an den Felsen
     const sp=t%50;if(sp<14)for(let k=0;k<10;k++){const a=sp+k*.7,x=204+((k*9)%30)+Math.round(Math.sin(k)*a*.4),y=Math.round(116-a*1.6+a*a*.09);if(y<123)R(x,y,1,1,k%3?'#ffffff':'#d8f0f8')}}
-   if(!strandFG||strandFG.zk!==zk){const c=document.createElement('canvas');c.width=320;c.height=180;strandFG={c,zk};G=c.getContext('2d');
+   const fl=!!S().flasche;if(!strandFG||strandFG.zk!==zk||strandFG.fl!==fl){const c=document.createElement('canvas');c.width=320;c.height=180;strandFG={c,zk,fl};G=c.getContext('2d');
     const palm=(px,py,h,lean)=>{const pts=[];for(let k=0;k<h;k++){const x=px+lean*Math.pow(k/h,1.6)*h*.35,w=Math.round(8-3*k/h);pts.push([x,py-k,w]);R(x-w/2,py-k,w,1,'#8a5a2b');R(x-w/2,py-k,2,1,'#b07a40');R(x+w/2-2,py-k,2,1,'#5e3a1a');if(k%5===0){R(x-w/2,py-k,w,1,'#6b4220');R(x-w/2+1,py-k-1,w-2,1,'#9a6a3a')}}
       const [tx,ty]=pts[h-1];R(px-14,py,30,3,'#00000022');
       const frond=(a,L,droop,c1,c2)=>{let lx=tx,ly=ty;for(let i=1;i<=L;i++){const u=i/L,x=tx+Math.cos(a)*i,y=ty+Math.sin(a)*i*.6+droop*u*u*L*.5;R(x,y,2,2,c1);const lf=Math.round(7*(1-u*.6));for(let k=1;k<=lf;k++){R(x-Math.sin(a)*k*.45,y+k,1,1,k%2?c1:c2);R(x+Math.sin(a)*k*.45+1,y+k*.9,1,1,k%3?c2:c1);if(i%3===0)R(x-Math.sin(a)*k*.2+1,y-k*.5,1,1,c1)}lx=x;ly=y}};
@@ -597,9 +598,12 @@ const SCN={
     R(262,136,10,12,'#8a5a2b');R(261,138,12,8,'#8a5a2b');R(261,139,12,1,'#454552');R(261,144,12,1,'#454552');R(263,136,3,12,'#a8703a');R(260,148,14,1,'#00000033');
     for(let k=0;k<30;k++){const u=k/30*Math.PI*2;R(110+Math.round(Math.cos(u)*6),156+Math.round(Math.sin(u)*2),1,1,'#c8a870')}
     R(116,160,132,2,'#00000022');
+    // Flaschenpost im Flutsaum
+    if(!strandFG.fl){const bx=86,by=141;R(bx-1,by+3,14,1,'#00000026');R(bx,by,10,3,'#3f8a6a');R(bx+1,by-1,8,1,'#5aa888');R(bx+10,by+1,3,1,'#3f8a6a');R(bx+13,by,2,3,'#a8703a');R(bx+2,by+1,5,1,'#f0e2b8');R(bx+2,by,2,1,'#9fd8c0')}
     if(!strandFG.zk){const zx=204,zy=166;R(zx+2,zy-9,3,2,'#d9a441');R(zx+3,zy-10,1,1,'#f2c94c');for(let k=0;k<8;k++){R(zx+2-Math.round(k*.5),zy-7+k,1,1,'#9aa4b0');R(zx+4+Math.round(k*.5),zy-7+k,1,1,'#d8e0e8')}R(zx-3,zy+1,12,1,'#00000022')}
     G=g}g.drawImage(strandFG.c,0,0);
    if(!strandFG.zk){const ph=t%16;if(ph<6){const r=ph<3?ph:6-ph;R(207,154-r,1,2*r+1,'#ffffff');R(207-r,154,2*r+1,1,'#ffffff')}}
+   if(!strandFG.fl){const ph=(t+7)%22;if(ph<6){const r=ph<3?ph:6-ph;R(90,140-r,1,2*r+1,'#ffffff');R(90-r,140,2*r+1,1,'#ffffff')}}
    // zerrissenes Segel flattert
    {const sx=200,y0=54+1;for(let r=0;r<24;r++){const w=34-r*.4,off=Math.round(Math.sin(t/6+r/5)*1.5);for(let k=0;k<w;k++){if(hsh(k+r*3,r)<.08||(r>18&&hsh(k,r)<.4))continue;R(sx+k+off-Math.round(r*.15),y0+r,1,1,(k+r)%9===0?'#c8bca8':'#e8dcc4')}}}
    // Möwe auf dem Mast, hüpft ab und zu
@@ -1322,6 +1326,15 @@ function sfx(kind){if(!MUS.on||!MUS.ctx)return;sLoadAll();const c=MUS.ctx,t=c.cu
   if(kind==='win'&&splay('coins',.8))return;
   if(kind==='lose'&&splay('lose',.6))return;
   if(kind==='gull'){splay('gull',.35,.95+Math.random()*.1);return}
+  if(kind==='segel'){// Schiffsglocke zweimal, dann Wind füllt das Segel mit Flattern
+    const out=c.createGain();out.gain.value=.5;out.connect(MUS.ctx.destination);
+    for(const [dt,f] of [[0,740],[.32,740]]){for(const [m,g] of [[1,.32],[2.76,.12],[5.4,.05]]){const o=c.createOscillator(),e=c.createGain();o.type='sine';o.frequency.value=f*m;e.gain.setValueAtTime(0,t+dt);e.gain.linearRampToValueAtTime(g,t+dt+.005);e.gain.exponentialRampToValueAtTime(.0005,t+dt+1.4/m+.3);o.connect(e).connect(out);o.start(t+dt);o.stop(t+dt+1.8)}}
+    const nb=c.createBuffer(1,c.sampleRate*2.2,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+    const ns=c.createBufferSource(),bp=c.createBiquadFilter(),ng=c.createGain(),fl=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();ns.buffer=nb;bp.type='bandpass';bp.Q.value=.8;
+    bp.frequency.setValueAtTime(300,t+.5);bp.frequency.linearRampToValueAtTime(900,t+1.3);bp.frequency.linearRampToValueAtTime(400,t+2.6);
+    ng.gain.setValueAtTime(0,t+.5);ng.gain.linearRampToValueAtTime(.35,t+1.2);ng.gain.linearRampToValueAtTime(0,t+2.7);
+    lfo.frequency.setValueAtTime(14,t+.5);lfo.frequency.linearRampToValueAtTime(5,t+2.6);lg.gain.value=.5;fl.gain.value=.6;lfo.connect(lg).connect(fl.gain);
+    ns.connect(bp).connect(fl).connect(ng).connect(out);ns.start(t+.5);ns.stop(t+2.7);lfo.start(t+.5);lfo.stop(t+2.7);return}
   if(kind==='meow'){const r=.9+Math.random()*.25,D=.75+Math.random()*.25,o=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain(),src=c.createGain(),out=c.createGain(),lp=c.createBiquadFilter();
     o.type='sawtooth';const f0=o.frequency;f0.setValueAtTime(560*r,t);f0.linearRampToValueAtTime(820*r,t+D*.28);f0.linearRampToValueAtTime(760*r,t+D*.5);f0.exponentialRampToValueAtTime(430*r,t+D);
     lfo.frequency.value=6.5;lg.gain.value=14;lfo.connect(lg).connect(f0);o.connect(src);
@@ -1482,10 +1495,17 @@ const ENTER={
   const me=()=>P()?esc(db.cur):_`Du`;
   const think=()=>say(me(),_`Ein altes Wrack! Der Rumpf hat Löcher, der Mast ist gebrochen, das Segel zerrissen. Aber das Holz ist gut... Wenn man es <b>reparieren</b> könnte, wäre das mein eigenes <b>Schiff</b>! Damit könnte ich zum Schatz segeln. Allein schaffe ich das aber nicht.`,[[_`Zum Leuchtturm gehen`,toTurm],[_`Weiter umsehen`,()=>say(me(),_`Dort hinten steht ein <b>Leuchtturm</b>. Vielleicht wohnt dort jemand, der mir helfen kann.`,[[_`Zum Leuchtturm gehen`,toTurm]])]]);
   const toTurm=()=>{if(!P()){openWho();return}S().strand=true;save();quest();go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zum Leuchtturm"]');b&&b.click()},200)};
-  const pick=()=>{if(!P()){openWho();return}const st=S();if(st.zirkel)return;st.zirkel=true;P().t+=2;save();hud();zh.remove();toast(ICON.zirkel,_`Neue Gegenstände`,_`Zirkel, Kartenteil und 2 Dublonen`);
-    say(me(),_`Ein <b>Zirkel</b>! Damit kann man Kreise zeichnen und Abstände auf Seekarten abmessen. Und darunter liegt ein vergilbtes Stück Papier... ein <b>Teil einer Schatzkarte</b>! Das nehme ich mit. Und was ist das Grosse dort im Sand?`,[[_`Wrack ansehen`,think]])};
+  const more=()=>{const st=S(),r=[];if(!st.zirkel)r.push(_`Neben mir glitzert noch etwas im Sand.`);if(!st.flasche)r.push(_`Am Wasser liegt eine Flasche.`);if(!st.fassD)r.push(_`Und das Fass dort hinten?`);return r.length?' '+r[0]:_` Und was ist das Grosse dort im Sand?`};
+  const pick=()=>{if(!P()){openWho();return}const st=S();if(st.zirkel)return;st.zirkel=true;save();hud();zh.remove();toast(ICON.zirkel,_`Neuer Gegenstand`,_`Zirkel`);
+    say(me(),_`Ein <b>Zirkel</b>! Damit kann man Kreise zeichnen und Abstände auf Seekarten abmessen.`+more(),[[_`Wrack ansehen`,think]])};
+  const bottle=()=>{if(!P()){openWho();return}const st=S();if(st.flasche)return;st.flasche=true;save();hud();fh.remove();toast(ICON.karte,_`Neuer Gegenstand`,_`Kartenteil`);
+    say(me(),_`Eine Flaschenpost! Der Korken sitzt fest... geschafft. Drin steckt ein vergilbtes Stück Papier: ein <b>Teil einer Schatzkarte</b>! Das nehme ich mit.`+more(),[[_`Wrack ansehen`,think]])};
+  const fass=()=>{if(!P()){openWho();return}const st=S();if(st.fassD){say(me(),_`Das Fass ist leer.`);return}st.fassD=true;P().t+=2;save();hud();sfx('win');toast(ICON.dublone,_`Gefunden`,_`2 Dublonen`);
+    say(me(),_`Im angespülten Fass klimpert es: <b>2 Dublonen</b>! Wer die wohl verloren hat?`+more(),[[_`Wrack ansehen`,think]])};
   hot(106,40,146,108,'Untersuche das Wrack',think);
   const zh=s.zirkel?{remove(){}}:hot(194,146,26,26,'Etwas glitzert im Sand',pick);
+  const fh=s.flasche?{remove(){}}:hot(80,131,28,20,'Eine Flasche am Wasser',bottle);
+  hot(256,130,22,22,'Ein angespültes Fass',fass);
   hot(244,0,60,70,'Zum Leuchtturm',toTurm);tag(272,72,_`Leuchtturm →`);
   hot(0,30,40,60,'Zurück zur Karte',()=>go('karte'));tag(20,30,_`← Karte`);
   if(!P()){say(_`Erzähler`,_`Ahoi! Wer bist du? Wähle zuerst deinen Namen.`,[[_`Name wählen`,openWho]]);return}
@@ -1634,7 +1654,12 @@ function jakobWalk(jk){const e=Object.assign({},DEF,NPC.jakob.eq);for(const [cat
 function talkMara(){
   const s=S(),h=s.hafen||0;
   if(!P()){say(_`Kanonierin Mara`,_`Ahoi! Wie heisst du denn?`,[[_`Name wählen`,openWho]]);return}
-  if(!s.fernrohr){const first=!s.mara;s.mara=true;save();quest();say(_`Kanonierin Mara`,first?_`Feuer brauchst du? Meine <b>Fackel</b> kannst du haben, wenn du mir hilfst, die feindlichen Schiffe da draussen zu versenken. Aber ohne <b>Fernrohr</b> sehe ich sie nicht! <b>Ausguck Jo</b> hat eins. Frag ihn.`:_`Ohne <b>Fernrohr</b> schiesse ich nicht ins Blaue. Hol es dir bei <b>Ausguck Jo</b>.`,[[_`Zu Jo`,()=>walkTo(JO_STAND,talkJo)]]);return}
+  if(!s.fernrohr){const M=_`Kanonierin Mara`,first=!s.mara,toJo=[_`Zu Jo`,()=>walkTo(JO_STAND,talkJo)];s.mara=true;save();quest();
+    if(!first){say(M,_`Ohne <b>Fernrohr</b> schiesse ich nicht ins Blaue. Hol es dir bei <b>Ausguck Jo</b>.`,[toJo]);return}
+    const asked={};
+    const crew=()=>{asked.c=1;say(M,_`In deine Crew? Arrr, eine gute Kanonierin kann jede Crew gebrauchen. Aber zuerst muss das <b>feindliche Schiff</b> da draussen auf den Meeresgrund! Nur sehe ich es nicht: Ohne <b>Fernrohr</b> schiesse ich nicht ins Blaue. Geh zu <b>Ausguck Jo</b>, er hat eins.`,asked.f?[toJo]:[[_`Und deine Fackel?`,feuer],toJo])};
+    const feuer=()=>{asked.f=1;say(M,_`Meine <b>Fackel</b>? Die kannst du haben, wenn du mir hilfst, das feindliche Schiff zu versenken. Aber ohne <b>Fernrohr</b> sehe ich es nicht! <b>Ausguck Jo</b> hat eins, frag ihn.`,asked.c?[toJo]:[[_`Willst du in meine Crew?`,crew],toJo])};
+    say(M,_`Ahoi, Landratte! Ich bin Mara, die beste Kanonierin dieser Insel. Was führt dich an meine Kanone?`,[[_`Ich brauche Feuer für den Leuchtturm.`,feuer],[_`Willst du in meine Crew?`,crew]]);return}
   if(h<HAFEN_ZIEL)say(_`Kanonierin Mara`,h===0?_`Ahoi! Da draussen lauert ein feindliches Schiff. <b>Dein Auftrag:</b> Zeichne die Flugbahn der Kanonenkugel richtig ein, dann trifft die Kanone. Versenkst du <b>${HAFEN_ZIEL} Schiffe</b>, schenke ich dir meine <b>Fackel</b>.`:_`Schon ${h} von ${HAFEN_ZIEL} Schiffen versenkt. Noch ${HAFEN_ZIEL-h}, dann gehört die <b>Fackel</b> dir!`,[[_`Zur Kanone`,startHafen],[_`Später`,()=>say(_`Kanonierin Mara`,_`Die Kanone wartet auf dich.`)]]);
   else say(_`Kanonierin Mara`,s.fackel?_`Bring die Fackel zum alten Wärter im <b>Leuchtturm</b>. Für jedes weitere versenkte Schiff gibt es eine Dublone.`:_`Bravo!`,[[_`Weiter üben`,startHafen],[_`Zur Karte`,()=>go('karte')]]);
 }
@@ -1737,7 +1762,7 @@ function fire(){
     p.t+=1;p.score=(p.score||0)+1;s.hafen=(s.hafen||0)+1;let extra='';
     if(s.hafen===HAFEN_ZIEL&&!s.fackel){s.fackel=true;s.karte1=true;p.t+=5;extra=_` Du bekommst die <b>Fackel</b> und 5 Dublonen dazu!`}
     save();hud();document.querySelectorAll('.prog i').forEach((b,i)=>b.classList.toggle('on',i<Math.min(s.hafen,HAFEN_ZIEL)));txt=_`<p class="verdict ok">Volltreffer! Das Schiff sinkt. +1 Dublone.${extra}</p>`;
-    if(extra){const tg=$('tgoal');if(tg){tg.classList.remove('dim');tg.querySelector('span').innerHTML=_`<b>Fackel erhalten!</b> Bring sie zum alten Wärter im Leuchtturm.`}setTimeout(()=>toast(ICON.fackel,_`Neuer Gegenstand`,_`Fackel`),1800);setTimeout(()=>toast(ICON.karte,_`Mara kommt mit!`,_`Neu in deiner Crew`),4400);say(_`Kanonierin Mara`,_`Hervorragend! Mit so einem Auge brauchst du eine Kanonierin an Bord: Ich bin dabei! Hier, meine <b>Fackel</b>. Der alte Wärter im <b>Leuchtturm</b> braucht dringend Feuer. Bring ihm die Fackel!`,[[_`Zum Leuchtturm gehen`,()=>{go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zum Leuchtturm"]');b&&b.click()},200)}],[_`Weiter üben`,startHafen]])}else say(_`Kanonierin Mara`,pick([_`Volltreffer!`,_`Arrr, sauber gezielt!`,_`Das sitzt!`])+(s.fackel?'':_` Noch ${HAFEN_ZIEL-s.hafen} bis zur Fackel.`));
+    if(extra){const tg=$('tgoal');if(tg){tg.classList.remove('dim');tg.querySelector('span').innerHTML=_`<b>Fackel erhalten!</b> Bring sie zum alten Wärter im Leuchtturm.`}setTimeout(()=>toast(ICON.fackel,_`Neuer Gegenstand`,_`Fackel`),1800);setTimeout(()=>toast(ICON.karte,_`Mara kommt mit!`,_`Neu in deiner Crew`),4400);say(_`Kanonierin Mara`,_`Hervorragend! Wer so gut kanoniert, mit dem segle ich überallhin: Ich komme in deine <b>Crew</b>! Hier, meine <b>Fackel</b>. Der alte Wärter im <b>Leuchtturm</b> braucht dringend Feuer. Bring ihm die Fackel!`,[[_`Zum Leuchtturm gehen`,()=>{go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zum Leuchtturm"]');b&&b.click()},200)}],[_`Weiter üben`,startHafen]])}else say(_`Kanonierin Mara`,pick([_`Volltreffer!`,_`Arrr, sauber gezielt!`,_`Das sitzt!`])+(s.fackel?'':_` Noch ${HAFEN_ZIEL-s.hafen} bis zur Fackel.`));
   }else{txt=_`<p class="verdict no">Daneben! Die Kugel platscht ins Wasser.</p>`+(g.cov<NEED_COV?_`<p>Es fehlen Teile der Flugbahn.</p>`:'')+(g.prec<NEED_PREC?_`<p>Teile deiner Zeichnung liegen neben der Flugbahn.</p>`:'');say(_`Kanonierin Mara`,pick([_`Knapp daneben. Vergleiche mit der roten Bahn.`,_`Nochmal! Schau dir Scheitelpunkt und Öffnung an.`]))}
   $('hRes').innerHTML=txt+bar(_`Bahn abgedeckt`,g.cov,NEED_COV)+bar(_`Zeichnung genau`,g.prec,NEED_PREC)+`<p style="margin-top:12px"><button class="main" id="next">${_`Nächstes Ziel`}</button> <button id="toMap">${_`Zur Karte`}</button></p>`;
   $('next').onclick=startHafen;$('toMap').onclick=()=>go('karte');
@@ -1752,7 +1777,7 @@ const mTerm=(n,d,first=true)=>{const sg=n<0?'−':'',an=Math.abs(n);return sg+(d
 function genLin(kind){
   for(let t=0;t<200;t++){
     if(kind==='schnitt'){const m1=pick([1,-1,2,-2,3,-3]),m2=pick([1,-1,2,-2,3,-3,0.5,-0.5].filter(v=>v!==m1)),q1=ri(-5,5),q2=ri(-5,5);
-      const n2=m2*2,d2=Number.isInteger(m2)?1:2,dx=m1-m2,sx=(q2-q1)/dx,sy=m1*sx+q1;if(q1===q2||Math.abs(sx)>4||Math.abs(sy)>4.5||Math.abs(sx)<0.2)continue;
+      const n2=m2*2,d2=Number.isInteger(m2)?1:2,dx=m1-m2,sx=(q2-q1)/dx,sy=m1*sx+q1;if(q1===q2||Math.abs(sx)>4||Math.abs(sy)>4.5||Math.abs(sx)<0.2)continue;const isI=v=>Math.abs(v-Math.round(v))<1e-9;if(isI(sx)||isI(sy))continue;
       const o=mk(kind,m1,1,q1);
       Object.assign(o,{m2,q2,f2:x=>m2*x+q2,t2:mk(kind,d2===1?m2:(m2<0?-1:1),d2,q2).t,sx,sy,pts:[]});return o}
     if(kind==='senk'){const n=pick([1,-1,2,-2,3,-3]),d=pick([1,1,2,3]);if(gcd(n,d)!==1||Math.abs(n/d)>3)continue;const m=n/d,n1=n>0?-d:d,d1=Math.abs(n);
@@ -1771,7 +1796,9 @@ function genLin(kind){
 function talkJo(){
   const s=S(),j=s.jo||0;
   if(!P()){say(_`Ausguck Jo`,_`Ahoi! Wie heisst du?`,[[_`Name wählen`,openWho]]);return}
-  if(!s.fernrohr)say(_`Ausguck Jo`,j===0?_`Ahoi! Ich bin Jo, der Ausguck dieses Hafens. Mara schickt dich? Mit meinem Fernrohr beobachte ich jedes Schiff, das vorbeifährt, und trage seinen Kurs in die Seekarte ein. Jeder Kurs ist eine <b>Gerade</b>. <b>Dein Auftrag:</b> Bestimme mit mir <b>${JO_ZIEL} Kurse</b>. Schaffst du das, leihe ich dir mein <b>Fernrohr</b>, und Mara kann das feindliche Schiff sehen.`:_`Schon ${j} von ${JO_ZIEL} Kursen bestimmt. Noch ${JO_ZIEL-j}, dann gehört das <b>Fernrohr</b> dir!`,[[_`Zur Seekarte`,startJo],[_`Später`,()=>say(_`Ausguck Jo`,_`Die Seekarte liegt bereit.`)]]);
+  const J=_`Ausguck Jo`,auftrag=()=>say(J,_`Ah, du willst mein <b>Fernrohr</b>? Das gebe ich nicht einfach so her. Aber wenn du mir zuerst hilfst, gehört es dir. Jeder Kurs, den ich in die Seekarte eintrage, ist eine <b>Gerade</b>. <b>Dein Auftrag:</b> Bestimme mit mir <b>${JO_ZIEL} Kurse</b>.`,[[_`Zur Seekarte`,startJo],[_`Später`,()=>say(J,_`Die Seekarte liegt bereit.`)]]);
+  if(!s.fernrohr&&j===0){say(J,_`Ahoi! Ich bin Jo, der Ausguck dieses Hafens. Hier oben entgeht mir kein Schiff.`,[[_`Mara schickt mich. Ich brauche dein Fernrohr.`,auftrag],[_`Was machst du hier oben?`,()=>say(J,_`Ich beobachte mit meinem Fernrohr jedes Schiff, das vorbeifährt, und trage seinen Kurs in die Seekarte ein. So weiss der Hafen immer, wer kommt und wer geht.`,[[_`Ich brauche dein Fernrohr.`,auftrag]])]]);return}
+  if(!s.fernrohr)say(_`Ausguck Jo`,j===0?'':_`Schon ${j} von ${JO_ZIEL} Kursen bestimmt. Noch ${JO_ZIEL-j}, dann gehört das <b>Fernrohr</b> dir!`,[[_`Zur Seekarte`,startJo],[_`Später`,()=>say(_`Ausguck Jo`,_`Die Seekarte liegt bereit.`)]]);
   else say(_`Ausguck Jo`,_`Danke für deine scharfen Augen! Mit dem Fernrohr sieht Mara jetzt das feindliche Schiff: Rede mit ihr! Oder bestimme weitere Kurse, jeder bringt eine Dublone.`,[[_`Zu Mara`,()=>walkTo(MARA_STAND,talkMara)],[_`Weiter Kurse üben`,startJo]]);
 }
 let JQ=null;
@@ -1809,7 +1836,7 @@ function joWin(ok,extraTxt){
     if(s.jo>=JO_ZIEL&&!s.fernrohr){s.fernrohr=true;p.t+=3;extra=_` Du bekommst das <b>Fernrohr</b> und 3 Dublonen dazu!`;
       setTimeout(maraComes,1800);const jg=$('jgoal');if(jg){jg.classList.remove('dim');jg.querySelector('span').innerHTML=_`<b>Fernrohr erhalten!</b> Jetzt sieht Mara das feindliche Schiff.`}
       setTimeout(()=>toast(ICON.fernrohr,_`Neuer Gegenstand`,_`Fernrohr`),900);
-      say(_`Ausguck Jo`,_`Perfekt beobachtet! Hier, mein <b>Fernrohr</b>. Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>.`,[[_`Zu Mara`,()=>walkTo(MARA_STAND,talkMara)],[_`Weiter Kurse üben`,startJo]]);
+      say(_`Ausguck Jo`,_`Perfekt beobachtet! Hier, mein <b>Fernrohr</b>: Du hast es dir verdient! Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>.`,[[_`Zu Mara`,()=>walkTo(MARA_STAND,talkMara)],[_`Weiter Kurse üben`,startJo]]);
     }else say(_`Ausguck Jo`,pick([_`Genau auf Kurs!`,_`Gut beobachtet!`,_`Genau so fährt das Schiff!`])+(s.fernrohr?'':_` Noch ${JO_ZIEL-s.jo} bis zum Fernrohr.`));
     save();hud();document.querySelectorAll('.prog i').forEach((b,i)=>b.classList.toggle('on',i<Math.min(s.jo,JO_ZIEL)));
   }else say(_`Ausguck Jo`,pick([_`Das Schiff fährt anders! Vergleiche mit dem roten Kurs.`,_`Das war knapp daneben. Schau dir Steigung und Achsenabschnitt nochmals an.`]));
@@ -1825,7 +1852,7 @@ function fireJo(){
       const sOk=Math.abs(sx-JQ.S[0])<0.011&&Math.abs(sy-JQ.S[1])<0.011,z=v=>(v<0?'−':'')+Math.abs(v),cf=(n,d)=>n===d?'':n===-d?'−':mVal(n,d);
       const L=`${cf(JQ.n,JQ.d)}<i>x</i>${JQ.q?(JQ.q<0?' − ':' + ')+Math.abs(JQ.q):''}`,R=`${cf(JQ.n1,JQ.d1)}<i>x</i>${JQ.q1?(JQ.q1<0?' − ':' + ')+Math.abs(JQ.q1):''}`;
       eqTxt+=`<p class="verdict ${sOk?'ok':'no'}">${sOk?_`Schnittpunkt richtig.`:_`Schnittpunkt falsch.`}</p><div class="sol">${_`Gleichsetzen:`} ${L} = ${R}<br><i>x</i> = ${ratH(JQ.S[0]*JQ.Sd[0],JQ.Sd[0])}<br><i>y</i> = ${ratH(JQ.S[1]*JQ.Sd[1],JQ.Sd[1])}<br><i>S</i>(${ratH(JQ.S[0]*JQ.Sd[0],JQ.Sd[0])} | ${ratH(JQ.S[1]*JQ.Sd[1],JQ.Sd[1])})</div>`;eqOk=eqOk&&sOk;$('jsx').disabled=$('jsy').disabled=true}}
-  H.checked=true;$('fireJ').disabled=true;sol();const g=grade(ink);const ok=g.ok&&eqOk;if(ok)shipSail();
+  H.checked=true;$('fireJ').disabled=true;sol();const g=grade(ink);const ok=g.ok&&eqOk;if(ok){shipSail();sfx('segel')}
   $('jRes').innerHTML=joWin(ok,(g.ok?'':(g.cov<NEED_COV?_`<p>Es fehlen Teile des Kurses.</p>`:'')+(g.prec<NEED_PREC?_`<p>Teile deiner Zeichnung liegen neben dem Kurs.</p>`:''))+bar(_`Kurs abgedeckt`,g.cov,NEED_COV)+bar(_`Zeichnung genau`,g.prec,NEED_PREC)+eqTxt)+`<p style="margin-top:12px"><button class="main" id="nextJ">${_`Nächster Kurs`}</button> <button id="toMapJ">${_`Zur Karte`}</button></p>`;
   $('nextJ').onclick=startJo;$('toMapJ').onclick=()=>go('karte');
 }
@@ -2007,7 +2034,7 @@ function talkJakob(){
   if(!s.fackel){const first=!s.jakob;s.jakob=true;save();quest();say(_`Der alte Wärter Jakob`,first?_`Ach, endlich Besuch! Das Wrack unten am Strand? Das arme Schiff ist in der Sturmnacht an den Felsen zerschellt, weil mein <b>Leuchtfeuer</b> erloschen war. Ohne <b>Feuer</b> bleibt der Leuchtturm dunkel, und das nächste Schiff endet genauso. Und wer ein Wrack reparieren will, braucht erst recht ein sicheres Licht. Bring mir <b>Feuer</b>!`:_`Ohne <b>Feuer</b> bleibt der Leuchtturm dunkel. Bring mir Feuer, bevor das nächste Schiff zerschellt!`,[[_`Ich suche Feuer`,()=>go('karte')],[_`Später`,()=>say(_`Der alte Wärter Jakob`,_`Beeil dich, es wird bald dunkel.`)]]);return}
   if(!s.licht){say(_`Der alte Wärter Jakob`,_`Du hast eine Fackel! Schnell, steig hinauf und zünde die <b>Lampe</b> an!`,[[_`Lampe anzünden`,useLamp]]);return}
   if(n<TURM_ZIEL)say(_`Der alte Wärter Jakob`,n===0?_`Mit Sinus, Cosinus und Tangens berechnen wir Höhen, Entfernungen und Winkel. Löse <b>${TURM_ZIEL} Aufgaben</b> im rechtwinkligen Dreieck, dann schenke ich dir meine <b>Laterne</b> und ein <b>Kartenstück</b>.`:_`Schon ${n} von ${TURM_ZIEL} Aufgaben gelöst. Weiter so!`,[[_`Aufgabe lösen`,startTurm],[_`Später`,()=>say(_`Der alte Wärter Jakob`,_`Das Licht wartet auf dich.`)]]);
-  else if(!s.sextant)say(_`Der alte Wärter Jakob`,_`Komm mit hinauf auf die <b>Galerie</b>, dort oben brauche ich deine Augen!`,[[_`Zur Galerie hinauf`,()=>go('galerie')],[_`Weiter üben`,startTurm]]);
+  else if(!s.sextant)say(_`Der alte Wärter Jakob`,_`Komm mit hinauf auf die <b>Galerie</b>! Hilf mir dort oben, dann habe ich etwas für dich.`,[[_`Zur Galerie hinauf`,()=>go('galerie')],[_`Weiter üben`,startTurm]]);
   else if(s.sextant&&!s.taverne){s.taverne=true;save();quest();say(_`Der alte Wärter Jakob`,tavTip(),[[_`Zum Dorf gehen`,toDorf],[_`Weiter üben`,startTurm]])}
   else say(_`Der alte Wärter Jakob`,_`Danke für deine Hilfe! Jede weitere Aufgabe bringt eine Dublone.`,[[_`Weiter üben`,startTurm],[_`Zur Galerie hinauf`,()=>go('galerie')],[_`Zur Karte`,()=>go('karte')]]);
 }
@@ -2022,7 +2049,7 @@ function startTurm(keep){keep=keep===true;const s=S(),n=s.turm||0,seed=newSeed(k
     if(ok){p.t+=1;p.score=(p.score||0)+1;if(!s.laterne){s.turm=(s.turm||0)+1;if(s.turm>=TURM_ZIEL){s.laterne=true;p.t+=10;extra=_` Du bekommst die <b>Laterne</b> und 10 Dublonen!`}}
       save();hud();
       if(extra){setTimeout(()=>toast(ICON.laterne,_`Neuer Gegenstand`,_`Laterne`),600);
-        say(_`Der alte Wärter Jakob`,_`Ausgezeichnet! Hier ist meine <b>Laterne</b>. Mit auf die Schatzinsel komme ich nicht mehr, dafür sind meine Knochen zu alt. Aber wenn ihr eines Nachts ausläuft, leuchte ich euch sicher an den Felsen vorbei. Komm mit hinauf auf die <b>Galerie</b>: Meine Augen sind schwach, und dort oben brauche ich deine Hilfe.`,[[_`Zur Galerie hinauf`,()=>go('galerie')],[_`Weiter üben`,startTurm]])}
+        jakobCrew(_`Ausgezeichnet! Hier ist meine <b>Laterne</b>. Damit findest du auch nachts deinen Weg.`)}
       else say(_`Der alte Wärter Jakob`,pick([_`Richtig! Das Schiff fährt sicher vorbei.`,_`Genau so, mein Kind.`,_`Stimmt! Du hast ein gutes Auge.`])+(s.laterne?'':_` Noch ${TURM_ZIEL-s.turm} bis zur Laterne.`));
     }else say(_`Der alte Wärter Jakob`,pick([_`Hm, das stimmt nicht ganz. Welche Seite liegt dem Winkel gegenüber?`,_`Noch nicht. Schau dir die Skizze nochmals an.`]));
     $('gRes').innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?_`Richtig! +1 Dublone.`+extra:_`Leider falsch.`}</p><div class="sol">${TQ.sol}</div><p style="margin-top:12px"><button class="main" id="nx">${_`Nächste Aufgabe`}</button> <button id="tm">${_`Zur Karte`}</button></p>`;
@@ -2030,7 +2057,9 @@ function startTurm(keep){keep=keep===true;const s=S(),n=s.turm||0,seed=newSeed(k
 }
 // ---------- Galerie: Sinussatz und Kosinussatz (Navigatorin Ada) ----------
 var GAL_ZIEL=5,GAL_ORDER=['sws','wsw','sss','ssa','swsx'],GQ=null;
-const tavTip=()=>_`Ich bin zu alt für deine Crew, meine Knochen gehören zu diesem Leuchtturm. Aber versuch es in der <b>Taverne</b> im Dorf! Dort sitzen immer ein paar zwielichtige Gestalten, die auf ein Abenteuer warten.`;
+function jakobCrew(pre){const A=_`Der alte Wärter Jakob`,gal=[_`Zur Galerie hinauf`,()=>go('galerie')];
+  say(A,pre,[[_`Kommst du mit in meine Crew?`,()=>say(A,_`Ich? Auf Schatzsuche? Hoho, nein, mein Kind. Dafür bin ich zu alt, meine Knochen gehören zu diesem Leuchtturm. Aber wenn ihr eines Nachts ausläuft, leuchte ich euch sicher an den Felsen vorbei. Und hilfst du mir noch einmal, dann habe ich <b>etwas für dich</b>. Komm mit hinauf auf die <b>Galerie</b>: Meine Augen sind schwach.`,[gal,[_`Weiter üben`,startTurm]])],[_`Weiter üben`,startTurm]])}
+const tavTip=()=>_`Viel Glück bei der Suche nach deiner Crew! Versuch es in der <b>Taverne</b> im Dorf! Dort sitzen immer ein paar zwielichtige Gestalten, die auf ein Abenteuer warten.`;
 const toDorf=()=>{go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zum Dorf"]');b&&b.click()},200)};
 function talkAda(){
   const s=S(),n=s.gal||0,A_=_`Der alte Wärter Jakob`;if(!P()){say(A_,_`Ahoi, wer bist du?`,[[_`Name wählen`,openWho]]);return}
