@@ -16,6 +16,8 @@ if(ONLINE){(function(){
   #loginOv .warn{margin:12px 0 4px;padding:8px 10px;background:#ffd34d22;border-left:4px solid #ffd34d;font:400 15px/1.4 var(--ui)}
   #lgErr{min-height:1.4em;color:#ffb38a;font:400 15px var(--ui);margin:8px 0 0}
   #loginOv .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+  #loginOv textarea{width:100%;box-sizing:border-box;padding:8px 10px;font:400 17px var(--ui);background:#fff8e6;color:#2a1608;border:3px solid var(--edge);border-radius:4px}
+  #rqList{max-height:200px;overflow:auto;margin:8px 0;padding:6px;background:#00000033;border-radius:4px}.rqm{margin:4px 0;padding:6px 8px;border-radius:4px;font:400 15px/1.4 var(--ui);background:#fff8e61a}.rqm.t{background:#ffd34d33}.rqm b{font-family:var(--px);font-size:10px;color:var(--gold);display:block}
   #loginOv a{color:#ffe08a}#impList button{display:flex;justify-content:space-between;width:100%;margin:6px 0}
   </style>`);
   document.body.insertAdjacentHTML('afterbegin','<div id="netBan" role="status" aria-live="polite"></div>');
@@ -30,7 +32,24 @@ if(ONLINE){(function(){
     bad_pin:_`Falscher PIN. Ist der Name schon vergeben? Noch ${r.left} Versuch(e), dann wird das Profil kurz gesperrt.`,
     locked:_`Zu viele falsche PINs: Dieses Profil ist für ${Math.ceil((r.seconds||0)/60)} Minuten gesperrt. Deine Lehrperson kann es entsperren.`,
     too_many:_`Zu viele falsche Klassencodes. Warte 15 Minuten.`,
-    class_full:_`Diese Klasse ist voll.`})[r.error]||_`Unbekannter Fehler.`;
+    class_full:_`Diese Klasse ist voll.`,name_taken:_`Diesen Namen gibt es schon, oder der PIN passt nicht.`,not_full:_`Die Klasse hat wieder Platz. Melde dich ganz normal an.`,
+    too_many_requests:_`Es gibt schon zu viele offene Anfragen für diese Klasse. Versuche es später nochmals.`})[r.error]||_`Unbekannter Fehler.`;
+  // ---- Klasse voll: Zugang bei der Lehrperson anfragen und mit ihr schreiben ----
+  function requestView(code,name,pin,msgs){
+    const list=msgs&&msgs.length?msgs.map(m=>`<div class="rqm ${m.t?'t':'s'}"><b>${m.t?_`Lehrperson`:esc(name)}</b> ${esc(m.b)}</div>`).join(''):'';
+    $('lgBody').innerHTML=`<h2 id="lgT">${msgs?_`Anfrage gesendet`:_`Zugang anfragen`}</h2>
+      <p style="font:400 16px/1.45 var(--ui)">${msgs?_`Deine Lehrperson sieht deine Anfrage. Sobald sie dich zulässt, gehst du mit Klassencode, Name <b>${esc(name)}</b> und deinem PIN an Bord. Hier siehst du ihre Antworten.`:_`Diese Klasse ist voll. Du kannst deine Lehrperson um Zugang bitten. Schreib dazu, warum du mitspielen möchtest, zum Beispiel aus welcher Klasse du bist. Bitte keine echten Namen.`}</p>
+      ${list?`<div id="rqList">${list}</div>`:''}
+      <label for="rqTxt">${_`Nachricht an die Lehrperson`}</label><textarea id="rqTxt" maxlength="500" rows="3"></textarea>
+      <p id="lgErr" role="alert"></p>
+      <div class="row"><button class="main" id="rqSend">${msgs?_`Senden`:_`Anfrage senden`}</button>${msgs?`<button id="rqRef">${_`Aktualisieren`}</button>`:''}<button id="rqBack">${_`Zurück`}</button></div>`;
+    const send=async(txt)=>{$('rqSend').disabled=true;let r;try{r=await rpc('s_request',{p_code:code,p_name:name,p_pin:pin,p_msg:txt})}catch(e){$('rqSend').disabled=false;$('lgErr').textContent=e.offline?_`Der Server ist nicht erreichbar.`:e.message;return}
+      $('rqSend').disabled=false;if(r.error==='pending')requestView(code,name,pin,r.msgs);else $('lgErr').textContent=errText(r)};
+    $('rqSend').onclick=()=>send($('rqTxt').value.trim());
+    if($('rqRef'))$('rqRef').onclick=()=>send('');
+    $('rqBack').onclick=()=>openLogin('',true);
+    const l=$('rqList');if(l)l.scrollTop=l.scrollHeight;
+  }
 
   function openLogin(msg,force){
     if(!force&&msg===undefined&&$('loginOv').classList.contains('show'))return;
@@ -57,6 +76,8 @@ if(ONLINE){(function(){
     let r;try{r=await rpc('s_login',{p_code:code,p_name:name,p_pin:pin})}
     catch(e){$('lgGo').disabled=false;$('lgErr').innerHTML=e.offline?_`Der Server ist nicht erreichbar. Vielleicht schläft er (nach einer Woche ohne Nutzung). Bitte deine Lehrperson, ihn zu wecken, und versuche es dann nochmals.`:esc(e.message);return}
     $('lgGo').disabled=false;
+    if(r.error==='pending'){requestView(code,name,pin,r.msgs);return}
+    if(r.error==='class_full'){$('lgErr').innerHTML=esc(errText(r))+` <button type="button" id="rqOpen">${_`Zugang anfragen`}</button>`;$('rqOpen').onclick=()=>requestView(code,name,pin,null);return}
     if(r.error){$('lgErr').textContent=errText(r);$('lgPin').value='';return}
     try{localStorage.setItem(CACHE,code)}catch(e){}
     ses={token:r.token,name:r.name,cls:r.class,ver:r.ver,dirty:false,slot:!!r.slot,p:fixP(r.progress)};SLOT_ON=ses.slot;store();

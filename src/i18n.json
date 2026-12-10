@@ -4278,5 +4278,53 @@
 "<i>x</i> = Entfernung von <i>B</i> zum Turm<br>tan({0}°) = {1}<br><i>x</i> = {2}<br>tan({3}°) = {4}<br><i>h</i> = (<i>x</i> + {5}) · tan({6}°)<br><i>h</i> = ({7} + {8}) · tan({9}°)<br><i>h</i> · (1 − {10}) = {11} · tan({12}°)<br><i>h</i> = {13}<br><i>h</i> ≈ {14} m": [
 "<i>x</i> = distance from <i>B</i> to the tower<br>tan({0}°) = {1}<br><i>x</i> = {2}<br>tan({3}°) = {4}<br><i>h</i> = (<i>x</i> + {5}) · tan({6}°)<br><i>h</i> = ({7} + {8}) · tan({9}°)<br><i>h</i> · (1 − {10}) = {11} · tan({12}°)<br><i>h</i> = {13}<br><i>h</i> ≈ {14} m",
 "<i>x</i> = distanza di <i>B</i> dal faro<br>tan({0}°) = {1}<br><i>x</i> = {2}<br>tan({3}°) = {4}<br><i>h</i> = (<i>x</i> + {5}) · tan({6}°)<br><i>h</i> = ({7} + {8}) · tan({9}°)<br><i>h</i> · (1 − {10}) = {11} · tan({12}°)<br><i>h</i> = {13}<br><i>h</i> ≈ {14} m"
+],
+"Diesen Namen gibt es schon, oder der PIN passt nicht.": [
+"This name already exists, or the PIN does not match.",
+"Questo nome esiste già, oppure il PIN non corrisponde."
+],
+"Die Klasse hat wieder Platz. Melde dich ganz normal an.": [
+"The class has room again. Just log in normally.",
+"La classe ha di nuovo posto. Accedi normalmente."
+],
+"Es gibt schon zu viele offene Anfragen für diese Klasse. Versuche es später nochmals.": [
+"There are already too many open requests for this class. Try again later.",
+"Ci sono già troppe richieste aperte per questa classe. Riprova più tardi."
+],
+"Anfrage gesendet": [
+"Request sent",
+"Richiesta inviata"
+],
+"Zugang anfragen": [
+"Request access",
+"Chiedi l'accesso"
+],
+"Deine Lehrperson sieht deine Anfrage. Sobald sie dich zulässt, gehst du mit Klassencode, Name <b>{0}</b> und deinem PIN an Bord. Hier siehst du ihre Antworten.": [
+"Your teacher can see your request. As soon as you are admitted, come aboard with the class code, the name <b>{0}</b> and your PIN. Here you can see their replies.",
+"Il tuo insegnante vede la tua richiesta. Appena ti ammette, sali a bordo con il codice della classe, il nome <b>{0}</b> e il tuo PIN. Qui vedi le sue risposte."
+],
+"Diese Klasse ist voll. Du kannst deine Lehrperson um Zugang bitten. Schreib dazu, warum du mitspielen möchtest, zum Beispiel aus welcher Klasse du bist. Bitte keine echten Namen.": [
+"This class is full. You can ask your teacher for access. Write why you would like to play, for example which class you are in. Please no real names.",
+"Questa classe è piena. Puoi chiedere l'accesso al tuo insegnante. Scrivi perché vuoi giocare, per esempio di quale classe sei. Per favore niente nomi veri."
+],
+"Nachricht an die Lehrperson": [
+"Message to the teacher",
+"Messaggio per l'insegnante"
+],
+"Anfrage senden": [
+"Send request",
+"Invia richiesta"
+],
+"Aktualisieren": [
+"Refresh",
+"Aggiorna"
+],
+"Zurück": [
+"Back",
+"Indietro"
+],
+"Der Server ist nicht erreichbar.": [
+"The server cannot be reached.",
+"Il server non è raggiungibile."
 ]
 }

@@ -34,6 +34,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:18px;max-width:52
 
 .chatwrap{display:grid;grid-template-columns:220px 1fr;gap:12px;margin-top:10px}@media(max-width:700px){.chatwrap{grid-template-columns:1fr}}
 #thList{border:1px solid var(--line);border-radius:8px;max-height:52vh;overflow:auto}#thList button{display:flex;justify-content:space-between;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;background:#fff}
+  .rq{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}.rq .rqm{margin:6px 0;display:flex;flex-direction:column;gap:4px}
 #thList button.on{background:#f3e6c8;font-weight:600}#thList b{background:var(--bad);color:#fff;border-radius:99px;padding:0 7px;font-size:13px}
 #cmList{border:1px solid var(--line);border-radius:8px;height:42vh;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px;background:#fff}
 .cm{max-width:80%;padding:7px 10px;border-radius:8px;white-space:pre-wrap;word-wrap:break-word}.cm.s{align-self:flex-start;background:#eef3f8}.cm.t{align-self:flex-end;background:#f3e6c8}.cm.all{border-right:4px solid var(--bad)}
@@ -84,6 +85,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:18px;max-width:52
       <p class="row noprint" style="gap:8px"><span>Spielautomat «Funktionen-Jackpot» in der Taverne:</span><span id="slotState" class="pill"></span><button id="slotToggle"></button></p>
       <div class="tw"><table><thead id="hStudents"></thead><tbody id="tStudents"></tbody></table></div>
     </div>
+    <div class="card hide" id="reqCard"><h3 style="margin:0 0 6px">Zugangsanfragen</h3><p class="small muted" style="margin:0 0 8px">Die Klasse ist voll. Diese Spielerinnen und Spieler möchten mitmachen. Du kannst ihnen schreiben, sie zulassen oder ablehnen. Anfragen werden nach 30 Tagen gelöscht.</p><div id="reqList"></div></div>
     <div class="card" id="chatCard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Nachrichten</h3><div class="row"><span id="chatState" class="pill"></span><button id="chatToggle"></button></div></div>
       <div class="chatwrap"><div id="thList" role="list" aria-label="Unterhaltungen"></div>
         <div class="chatpane"><div id="cmList" aria-live="polite"></div>
@@ -141,17 +143,19 @@ function ask(title,body,check){return new Promise(res=>{$('dT').textContent=titl
 async function home(){view('vHome');curClass=null;await loadClasses();loadSettings()}
 async function loadClasses(){let cs;try{cs=await trpc('t_classes',{})}catch(e){$('tClasses').innerHTML=`<tr><td colspan="8">${esc(e.offline?'Server nicht erreichbar.':e.message)}</td></tr>`;return}
   $('tClasses').innerHTML=cs.length?cs.map(c=>`<tr data-id="${c.id}">
-    <td><a href="#" data-a="open">${esc(c.name)}</a>${c.unread?` <button class="pill lock" data-a="chat" title="Ungelesene Nachrichten öffnen">✉ ${c.unread} neu</button>`:''}</td>
+    <td><a href="#" data-a="open">${esc(c.name)}</a>${c.unread?` <button class="pill lock" data-a="chat" title="Ungelesene Nachrichten öffnen">✉ ${c.unread} neu</button>`:''}${c.requests?` <button class="pill lock" data-a="req" title="Zugangsanfragen öffnen">🙋 ${c.requests} Anfrage${c.requests>1?'n':''}</button>`:''}</td>
     <td>${c.code?`<span class="code" style="font-size:16px">${c.code}</span>`:'<span class="muted">deaktiviert</span>'}</td>
-    <td class="num">${c.students}</td><td class="num">${c.r+c.f}</td><td class="num">${pct(c.r,c.f)}</td><td>${fmt(c.last_seen)}</td>
+    <td class="num">${c.students}${c.max_students?` <span class="small muted">/ ${c.max_students}</span>`:''}</td><td class="num">${c.r+c.f}</td><td class="num">${pct(c.r,c.f)}</td><td>${fmt(c.last_seen)}</td>
     <td>${c.archived_at?`<span class="pill arch">archiviert</span><div class="small muted">Löschung ab ${new Date(c.purge_at).toLocaleDateString('de-CH')}</div>`:'<span class="pill ok">aktiv</span>'}</td>
-    <td class="row">${c.archived_at?'<button data-a="unarchive">Reaktivieren</button>':`<button data-a="rename">Umbenennen</button><button data-a="new_code">Neuer Code</button>${c.code?'<button data-a="disable_code">Code aus</button>':''}<button data-a="archive">Archivieren</button>`}<button class="danger" data-a="delete">Löschen</button></td></tr>`).join('')
+    <td class="row">${c.archived_at?'<button data-a="unarchive">Reaktivieren</button>':`<button data-a="rename">Umbenennen</button><button data-a="max" title="Höchstzahl Profile">Max.</button><button data-a="new_code">Neuer Code</button>${c.code?'<button data-a="disable_code">Code aus</button>':''}<button data-a="archive">Archivieren</button>`}<button class="danger" data-a="delete">Löschen</button></td></tr>`).join('')
    :'<tr><td colspan="8" class="muted">Noch keine Klasse. Erstelle oben die erste.</td></tr>';
   $('tClasses')._cs=cs}
 $('tClasses').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();const id=b.closest('tr').dataset.id,a=b.dataset.a,c=$('tClasses')._cs.find(x=>x.id===id);
   if(a==='open')return openClass(c);
   if(a==='chat')return openClass(c,true);
+  if(a==='req')return openClass(c,false,true);
   let name=null;
+  if(a==='max'){name=await ask('Höchstzahl Profile',`<p>Wie viele Profile darf <b>${esc(c.name)}</b> höchstens haben? Ist die Klasse voll, können neue Spielerinnen und Spieler dich um Zugang bitten.</p><input id="dIn" type="number" min="1" max="200" value="${c.max_students||60}" style="width:8em" aria-label="Höchstzahl">`,()=>{const v=+$('dIn').value;return v>=1&&v<=200?String(Math.round(v)):false});if(!name)return}
   if(a==='rename'){name=await ask('Klasse umbenennen',`<input id="dIn" value="${esc(c.name)}" maxlength="60" style="width:100%" aria-label="Neuer Name">`,()=>$('dIn').value.trim()||false);if(!name)return}
   if(a==='new_code'&&!await ask('Neuer Klassencode?','Der alte Code funktioniert danach nicht mehr. Bereits angemeldete Geräte bleiben angemeldet.'))return;
   if(a==='archive'&&!await ask('Klasse archivieren?',`<p><b>${esc(c.name)}</b> wird gesperrt, alle Geräte werden abgemeldet. Die Daten werden nach der eingestellten Frist automatisch gelöscht. Bis dahin kannst du die Klasse reaktivieren.</p>`))return;
@@ -162,10 +166,22 @@ async function loadSettings(){$('pm').innerHTML=[1,2,3,6,9,12,18,24,36].map(m=>`
 $('fSet').onsubmit=async e=>{e.preventDefault();try{await trpc('t_settings',{p_purge_months:+$('pm').value});toast('Gespeichert.');loadClasses()}catch(err){toast('Fehler: '+err.message)}};
 
 // ---------- Schülerinnen und Schüler einer Klasse ----------
-async function openClass(c,toChat){curClass=c;view('vClass');slotUI();$('cName').textContent=c.name;$('cCode').innerHTML=c.code?`<span class="code">${c.code}</span>`:'<span class="muted">(Code deaktiviert)</span>';
+async function openClass(c,toChat,toReq){curClass=c;view('vClass');slotUI();$('cName').textContent=c.name;$('cCode').innerHTML=c.code?`<span class="code">${c.code}</span>`:'<span class="muted">(Code deaktiviert)</span>';
   $('cardBtn').disabled=!c.code;thSel=null;await loadStudents();
   if(toChat){try{const th=await trpc('t_chat_threads',{p_class:c.id});const u=th.find(t=>t.unread>0);if(u)thSel=u.id}catch(e){}}
-  await loadChat();if(toChat)$('chatCard').scrollIntoView({behavior:'smooth',block:'start'})}
+  await loadChat();await loadRequests();if(toChat)$('chatCard').scrollIntoView({behavior:'smooth',block:'start'});if(toReq&&!$('reqCard').classList.contains('hide'))$('reqCard').scrollIntoView({behavior:'smooth',block:'start'})}
+// ---------- Zugangsanfragen (Klasse voll) ----------
+async function loadRequests(){let rs=[];try{rs=await trpc('t_requests',{p_class:curClass.id})}catch(e){$('reqCard').classList.add('hide');return}
+  $('reqCard').classList.toggle('hide',!rs.length);
+  $('reqList').innerHTML=rs.map(r=>`<div class="rq" data-id="${r.id}"><div class="row" style="justify-content:space-between"><b>${esc(r.name)}</b><span class="small muted">${fmt(r.created_at)}</span></div>
+    <div class="rqm">${r.msgs.length?r.msgs.map(m=>`<div class="cm ${m.t?'t':'s'}">${esc(m.b)}<div class="small muted">${m.t?'Du':esc(r.name)} · ${fmt(m.at)}</div></div>`).join(''):'<p class="small muted">Keine Nachricht.</p>'}</div>
+    <div class="row"><input class="rqIn" maxlength="500" placeholder="Antwort oder Frage an ${esc(r.name)}" aria-label="Antwort an ${esc(r.name)}" style="flex:1;min-width:200px"><button data-a="reply">Senden</button><button class="main" data-a="approve">Zulassen</button><button class="danger" data-a="reject">Ablehnen</button></div></div>`).join('');
+  for(const r of rs)if(r.unread)trpc('t_request_action',{p_id:r.id,p_action:'seen'}).catch(()=>{})}
+$('reqList').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const box=b.closest('.rq'),id=box.dataset.id,a=b.dataset.a,name=box.querySelector('b').textContent;
+  if(a==='reply'){const v=box.querySelector('.rqIn').value.trim();if(!v)return;try{await trpc('t_request_action',{p_id:id,p_action:'reply',p_body:v});loadRequests()}catch(err){toast('Fehler: '+err.message)}return}
+  if(a==='approve'&&!await ask('Zulassen?',`<p><b>${esc(name)}</b> bekommt ein Profil in dieser Klasse, auch wenn die Höchstzahl erreicht ist. Er oder sie meldet sich danach mit dem selbst gewählten PIN an.</p>`))return;
+  if(a==='reject'&&!await ask('Ablehnen?',`<p>Die Anfrage von <b>${esc(name)}</b> wird gelöscht.</p>`))return;
+  try{await trpc('t_request_action',{p_id:id,p_action:a});toast(a==='approve'?'Zugelassen.':'Abgelehnt.');loadRequests();loadStudents()}catch(err){toast('Fehler: '+(err.message==='name_exists'?'Diesen Namen gibt es in der Klasse schon.':err.message))}};
 function chapIds(){const ids=new Set(Object.keys(CHAP));students.forEach(s=>Object.keys(s.chapters||{}).forEach(k=>ids.add(k)));return[...ids]}
 async function loadStudents(){try{students=await trpc('t_students',{p_class:curClass.id})}catch(e){$('tStudents').innerHTML=`<tr><td>${esc(e.message)}</td></tr>`;return}
   const ids=chapIds();
