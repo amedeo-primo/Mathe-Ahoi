@@ -1006,7 +1006,7 @@ const SCN={
   ship(180+((t*.08)%160),88,1,'#f0d8c0');ship(320-((t*.05)%180),80,1,'#3a2a40');ship(200+((t*.1)%140),120,2,'#f0d8c0');
   [[200,30,.4],[260,22,.3]].forEach(([x0,y0,sp],i)=>{const bx=Math.round(150+((x0+t*sp)%190)),by=Math.round(y0+Math.sin(t/7+i)*2),up=((t+i)>>2)%2,c='#2a1a3a';R(bx+3,by,1,1,c);if(up){R(bx,by-2,1,1,c);R(bx+1,by-1,2,1,c);R(bx+4,by-1,2,1,c);R(bx+6,by-2,1,1,c)}else{R(bx,by,3,1,c);R(bx+4,by,3,1,c)}});
   // Lichtkegel dreht zusammen mit der Linse: rechts sichtbar, vorne nach unten zum Meer, hinten zum Horizont
-  {const ph=(t*.09)%(Math.PI*2),sn=Math.sin(ph),cs=Math.cos(ph);if(sn>.05){const ang=.04+(cs+1)/2*.3,L=340,w=.06+.03*Math.abs(cs),ox=LX+LR*.6,oy=56,al=.5*sn;const gr=g.createLinearGradient(ox,oy,ox+Math.cos(ang)*L,oy+Math.sin(ang)*L);gr.addColorStop(0,`rgba(255,244,180,${al.toFixed(3)})`);gr.addColorStop(1,'rgba(255,244,180,0)');g.fillStyle=gr;g.beginPath();g.moveTo(ox,oy-4);g.lineTo(ox+Math.cos(ang-w)*L,oy+Math.sin(ang-w)*L);g.lineTo(ox+Math.cos(ang+w)*L,oy+Math.sin(ang+w)*L);g.lineTo(ox,oy+4);g.closePath();g.fill()}}
+  {const ph=(t*.09)%(Math.PI*2),sn=Math.sin(ph),cs=Math.cos(ph);if(sn>.05){const tw=Math.max(0,cs),aw=Math.max(0,-cs),ang=(HZ-56)/340*(.6+.4*aw)+.12*tw*tw,L=340*(.35+.65*sn+.3*tw),w=.025+.02*sn+.22*tw*tw,ox=LX+LR*.75,oy=56,al=(.32+.3*tw)*Math.min(1,sn*2.5);const gr=g.createLinearGradient(ox,oy,ox+Math.cos(ang)*L,oy+Math.sin(ang)*L);gr.addColorStop(0,`rgba(255,244,180,${al.toFixed(3)})`);gr.addColorStop(1,'rgba(255,244,180,0)');g.fillStyle=gr;g.beginPath();g.moveTo(ox,oy-4);g.lineTo(ox+Math.cos(ang-w)*L,oy+Math.sin(ang-w)*L);g.lineTo(ox+Math.cos(ang+w)*L,oy+Math.sin(ang+w)*L);g.lineTo(ox,oy+4);g.closePath();g.fill()}}
   // runde Galerie um die Laterne, Laterne, Geländer
   if(!galFG){const c=document.createElement('canvas');c.width=320;c.height=180;galFG={c};G=c.getContext('2d');
     const rail=(back)=>{let prev=null;for(let a=0;a<=360;a+=2){const th=a*Math.PI/180,sn=Math.sin(th);if(back?sn>0:sn<=0)continue;const x=FX+FRX*Math.cos(th),y=FY+FRY*sn,h=Math.round(18*(.65+.35*(sn+1)/2)),top=Math.round(y-h);
@@ -1028,13 +1028,18 @@ const SCN={
         {const dx0=LX+12,dw=20,dy0=94,dh=31;for(let y=dy0;y<dy0+dh;y++){const r=y-dy0,ins=r<dw/2?Math.round(dw/2-Math.sqrt((dw/2)**2-(dw/2-r)**2)):0;R(dx0+ins-1,y,dw-2*ins+2,1,'#1e1a24');if(r>0)R(dx0+ins+1,y,dw-2*ins-2,1,(dx0+ins+1+y)%9===0?'#3a2a20':'#4a3626')}
      for(let x=dx0+3;x<dx0+dw-2;x+=4)R(x,dy0+6,1,dh-6,'#3a2a1c');for(const yy of [dy0+10,dy0+24]){R(dx0+1,yy,dw-2,2,'#2a2a34');for(let x=dx0+2;x<dx0+dw-1;x+=3)R(x,yy,1,1,'#8a8494')}
      for(let a=0;a<16;a++){const u=a/16*Math.PI*2;R(dx0+10+Math.round(Math.cos(u)*3),dy0+16+Math.round(Math.sin(u)*3),1,1,'#c8a050')}R(dx0+9,dy0+15,3,3,'#ffd880');R(dx0+16,dy0+19,2,3,'#c8a050');R(dx0-1,dy0+dh,dw+2,2,'#6a6470')}
-    for(let y=8;y<96;y++)for(let x=LX-LR;x<=LX+LR;x++){const u=(x-LX)/LR,d=Math.hypot(x-LX,(y-56)*.75),ring=Math.floor(d/4)%2;let c=d<6?'#fffbe8':d<30?(ring?'#ffe680':'#fff2b0'):(ring?'#f0c860':'#f8d878');if(Math.abs(u)>.8)c=u>0?'#f8b070':'#a87060';R(x,y,1,1,c)}
     for(let k=-4;k<=4;k++){const xx=Math.round(LX+LR*Math.sin(k*Math.PI/10));R(xx,8,k===0?2:1+(Math.abs(k)<3?1:0),88,'#5a4a2a');R(xx,8,1,88,'#c8a050')}for(const y of [8,40,72,94])R(LX-LR,y,2*LR+1,2,'#5a4a2a');
     for(let k=0;k<14;k++)R(LX-30+k,14+k*2,1,2,'#ffffff');
     for(let y=0;y<8;y++)R(LX-LR-4+y,y,2*LR+8-2*y,1,y%2?'#7a1e1a':'#9a2e24');R(LX-LR-6,7,2*LR+12,2,'#3a1a14');
     G=g}
   // dünne Wolkenschleier ziehen langsam vor der Sonne vorbei
   [[40,46,70,.03],[200,58,54,.02]].forEach(([x0,y,w,sp])=>{const x=Math.round((x0+t*sp)%420)-60;for(let k=0;k<w;k++){if(hsh(k,y)<.25)continue;R(x+k,y,1,1,'#f8b88a');if(k>6&&k<w-8&&hsh(k,y+1)<.6)R(x+k+3,y+1,1,1,'#e09080')}});
+  {if(!galFG.lens){const c=document.createElement('canvas');c.width=LR+1;c.height=88;galFG.lens=c}const lc=galFG.lens,lg=lc.getContext('2d'),im=lg.createImageData(LR+1,88),d=im.data,ph=(t*.09)%(Math.PI*2),fl=6+Math.sin(t*1.7)*.8+((t*7)%5)/5;
+   const P=[[255,251,232],[255,242,176],[255,230,128],[248,216,120],[240,200,96],[248,176,112],[168,112,96]];
+   const cens=[0,1,2,3].map(k=>{const a=ph+k*Math.PI/2;return [Math.sin(a)*LR*.95,Math.cos(a)]}).filter(([,c])=>c>-.2);
+   for(let y=0;y<88;y++)for(let x=0;x<=LR;x++){const X=x+LX,Y=y+8,u=(X-LX)/LR;let best=99,fc=0;for(const [cx,c] of cens){const dd=Math.hypot(X-LX-cx,(Y-56)*.75)/(.55+.45*c);if(dd<best){best=dd;fc=c}}
+     const ring=Math.floor(best/4)%2;let k=best<fl?0:best<30?(ring?2:1):(ring?4:3);if(fc<.35&&k<3)k++;if(Math.abs(u)>.8)k=u>0?5:6;const i=(y*(LR+1)+x)*4,p=P[k];d[i]=p[0];d[i+1]=p[1];d[i+2]=p[2];d[i+3]=255}
+   lg.putImageData(im,0,0);g.drawImage(lc,LX,8)}
   g.drawImage(galFG.c,0,0);
   // Möwe auf dem hinteren Geländer: schaut herum, putzt sich, hüpft ab und zu
   {const th=352*Math.PI/180,sn=Math.sin(th),x=Math.round(FX+FRX*Math.cos(th))-4,y=Math.round(FY+FRY*sn-18*(.65+.35*(sn+1)/2))-4,c=t%160,hop=c>150&&c<154?1:0,lk=((t>>4)%3),pr=c>100&&c<116;
