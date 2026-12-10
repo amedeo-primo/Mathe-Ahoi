@@ -409,6 +409,7 @@ const SCN={
    vg(0,80,['#262258','#342c6a','#4a347a','#663c80','#88447a','#ac4e6e','#cc5c62','#e6745a','#f49456','#fab460']);
    for(let y=46;y<80;y++)for(let x=20;x<100;x++){const d=Math.hypot(x-60,(y-80)*1.3);if(d<12)R(x,y,1,1,d<8?'#fff0b0':'#ffd880');else if(d<36&&(1-(d-12)/24)*.85>dth(x,y)+.15)R(x,y,1,1,d<22?'#ffc070':'#f8a860')}
    vg(80,150,['#f4ac6c','#d08a76','#a47282','#785e88','#584e86','#40447e','#323a70','#283262']);R(0,80,320,1,'#ffe0a0');
+   for(let y=81;y<92;y++){G.fillStyle=`rgba(255,214,170,${(.3*Math.pow(1-(y-81)/11,1.5)).toFixed(3)})`;G.fillRect(0,y,320,1)}
    G=g}
   g.drawImage(turmBG,0,0);
   for(let i=0;i<34;i++){const x=rnd()*320,y=rnd()*34;if((i*3+(t>>2))%11)R(x,y,1,1,y<18?'#ffffff':'#ffffff88')}
@@ -437,19 +438,27 @@ const SCN={
    // diagonale Risse
    for(let i=0;i<9;i++){let x=160+rnd()*150|0,y=ctop(x)+10+rnd()*30|0;const dx=rnd()<.5?1:-1;for(let k=0;k<10+rnd()*8;k++){R(x,y,1,1,'#2a2234');if(rnd()<.4)x+=dx;y++}}
    // Grasrand: unregelmässig dick, Büschel hängen über die Kante, ab und zu ein Strauch
-   for(let x=150;x<320;x++){const top=ctop(x),th=2+Math.round(hsh(x>>2,5)*3+Math.sin(x/9)*1.2);for(let q=-2;q<th;q++){const n=hsh(x,top+q);if(q<0){if(n<.35)R(x,top+q,1,1,n<.15?'#9ac068':'#7aa856')}else R(x,top+q,1,1,q===0?'#8ab05e':n<.4?'#4e6a3a':n<.8?'#5a7a42':'#3e5a32')}
+   for(let x=150;x<320;x++){const top=ctop(x),th=2+Math.round(hsh(x>>2,5)*3+Math.sin(x/9)*1.2);for(let q=-2;q<th;q++){const n=hsh(x,top+q);if(q<0){if(n<.35)R(x,top+q,1,1,n<.15?'#e8c878':'#b8b05e')}else R(x,top+q,1,1,q===0?(n<.6?'#d8c068':'#a8b45e'):n<.4?'#4e6a3a':n<.8?'#5a7a42':'#3e5a32')}
      if(hsh(x,17)<.12){const L=3+Math.round(hsh(x,18)*7);for(let q=0;q<L;q++)R(x+(q>L/2?(hsh(x,19)<.5?1:-1):0),top+th+q,1,1,q<L-1?'#4e6a3a':'#6a8a4a')}}
    for(let i=0;i<5;i++){const x=165+Math.floor(rnd()*140),y=ctop(x)-1,w=4+Math.floor(rnd()*5);for(let q=0;q<w;q++){const h=Math.round(Math.sin(q/w*Math.PI)*3)+1;for(let r=0;r<h;r++)R(x+q,y-r,1,1,r===h-1?'#6a9a4a':'#3f6a32')}if(rnd()<.5)R(x+(w>>1),y-3,1,1,rnd()<.5?'#f4f4f4':'#e86a9a')}}
   // Wiese in Perspektive: hinten feine Halme, vorne grosse Büschel und Blüten
   for(let y=148;y<180;y++){const d=(y-148)/32;for(let x=0;x<320;x++){const n=hsh(x,y);R(x,y,1,1,d<.15?(n<.5?'#7a9a52':'#6a8a4a'):(n<.3?'#4a6a36':n<.7?'#5a7a42':'#5e8044'))}}
   for(let x=0;x<320;x+=2)R(x,148,1,1,'#9ab868');
-  for(let i=0;i<70;i++){const y=150+Math.floor(rnd()*28),d=(y-148)/32,x=rnd()*316,h=1+Math.round(d*5);for(let k=0;k<h;k++){R(x,y-k,1,1,k===h-1?'#8ac060':'#5a8a46');if(d>.5){R(x+1,y-k+1,1,1,'#4a7a3a');R(x-1,y-k+1,1,1,'#6aa04a')}}}
+  for(let y=148;y<162;y++){G.fillStyle=`rgba(255,168,96,${(.26*(1-(y-148)/14)).toFixed(3)})`;G.fillRect(0,y,320,1)}
+  turmFG.tips=[];
+  for(let i=0;i<70;i++){const y=150+Math.floor(rnd()*28),d=(y-148)/32,x=rnd()*316,h=1+Math.round(d*5);turmFG.tips.push([Math.round(x),y-h+1,h]);for(let k=0;k<h;k++){R(x,y-k,1,1,k===h-1?'#8ac060':'#5a8a46');if(d>.5){R(x+1,y-k+1,1,1,'#4a7a3a');R(x-1,y-k+1,1,1,'#6aa04a')}}}
   for(let i=0;i<50;i++){const y=150+Math.floor(rnd()*28),d=(y-148)/32,x=rnd()*318,c2=['#f4f4f4','#ffd34d','#e86a9a','#a88ae8'][rnd()*4|0];R(x,y,1,1,c2);if(d>.45){R(x-1,y,1,1,c2);R(x+1,y,1,1,c2);R(x,y-1,1,1,c2);R(x,y,1,1,'#ffd34d');R(x,y+1,1,2,'#4a7a3a')}}
   // Pfad schlängelt sich zur Tür, vorne breit, hinten schmal
   {const pts=[];for(let k=-6;k<=24;k++){const u=k/24,y=180-u*31,x=20+u*212+Math.sin(u*Math.PI*2.2)*34*(1-u*.7);pts.push([x,y])}for(let i=0;i<pts.length-1;i++){const [a,b]=pts[i],[c3,d3]=pts[i+1];const n=Math.ceil(Math.hypot(c3-a,d3-b));for(let k=0;k<=n;k++){const x=a+(c3-a)*k/n,y=b+(d3-b)*k/n,w=Math.round(2+(y-148)*.5);for(let q=-w;q<=w;q++){const yy=Math.round(y+q*.5),xx=Math.round(x+q*.15);const e=Math.abs(q)>w-1;R(xx,yy,2,1,e?'#8a7660':hsh(xx,yy)<.15?'#a89070':hsh(xx,yy)<.6?'#c8ae88':'#bca27e')}}}
    for(let i=0;i<14;i++){const k=rnd();const seg=Math.min(pts.length-2,Math.floor(k*(pts.length-1))),u=k*(pts.length-1)-seg,[a,b]=pts[seg],[c3,d3]=pts[seg+1],x=a+(c3-a)*u,y=b+(d3-b)*u,sz=1+Math.round((y-148)/12);R(x,y,sz+1,sz,'#8a7a68');R(x,y,sz,1,'#e0ccaa')}}
   // Zaunpfähle am Klippenrand in Perspektive
   for(let k=0;k<7;k++){const x=150+k*12,y=148-Math.round(k*.6),h=10-k;R(x,y-h,2,h,'#5e3a1a');R(x,y-h,1,h,'#8a5a2b');if(k<6){for(let q=0;q<12;q++)R(x+q,y-h+2-Math.round(q*.05),1,1,'#7a4a24')}}
+  // lange Abendschatten: Sonne tief links (x=60), Schatten fallen nach rechts vorn
+  {const shad=(pts,a)=>{G.fillStyle=`rgba(34,22,64,${a})`;G.beginPath();pts.forEach(([x,y],i)=>i?G.lineTo(x,y):G.moveTo(x,y));G.closePath();G.fill()};
+   shad([[218,148],[247,148],[320,166],[320,180],[300,180]],.26);shad([[228,148],[238,148],[300,180],[286,180]],.1);
+   shad([[272,148],[312,148],[320,153],[320,158]],.24);
+   for(let k=0;k<7;k++){const x=150+k*12,y=148-Math.round(k*.6),h=10-k;shad([[x,y],[x+2,y],[x+2+h*1.6,y+h*.5],[x+h*1.6,y+h*.5]],.22)}
+   shad([[170,150],[182,150],[194,155],[182,155]],.22);shad([[205,149],[220,149],[232,153],[217,153]],.22);shad([[189,148],[204,148],[216,152],[201,152]],.18);shad([[255,147],[277,147],[290,151],[268,151]],.2)}
   // Leuchtturm
   const tx=232;
   for(let y=30;y<148;y++){const w=Math.round(13+(y-30)*.09);const band=Math.floor((y-30)/16)%2;for(let x=-w;x<w;x++){const u=(x+w)/(2*w),d=dth(tx+x,y);let c=band?(u<.18?(u<.08?'#ffe8d0':'#fbd8c0'):u>.62?(u>.8?(u>.92?'#8a8090':'#a8a0a8'):(d<.5?'#c8c0bc':'#d6d0c8')):'#ece4da'):(u<.18?(u<.08?'#ff8870':'#f06a60'):u>.62?(u>.8?(u>.92?'#5a1820':'#781e28'):(d<.5?'#98262e':'#a82c34')):'#c8343c');if((y-30)%4===3&&band)c=u>.62?'#b0a8a8':'#d8d0c6';if(hsh(tx+x,y)<.012)c=band?'#9a9090':'#6a1820';R(tx+x,y,1,1,c)}}
@@ -476,16 +485,16 @@ const SCN={
    for(const wx of [294,302]){R(wx,132,6,7,'#3a2414');R(wx+1,133,4,5,lt?'#ffe9a8':'#5a7a98');R(wx+3,133,1,5,'#3a2414');R(wx+1,135,4,1,'#3a2414');R(wx-2,132,2,7,'#3a6a8a');R(wx+6,132,2,7,'#2e5a7a');R(wx-1,139,8,2,'#7a4a24');R(wx,138,1,1,'#e0343c');R(wx+2,138,1,1,'#ffd34d');R(wx+4,138,1,1,'#e86a9a');R(wx+6,138,1,1,'#4caf50')}
    // Regentonne und Laterne an der Wand
    R(311,138,6,10,'#7a4a24');R(311,140,6,1,'#454552');R(311,145,6,1,'#454552');R(312,138,2,10,'#9a6234');R(291,128,2,3,'#2a2a34');R(291,131,2,2,lt?'#ffe066':'#5a5a40');
-   R(270,147,44,2,'#00000033')}
+   }
   // Holzstapel und Ruder an der Hauswand
-  for(let r=0;r<3;r++)for(let k=0;k<4-r;k++){const x=256+k*5+r*2,y=143-r*4;R(x,y,5,4,'#8a5a2b');R(x+1,y+1,3,2,'#c8a070');R(x+2,y+1,1,1,'#8a5a2b')}R(255,147,22,1,'#00000033');
+  for(let r=0;r<3;r++)for(let k=0;k<4-r;k++){const x=256+k*5+r*2,y=143-r*4;R(x,y,5,4,'#8a5a2b');R(x+1,y+1,3,2,'#c8a070');R(x+2,y+1,1,1,'#8a5a2b')}
   R(312,112,2,34,'#a8703a');R(311,140,4,7,'#8a5a2b');R(316,116,2,30,'#a8703a');R(315,140,4,7,'#8a5a2b')
   // Netze, Anker, Fass
-  R(171,138,10,12,'#8a5a2b');R(170,140,12,8,'#8a5a2b');R(172,138,3,12,'#a8703a');R(170,141,12,1,'#454552');R(170,146,12,1,'#454552');R(171,138,10,1,'#c08a50');R(179,139,2,10,'#6b4220');R(169,150,14,1,'#00000033');
+  R(171,138,10,12,'#8a5a2b');R(170,140,12,8,'#8a5a2b');R(172,138,3,12,'#a8703a');R(170,141,12,1,'#454552');R(170,146,12,1,'#454552');R(171,138,10,1,'#c08a50');R(179,139,2,10,'#6b4220');
   R(196,128,1,18,'#3a3a44');R(197,128,1,18,'#5a5a66');R(193,132,8,1,'#3a3a44');R(195,124,4,1,'#3a3a44');R(194,125,1,3,'#3a3a44');R(199,125,1,3,'#3a3a44');R(195,127,4,1,'#3a3a44');
-  for(let k=0;k<6;k++){R(191+k,141+Math.round(k*k/6),1,2,'#3a3a44');R(202-k,141+Math.round(k*k/6),1,2,'#3a3a44')}R(190,140,2,2,'#5a5a66');R(202,140,2,2,'#5a5a66');R(189,148,16,1,'#00000033');
+  for(let k=0;k<6;k++){R(191+k,141+Math.round(k*k/6),1,2,'#3a3a44');R(202-k,141+Math.round(k*k/6),1,2,'#3a3a44')}R(190,140,2,2,'#5a5a66');R(202,140,2,2,'#5a5a66');
   // Hummerkorb und Seilrolle
-  R(206,140,14,9,'#6b4220');for(let k=0;k<14;k+=3)R(206+k,140,1,9,'#c8a070');for(let y=141;y<149;y+=3)R(206,y,14,1,'#c8a070');R(206,139,14,1,'#8a5a2b');R(205,149,16,1,'#00000033');
+  R(206,140,14,9,'#6b4220');for(let k=0;k<14;k+=3)R(206+k,140,1,9,'#c8a070');for(let y=141;y<149;y+=3)R(206,y,14,1,'#c8a070');R(206,139,14,1,'#8a5a2b');
   for(let r=6;r>1;r-=2)for(let a=0;a<36;a++){const u=a/36*Math.PI*2;R(158+Math.round(Math.cos(u)*r*1.4),158+Math.round(Math.sin(u)*r*.6),1,1,r%4===2?'#c8a870':'#a88850')}
   G=g}g.drawImage(turmFG.c,0,0);
   // ferne Schiffe vor den Landzungen, nur auf dem offenen Meer
@@ -498,6 +507,15 @@ const SCN={
   if(lt)for(let i=0;i<3;i++){const u=t/5+i*2.1;R(243+Math.round(Math.cos(u)*5),126+Math.round(Math.sin(u*1.3)*4),1,1,'#fff6c8')}
   // Vögel über dem Meer
   [[30,58,.5],[90,40,.35]].forEach(([x0,y0,sp],i)=>{const bx=Math.round((x0+t*sp)%340)-20,by=Math.round(y0+Math.sin(t/7+i)*2),up=((t+i)>>2)%2,c='#2a1a3a';R(bx+3,by,1,1,c);if(up){R(bx,by-2,1,1,c);R(bx+1,by-1,2,1,c);R(bx+4,by-1,2,1,c);R(bx+6,by-2,1,1,c)}else{R(bx,by,3,1,c);R(bx+4,by,3,1,c)}});
+  // Windböe streicht über die Wiese
+  {const gx=(t*2.4)%640-120;for(const [x,y,h] of turmFG.tips){const d=Math.abs(x-gx-(y-150)*1.5);if(d<22){const k=d<10?1:0;R(x+1,y-k,1,1,'#b8d878');if(h>2)R(x+1,y+1,1,1,'#8ac060')}}}
+  // erste Glühwürmchen in der Dämmerung
+  for(let i=0;i<6;i++){const a=t/40+i*1.7,x=Math.round(40+i*48+Math.sin(a*1.3)*14),y=Math.round(156+Math.sin(a)*6+i%3*4);if(((t>>1)+i*5)%12<7){R(x,y,1,1,'#fff6b0');if(((t>>1)+i*5)%12<3)R(x-1,y,3,1,'#ffe06680')}}
+  // Vordergrund: dunkles Gras links, Busch rechts, mit orangem Gegenlichtsaum; Halme wiegen sich
+  {const blade=(x0,y0,h,ph,c)=>{for(let k=0;k<h;k++){const u=k/h,x=Math.round(x0+Math.sin(t/10+ph)*u*u*2.4+u*u*(ph%2?2:-2)),y=y0-k;R(x,y,1,1,c);if(u>.45&&(k&1))R(x-1,y,1,1,'#b8703c')}};
+   [[2,180,28,0],[6,180,36,1.2],[9,180,24,2],[13,180,31,2.8],[16,180,20,3.5],[4,180,16,4.3],[20,180,15,5],[24,180,11,5.9],[28,180,8,6.6]].forEach(([x,y,h,ph],i)=>blade(x,y,h,ph,i%2?'#26321c':'#1c2614'));
+   for(let y=160;y<180;y++){const w=Math.round(Math.sqrt(Math.max(0,1-((y-180)/20)**2))*30);for(let x=320-w;x<320;x++){const edge=x<=320-w+1||y<=160+Math.round(20-20*Math.sqrt(Math.max(0,1-((x-320)/30)**2)))+1;R(x,y,1,1,edge&&hsh(x,y)<.8?'#e8985a':hsh(x,y)<.3?'#1c2614':'#26321c')}}
+   [[296,168,10,1],[302,162,13,2.5],[309,161,9,4]].forEach(([x,y,h,ph],i)=>blade(x,y,h,ph,'#1c2614'))}
   ambLoop('surf',.32);if(t%120===60&&Math.random()<.5)sfx('gull');
   if(first&&!RM){clearInterval(turmTimer);let k=0;turmTimer=setInterval(()=>{if(scene!=='turm'){clearInterval(turmTimer);ambLoop(null);return}SCN.turm(++k)},110)}
  },
