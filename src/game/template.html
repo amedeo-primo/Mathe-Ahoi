@@ -1328,6 +1328,8 @@ function sfx(kind){if(!MUS.on||!MUS.ctx)return;sLoadAll();const c=MUS.ctx,t=c.cu
   if(kind==='lose'&&splay('lose',.6))return;
   if(kind==='gull'){splay('gull',.35,.95+Math.random()*.1);return}
   if(kind==='segel'){splay('segel',.8);return}
+  if(kind==='boom'&&splay('kanone',.9))return;
+  if(kind==='hit'&&splay('kanone',.55,.72))return;
   if(kind==='meow'){const r=.9+Math.random()*.25,D=.75+Math.random()*.25,o=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain(),src=c.createGain(),out=c.createGain(),lp=c.createBiquadFilter();
     o.type='sawtooth';const f0=o.frequency;f0.setValueAtTime(560*r,t);f0.linearRampToValueAtTime(820*r,t+D*.28);f0.linearRampToValueAtTime(760*r,t+D*.5);f0.exponentialRampToValueAtTime(430*r,t+D);
     lfo.frequency.value=6.5;lg.gain.value=14;lfo.connect(lg).connect(f0);o.connect(src);
