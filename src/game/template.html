@@ -50,8 +50,9 @@
 .cbar.aim{transform:rotate(-18deg)}
 .cbar.recoil{animation:rc .35s ease-out}
 @keyframes rc{0%{translate:0 0}25%{translate:-14% 6%}100%{translate:0 0}}
-.ball{position:absolute;width:2.4%;aspect-ratio:1;background:#140a04;border-radius:50%;box-shadow:inset -2px -2px 0 #000,inset 2px 2px 0 #4a4a58;transform:translate(-50%,-50%);pointer-events:none}
+.ball{position:absolute;z-index:7;width:2.4%;aspect-ratio:1;background:#140a04;border-radius:50%;box-shadow:inset -2px -2px 0 #000,inset 2px 2px 0 #4a4a58;transform:translate(-50%,-50%);pointer-events:none}
 .puff{position:absolute;width:4.5%;aspect-ratio:1;background:#ece6dc;border-radius:3px;box-shadow:0 0 0 2px #cfc6b8;transform:translate(-50%,-50%);pointer-events:none;animation:pf 1.3s ease-out forwards}
+@keyframes shk{0%,100%{transform:none}20%{transform:translate(-2px,1px)}40%{transform:translate(2px,-1px)}60%{transform:translate(-1px,-1px)}80%{transform:translate(1px,1px)}}.stage.shake{animation:shk .3s linear}@media (prefers-reduced-motion:reduce){.stage.shake{animation:none}}
 @keyframes pf{to{transform:translate(-20%,-260%) scale(2.4);opacity:0}}
 .boom{position:absolute;width:10%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.3);pointer-events:none;background:radial-gradient(circle,#fff3b0 0 25%,#ffb347 26% 45%,#e0343c 46% 60%,transparent 61%);image-rendering:pixelated;animation:bm .6s ease-out forwards}
 @keyframes bm{50%{transform:translate(-50%,-50%) scale(1.2);opacity:1}100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
@@ -1726,15 +1727,14 @@ function shoot(hit,long){
   const st=$('stage').getBoundingClientRect();if(st.bottom<innerHeight*0.6||st.top<-st.height*0.3)$('stage').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
   const at=(cls,x,y)=>{const d=document.createElement('div');d.className=cls;d.style.left=x/3.2+'%';d.style.top=y/1.8+'%';layer.appendChild(d);return d};
   const x1=hit?256:(long?300:236),y1=hit?70:(long?77:90);
-  const land=()=>{sfx(hit?'hit':'splash');if(hit){const b2=at('boom',x1,y1);setTimeout(()=>b2.remove(),700);en.classList.add('sink');setTimeout(enemyArrive,RM?300:2400)}
+  const land=()=>{sfx(hit?'hit':'splash');if(hit){if(RM){const b2=at('boom',x1,y1);setTimeout(()=>b2.remove(),700)}else{kfxExplode(x1,y1,y1+20);const sg=$('stage');sg.classList.remove('shake');void sg.offsetWidth;sg.classList.add('shake')}en.classList.add('sink');setTimeout(enemyArrive,RM?300:2400)}
     else if(!RM){const sp=at('splash',x1,y1);setTimeout(()=>sp.remove(),900);for(let i=0;i<3;i++)setTimeout(()=>{const r=at('ripple',x1,y1+1);setTimeout(()=>r.remove(),1900)},150+i*350)}};
   if(RM){land();return}
   cb.classList.add('aim');
   setTimeout(()=>{
     cb.classList.remove('recoil');void cb.offsetWidth;cb.classList.add('recoil');
     const tx=210+34*Math.cos(18*Math.PI/180),ty=141-34*Math.sin(18*Math.PI/180);
-    const b1=at('boom',tx+4,ty);b1.style.width='6%';setTimeout(()=>b1.remove(),700);sfx('boom');
-    for(let i=0;i<4;i++)setTimeout(()=>{const p=at('puff',tx+2+i*3,ty-2-i*2);setTimeout(()=>p.remove(),1400)},i*90);
+    kfxMuzzle(tx+2,ty,18);sfx('boom');
     const ball=at('ball',tx,ty),t0=performance.now(),T=hit||long?750:600,arc=hit?90:(long?110:55);
     const fly=t=>{const k=Math.min(1,(t-t0)/T),x=tx+(x1-tx)*k,y=ty+(y1-ty)*k-arc*k*(1-k);ball.style.left=x/3.2+'%';ball.style.top=y/1.8+'%';
       if(k<1)requestAnimationFrame(fly);else{ball.remove();land()}};
