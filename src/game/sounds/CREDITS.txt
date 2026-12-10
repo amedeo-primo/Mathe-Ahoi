@@ -1,4 +1,4 @@
-Alle Geräusche: Creative Commons 0 (CC0 1.0), gemeinfrei. Gekürzt, Lautstärke angeglichen, nach MP3 umgewandelt.
+Alle Geräusche: Creative Commons 0 (CC0 1.0), gemeinfrei, ausser segel.mp3 (Pixabay Content License, frei nutzbar ohne Namensnennung). Gekürzt, Lautstärke angeglichen, nach MP3 umgewandelt.
 meow1.mp3  «Meow», IgnasD, https://opengameart.org/content/meow
 meow2.mp3  «Cat Purr & Meow» (cat_mewfood.wav), Kerzoven, https://opengameart.org/content/cat-purr-meow
 tick.mp3   Kenney, Interface Sounds (tick_002), https://kenney.nl/assets/interface-sounds
@@ -9,3 +9,4 @@ lose.mp3   «Lose_C_04», cabled_mess, https://freesound.org/s/350988/
 fire.mp3   «Fireplace crackling wood little flame.wav», BonnyOrbit, https://freesound.org/people/BonnyOrbit/sounds/484338/ (14 s nahtlose Schleife)
 surf.mp3   «11ft waves breaking on sandy beach in the distance from the top of the cliff», chris_dagorne, https://freesound.org/people/chris_dagorne/sounds/426074/ (20 s Schleife; Schnitt übernommen aus Tidewater/kraken-isles)
 gull.mp3   «Seagull on beach» squashy555 https://freesound.org/people/squashy555/sounds/353416/ und «Seagulls / gaviotas clean wildtrack.WAV» Soojay https://freesound.org/people/Soojay/sounds/462462/ (Schnitt aus Tidewater/kraken-isles)
+segel.mp3  «Ship Bell Two Chimes», freesound_community, https://pixabay.com/sound-effects/ship-bell-two-chimes-102730/ (Pixabay Content License, ohne Namensnennungspflicht)
