@@ -169,12 +169,12 @@ async function openClass(c,toChat){curClass=c;view('vClass');slotUI();$('cName')
 function chapIds(){const ids=new Set(Object.keys(CHAP));students.forEach(s=>Object.keys(s.chapters||{}).forEach(k=>ids.add(k)));return[...ids]}
 async function loadStudents(){try{students=await trpc('t_students',{p_class:curClass.id})}catch(e){$('tStudents').innerHTML=`<tr><td>${esc(e.message)}</td></tr>`;return}
   const ids=chapIds();
-  $('hStudents').innerHTML=`<tr><th>Pseudonym</th><th>Letzter Zugriff</th><th class="num">Dublonen</th><th class="num">Rang</th><th class="num">Aufgaben</th><th class="num">Orte</th>${ids.map(k=>`<th>${esc(CHAP[k]||k)}<div class="small muted">Fortschritt · richtig</div></th>`).join('')}<th class="noprint">Aktionen</th></tr>`;
+  $('hStudents').innerHTML=`<tr><th>Pseudonym</th><th class="noprint">Aktionen</th><th>Letzter Zugriff</th><th class="num">Dublonen</th><th class="num">Rang</th><th class="num">Aufgaben</th><th class="num">Orte</th>${ids.map(k=>`<th>${esc(CHAP[k]||k)}<div class="small muted">Fortschritt · richtig</div></th>`).join('')}</tr>`;
   $('tStudents').innerHTML=students.length?students.map(s=>{const ch=s.chapters||{},open=Object.values(ch).filter(x=>x.open).length;
-    return `<tr data-id="${s.id}"><td><b>${esc(s.name)}</b>${s.locked_until&&new Date(s.locked_until)>new Date()?' <span class="pill lock">gesperrt</span>':''}</td><td>${fmt(s.last_seen)}</td>
+    return `<tr data-id="${s.id}"><td><b>${esc(s.name)}</b>${s.locked_until&&new Date(s.locked_until)>new Date()?' <span class="pill lock">gesperrt</span>':''}</td><td class="row noprint" style="max-width:250px;gap:4px"><button data-a="msg">✉</button><button data-a="reset_pin">PIN neu</button>${s.locked_until?'<button data-a="unlock">Entsperren</button>':''}<button data-a="reset_progress">Zurücksetzen</button><button class="danger" data-a="delete">Löschen</button></td><td>${fmt(s.last_seen)}</td>
     <td class="num">${s.dublonen}</td><td>${rank(s.score)}</td><td class="num">${s.score}</td><td class="num">${open}</td>
     ${ids.map(k=>{const x=ch[k];if(!x||!x.open)return'<td class="muted">–</td>';return`<td>${x.n}/${x.z} ${x.done?'✓':''}<div class="bar"><i style="width:${x.z?Math.min(100,100*x.n/x.z):0}%"></i></div><span class="small">${x.r} r · ${x.f} f · ${pct(x.r,x.f)}</span></td>`}).join('')}
-    <td class="row noprint"><button data-a="msg">✉</button><button data-a="reset_pin">PIN neu</button>${s.locked_until?'<button data-a="unlock">Entsperren</button>':''}<button data-a="reset_progress">Zurücksetzen</button><button class="danger" data-a="delete">Löschen</button></td></tr>`}).join('')
+</tr>`}).join('')
     :`<tr><td colspan="${7+ids.length}" class="muted">Noch niemand angemeldet. Gib der Klasse den Code ${esc(curClass.code||'')} (Code-Karte drucken).</td></tr>`;
   const tot=students.reduce((a,s)=>{Object.values(s.chapters||{}).forEach(x=>{a.r+=x.r;a.f+=x.f});return a},{r:0,f:0});
   $('cInfo').textContent=`${students.length} Profile · ${tot.r+tot.f} beantwortete Aufgaben · ${pct(tot.r,tot.f)} richtig · Stand ${fmt(new Date())}`}
