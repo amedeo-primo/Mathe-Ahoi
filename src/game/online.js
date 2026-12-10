@@ -1,6 +1,6 @@
 // =============== Online-Modus: Klassencode + Name + PIN, Fortschritt auf dem Server ===============
 // Ohne CONFIG.url läuft das Spiel wie bisher nur lokal (mehrere Spieler pro Gerät).
-const ONLINE=!!(CONFIG&&(CONFIG.url||CONFIG.rest));
+const ONLINE=!TESTLAUF&&!!(CONFIG&&(CONFIG.url||CONFIG.rest));
 if(ONLINE){(function(){
   const KEY='pinsel_online',LEGACY='pinsel',CACHE='pinsel_class';
   let ses=null,pushT=0,pushing=false,retryT=0,netDown=false;

@@ -224,6 +224,7 @@ header .hud .hudr{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:10px}header .hu
 
 <script>
 const CONFIG={{CONFIG}};
+const TESTLAUF=new URLSearchParams(location.search).has('testlauf'),DBKEY=TESTLAUF?'pinsel_test':'pinsel';
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const START=5;
@@ -246,15 +247,16 @@ function setLang(l){LANG=l;if(window.onLang)setTimeout(window.onLang,0);try{loca
   if(!$('intro').classList.contains('hide')){}$('lpcCred').textContent=$('lpcCred2').textContent=LPC_CREDITS.join(', ')+_`. Lizenzen: `+LPC_LIC.join(', ')+_`. Quelle: github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator und opengameart.org.`}
 
 let db={cur:null,p:{}};
-try{db=JSON.parse(localStorage.getItem('pinsel'))||db}catch(e){}
+try{db=JSON.parse(localStorage.getItem(DBKEY))||db}catch(e){}
+if(TESTLAUF&&!db.p.Testlauf){db={cur:'Testlauf',p:{Testlauf:{t:20,eq:{},inv:{},score:0}}}}if(TESTLAUF)db.cur='Testlauf';
 if(!db.p)db.p={};
-let save=()=>{try{localStorage.setItem('pinsel',JSON.stringify(db))}catch(e){}};
+let save=()=>{try{localStorage.setItem(DBKEY,JSON.stringify(db))}catch(e){}};
 const P=()=>db.p[db.cur];
 const S=()=>{const p=P();if(!p)return{};p.isl=p.isl||{hafen:0,fackel:false,grotte:0,truhe:false,fass:false,kompass:false,jo:0,fernrohr:false};const s=p.isl;if(s.fernrohr===undefined){s.jo=s.jo||0;s.fernrohr=(s.hafen||0)>0||!!s.fackel}
   if(s.turm===undefined){s.turm=Math.min(4,s.grotte||0);s.karte1=!!s.fackel;s.licht=!!s.fackel&&s.turm>0;s.laterne=s.turm>=4;s.karte2=s.turm>=4;s.final=s.truhe?3:0}
   if(s.floehe){s.laeuse=true;delete s.floehe}
   if(s.strand===undefined){const old=(s.jo||0)>0||!!s.fernrohr||(s.hafen||0)>0||!!s.fackel||(s.turm||0)>0;s.strand=old;s.jakob=old;s.mara=old}return s};
-const startScene=()=>P()&&S().verhaftet?'gefaengnis':P()&&!S().strand?'strand':'karte';
+const startScene=()=>{if(TESTLAUF){let g=null;try{g=sessionStorage.getItem('tlGo');sessionStorage.removeItem('tlGo')}catch(e){}if(g&&SCN[g])return g}return startScene0()},startScene0=()=>P()&&S().verhaftet?'gefaengnis':P()&&!S().strand?'strand':'karte';
 const stat=(k,ok)=>{const s=S();if(!P())return;s.st=s.st||{};const a=s.st[k]=s.st[k]||[0,0];a[ok?0:1]++;save()};
 const SHOW_CAVE=false; // Schatzhöhle vorerst versteckt (kommt in einem späteren Kapitel)
 const found=()=>{const s=S();return SHOW_CAVE&&!!(s.karte1&&s.karte2)};
@@ -2009,7 +2011,7 @@ function talkJakob(){
   else if(s.sextant&&!s.taverne){s.taverne=true;save();quest();say(_`Der alte Wärter Jakob`,tavTip(),[[_`Zum Dorf gehen`,toDorf],[_`Weiter üben`,startTurm]])}
   else say(_`Der alte Wärter Jakob`,_`Danke für deine Hilfe! Jede weitere Aufgabe bringt eine Dublone.`,[[_`Weiter üben`,startTurm],[_`Zur Galerie hinauf`,()=>go('galerie')],[_`Zur Karte`,()=>go('karte')]]);
 }
-function trigPanel(q,head,onSubmit){const t=$('task');t.classList.add('show');
+let TPQ=null;function trigPanel(q,head,onSubmit){TPQ=q;const t=$('task');t.classList.add('show');
   t.innerHTML=`<div class="panel">${q.sk?q.sk(q):q.turm?sketchTurm(q):sketch(q)}</div><div class="panel order"><p class="goal">${head}</p><p>${q.ctx}</p><p style="font-size:14px;color:var(--mut)">${_`Runde auf eine Stelle nach dem Punkt.`}</p>
    <form class="ans" id="aF"><span class="unit"><i>${q.lab}</i> =</span><input id="aIn" inputmode="decimal" autocomplete="off" aria-label="${_`Antwort`}"><span class="unit">${q.u}</span><button class="main">${_`Prüfen`}</button></form><div id="gRes"></div></div>`;
   $('aF').onsubmit=e=>{e.preventDefault();if(q.done)return;const v=parseNum($('aIn').value);if(!isFinite(v)){$('gRes').innerHTML=_`<p class="verdict no">Gib eine Zahl ein.</p>`;return}q.done=true;onSubmit(Math.abs(v-q.ans)<=Math.max(0.06,0.01*Math.abs(q.ans)))};
