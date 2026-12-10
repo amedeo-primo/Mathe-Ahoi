@@ -1886,6 +1886,21 @@ function sketch(q){ // A unten links (α), C unten rechts (rechter Winkel), B ob
    ${lab('AC',(Ax+Cx)/2,Ay+24)}${lab('BC',Cx+10,(Cy+By)/2+6,'start')}${lab('AB',(Ax+Bx)/2-14,(Ay+By)/2-8,'end')}</svg>`;
 }
 // Skizze für Jakobs Aufgaben: Leuchtturm in Pixel-Art, Lichtstrahl/Sichtlinie als Hypotenuse
+// Kulisse für die Leuchtturm-Skizzen: Himmel, Sonne, Wolken, ferne Hügel, Meer mit Wellen, Klippe mit Gras
+function turmKulisse(Ay,Cx,bw){
+  let w='';for(let i=0;i<16;i++){const x=10+(i*67)%(Cx-40),y=Ay+10+(i*17)%36,l=10+i%3*6;w+=`<path d="M${x} ${y}q${l/4} -3 ${l/2} 0t${l/2} 0" fill="none" stroke="#d6eefa" stroke-width="1.4" opacity="${.5+(i%3)*.2}"/>`}
+  const cloud=(x,y,s)=>`<g opacity=".9" fill="#fffaf0"><ellipse cx="${x}" cy="${y}" rx="${22*s}" ry="${7*s}"/><ellipse cx="${x-10*s}" cy="${y-5*s}" rx="${11*s}" ry="${8*s}"/><ellipse cx="${x+8*s}" cy="${y-7*s}" rx="${13*s}" ry="${10*s}"/></g>`;
+  return `<defs><linearGradient id="kSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d6a0"/><stop offset=".7" stop-color="#f9ead0"/><stop offset="1" stop-color="#fdf6e6"/></linearGradient>
+     <linearGradient id="kSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa8d8"/><stop offset="1" stop-color="#2a6aa4"/></linearGradient>
+     <linearGradient id="kRock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a8a72"/><stop offset="1" stop-color="#6a5a48"/></linearGradient>
+     <radialGradient id="kSun"><stop offset="0" stop-color="#fff4c0"/><stop offset=".45" stop-color="#ffe08a" stop-opacity=".8"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient></defs>
+   <rect width="440" height="${Ay}" fill="url(#kSky)"/><circle cx="64" cy="44" r="34" fill="url(#kSun)"/><circle cx="64" cy="44" r="11" fill="#fff6cf"/>
+   ${cloud(170,38,1)}${cloud(260,64,.7)}
+   <path d="M0 ${Ay}V${Ay-14}Q40 ${Ay-30} 86 ${Ay-16}T170 ${Ay-12}T240 ${Ay-6}L250 ${Ay}Z" fill="#c9b8a0" opacity=".55"/>
+   <rect x="0" y="${Ay}" width="${Cx}" height="${250-Ay}" fill="url(#kSea)"/><rect x="0" y="${Ay}" width="${Cx}" height="2" fill="#e8f6ff" opacity=".7"/>${w}
+   <path d="M${Cx-16} ${Ay+2}Q${Cx-10} ${Ay-8} ${Cx+bw/2} ${Ay-6}Q${Cx+bw+22} ${Ay-9} ${Cx+bw+46} ${Ay-4}L440 ${Ay-2}V250H${Cx-26}Q${Cx-22} ${Ay+26} ${Cx-16} ${Ay+2}Z" fill="url(#kRock)"/>
+   <path d="M${Cx-12} ${Ay-3}Q${Cx+bw/2} ${Ay-11} ${Cx+bw+46} ${Ay-6}L440 ${Ay-4}V${Ay+2}L${Cx+bw+46} ${Ay}Q${Cx+bw/2} ${Ay-4} ${Cx-12} ${Ay+1}Z" fill="#6a9a4a"/>
+   <path d="M${Cx-6} ${Ay+18}l10 -4l8 6M${Cx+bw+18} ${Ay+30}l12 -6l10 5M${Cx+bw+60} ${Ay+16}l9 -3" fill="none" stroke="#5a4a3a" stroke-width="1.4"/>`}
 function sketchTurm(q){
   const a=Math.max(14,Math.min(70,q.A))*deg,w=280,h0=Math.tan(a)*w,sc=Math.min(1,150/h0),Wd=w*sc,Hd=h0*sc;
   const Ay=196,Ax=Math.max(48,Math.min(130,(440-Wd-150)/2+40)),Cx=Ax+Wd,Cy=Ay,Bx=Cx,By=Ay-Hd,narrow=Wd<130;
@@ -1907,11 +1922,9 @@ function sketchTurm(q){
   const alv=q.ask==='al'?`<tspan font-style="italic" fill="${red}">α = ?</tspan>`:(q.g.al?`α = ${q.g.al}`:'<tspan font-style="italic">α</tspan>');
   const mx=(Ax+Bx)/2,my=(Ay+By)/2,nx=-Math.sin(a),ny=-Math.cos(a);
   return `<svg class="sketch" viewBox="0 0 440 250" role="img" aria-label="${_`Skizze: Leuchtturm mit rechtwinkligem Dreieck`}">
-   <defs><linearGradient id="tsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7c4"/><stop offset="1" stop-color="#fbf3df"/></linearGradient></defs>
-   <rect width="440" height="${Ay}" fill="url(#tsky)"/>
-   <rect x="0" y="${Ay}" width="${Cx-6}" height="${250-Ay}" fill="#4a9fd8"/>${waves}
-   <path d="M${Cx-14} ${Ay}Q${Cx-6} ${Ay-6} ${Cx+bw/2} ${Ay-4}Q${Cx+bw+18} ${Ay-6} ${Cx+bw+40} ${Ay}V250H${Cx-14}Z" fill="#8a7a64"/>
-   <g shape-rendering="crispEdges">${tower}</g>
+   ${turmKulisse(Ay,Cx,bw)}
+   <g shape-rendering="crispEdges">${tower}</g><path d="M${Cx+bw*.62} ${Ay}L${Cx+bw-inset} ${top}L${Cx+bw-inset*0} ${top}L${Cx+bw} ${Ay}Z" fill="#000" opacity=".16"/>
+   <rect x="${Cx+bw/2-3}" y="${Ay-9}" width="6" height="9" fill="#3a2414"/><rect x="${lx-5}" y="${top-1}" width="${lw+10}" height="2" fill="#2a1a0c"/>
    <circle class="tglow" cx="${Cx+bw/2}" cy="${Ly}" r="12" fill="#ffe680" opacity=".55"/>
    ${beam}
    <path d="M${Ax} ${Ay}L${Cx} ${Cy}L${Bx} ${By}" fill="none" stroke="${ink}" stroke-width="1.4" stroke-dasharray="5 4"/>
@@ -1935,8 +1948,8 @@ function sketchTurm2(q){const F='STIX Two Text,serif',ink='#2b1d0e',red='#c0242c
   const txt=(x,y,s,anc='middle',col=ink)=>`<text x="${x}" y="${y}" text-anchor="${anc}" font-family="${F}" font-size="18" fill="${col}" ${halo}>${s}</text>`;
   const L1=q.k==='E'?q.P1:'A',L2=q.k==='E'?q.P2:'B';
   return `<svg class="sketch" viewBox="0 0 440 250" role="img" aria-label="${_`Skizze: Leuchtturm mit zwei rechtwinkligen Dreiecken`}">
-   <rect width="440" height="${Ay}" fill="#f6e7c4"/><rect x="0" y="${Ay}" width="${Cx-6}" height="54" fill="#4a9fd8"/>
-   <path d="M${Cx-14} ${Ay}Q${Cx+bw/2} ${Ay-8} ${Cx+bw+40} ${Ay-2}L440 ${Ay}V250H${Cx-14}Z" fill="#8a7a64"/><g shape-rendering="crispEdges">${tower}</g>
+   ${turmKulisse(Ay,Cx,bw)}<g shape-rendering="crispEdges">${tower}</g><rect x="${Cx+bw*.62}" y="${By}" width="${bw*.38}" height="${Ay-By}" fill="#000" opacity=".16"/>
+   <rect x="${Cx+bw/2-3}" y="${Ay-9}" width="6" height="9" fill="#3a2414"/><rect x="${Cx-5}" y="${By-1}" width="${bw+10}" height="2" fill="#2a1a0c"/>
    ${q.k==='E'?`<path d="M${Cx} ${By}H${x1+20}" stroke="${ink}" stroke-width="1.2" stroke-dasharray="5 4"/>`:''}
    <path d="M${x1} ${Ay}L${Cx} ${By}" stroke="${ink}" stroke-width="2"/><path d="M${x2} ${Ay}L${Cx} ${By}" stroke="${ink}" stroke-width="2"/>
    <path d="M${x1} ${Ay}H${Cx}" stroke="${ink}" stroke-width="1.4" stroke-dasharray="5 4"/>
@@ -2027,9 +2040,19 @@ function sketchGal(q){
   const P=q.pts,xs=P.map(p=>p.x),ys=P.map(p=>p.y),minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
   const sc=Math.min(300/(maxx-minx||1),165/(maxy-miny||1)),ox=220-(minx+maxx)/2*sc,oy=128+(miny+maxy)/2*sc;
   const Q=P.map(p=>({...p,X:ox+p.x*sc,Y:oy-p.y*sc}));const cx=Q.reduce((a,p)=>a+p.X,0)/3,cy=Q.reduce((a,p)=>a+p.Y,0)/3;
-  const F='STIX Two Text,serif',ink='#14243a',red='#c0242c',halo='stroke="#e8f4fb" stroke-width="4" paint-order="stroke" stroke-linejoin="round"';
+  const F='STIX Two Text,serif',ink='#1e2a3a',red='#c0242c',halo='stroke="#eef3ea" stroke-width="4" paint-order="stroke" stroke-linejoin="round"';
   const txt=(x,y,t,c=ink,anc='middle',sz=18)=>`<text x="${x}" y="${y}" text-anchor="${anc}" font-family="${F}" font-size="${sz}" fill="${c}" ${halo}>${t}</text>`;
-  let waves='';for(let i=0;i<22;i++)waves+=`<rect x="${(i*53)%430}" y="${12+(i*37)%225}" width="${8+i%3*4}" height="2" fill="#7fc0ea"/>`;
+  // Seekarte: Pergament, Wasser, Gradnetz, Tiefenlinien, Kompassrose, Rahmen
+  let waves=`<defs><radialGradient id="gW" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#d6ebe8"/><stop offset="1" stop-color="#b8d6dc"/></radialGradient></defs>
+    <rect width="440" height="250" fill="#ead9b0"/><rect x="8" y="8" width="424" height="234" fill="url(#gW)"/>`;
+  for(let x=8+44;x<432;x+=56)waves+=`<path d="M${x} 8V242" stroke="#8aa8b0" stroke-width=".8" stroke-dasharray="2 4"/>`;
+  for(let y=8+40;y<242;y+=52)waves+=`<path d="M8 ${y}H432" stroke="#8aa8b0" stroke-width=".8" stroke-dasharray="2 4"/>`;
+  for(let k=0;k<3;k++){const y0=30+k*78;waves+=`<path d="M8 ${y0}C80 ${y0-14} 140 ${y0+18} 220 ${y0+4}S360 ${y0-16} 432 ${y0+6}" fill="none" stroke="#9cc4cc" stroke-width="1.2"/>`}
+  {const rx=400,ry=40;waves+=`<g opacity=".85"><circle cx="${rx}" cy="${ry}" r="20" fill="none" stroke="#8a6a3a" stroke-width="1"/><circle cx="${rx}" cy="${ry}" r="15" fill="none" stroke="#8a6a3a" stroke-width=".6"/>
+    <path d="M${rx} ${ry-24}L${rx+4} ${ry}L${rx} ${ry+24}L${rx-4} ${ry}Z" fill="#8a6a3a"/><path d="M${rx-24} ${ry}L${rx} ${ry+4}L${rx+24} ${ry}L${rx} ${ry-4}Z" fill="#b89a6a"/><path d="M${rx} ${ry-24}L${rx+4} ${ry}H${rx-4}Z" fill="#c0242c"/>
+    <text x="${rx}" y="${ry-27}" text-anchor="middle" font-family="${F}" font-size="10" fill="#5a4020">N</text></g>`}
+  waves+=`<rect x="8" y="8" width="424" height="234" fill="none" stroke="#5a4020" stroke-width="2"/><rect x="4" y="4" width="432" height="242" fill="none" stroke="#8a6a3a" stroke-width="1"/>`;
+  for(let x=8;x<432;x+=28)waves+=`<rect x="${x}" y="4" width="14" height="4" fill="#5a4020"/><rect x="${x+14}" y="242" width="14" height="4" fill="#5a4020"/>`;
   let sides='',labels='',angs='',icons='';
   for(const [i,j,lab,ask] of q.sides){const a=Q[i],b=Q[j];sides+=`<path d="M${a.X} ${a.Y}L${b.X} ${b.Y}" stroke="${ask?red:ink}" stroke-width="2.6"/>`;
     if(lab){const mx=(a.X+b.X)/2,my=(a.Y+b.Y)/2,dx=mx-cx,dy=my-cy,l=Math.hypot(dx,dy)||1;labels+=txt(mx+dx/l*20,my+dy/l*20+6,lab,ask?red:ink)}}
@@ -2038,13 +2061,13 @@ function sketchGal(q){
     angs+=`<path d="M${v.X+r*Math.cos(a1)} ${v.Y+r*Math.sin(a1)}A${r} ${r} 0 0 ${sw} ${v.X+r*Math.cos(a2)} ${v.Y+r*Math.sin(a2)}" fill="none" stroke="${ask?red:ink}" stroke-width="1.8"/>`;
     labels+=txt(v.X+48*Math.cos(mid),v.Y+48*Math.sin(mid)+6,lab,ask?red:ink,'middle',16)}
   for(const p of Q){const dx=p.X-cx,dy=p.Y-cy,l=Math.hypot(dx,dy)||1,lx=p.X+dx/l*24,ly=p.Y+dy/l*24+6;
-    if(p.t==='L')icons+=`<circle cx="${p.X}" cy="${p.Y}" r="9" fill="#f4ecd8" stroke="${ink}" stroke-width="1.5"/><circle cx="${p.X}" cy="${p.Y}" r="6" fill="#c8343c"/><circle cx="${p.X}" cy="${p.Y}" r="3" fill="#ffd34d" class="tglow"/>`;
+    if(p.t==='L')icons+=`<circle cx="${p.X}" cy="${p.Y}" r="16" fill="#ffd34d" opacity=".28" class="tglow"/><circle cx="${p.X}" cy="${p.Y}" r="9" fill="#f4ecd8" stroke="${ink}" stroke-width="1.5"/><circle cx="${p.X}" cy="${p.Y}" r="6" fill="#c8343c"/><circle cx="${p.X}" cy="${p.Y}" r="3" fill="#ffd34d"/>`;
     else if(p.t==='S')icons+=`<g transform="translate(${p.X-9} ${p.Y-8})" shape-rendering="crispEdges"><rect x="0" y="10" width="18" height="4" fill="#5e3a1a"/><rect x="8" y="0" width="2" height="10" fill="#2a1a0c"/><rect x="2" y="2" width="6" height="7" fill="#fffaf0"/><rect x="10" y="3" width="5" height="6" fill="#fffaf0"/></g>`;
     else if(p.t==='B')icons+=`<circle cx="${p.X}" cy="${p.Y}" r="6" fill="#c8343c" stroke="#fff" stroke-width="2"/>`;
     else if(p.t==='H')icons+=`<rect x="${p.X-7}" y="${p.Y-7}" width="14" height="14" fill="#8a8a92" stroke="${ink}" stroke-width="1.5"/><rect x="${p.X-3}" y="${p.Y-3}" width="6" height="6" fill="#ffd34d"/>`;
     else icons+=`<path d="M${p.X-10} ${p.Y+6}L${p.X-4} ${p.Y-8}L${p.X+3} ${p.Y-3}L${p.X+10} ${p.Y+6}Z" fill="#8a7a64" stroke="${ink}" stroke-width="1.2"/>`;
     labels+=txt(lx,ly,p.n,ink,'middle',17)}
-  return `<svg class="sketch" viewBox="0 0 440 250" role="img" aria-label="${_`Skizze: Lageplan mit Leuchtturm und Schiffen`}"><rect width="440" height="250" fill="#4a9fd8"/>${waves}${sides}${angs}${icons}${labels}</svg>`;
+  return `<svg class="sketch" viewBox="0 0 440 250" role="img" aria-label="${_`Skizze: Lageplan mit Leuchtturm und Schiffen`}">${waves}${sides}${angs}${icons}${labels}</svg>`;
 }
 function genGal(kind){
   const D=Math.PI/180,pt=(n,t,x,y)=>({n,t,x,y}),pol=(r,a)=>[r*Math.cos(a*D),r*Math.sin(a*D)];
