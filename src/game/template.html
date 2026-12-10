@@ -298,7 +298,7 @@ const SCN={
   const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],dth=(x,y)=>B4[(y&3)*4+(x&3)]/16,vg=(x0,x1,y0,y1,cols,cond)=>{for(let y=y0;y<y1;y++){const u=(y-y0)/Math.max(1,y1-y0-1)*(cols.length-1),k=Math.min(cols.length-2,Math.floor(u)),f=u-k;for(let x=x0;x<x1;x++){if(cond&&!cond(x,y))continue;R(x,y,1,1,f>dth(x,y)?cols[k+1]:cols[k])}}};
   if(!hafenBG){const c=document.createElement('canvas');c.width=320;c.height=180;hafenBG=c;G=c.getContext('2d');
    // Mittagshimmel, gerastert, Sonne rechts mit Halo
-   vg(0,320,0,72,['#3a86d4','#4a94da','#5ca2e0','#70b0e6','#86beec','#9ccaf0','#b4d8f4','#cce6f8','#e0f0fa']);
+   vg(0,320,0,72,['#4a84c4','#5890ca','#689cd0','#7aa8d6','#8cb4da','#a0c2e0','#b4cfe4','#c8dbe8','#dae5ea']);
    for(let y=0;y<50;y++)for(let x=232;x<310;x++){const d=Math.hypot(x-270,y-20);if(d<9)R(x,y,1,1,d<6?'#fffef0':'#fff6c4');else if(d<30&&(1-(d-9)/21)*.8>dth(x,y)+.15)R(x,y,1,1,d<16?'#fff0c0':'#e8f4fa')}
    // Haufenwolken mit Schatten unten
    const cl=(x,y,sc)=>{const bl=(ox,oy,rx,ry)=>{for(let yy=-ry;yy<=ry;yy++){const w=Math.round(rx*Math.sqrt(1-(yy/ry)**2));for(let k=-w;k<w;k++){const px=x+ox+k,py=y+oy+yy,v=yy/ry;R(px,py,1,1,v<-.2?'#ffffff':v<.45?(dth(px,py)<.5?'#f4f8fc':'#ffffff'):(dth(px,py)<.6?'#d6e4f0':'#e6eef6'))}}};bl(8*sc,4*sc,10*sc,4*sc);bl(18*sc,0,9*sc,6*sc);bl(28*sc,3*sc,8*sc,4*sc);R(x,y+8*sc,38*sc,1,'#c4d6e6')};
@@ -306,7 +306,10 @@ const SCN={
    // ferne Insel im Dunst
    for(let k=0;k<70;k++){const h=Math.round(Math.sin(k/70*Math.PI)*9+Math.sin(k/7)*1.5);for(let y=70-h;y<70;y++)R(92+k,y,1,1,k>40&&dth(92+k,y)<.4?'#7aa2b2':'#6896a8')}
    // Meer: hinten hell, vorne tief
-   vg(0,320,72,114,['#b0dcf2','#8ccaee','#68b6e6','#4aa0da','#3a8ccc','#2e7cbc','#2670ac','#20629a']);R(0,72,320,1,'#eaf8ff');
+   vg(0,320,72,114,['#bcd2da','#9cbfcc','#80aabe','#6896ae','#55849e','#46748f','#3a6680','#305a72','#284e64']);R(0,72,320,1,'#e6eef0');
+   for(let y=73;y<84;y++){G.fillStyle=`rgba(214,228,234,${(.35*Math.pow(1-(y-73)/11,1.5)).toFixed(3)})`;G.fillRect(0,y,320,1)}
+   // Himmelsspiegelung: helle, flache Streifen im Wasser, nach vorne seltener
+   for(let i=0;i<60;i++){const y=76+Math.floor(Math.pow(rnd(),1.6)*36),x=rnd()*320,w=6+rnd()*22;G.fillStyle=`rgba(200,222,232,${(.18*(1-(y-76)/40)).toFixed(3)})`;G.fillRect(Math.round(x),y,Math.round(w),1)}
    G=g}
   g.drawImage(hafenBG,0,0);
   // Segelschiff am Horizont
@@ -314,14 +317,14 @@ const SCN={
   // Möwen
   [[70,30,1],[84,24,1.3],[180,38,.8],[230,18,1.1]].forEach(([x0,y0,sp],i)=>{const x=Math.round((x0+t*sp*.9)%360)-20,y=Math.round(y0+Math.sin(t/6+i*2)*2),up=((t+i*2)>>1)%2,c='#2a2a3a';
     R(x+3,y,1,1,c);if(up){R(x,y-2,1,1,c);R(x+1,y-1,2,1,c);R(x+4,y-1,2,1,c);R(x+6,y-2,1,1,c)}else{R(x,y,3,1,c);R(x+4,y,3,1,c);R(x,y+1,1,1,c);R(x+6,y+1,1,1,c)}});
-  for(let i=0;i<110;i++){const row=rnd()*7|0,y=74+row*6+(rnd()*4|0),w=2+row*2+(rnd()*3|0),x0=rnd()*316;if((i*7+(t>>2))%9===0)continue;const x=(x0+t*(.15+row*.12))%326-6;R(Math.round(x),y+((t+i)%16<8?0:1),w,1,row<2?'#e6f6ff':'#8fd0f2')}
-  for(let k=0;k<22;k++){const dx=rnd()*18|0,ww=4+(rnd()*6|0);if((k+(t>>1))%4===0)continue;R(262+dx-9+(k%3)+((k*5+t)>>2)%3-1,74+k*1.8,ww,1,'#fff6c8')}
+  for(let i=0;i<110;i++){const row=rnd()*7|0,y=74+row*6+(rnd()*4|0),w=2+row*2+(rnd()*3|0),x0=rnd()*316;if((i*7+(t>>2))%9===0)continue;const x=(x0+t*(.15+row*.12))%326-6,yy=y+((t+i)%16<8?0:1);if(row<3)R(Math.round(x),yy,w,1,row<1?'#d4e2e6':'#a8c6d2');else{R(Math.round(x),yy,w,1,i%3?'#7ea8bc':'#9cc0ce');R(Math.round(x)+1,yy+1,w-1,1,'#24485e')}}
+  for(let k=0;k<22;k++){const dx=rnd()*18|0,ww=4+(rnd()*6|0);if((k+(t>>1))%4===0)continue;R(262+dx-9+(k%3)+((k*5+t)>>2)%3-1,74+k*1.8,ww,1,k<8?'#fffaf0':'#f0f4e8')}
   // Boje und springender Fisch
-  {const by=84+((t>>2)%2);R(298,by,6,5,'#e0343c');R(298,by+2,6,1,'#f4f4f4');R(300,by-4,2,4,'#3a3a44');R(299,by-5,4,1,(t>>3)%2?'#ffe066':'#8a7a40');R(296,by+5,10,1,'#e6f6ff')}
+  {const by=84+((t>>2)%2);R(298,by,6,5,'#e0343c');R(298,by+2,6,1,'#f4f4f4');R(300,by-4,2,4,'#3a3a44');R(299,by-5,4,1,(t>>3)%2?'#ffe066':'#8a7a40');R(296,by+5,10,1,'#c8dce4');R(297,by+6,8,1,'#2a4e64')}
   {const cyc=t%80;if(cyc<12){const u=cyc/11,fx=118+Math.round(u*16),fy=88-Math.round(Math.sin(u*Math.PI)*9);R(fx,fy,4,2,'#c8d8e0');R(fx+(u<.5?4:-1),fy+(u<.5?1:-1),1,1,'#a0b0c0');R(fx+1,fy,1,1,'#2a2a3a')}else if(cyc<17){R(114,89,7,1,'#e6f6ff');R(132,89,7,1,'#e6f6ff');R(135,88-(cyc<14?1:0),2,1,'#e6f6ff')}}
   // Ruderboot vertäut am Steg
   {const b=(t>>3)%2,bx=150,by=84+b;R(bx+2,by,30,2,'#a8703a');R(bx,by+2,34,3,'#7a4a24');R(bx+3,by+5,28,2,'#5e3a1a');R(bx+3,by+2,28,1,'#4a2c16');R(bx+10,by+1,1,3,'#a8703a');R(bx+22,by+1,1,3,'#a8703a');
-   R(bx+6,by-2,16,1,'#c8a050');R(bx+20,by-3,3,2,'#8a5a2b');R(bx-2,by+7,38,1,'#cfeaf8');for(let k=0;k<12;k++)R(bx-12+k,by+3+(k>>1),1,1,'#c8a870')}
+   R(bx+6,by-2,16,1,'#c8a050');R(bx+20,by-3,3,2,'#8a5a2b');R(bx-2,by+7,38,1,'#bcd2da');for(let k=0;k<3;k++)for(let x=bx+2+k;x<bx+32-k;x++)if((x+k+(t>>2))%5)R(x+Math.round(Math.sin(t/5+k)*1),by+8+k,1,1,k?'#2c5068':'#3a6078');for(let k=0;k<12;k++)R(bx-12+k,by+3+(k>>1),1,1,'#c8a870')}
   if(!hafenFG){const c=document.createElement('canvas');c.width=320;c.height=180;hafenFG=c;G=c.getContext('2d');
   // Häuser in Dreiviertelansicht: Giebelseite vorne mit Fachwerk, Seitenwand und Dachfläche laufen nach hinten, braune Ziegel, dicke Traufe
   const poly=(pts,fn)=>{const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);for(let y=Math.floor(Math.min(...ys));y<=Math.ceil(Math.max(...ys));y++)for(let x=Math.floor(Math.min(...xs));x<=Math.ceil(Math.max(...xs));x++){let ins=false;for(let a=0,b=pts.length-1;a<pts.length;b=a++){const [xa,ya]=pts[a],[xb,yb]=pts[b];if((ya>y)!==(yb>y)&&x<(xb-xa)*(y-ya)/(yb-ya)+xa)ins=!ins}if(ins&&x>=0)fn(x,y)}};
@@ -365,6 +368,9 @@ const SCN={
    for(let y=118;y<180;y++){const sc=(y-40)/140;for(let x=0;x<320;x++){const xb=160+(x-160)/sc,bi=Math.floor((xb+600)/22),u=((xb+600)%22)/22,cj=Math.abs(((y-118)*(1+hsh(bi,2)*2.5)+bi*13)%(26*sc+12))<1;let c=PL[(hsh(bi,7)*5)|0];
      if(u<.06/sc*.4+.03)c='#4a2c14';else if(cj)c='#5e3a1a';else if(((u*9)%1)<.1&&hsh(x>>2,y)<.6)c='#8a5a2e';else if(hsh(x,y)>.988)c='#c89058';if(u>.92)c='#7a4a24';
      if(!cj&&Math.abs(((y-118)*(1+hsh(bi,2)*2.5)+bi*13)%(26*sc+12)-2)<.6&&(u<.25||u>.7))c='#2a1a0a';R(x,y,1,1,c)}}}
+  // Mittagslicht auf den Planken: rechts warm aufgehellt, links kühler, hinten leicht dunstig
+  for(let x=0;x<320;x+=2){const u=x/320;G.fillStyle=`rgba(255,226,160,${(.16*u*u).toFixed(3)})`;G.fillRect(x,118,2,62);G.fillStyle=`rgba(30,30,60,${(.12*(1-u)*(1-u)).toFixed(3)})`;G.fillRect(x,118,2,62)}
+  for(let y=118;y<130;y++){G.fillStyle=`rgba(200,214,224,${(.14*(1-(y-118)/12)).toFixed(3)})`;G.fillRect(0,y,320,1)}
   R(0,110,320,8,'#7a4a24');R(0,110,320,1,'#a8703a');R(0,116,320,2,'#3a2414');for(let x=6;x<320;x+=19)R(x,112,1,1,'#2a1a0a');
   // Leiter hinunter zu den Booten
   R(196,98,2,20,'#5e3a1a');R(206,98,2,20,'#5e3a1a');R(196,98,1,20,'#8a5a2b');R(206,98,1,20,'#8a5a2b');for(let y=101;y<117;y+=4)R(196,y,12,1,'#7a4a24');R(195,96,4,2,'#3a3a44');R(205,96,4,2,'#3a3a44');
@@ -373,11 +379,11 @@ const SCN={
   // Seestern und Muschel
   R(214,170,5,1,'#f08a3a');R(216,168,1,5,'#f08a3a');R(215,169,3,3,'#f08a3a');R(216,170,1,1,'#ffc070');R(240,174,3,2,'#f4e4d4');R(241,173,1,1,'#f4e4d4');R(240,175,3,1,'#c8a898');
   // Fässer
-  const barrel=(x,y)=>{R(x+1,y,10,16,'#8a5a2b');R(x,y+2,12,12,'#8a5a2b');R(x+2,y,3,16,'#a8703a');R(x,y+3,12,1,'#454552');R(x,y+12,12,1,'#454552');R(x+1,y,10,1,'#c08a50');R(x+9,y+1,2,14,'#6b4220');R(x,y+16,12,2,'#00000033')};
+  const barrel=(x,y)=>{R(x+1,y,10,16,'#8a5a2b');R(x,y+2,12,12,'#8a5a2b');R(x+2,y,3,16,'#a8703a');R(x,y+3,12,1,'#454552');R(x,y+12,12,1,'#454552');R(x+1,y,10,1,'#c08a50');R(x+9,y+1,2,14,'#6b4220');};
   barrel(18,130);barrel(31,134);barrel(24,120);
   // Kistenstapel rechts mit Seilrolle und Netz
   const crate=(x,y,w,h)=>{R(x,y,w,h,'#9a6234');R(x,y,w,1,'#c08a50');R(x,y+h-1,w,1,'#5e3a1a');R(x,y,1,h,'#5e3a1a');R(x+w-1,y,1,h,'#5e3a1a');for(let k=0;k<w;k++){const yy=y+Math.round(k*(h-1)/(w-1));R(x+k,yy,1,1,'#6b4220')}};
-  R(268,146,48,2,'#00000033');crate(270,126,24,20);crate(294,132,20,14);crate(276,108,18,18);
+  crate(270,126,24,20);crate(294,132,20,14);crate(276,108,18,18);
   // Anker an den Kisten
   R(262,124,1,22,'#3a3a44');R(263,124,1,22,'#5a5a66');R(260,128,6,1,'#3a3a44');R(261,120,4,1,'#3a3a44');R(260,121,1,3,'#3a3a44');R(265,121,1,3,'#3a3a44');R(261,123,4,1,'#3a3a44');
   for(let k=0;k<6;k++){R(257+k,141+Math.round(k*k/6),1,2,'#3a3a44');R(268-k,141+Math.round(k*k/6),1,2,'#3a3a44')}R(256,140,2,2,'#5a5a66');R(268,140,2,2,'#5a5a66');
@@ -389,7 +395,12 @@ const SCN={
   // Möwe auf dem Pfosten
   R(118,92,5,3,'#f4f4f4');R(122,91,2,2,'#f4f4f4');R(124,92,1,1,'#ffb347');R(118,93,2,1,'#9a9aa8');R(119,95,1,1,'#ffb347');R(121,95,1,1,'#ffb347');
    // Schatten der Fässer und Kisten fallen nach links (Sonne rechts)
-   G.fillStyle='rgba(50,25,10,.22)';for(const [x,y,w] of [[8,146,22],[20,150,20],[252,146,24],[258,146,30],[186,155,18]]){G.beginPath();G.moveTo(x+w,y);G.lineTo(x,y);G.lineTo(x-8,y+4);G.lineTo(x+w-8,y+4);G.closePath();G.fill()}
+   {const shad=(pts,a=.34)=>{G.fillStyle=`rgba(40,20,8,${a})`;G.beginPath();pts.forEach(([x,y],i)=>i?G.lineTo(x,y):G.moveTo(x,y));G.closePath();G.fill()};
+    for(let k=4;k<320;k+=38)shad([[k,118],[k+5,118],[k-5,128],[k-10,128]]);
+    shad([[140,118],[142,118],[126,138],[124,138]]);shad([[122,136],[132,136],[128,143],[118,143]],.22);
+    for(const [x,y] of [[18,146],[31,150],[24,146]])shad([[x,y],[x+12,y],[x+4,y+7],[x-8,y+7]],.24);
+    shad([[270,146],[314,146],[302,156],[258,156]],.26);shad([[262,146],[264,146],[254,152],[252,152]],.22);
+    shad([[195,155],[205,155],[199,159],[189,159]],.2)}
    G=g}
   g.drawImage(hafenFG,0,0);
   // Wimpelkette zwischen den Dächern
@@ -398,6 +409,10 @@ const SCN={
   // Krabbe läuft seitwärts
   {const ph=t%120,cx=Math.round(128+(ph<60?ph:120-ph)*.5),cy=174,lg=(t>>1)%2;R(cx,cy,6,3,'#d8432c');R(cx+1,cy-1,4,1,'#e8634c');R(cx+1,cy-2,1,1,'#2a2a3a');R(cx+4,cy-2,1,1,'#2a2a3a');R(cx-2,cy-1,2,2,'#d8432c');R(cx+6,cy-1,2,2,'#d8432c');
    for(let k=0;k<3;k++){R(cx-1,cy+1+k-lg,1,1,'#a8331c');R(cx+6,cy+1+k-(1-lg),1,1,'#a8331c')}R(cx,cy+3,6,1,'#00000033')}
+  // Vordergrund: eiserner Poller mit Tau links unten, Lichtkante von rechts
+  {for(let L=0;L<3;L++)for(let r=13;r>3;r-=3)for(let a=0;a<80;a++){const u=a/80*Math.PI*2,x=Math.round(14+Math.cos(u)*r*1.4),y=Math.round(176-L*2+Math.sin(u)*r*.45);if(y<180){R(x,y,2,2,'#5a4020');R(x,y,1,1,Math.cos(u)>.2&&Math.sin(u)<.3?'#e0c088':((a>>1)+r)%3?'#a8844a':'#7a5a30')}}
+   for(let y=150;y<172;y++){const w=y<154?9:7,x0=y<154?2:3;for(let x=x0;x<x0+w;x++)R(x,y,1,1,x>=x0+w-2?'#8a8a98':x>=x0+w-4?'#4a4a58':'#262630')}R(1,150,11,1,'#a8a8b4');R(2,153,9,1,'#1a1a22');
+   for(let k=0;k<14;k++)R(9+k,160+Math.round(k*k/14),1,2,k%3?'#8a6a3a':'#d8b878')}
   ambLoop('surf',.22);if(t%70===30&&Math.random()<.6)sfx('gull');
   if(first&&!RM){clearInterval(hafenTimer);let k=0;hafenTimer=setInterval(()=>{if(scene!=='hafen'){clearInterval(hafenTimer);ambLoop(null);return}SCN.hafen(++k)},110)}
  },
