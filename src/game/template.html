@@ -582,16 +582,18 @@ const SCN={
     const palm=(px,py,h,lean,sw=0)=>{const pts=[];for(let k=0;k<h;k++){const x=px+lean*Math.pow(k/h,1.6)*h*.35,w=Math.round(8-3*k/h);pts.push([x,py-k,w]);R(x-w/2,py-k,w,1,'#8a5a2b');R(x-w/2,py-k,2,1,'#b07a40');R(x+w/2-2,py-k,2,1,'#5e3a1a');if(k%5===0){R(x-w/2,py-k,w,1,'#6b4220');R(x-w/2+1,py-k-1,w-2,1,'#9a6a3a')}}
       const [tx,ty]=pts[h-1];
       const frond=(a,L,droop,c1,c2)=>{let lx=tx,ly=ty;a+=sw*(.6+L/40);droop+=sw*2*Math.cos(a);for(let i=1;i<=L;i++){const u=i/L,x=tx+Math.cos(a)*i,y=ty+Math.sin(a)*i*.6+droop*u*u*L*.5;R(x,y,2,2,c1);const lf=Math.round(7*(1-u*.6));for(let k=1;k<=lf;k++){R(x-Math.sin(a)*k*.45,y+k,1,1,k%2?c1:c2);R(x+Math.sin(a)*k*.45+1,y+k*.9,1,1,k%3?c2:c1);if(i%3===0)R(x-Math.sin(a)*k*.2+1,y-k*.5,1,1,c1)}lx=x;ly=y}};
-      [[Math.PI*1.2,20,.5,1],[-Math.PI*.2,20,.5,1],[Math.PI,28,1.1],[Math.PI*1.12,24,.7],[Math.PI*.88,26,1.3],[Math.PI*.78,20,1.6],[0,28,1.1],[-Math.PI*.12,24,.7],[Math.PI*.12,26,1.3],[Math.PI*.22,20,1.6],[-Math.PI*.5,14,-.2],[-Math.PI*.62,14,-.1],[-Math.PI*.38,14,-.1],[Math.PI*1.35,20,.4],[-Math.PI*.35,20,.4]].forEach(([a,L,d,back],i)=>frond(a,L,d,back?'#1f6b2a':i%2?'#2f8f3a':'#3aa044',back?'#174f20':'#1f6b2a'));
-      R(tx-4,ty-1,9,4,'#5e3a1a');R(tx-3,ty+2,3,3,'#6b4220');R(tx+1,ty+3,3,3,'#7a4a24');R(tx-2,ty+2,1,1,'#a8703a');R(tx+2,ty+3,1,1,'#a8703a')};
+      [[Math.PI*1.2,20,.5,1],[-Math.PI*.2,20,.5,1],[Math.PI,28,1.1],[Math.PI*1.12,24,.7],[Math.PI*.88,26,1.3],[Math.PI*.78,20,1.6],[0,28,1.1],[-Math.PI*.12,24,.7],[Math.PI*.12,26,1.3],[Math.PI*.22,20,1.6],[-Math.PI*.72,22,.9],[-Math.PI*.28,22,.9],[-Math.PI*.56,17,.5,1],[-Math.PI*.44,17,.5,1],[Math.PI*1.35,20,.4],[-Math.PI*.35,20,.4]].forEach(([a,L,d,back],i)=>frond(a,L,d,back?'#1f6b2a':i%2?'#2f8f3a':'#3aa044',back?'#174f20':'#1f6b2a'));
+      const nut=(x,y)=>{R(x-1,y,3,1,'#5a3a1c');R(x-2,y+1,5,2,'#6b4220');R(x-1,y+3,3,1,'#4a2c14');R(x-1,y+1,1,1,'#a8783e')};nut(tx-3,ty+2);nut(tx+2,ty+3);nut(tx-1,ty+5)};
     {const G0=G;strandFG.p=[];for(let k=0;k<8;k++){const cp=document.createElement('canvas');cp.width=320;cp.height=180;G=cp.getContext('2d');const s=Math.sin(k/8*Math.PI*2)*.05;palm(16,160,86,1,s);palm(304,172,70,-1,-s*.8);rimLit(cp,'#ffe0a0',.42,.8);strandFG.p.push(cp)}G=G0}
     // Wrack: Rumpf mit geradem Kiel, Sprung im Deck, Spiegelheck
     const top=x=>Math.round(110+(x-110)*.05-7*((x-182)/70)**2),kl=x=>146+(x-110)*.05,bot=x=>x>=140?Math.round(kl(x)):Math.round(top(110)+3+(kl(140)-top(110)-3)*Math.sqrt(Math.max(0,(x-110)/30)));
-    for(let x=110;x<251;x++){const a=top(x),b=x>246?a+Math.round((bot(x)-a)*(1-(x-246)*.06)):bot(x);for(let y=a;y<=b;y++){const o=y-a,n=hsh(x,y),band=(o/4|0)%2;
+    const aT=top(214)-24,bK=bot(244),xe=y=>Math.round(240+13*Math.pow(Math.max(0,Math.min(1,(bK-y)/(bK-aT))),.65));
+    for(let x=110;x<254;x++){const a=top(Math.min(x,246)),b=x>240?Math.min(bot(240),bK):bot(x);for(let y=a;y<=b;y++){if(x>xe(y))continue;const o=y-a,n=hsh(x,y),band=(o/4|0)%2;
         let c=o<8?(band?'#9a6a34':'#a8783e'):o<18?(band?'#7a4a24':'#8a5a2b'):(band?'#5a3418':'#6a3e1e');if(o%4===0)c='#3a2414';if(n<.04)c='#4a2c16';
         if(o===6||o===7||o===16||o===17)c='#2e1a0c';if(o>24&&n<.015)c='#c8c8c0';if(o>26&&n>.985)c='#3f6a32';R(x,y,1,1,c)}
-      R(x,a,1,1,'#c89458');if(x%10===0)for(let y=a+2;y<b-2;y+=6)R(x,y,1,1,'#2a1a0a')}
-    for(let y=top(250);y<bot(246);y++)R(250,y,1,1,'#3a2414');for(let y=top(110);y<bot(112);y++)R(110+Math.round((y-top(110))*.06),y,1,1,'#3a2414');
+      if(x<=xe(a))R(x,a,1,1,'#c89458');if(x%10===0)for(let y=a+2;y<b-2;y+=6)if(x<=xe(y))R(x,y,1,1,'#2a1a0a')}
+    for(let y=aT;y<=bK;y++){const x=xe(y);if(y>=top(246)){R(x,y,1,1,'#3a2414');R(x-1,y,1,1,'#5a3418')}}
+    for(let y=top(246)+4;y<bK-2;y+=5){const x=xe(y);R(x-6,y,6,1,'#3a2414')}for(let y=top(110);y<bot(112);y++)R(110+Math.round((y-top(110))*.06),y,1,1,'#3a2414');
     // Stückpforten, teils mit hängenden Deckeln
     for(let x=146;x<212;x+=13){const y=top(x)+9;R(x,y,6,5,'#140a04');R(x,y,6,1,'#c8a050');if(hsh(x,2)<.5){R(x+1,y+5,4,4,'#6a3e1e');R(x+1,y+5,4,1,'#c8a050')}}
     // Bruch mit Spanten
@@ -605,12 +607,14 @@ const SCN={
     // Bugspriet und Galionsfigur
     for(let k=0;k<28;k++)R(114-k,top(114)-8-Math.round(k*.5),2,2,'#6b4220');R(106,top(110)+1,5,9,'#c8a050');R(105,top(110),3,3,'#e0b860');R(107,top(110)+10,3,3,'#a88038');
     // Achterkastell mit Galeriefenstern und Laterne
-    {const sx=214,sy=top(214)-20;R(sx,sy,37,21,'#6a3e1e');R(sx,sy,37,2,'#c89458');R(sx,sy+20,37,1,'#3a2414');R(sx+36,sy,1,21,'#3a2414');
-     for(let k=0;k<4;k++){R(sx+4+k*8,sy+6,5,7,'#2a3a4a');R(sx+4+k*8,sy+6,5,1,'#c8a050');R(sx+6+k*8,sy+6,1,7,'#6a3e1e');if(k===2)R(sx+4+k*8,sy+9,5,4,'#140a04')}
-     for(let k=0;k<37;k+=4)R(sx+k,sy-4,2,4,'#5e3a1a');R(sx,sy-4,37,1,'#8a5a2b');R(sx+31,sy-12,4,8,'#2a2a34');R(sx+32,sy-11,2,5,'#8a7a40');R(sx+32,sy-14,2,2,'#2a2a34')}
+    {const sx=214,sy=top(214)-20,ct=x=>sy-Math.round(Math.pow(Math.max(0,x-sx)/38,2)*5);let xr=sx;
+     for(let x=sx;x<254;x++){const c0=ct(x);if(x>xe(c0+2))break;xr=x;for(let y=c0;y<=top(Math.min(x,246));y++){if(x>xe(y))continue;R(x,y,1,1,(y-c0)%5===4?'#5a3418':'#6a3e1e')}R(x,c0,1,2,'#c89458');R(x,top(Math.min(x,246)),1,1,'#3a2414')}
+     for(let k=0;k<4;k++){const wx=sx+3+k*8,wy=ct(wx)+6;R(wx,wy,5,7,'#2a3a4a');R(wx,wy,5,1,'#c8a050');R(wx+2,wy,1,7,'#6a3e1e');if(k===2)R(wx,wy+3,5,4,'#140a04')}
+     for(let x=sx;x<=xr;x++){const c0=ct(x);R(x,c0-4,1,1,'#8a5a2b');if((x-sx)%4<2)R(x,c0-3,1,3,'#5e3a1a')}
+     const lx=xr-3,ly=ct(lx);R(lx,ly-12,4,8,'#2a2a34');R(lx+1,ly-11,2,5,'#8a7a40');R(lx+1,ly-14,2,2,'#2a2a34')}
     // Masten: Grossmast gebrochen und schräg, Fockmast abgebrochen
     for(let k=0;k<78;k++){const x=184+Math.round(k*.42),y=top(184)-k;R(x,y,4,1,k%6?'#6b4220':'#4a2c16');R(x,y,1,1,'#9a6a34')}
-    {const mx=184+33,my=top(184)-78;R(mx-1,my-4,4,5,'#4a2c16');R(mx,my-6,2,2,'#c8a050');R(196,top(184)-60,44,3,'#5e3a1a');R(196,top(184)-60,44,1,'#8a5a2b')}
+    {const mx=184+33,my=top(184)-78;R(mx-1,my-4,4,5,'#4a2c16');R(mx,my-6,2,2,'#c8a050');R(192,top(184)-60,54,3,'#5e3a1a');R(192,top(184)-60,54,1,'#8a5a2b')}
     for(let k=0;k<26;k++){const x=146+Math.round(k*.15),y=top(146)-k;R(x,y,3,1,'#6b4220')}for(let k=0;k<5;k++)R(145+k,top(146)-27+(k%2),1,2+(k%3),'#4a2c16');
     for(let k=0;k<44;k++)R(116+k*1.6,top(116)-9-k*.85,1,1,'#c8a870');for(let k=0;k<30;k++)R(200+k*.9,top(184)-58+k*1.8,1,1,'#c8a870');
     // angespülte Planken, Fass, Seil
@@ -624,7 +628,7 @@ const SCN={
    if(!strandFG.zk){const ph=t%16;if(ph<6){const r=ph<3?ph:6-ph;R(207,154-r,1,2*r+1,'#ffffff');R(207-r,154,2*r+1,1,'#ffffff')}}
    if(!strandFG.fl){const ph=(t+7)%22;if(ph<6){const r=ph<3?ph:6-ph;R(90,140-r,1,2*r+1,'#ffffff');R(90-r,140,2*r+1,1,'#ffffff')}}
    // zerrissenes Segel flattert
-   {const sx=200,y0=54+1;for(let r=0;r<24;r++){const w=34-r*.4,off=Math.round(Math.sin(t/6+r/5)*1.5);for(let k=0;k<w;k++){if(hsh(k+r*3,r)<.08||(r>18&&hsh(k,r)<.4))continue;R(sx+k+off-Math.round(r*.15),y0+r,1,1,(k+r)%9===0?'#c8bca8':'#e8dcc4')}}}
+   {const sx=195,y0=54+1;for(let r=0;r<31;r++){const w=46-r*.45,off=Math.round(Math.sin(t/6+r/5)*(1+r/16));for(let k=0;k<w;k++){if(hsh(k+r*3,r)<.07||(r>24&&hsh(k,r)<.4)||(r>20&&k>w-5&&hsh(k,r+2)<.5))continue;R(sx+k+off-Math.round(r*.15),y0+r,1,1,(k+r)%9===0?'#c8bca8':'#e8dcc4')}}}
    // Möwe auf dem Mast, hüpft ab und zu
    {const mx=216,my=31,hop=(t%90)<4?1:0,lk=(t%60)<30;R(mx,my-hop,5,3,'#f8f8f8');R(mx+1,my+1-hop,3,1,'#c8d0d8');R(lk?mx+4:mx-1,my-1-hop,2,2,'#f8f8f8');R(lk?mx+6:mx-2,my-hop,1,1,'#f0a030');R(lk?mx+5:mx-1,my-1-hop,1,1,'#2a2a3a');R(mx+1,my+3,1,1,'#f0a030');R(mx+3,my+3,1,1,'#f0a030')}
    // Rauch aus dem Kamin des Wärterhauses
