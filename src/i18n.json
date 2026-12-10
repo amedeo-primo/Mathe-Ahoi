@@ -4558,5 +4558,117 @@
 "Beide Seiten mal": [
 "Multiply both sides by",
 "Moltiplico entrambi i membri per"
+],
+"<b>Gefangen!</b> Du sitzt im Kerker des Gouverneurs. Fortsetzung folgt...": [
+"<b>Captured!</b> You are in the governor's dungeon. To be continued...",
+"<b>Prigioniero!</b> Sei nelle segrete del governatore. Continua..."
+],
+"<b>Auftrag:</b> Geh in die Taverne und sprich mit den Seeleuten. Vielleicht kommt jemand in deine Crew.": [
+"<b>Task:</b> Go to the tavern and talk to the sailors. Maybe someone will join your crew.",
+"<b>Missione:</b> Vai in taverna e parla con i marinai. Forse qualcuno si unirà alla tua ciurma."
+],
+"<b>Auftrag:</b> Lass dich beim Barbier Figaro im Dorf von den Läusen befreien ({0}/{1}).": [
+"<b>Task:</b> Get rid of your lice at Figaro the barber in the village ({0}/{1}).",
+"<b>Missione:</b> Fatti liberare dai pidocchi dal barbiere Figaro nel villaggio ({0}/{1})."
+],
+"Ich bin Kapitän Rotbart! Na ja, eigentlich nur Matrose Rotbart. Aber eine Crew? Da wäre ich dabei!": [
+"I am Captain Redbeard! Well, actually just sailor Redbeard. But a crew? Count me in!",
+"Sono il capitano Barbarossa! Be', in realtà solo il marinaio Barbarossa. Ma una ciurma? Ci sto!"
+],
+"Ich segle seit zehn Jahren. Du suchst Leute für dein Schiff? Erzähl mir mehr...": [
+"I've been sailing for ten years. You are looking for people for your ship? Tell me more...",
+"Navigo da dieci anni. Cerchi gente per la tua nave? Raccontami..."
+],
+"Sergeant der Wache": [
+"Sergeant of the guard",
+"Sergente della guardia"
+],
+"Halt! Im Namen des Gouverneurs! Aus Figaros Laden ist ein stählerner <b>Läusekamm</b> verschwunden, und du warst als Letzter dort. Abführen!": [
+"Halt! In the name of the governor! A steel <b>lice comb</b> has vanished from Figaro's shop, and you were the last one there. Take them away!",
+"Alt! In nome del governatore! Dalla bottega di Figaro è sparito un <b>pettine</b> d'acciaio, e tu sei stato l'ultimo a essere lì. Portatelo via!"
+],
+"Halt! Im Namen des Gouverneurs! Du stellst ohne Erlaubnis eine <b>Piratencrew</b> zusammen. Das ist verboten. Abführen!": [
+"Halt! In the name of the governor! You are putting together a <b>pirate crew</b> without permission. That is forbidden. Take them away!",
+"Alt! In nome del governatore! Stai mettendo insieme una <b>ciurma di pirati</b> senza permesso. È vietato. Portatelo via!"
+],
+"Aber ich...!": [
+"But I...!",
+"Ma io...!"
+],
+"Psst! Neu hier? Ich bin <b>Silas</b>. Ich sitze schon seit Jahren in diesem Loch. Und weisst du, warum? Weil ich als Einziger weiss, wo <b>Knochen-Bens Schatz</b> liegt. Der Gouverneur will es aus mir herausquetschen.": [
+"Psst! New here? I'm <b>Silas</b>. I've been stuck in this hole for years. And do you know why? Because I'm the only one who knows where <b>Bones Ben's treasure</b> is. The governor wants to squeeze it out of me.",
+"Psst! Nuovo qui? Sono <b>Silas</b>. Sono chiuso in questo buco da anni. E sai perché? Perché sono l'unico a sapere dov'è il <b>tesoro di Ben Ossa</b>. Il governatore vuole strapparmelo."
+],
+"Wenn wir hier rauskommen, zeige ich dir den Weg. Aber das Schloss ist stark. Dafür bräuchte man etwas Dünnes aus <b>Stahl</b>, das sich nicht verbiegt...": [
+"If we get out of here, I'll show you the way. But the lock is strong. You would need something thin made of <b>steel</b> that doesn't bend...",
+"Se usciamo di qui, ti mostro la strada. Ma la serratura è robusta. Servirebbe qualcosa di sottile, d'<b>acciaio</b>, che non si pieghi..."
+],
+"Etwas Dünnes aus Stahl, das sich nicht verbiegt... Figaros <b>Läusekamm</b>! Den habe ich noch. Aber Brutus schaut gerade her. Ich muss auf den richtigen Moment warten.": [
+"Something thin made of steel that doesn't bend... Figaro's <b>lice comb</b>! I still have it. But Brutus is looking this way. I have to wait for the right moment.",
+"Qualcosa di sottile, d'acciaio, che non si pieghi... il <b>pettine</b> di Figaro! Ce l'ho ancora. Ma Brutus sta guardando da questa parte. Devo aspettare il momento giusto."
+],
+"Etwas Dünnes aus Stahl... Hätte ich bloss bei Figaro besser aufgepasst!": [
+"Something thin made of steel... If only I had kept my eyes open at Figaro's!",
+"Qualcosa di sottile d'acciaio... Se solo fossi stato più attento da Figaro!"
+],
+"<b>Fortsetzung folgt!</b> Hier endet das Abenteuer vorläufig. Bald geht es weiter: Kannst du mit Silas aus dem Kerker fliehen?": [
+"<b>To be continued!</b> The adventure ends here for now. It will go on soon: can you escape from the dungeon with Silas?",
+"<b>Continua!</b> Per ora l'avventura finisce qui. Presto si prosegue: riuscirai a fuggire dalle segrete con Silas?"
+],
+"Fortsetzung folgt": [
+"To be continued",
+"Continua"
+],
+"Neue Kapitel kommen bald": [
+"New chapters coming soon",
+"Nuovi capitoli in arrivo"
+],
+"Ruhe da drin! Noch ein Wort und es gibt nur Wasser und altes Brot!": [
+"Quiet in there! One more word and it's only water and stale bread!",
+"Silenzio lì dentro! Ancora una parola e avrai solo acqua e pane raffermo!"
+],
+"Glotz nicht so! Aus diesem Kerker ist noch keiner entkommen.": [
+"Stop staring! Nobody has ever escaped from this dungeon.",
+"Non fissarmi così! Da queste segrete non è mai scappato nessuno."
+],
+"Der Gouverneur entscheidet morgen, was mit dir passiert. Hehehe.": [
+"The governor will decide tomorrow what happens to you. Hehehe.",
+"Domani il governatore deciderà cosa fare di te. Ehehe."
+],
+"Was ist? Willst du Ärger?": [
+"What? Looking for trouble?",
+"Che c'è? Cerchi guai?"
+],
+"Ein dickes, rostiges Schloss. Die Zähne von Figaros Läusekamm verbiegen sich nie... Ob man damit das Schloss knacken könnte? Aber nicht, solange Brutus hier herumläuft.": [
+"A thick, rusty lock. The teeth of Figaro's lice comb never bend... Could you pick the lock with it? But not while Brutus is walking around here.",
+"Una serratura grossa e arrugginita. I denti del pettine di Figaro non si piegano mai... Si potrà scassinare la serratura? Ma non finché Brutus gira qui intorno."
+],
+"Ein dickes, rostiges Schloss. Mit blossen Händen geht da gar nichts.": [
+"A thick, rusty lock. Nothing doing with bare hands.",
+"Una serratura grossa e arrugginita. A mani nude non c'è niente da fare."
+],
+"Die Wachen werfen dich in eine Zelle im <b>Kerker des Gouverneurs</b>. Krachend fällt die Gittertür ins Schloss.": [
+"The guards throw you into a cell in the <b>governor's dungeon</b>. The barred door slams shut with a crash.",
+"Le guardie ti gettano in una cella delle <b>segrete del governatore</b>. La porta a sbarre si chiude con un tonfo."
+],
+"Na toll. Und jetzt? In der Zelle nebenan sitzt jemand...": [
+"Great. Now what? There is someone in the next cell...",
+"Fantastico. E adesso? Nella cella accanto c'è qualcuno..."
+],
+"Rede mit dem Gefangenen Silas": [
+"Talk to the prisoner Silas",
+"Parla con il prigioniero Silas"
+],
+"Untersuche das Schloss": [
+"Examine the lock",
+"Esamina la serratura"
+],
+"Rede mit dem Kerkermeister Brutus": [
+"Talk to Brutus the jailer",
+"Parla con il carceriere Brutus"
+],
+"Kerkermeister Brutus": [
+"Brutus the jailer",
+"Il carceriere Brutus"
 ]
 }

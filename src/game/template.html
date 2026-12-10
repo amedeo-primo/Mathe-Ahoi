@@ -254,7 +254,7 @@ const S=()=>{const p=P();if(!p)return{};p.isl=p.isl||{hafen:0,fackel:false,grott
   if(s.turm===undefined){s.turm=Math.min(4,s.grotte||0);s.karte1=!!s.fackel;s.licht=!!s.fackel&&s.turm>0;s.laterne=s.turm>=4;s.karte2=s.turm>=4;s.final=s.truhe?3:0}
   if(s.floehe){s.laeuse=true;delete s.floehe}
   if(s.strand===undefined){const old=(s.jo||0)>0||!!s.fernrohr||(s.hafen||0)>0||!!s.fackel||(s.turm||0)>0;s.strand=old;s.jakob=old;s.mara=old}return s};
-const startScene=()=>P()&&!S().strand?'strand':'karte';
+const startScene=()=>P()&&S().verhaftet?'gefaengnis':P()&&!S().strand?'strand':'karte';
 const stat=(k,ok)=>{const s=S();if(!P())return;s.st=s.st||{};const a=s.st[k]=s.st[k]||[0,0];a[ok?0:1]++;save()};
 const SHOW_CAVE=false; // Schatzhöhle vorerst versteckt (kommt in einem späteren Kapitel)
 const found=()=>{const s=S();return SHOW_CAVE&&!!(s.karte1&&s.karte2)};
@@ -1200,6 +1200,9 @@ function quest(){let q=document.getElementById('quest');if(!q){q=document.create
   else if(!s.laterne)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem Wärter im Leuchtturm (${s.turm||0}/${TURM_ZIEL}). Belohnung: Laterne`}</span>`;
   else if(!s.sextant)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem alten Wärter Jakob oben auf der Galerie (${s.gal||0}/${GAL_ZIEL}). Belohnung: Kartenteil`}</span>`;
   else if(!s.tavBesucht)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Such in der Taverne im Dorf nach neuen Leuten für deine Crew.`}</span>`;
+  else if(s.verhaftet)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Gefangen!</b> Du sitzt im Kerker des Gouverneurs. Fortsetzung folgt...`}</span>`;
+  else if(s.barbFertig)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Geh in die Taverne und sprich mit den Seeleuten. Vielleicht kommt jemand in deine Crew.`}</span>`;
+  else if(s.laeuse)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Lass dich beim Barbier Figaro im Dorf von den Läusen befreien (${s.barb||0}/${BARB_ZIEL}).`}</span>`;
   else if(!SHOW_CAVE)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Die Crew wächst!</b> Neue Abenteuer warten bald. Bis dahin: weiter üben und Dublonen sammeln.`}</span>`;
   else if(!s.truhe)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Die Schatzkarte ist komplett! Öffne die Truhe in der Schatzhöhle (${s.final||0}/3)`}</span>`;
   else q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Geschafft!</b> Weitere Orte öffnen sich bald.`}</span>`;

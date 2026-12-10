@@ -56,7 +56,7 @@ def main():
             .replace('{{AVATAR}}', read('game', 'avatar.js'))
             .replace('{{CONFIG}}', config)
             .replace('{{I18N}}', i18n)
-            .replace('{{SLOT}}', sounds_js() + read('game', 'slot.js') + '\n' + read('game', 'barbier.js') + '\n' + read('game', 'npc_anim.js'))
+            .replace('{{SLOT}}', sounds_js() + read('game', 'slot.js') + '\n' + read('game', 'barbier.js') + '\n' + read('game', 'npc_anim.js') + '\n' + read('game', 'kerker.js'))
             .replace('{{ONLINE}}', read('net.js') + '\n' + read('game', 'online.js')))
     left = re.findall(r'\{\{[A-Z0-9_]+\}\}', game)
     if left:
