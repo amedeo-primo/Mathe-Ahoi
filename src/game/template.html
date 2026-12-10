@@ -603,7 +603,9 @@ const SCN={
     for(let x=116;x<248;x+=5+(hsh(x,4)*6|0)){const b=bot(x)-3;for(let k=0;k<4+(hsh(x,6)*4|0);k++)R(x+(k%2),b-k,1,1,k%2?'#3f6a32':'#2f5a2a')}
     // Reling, Back am Bug
     for(let x=140;x<214;x++){const a=top(x);if(x%7===0&&hsh(x,3)<.8)R(x,a-5,2,5,'#5e3a1a');if(!(x>166&&x<176))R(x,a-5,1,1,'#8a5a2b')}
-    R(114,top(118)-7,26,7,'#7a4a24');R(114,top(118)-8,26,1,'#c89458');for(let k=118;k<138;k+=6)R(k,top(118)-5,3,3,'#140a04');
+    {const ya=top(112)-9,yb=top(141)-5,fy=x=>Math.round(ya+(yb-ya)*(x-112)/29);for(let x=110;x<142;x++){const a=fy(x),b=top(x)+2;for(let y=a;y<=b;y++){if(x<110+Math.round((b-y)*.25))continue;R(x,y,1,1,(y-a)%4===3?'#6a3e1e':'#7a4a24')}const x0=Math.max(x,110+Math.round((b-a)*.25));if(x===x0){R(x,a,1,1,'#e8c060');R(x,a+1,1,1,'#a87c2c')}}
+     for(let x=112;x<142;x++){const a=fy(x);R(x,a,1,1,'#e8c060');R(x,a+1,1,1,'#a87c2c');R(x,a-3,1,1,'#8a5a2b');if(x%4===0)R(x,a-2,1,2,'#5e3a1a')}
+     for(const k of [119,127,135]){const y=fy(k)+3;R(k-1,y-1,5,5,'#d8a840');R(k,y,3,3,'#140a04');R(k,y,1,1,'#2a3a4a')}}
     // Bugspriet und Galionsfigur
     for(let k=0;k<28;k++)R(114-k,top(114)-8-Math.round(k*.5),2,2,'#6b4220');R(106,top(110)+1,5,9,'#c8a050');R(105,top(110),3,3,'#e0b860');R(107,top(110)+10,3,3,'#a88038');
     // Achterkastell mit Galeriefenstern und Laterne
@@ -611,7 +613,14 @@ const SCN={
      for(let x=sx;x<254;x++){const c0=ct(x);if(x>xe(c0+2))break;xr=x;for(let y=c0;y<=top(Math.min(x,246));y++){if(x>xe(y))continue;R(x,y,1,1,(y-c0)%5===4?'#5a3418':'#6a3e1e')}R(x,c0,1,2,'#c89458');R(x,top(Math.min(x,246)),1,1,'#3a2414')}
      for(let k=0;k<4;k++){const wx=sx+3+k*8,wy=ct(wx)+6;R(wx,wy,5,7,'#2a3a4a');R(wx,wy,5,1,'#c8a050');R(wx+2,wy,1,7,'#6a3e1e');if(k===2)R(wx,wy+3,5,4,'#140a04')}
      for(let x=sx;x<=xr;x++){const c0=ct(x);R(x,c0-4,1,1,'#8a5a2b');if((x-sx)%4<2)R(x,c0-3,1,3,'#5e3a1a')}
-     const lx=xr-3,ly=ct(lx);R(lx,ly-12,4,8,'#2a2a34');R(lx+1,ly-11,2,5,'#8a7a40');R(lx+1,ly-14,2,2,'#2a2a34')}
+     // vergoldete Schnitzereien: Kranzleiste, Perlstab, Gesims, Heckkante, Wappen
+     const GO='#d8a840',GH='#f2d070',GD='#8a6420';
+     for(let x=sx;x<=xr;x++){const c0=ct(x);R(x,c0,1,1,GH);R(x,c0+1,1,1,GO);R(x,c0+2,1,1,GD);if(x%2===0)R(x,c0+4,1,1,GO);R(x,c0+14,1,1,x%3?GO:GD);R(x,c0+15,1,1,GD);if(x%4===1)R(x,c0+16,1,2,GO)}
+     for(let k=0;k<5;k++){const wx=sx+1+k*8,wy=ct(wx)+6;R(wx,wy+1,1,5,GO);R(wx,wy,1,1,GH);R(wx-1,wy+6,3,1,GD)}
+     for(let y=ct(xr);y<top(246)+10;y++){const x=xe(y);if(x>xr+3)continue;R(x,y,1,1,(y%4===0)?GH:GO);R(x-1,y,1,1,GD)}
+     {const cx=xr-9,cy=ct(cx)+18;R(cx,cy,5,5,GO);R(cx+1,cy+1,3,3,'#b8283a');R(cx+2,cy+1,1,3,GH);R(cx+1,cy+5,3,1,GO);R(cx+2,cy+6,1,1,GO);R(cx-2,cy+1,2,1,GO);R(cx+5,cy+1,2,1,GO);R(cx-2,cy+2,1,1,GD);R(cx+6,cy+2,1,1,GD)}
+     for(let x=sx-30;x<=xr;x++){const y=top(Math.min(x,246))+5;if(x>xe(y))continue;R(x,y,1,1,x%5?GO:GH)}
+     const lx=xr-3,ly=ct(lx);R(lx,ly-12,4,8,'#2a2a34');R(lx+1,ly-11,2,5,'#ffd878');R(lx,ly-12,4,1,GO);R(lx,ly-5,4,1,GO);R(lx+1,ly-14,2,2,GO);R(lx+1,ly-15,2,1,GH)}
     // Masten: Grossmast gebrochen und schräg, Fockmast abgebrochen
     for(let k=0;k<78;k++){const x=184+Math.round(k*.42),y=top(184)-k;R(x,y,4,1,k%6?'#6b4220':'#4a2c16');R(x,y,1,1,'#9a6a34')}
     {const mx=184+33,my=top(184)-78;R(mx-1,my-4,4,5,'#4a2c16');R(mx,my-6,2,2,'#c8a050');R(192,top(184)-60,54,3,'#5e3a1a');R(192,top(184)-60,54,1,'#8a5a2b')}
