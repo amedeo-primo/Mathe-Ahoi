@@ -1482,7 +1482,7 @@ const ENTER={
   hot(106,40,146,108,'Untersuche das Wrack',think);
   const zh=s.zirkel?{remove(){}}:hot(194,146,26,26,'Etwas glitzert im Sand',pick);
   hot(244,0,60,70,'Zum Leuchtturm',toTurm);tag(272,72,_`Leuchtturm →`);
-  if(s.strand){hot(0,30,40,60,'Zurück zur Karte',()=>go('karte'));tag(20,30,_`← Karte`)}
+  hot(0,30,40,60,'Zurück zur Karte',()=>go('karte'));tag(20,30,_`← Karte`);
   if(!P()){say(_`Erzähler`,_`Ahoi! Wer bist du? Wähle zuerst deinen Namen.`,[[_`Name wählen`,openWho]]);return}
   const intro=()=>{
   if(!s.strand)say(_`Erzähler`,s.zirkel?_`Zwischen Treibholz und Muscheln liegt etwas Grosses im Sand...`:_`Ein heller Morgen am Strand. Neben dir <b>glitzert etwas im Sand</b>. <i>Tipp: Klicke auf Dinge, die dir auffallen, um sie zu untersuchen.</i>`,s.zirkel?[[_`Näher hingehen`,think]]:[]);
