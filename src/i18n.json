@@ -4234,5 +4234,25 @@
 "Hmpf... chrrrr... pffft...": [
 "Hmpf... zzzrrr... pffft...",
 "Hmpf... rrrrr... pffft..."
+],
+"Wo trifft das Rettungsboot auf den Kurs <i>g</i>? Bestimme den Schnittpunkt <i>S</i>:": [
+"Where does the lifeboat meet course <i>g</i>? Find the intersection point <i>S</i>:",
+"Dove incontra la scialuppa la rotta <i>g</i>? Trova il punto di intersezione <i>S</i>:"
+],
+"<p class=\"verdict no\">Gib auch den Schnittpunkt S an: je eine Zahl für x und y.</p>": [
+"<p class=\"verdict no\">Also enter the intersection point S: one number each for x and y.</p>",
+"<p class=\"verdict no\">Indica anche il punto di intersezione S: un numero per x e uno per y.</p>"
+],
+"Schnittpunkt richtig.": [
+"Intersection point correct.",
+"Punto di intersezione giusto."
+],
+"Schnittpunkt falsch.": [
+"Intersection point wrong.",
+"Punto di intersezione sbagliato."
+],
+"Gleichsetzen:": [
+"Equate:",
+"Uguagliare:"
 ]
 }
