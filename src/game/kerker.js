@@ -24,8 +24,8 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
       for(let y=AT;y<AB;y+=10){R(cx-AW-6,y,6,10,'#2a2228');R(cx-AW-5,y+1,4,8,'#8a7e86');R(cx+AW,y,6,10,'#2a2228');R(cx+AW+1,y+1,4,8,'#8a7e86')}
       for(let k=0;k<8;k++)R(cx-AW+4+Math.round(hsh(k,cx)*50),AB-12+Math.round(hsh(cx,k)*10),3,1,'#c8b060')}
     // Ketten, Eimer, Wasserkrug in den Zellen
-    for(let k=0;k<6;k++)R(48,86+k*3,2,2,'#8a8a96');R(46,104,6,3,'#5a5a66');R(76,126,10,8,'#5a3a22');R(76,126,10,1,'#7a5030');
-    R(172,128,6,6,'#8a5a30');R(173,126,4,2,'#a8703a');
+    for(let k=0;k<6;k++)R(88,84+k*3,2,2,'#8a8a96');R(86,102,6,3,'#5a5a66');R(36,128,8,7,'#5a3a22');R(36,128,8,1,'#7a5030');
+    R(184,128,6,6,'#8a5a30');R(185,126,4,2,'#a8703a');
     // Boden: Steinplatten in Perspektive, Pfütze
     for(let y=140;y<180;y++){const sc=(y-90)/90;for(let x=0;x<320;x++){const xb=(x-160)/sc,zb=60/sc,cx=Math.floor((xb+900)/26+(Math.floor(zb/9)%2)*.5),cz=Math.floor(zb/9),n=hsh(x,y),fx=((xb+900)/26+(cz%2)*.5)%1,fz=(zb/9)%1;
       R(x,y,1,1,fx<.05||fz<.08?'#2a2228':((cx*7+cz*3)%5<2?(n<.5?'#5a4e52':'#52464a'):(n<.5?'#665a5c':'#5e5254')))}}
@@ -53,11 +53,11 @@ function kerkerGitter(){let c=$('kerkerFG');if(!c){c=document.createElement('can
 ENTER.gefaengnis=function(){const s=S(),me=()=>P()?esc(db.cur):_`Du`;layer.classList.add('night');
   const pl=player(64,140);
   const si=sprite(NPC.silas.eq,160,140,'silas');si.id='silas';layer.appendChild(si);
-  const br=sprite(NPC.brutus.eq,120,176,'brutus');br.id='brutus';br.style.zIndex=5;br.style.width='18%';layer.appendChild(br);
+  const br=sprite(NPC.brutus.eq,120,176,'brutus');br.id='brutus';br._eq=NPC.brutus.eq;br.style.zIndex=5;br.style.width='18%';layer.appendChild(br);if(typeof npcAnim==='function'){npcAnim(si,'silas',{scene:'gefaengnis'});npcAnim(br,'brutus',{scene:'gefaengnis'})}
   kerkerGitter();
   // der Kerkermeister geht vor den Zellen auf und ab
-  if(!RM){let dir=1;const step=()=>{if(scene!=='gefaengnis'||!br.isConnected)return;const x1=dir>0?280:96;dir=-dir;figWalk(br,x1,3600,()=>setTimeout(step,1600+Math.random()*1800))};setTimeout(step,1200)}
-  const silas=()=>{const n=s.silasTalk||0;s.silasTalk=n+1;save();
+  if(!RM){let dir=1;const step=()=>{if(scene!=='gefaengnis'||!br.isConnected)return;if(br.dataset.talk){setTimeout(step,1500);return}const x1=dir>0?256:100;dir=-dir;figWalk(br,x1,3600,()=>setTimeout(step,1600+Math.random()*1800))};setTimeout(step,1200)}
+  const silas=()=>{if(typeof npcGeste==='function')npcGeste('silas');const n=s.silasTalk||0;s.silasTalk=n+1;save();
     if(n===0)say(NPC.silas.name,_`Psst! Neu hier? Ich bin <b>Silas</b>. Ich sitze schon seit Jahren in diesem Loch. Und weisst du, warum? Weil ich als Einziger weiss, wo <b>Knochen-Bens Schatz</b> liegt. Der Gouverneur will es aus mir herausquetschen.`,[[_`Weiter`,silas]]);
     else if(n===1)say(NPC.silas.name,_`Wenn wir hier rauskommen, zeige ich dir den Weg. Aber das Schloss ist stark. Dafür bräuchte man etwas Dünnes aus <b>Stahl</b>, das sich nicht verbiegt...`,[[_`Weiter`,()=>{say(me(),s.kamm?_`Etwas Dünnes aus Stahl, das sich nicht verbiegt... Figaros <b>Läusekamm</b>! Den habe ich noch. Aber Brutus schaut gerade her. Ich muss auf den richtigen Moment warten.`:_`Etwas Dünnes aus Stahl... Hätte ich bloss bei Figaro besser aufgepasst!`,[[_`Weiter`,ende]])}]]);
     else ende()};
@@ -65,6 +65,7 @@ ENTER.gefaengnis=function(){const s=S(),me=()=>P()?esc(db.cur):_`Du`;layer.class
   const BR=[_`Ruhe da drin! Noch ein Wort und es gibt nur Wasser und altes Brot!`,_`Glotz nicht so! Aus diesem Kerker ist noch keiner entkommen.`,_`Der Gouverneur entscheidet morgen, was mit dir passiert. Hehehe.`,_`Was ist? Willst du Ärger?`];
   hot(126,74,68,66,'Rede mit dem Gefangenen Silas',silas);
   hot(84,96,10,14,'Untersuche das Schloss',()=>say(me(),s.kamm?_`Ein dickes, rostiges Schloss. Die Zähne von Figaros Läusekamm verbiegen sich nie... Ob man damit das Schloss knacken könnte? Aber nicht, solange Brutus hier herumläuft.`:_`Ein dickes, rostiges Schloss. Mit blossen Händen geht da gar nichts.`));
-  const bh=hot(0,110,320,70,'Rede mit dem Kerkermeister Brutus',()=>say(NPC.brutus.name,pick(BR)));bh.style.zIndex=1;
+  const bh=hot(100,110,40,66,'Rede mit dem Kerkermeister Brutus',()=>{if(typeof npcGeste==='function')npcGeste('brutus');say(NPC.brutus.name,pick(BR))});bh.style.zIndex=6;
+  const follow=setInterval(()=>{if(scene!=='gefaengnis'||!br.isConnected){clearInterval(follow);return}const r=br.getBoundingClientRect(),st=$('stage').getBoundingClientRect();if(!st.width)return;bh.style.left=((r.left-st.left+r.width*.25)/st.width*100)+'%'},150);
   if(!s.kerkerHi){s.kerkerHi=true;save();setTimeout(()=>say(_`Erzähler`,_`Die Wachen werfen dich in eine Zelle im <b>Kerker des Gouverneurs</b>. Krachend fällt die Gittertür ins Schloss.`,[[_`Weiter`,()=>say(me(),_`Na toll. Und jetzt? In der Zelle nebenan sitzt jemand...`)]]),400)}
 };
