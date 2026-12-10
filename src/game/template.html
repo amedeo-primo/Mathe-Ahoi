@@ -2188,7 +2188,7 @@ function logChapters(){const s=S(),st=s.st||{},rf=k=>st[k]||[0,0];
    {k:'mara',t:_`Kapitel 2 · Hafen: Kanonierin Mara`,topic:_`Parabeln`,open:!!s.fernrohr,done:!!s.fackel,n:Math.min(s.hafen||0,HAFEN_ZIEL),z:HAFEN_ZIEL,rew:_`Mara in der Crew, Fackel`,go:'hafen',hk:'Zum Hafen'},
    {k:'turm',t:_`Kapitel 3 · Leuchtturm: Wärter Jakob`,topic:_`Trigonometrie im rechtwinkligen Dreieck`,open:!!s.fackel,done:!!s.laterne,n:Math.min(s.turm||0,TURM_ZIEL),z:TURM_ZIEL,rew:_`Laterne`,go:'turm',hk:'Zum Leuchtturm',pre:s.fackel&&!s.licht?_`Zuerst die Lampe mit der Fackel anzünden.`:''},
    {k:'gal',t:_`Kapitel 4 · Galerie: Wärter Jakob`,topic:_`Sinussatz und Kosinussatz`,open:!!s.laterne,done:!!s.sextant,n:Math.min(s.gal||0,GAL_ZIEL),z:GAL_ZIEL,rew:_`Kartenteil`,go:'galerie',hk:''},
-   {k:'barb',t:_`Kapitel 5 · Dorf: Barbier Figaro`,topic:_`Gleichungssysteme`,open:!!S().laeuse||!!S().barb,done:!!S().barbFertig,n:Math.min(S().barb||0,BARB_ZIEL),z:BARB_ZIEL,rew:_`Keine Läuse mehr, Dublonen`,go:'dorf',hk:'Zum Dorf'},
+   {k:'barb',t:_`Kapitel 5 · Dorf: Barbier Figaro`,topic:_`Quadratische Gleichungen (Textaufgaben)`,open:!!S().laeuse||!!S().barb,done:!!S().barbFertig,n:Math.min(S().barb||0,BARB_ZIEL),z:BARB_ZIEL,rew:_`Keine Läuse mehr, Dublonen`,go:'dorf',hk:'Zum Dorf'},
    {k:'ben',t:found()?_`Kapitel 6 · Schatzhöhle: Knochen-Ben`:_`Kapitel 6 · ???`,topic:found()?_`Schlussprüfung: Gerade, Parabel, Dreieck`:_`Noch nicht entdeckt. Vervollständige die Schatzkarte.`,open:found(),done:!!s.truhe,n:Math.min(s.final||0,3),z:3,rew:_`Goldkompass und 20 Dublonen`,go:'grotte',hk:'Zur Schatzhöhle'}
   ].filter(c=>c.k!=='ben'||SHOW_CAVE).map(c=>Object.assign(c,{rf:rf(c.k)}))}
 function chaptersDone(){return logChapters().filter(c=>c.done).length}

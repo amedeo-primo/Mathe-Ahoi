@@ -4,7 +4,7 @@
 NPC.fidelio={name:_`Barbier Figaro`,eq:{figur:'A',haut:'olive',frisur:'curly_long',haar:'blonde',bart:'none',kopf:'feder',hals:'tuch',shirt:'weste',farbe:'maroon',guertel:'leder',hose:'streifen',schuhe:'stiefel'}};
 ICON.kamm=pix(16,16,R=>{R(2,4,12,3,'#8a8a96');R(2,4,12,1,'#d8d8e0');for(let k=0;k<6;k++)R(3+k*2,7,1,6,k%2?'#6a6a76':'#a8a8b4');R(2,4,1,9,'#6a6a76');R(13,4,1,9,'#6a6a76');R(5,9,1,1,'#2a1a0a');R(9,11,1,1,'#2a1a0a')});
 const BARB_GLSCSS=(()=>{const st=document.createElement('style');st.textContent='.gls{display:inline-flex;flex-direction:column;gap:6px;border-left:2px solid currentColor;padding:2px 0 2px 12px;text-align:left}.gls .fr{vertical-align:middle}';document.head.appendChild(st)})();
-const BARB_ZIEL=6,BARB_ORDER=['ein','gleich','add','gbr','sond','t3']; // nur Gleichungssysteme; fak, kuerz, bog, sin, bgl, text vorerst ausgeschaltet
+const BARB_ZIEL=4,BARB_ORDER=['qreg','qspi','qfass','qlot']; // quadratische Gleichungen (Textaufgaben); Gleichungssysteme ein, gleich, add, gbr, sond, t3 vorerst ausgeschaltet // nur Gleichungssysteme; fak, kuerz, bog, sin, bgl, text vorerst ausgeschaltet
 const BARB_GLS=['ein','gleich','add','gbr','sond','g3','t3'];
 let barbBG=null,barbTimer=0,BQ=null;
 
@@ -84,6 +84,26 @@ function genBarb(kind){
       // y = m·x + q  und  −k·m·x + k·y = c2
       return{kind,t:sys([`<i>y</i> = ${lt([m,q],['x',''])}`,leq(-k*m,k,0,c2)]),art:keine?'keine':'unendlich',
         sol:`${_`II durch`} ${k}: <i>y</i> = ${lt([m],['x'])}${c2/k?(c2/k<0?' − ':' + ')+(Number.isInteger(c2/k)?Math.abs(c2/k):fr(Math.abs(c2),Math.abs(k))):''}<br>`+(keine?_`Gleiche Steigung, anderer y-Achsenabschnitt: parallele Geraden, 𝕃 = { }.`:_`Beide Gleichungen beschreiben dieselbe Gerade: unendlich viele Lösungen.`)}}
+    // ---- quadratische Gleichungen als Textaufgaben ----
+    const n1=v=>String(Math.round(v*100)/100).replace('-','−'),qf=(a,b,c,v)=>`${a===1?'':a===-1?'−':n1(a)}<i>${v}</i>²${b?(b<0?' − ':' + ')+(Math.abs(b)===1?'':n1(Math.abs(b)))+`<i>${v}</i>`:''}${c?(c<0?' − ':' + ')+n1(Math.abs(c)):''} = 0`;
+    const formel=(a,b,c,v)=>{const D=b*b-4*a*c;return `${_`Lösungsformel:`}<br><i>${v}</i><sub>1,2</sub> = ${fr(`${n1(-b)} ± √${n1(D)}`,n1(2*a))}<br><i>${v}</i><sub>1,2</sub> = ${fr(`${n1(-b)} ± ${n1(Math.sqrt(D))}`,n1(2*a))}`};
+    if(kind==='qlot'){const V=pick([40,60,80,100,120]),r=pick([.9,.8,.7,.6,.5]),p=Math.round(r*r*100),x=V*(1-r),x2=V*(1+r);
+      return{kind,ctx:_`Im Fass sind jetzt ${V} Liter reine Lotion, aber die brennt auf der Haut. Figaro schöpft <i>x</i> Liter ab und füllt mit Wasser auf. Dann macht er dasselbe noch einmal: wieder <i>x</i> Liter weg, mit Wasser auffüllen. Jetzt besteht die Mischung nur noch zu ${p} % aus Lotion, genau richtig. Für sein Rezeptbuch will er wissen: Wie viele Liter <i>x</i> hat er jedes Mal abgeschöpft?`,
+        ans:x,alt:x2,u:_`Liter`,altWhy:_`Die zweite Lösung ist grösser als der Inhalt des Fasses. Das geht nicht.`,
+        sol:`${_`Anteil Lotion nach zweimal Abgiessen:`}<br>${fr(`(${V} − <i>x</i>)²`,`${V}²`)} = ${n1(p/100)}<br>(${V} − <i>x</i>)² = ${n1(p/100*V*V)}<br>${V} − <i>x</i> = ±${n1(r*V)}<br><i>x</i><sub>1</sub> = ${n1(x)}<br><i>x</i><sub>2</sub> = ${n1(x2)} (${_`grösser als ${V} Liter, unmöglich`})<br><b><i>x</i> = ${n1(x)} ${_`Liter`}</b>`}}
+    if(kind==='qreg'){const a=pick([1,1.5,2,2.5]),b=pick([.5,1,1.5].filter(v=>v<a)),U=2*(a+b),A=a*b,h=U/2;
+      return{kind,ctx:_`Die Zutaten für die Lotion liegen überall auf dem Boden. Figaro baut ein rechteckiges Regalbrett. Für den Rand hat er genau ${n1(U)} m Leiste, und das Brett soll eine Fläche von ${n1(A)} m² haben, damit alle Flaschen Platz finden. Wie lang und wie breit wird das Brett?`,
+        two:[a,b],u:'m',
+        sol:`${_`Länge x, Breite: halber Umfang minus x`}<br><i>x</i> · (${n1(h)} − <i>x</i>) = ${n1(A)}<br>${n1(h)}<i>x</i> − <i>x</i>² = ${n1(A)}<br>${qf(1,-h,A,'x')}<br>${formel(1,-h,A,'x')}<br><i>x</i><sub>1</sub> = ${n1(a)}, <i>x</i><sub>2</sub> = ${n1(b)}<br>${_`Beide Lösungen passen: Sie sind Länge und Breite.`}<br><b>${n1(a)} m × ${n1(b)} m</b>`}}
+    if(kind==='qspi'){const P=[];for(let w=30;w<=100;w+=10)for(let h=20;h<w;h+=10){const D=(w+h)*(w+h)+4*w*h,r=Math.round(Math.sqrt(D));if(r*r===D&&(r-(w+h))%4===0)P.push([w,h,(r-(w+h))/4])}
+      const [w,h,x]=pick(P),B=2*(w+h),C=-w*h,x2=(-(w+h)-Math.sqrt((w+h)*(w+h)+4*w*h))/4;
+      return{kind,ctx:_`Jetzt der Spiegel: Ohne ihn sieht Figaro die Läuse nicht, und der alte Rahmen ist zerbrochen. Der Spiegel misst ${w} cm × ${h} cm. Figaro hat nur noch Blattgold für ${w*h} cm², also genau so viel, wie der Spiegel gross ist. Der neue Rahmen soll ringsum gleich breit sein. Wie breit <i>x</i> kann er werden?`,
+        ans:x,alt:x2,u:'cm',altWhy:_`Die zweite Lösung ist negativ. Eine Breite kann nicht negativ sein.`,
+        sol:`${_`Spiegel mit Rahmen hat die doppelte Fläche des Spiegels:`}<br>(${w} + 2<i>x</i>) · (${h} + 2<i>x</i>) = ${2*w*h}<br>4<i>x</i>² + ${B}<i>x</i> + ${w*h} = ${2*w*h}<br>${qf(4,B,C,'x')}<br>${formel(4,B,C,'x')}<br><i>x</i><sub>1</sub> = ${n1(x)}<br><i>x</i><sub>2</sub> = ${n1(x2)} (${_`negativ, unmöglich`})<br><b><i>x</i> = ${n1(x)} cm</b>`}}
+    if(kind==='qfass'){const [T,d]=pick([[6,5],[4,6],[12,7],[6,16],[8,12],[10,15],[12,10],[15,16]]),c=Math.sqrt(4*T*T+d*d),x=(2*T-d+c)/2,x2=(2*T-d-c)/2;
+      return{kind,ctx:_`Die Lotion wird im grossen Fass angerührt. Zwei Hähne füllen es mit Essig, zusammen brauchen sie ${T} Minuten. Der kleine Hahn allein bräuchte ${d} Minuten länger als der grosse. Leider tropft der kleine Hahn und muss zugedreht werden. Wie viele Minuten <i>x</i> braucht der grosse Hahn allein?`,
+        ans:x,alt:x2,u:_`Minuten`,altWhy:_`Die zweite Lösung ist negativ. Eine Zeit kann hier nicht negativ sein.`,
+        sol:`${_`In einer Minute füllen die Hähne diese Teile des Fasses:`}<br>${fr(1,'<i>x</i>')} + ${fr(1,`<i>x</i> + ${d}`)} = ${fr(1,T)}<br>${_`Beide Seiten mal`} ${T}<i>x</i>(<i>x</i> + ${d}):<br>${T}(<i>x</i> + ${d}) + ${T}<i>x</i> = <i>x</i>(<i>x</i> + ${d})<br>${2*T}<i>x</i> + ${T*d} = <i>x</i>² + ${d}<i>x</i><br>${qf(1,d-2*T,-T*d,'x')}<br>${formel(1,d-2*T,-T*d,'x')}<br><i>x</i><sub>1</sub> = ${n1(x)}<br><i>x</i><sub>2</sub> = ${n1(x2)} (${_`negativ, unmöglich`})<br><b><i>x</i> = ${n1(x)} ${_`Minuten`}</b>`}}
     if(kind==='t3'){const a=pick([2,3]),b=pick([4,5]),c=pick([6,7,8]),x0=ri(4,12),y0=ri(3,10),z0=ri(4,12),N=x0+y0+z0,K=a*x0+b*y0+c*z0;
       const rel=pick(['dop','mehr','wen']);let R3,txt3,L3;
       if(rel==='dop'){if(x0!==2*y0)continue;txt3=_`Es gibt doppelt so viele Rasuren wie Haarschnitte.`;L3=[1,-2,0,0];R3=`<i>x</i> = 2<i>y</i>`}
@@ -118,14 +138,15 @@ function genBarb(kind){
       return{kind,ctx:_`Das Wundermittel enthält ${g} g Kräuter in ${V} ml Rum. Damit es die Haut der Wachen nicht verbrennt, darf der Anteil der Kräuter nur noch ${c} % betragen. Wie viel Rum <i>x</i> (in ml) muss Figaro dazugiessen?`,ans:x,u:'ml',sol:`${fr(g,`${g} + ${V} + <i>x</i>`)} = ${c/100}<br><i>x</i> = ${x}`}}
   }}
 
-const BI={ein:_`Einsetzungsverfahren`,gleich:_`Gleichsetzungsverfahren`,add:_`Additionsverfahren`,gbr:_`Gleichungssystem mit Brüchen`,sond:_`Sonderfall`,g3:_`Drei Unbekannte`,t3:_`Textaufgabe mit drei Unbekannten`,fak:_`Faktorisieren`,kuerz:_`Bruchterm kürzen`,bog:_`Bogenmass`,sin:_`Sinus- und Kosinusfunktion`,bgl:_`Bruchgleichung`,text:_`Textaufgabe`};
+const BI={qreg:_`Das Regal`,qspi:_`Der Spiegelrahmen`,qfass:_`Das Fass`,qlot:_`Verdünnte Lotion`,ein:_`Einsetzungsverfahren`,gleich:_`Gleichsetzungsverfahren`,add:_`Additionsverfahren`,gbr:_`Gleichungssystem mit Brüchen`,sond:_`Sonderfall`,g3:_`Drei Unbekannte`,t3:_`Textaufgabe mit drei Unbekannten`,fak:_`Faktorisieren`,kuerz:_`Bruchterm kürzen`,bog:_`Bogenmass`,sin:_`Sinus- und Kosinusfunktion`,bgl:_`Bruchgleichung`,text:_`Textaufgabe`};
 function talkFigaro(){const s=S(),F=NPC.fidelio.name;
   if(!P()){openWho();return}
   if(!s.barbFertig&&(s.barb||0)>=BARB_ZIEL)s.barb=BARB_ZIEL-1;const n=s.barb||0;
-  if(n===0&&!s.barbHi3){s.barbHi=s.barbHi2=s.barbHi3=true;save();say(F,_`Figaro qua, Figaro là! Figaro, der beste Barbier der Karibik, zu Diensten. Mamma mia, du hast ja <b>Läuse</b>! Dagegen hilft nur meine <b>Lotion</b>. Aber das Rezept ist verschmiert, lesbar sind nur noch ein paar Gleichungen. Hilf mir, die Mengen zu finden!`,[[_`Los geht's`,startBarb],[_`Später`,()=>say(F,_`Kratz dich nicht zu sehr!`)]]);return}
-  if(n<2)say(F,_`Noch ${2-n} Zeilen, dann ist die Lotion fertig.`,[[_`Weiter`,startBarb]]);
-  else if(n<5)say(F,n===2?_`Perfetto, die Läuse sind weg! Aber morgen kommt die ganze <b>Wache des Gouverneurs</b>, und alle haben Läuse. Ich brauche viel mehr Lotion!`:_`Noch ${5-n} Rezepte für den Vorrat.`,[[_`Weiter`,startBarb]]);
-  else if(n<BARB_ZIEL){wachenZeigen();say(F,_`Die <b>Wache des Gouverneurs</b> ist schon da, mit ihrem Sergeanten! Und alle kratzen sich. Der Befehl des Gouverneurs: Jede Wache bekommt eine Rasur, einen Haarschnitt oder eine Lotion. Aber wie viele von jedem? Stell das <b>Gleichungssystem</b> auf!`,[[_`Weiter`,startBarb]]);}
+  if(n===0&&!s.barbHi5){s.barbHi=s.barbHi2=s.barbHi3=s.barbHi4=s.barbHi5=true;save();say(F,_`Figaro qua, Figaro là! Figaro, der beste Barbier der Karibik... Mamma mia, schau dir meinen Laden an! Letzte Nacht hat ein betrunkener Pirat alles auf den Kopf gestellt. Und du hast <b>Läuse</b>! Meine <b>Lotion</b> hilft, aber zuerst muss hier Ordnung her. Hilf mir, dann helfe ich dir!`,[[_`Los geht's`,startBarb],[_`Später`,()=>say(F,_`Kratz dich nicht zu sehr!`)]]);return}
+  if(n===0)say(F,_`Zuerst ein <b>Regal</b> für die Zutaten, sonst finde ich nichts!`,[[_`Weiter`,startBarb]]);
+  else if(n===1)say(F,_`Bravissimo, die Flaschen stehen im Regal! Jetzt brauche ich meinen <b>Spiegel</b>, sonst sehe ich die Läuse nicht.`,[[_`Weiter`,startBarb]]);
+  else if(n===2)say(F,_`Mamma mia, im Spiegel sehe ich es: Das ist ein ganzes Heer von Läusen! Schnell, das <b>Fass</b> für die Lotion muss voll werden.`,[[_`Weiter`,startBarb]]);
+  else if(n<BARB_ZIEL)say(F,_`Das Fass ist voll. Jetzt noch die Lotion richtig <b>verdünnen</b>, sonst brennt sie auf der Haut.`,[[_`Weiter`,startBarb]]);
   else say(F,_`Danke für deine Hilfe! Jede weitere Aufgabe bringt eine Dublone.`,[[_`Weiter üben`,startBarb],[_`Zurück ins Dorf`,()=>go('dorf')]]);
 }
 function startBarb(keep){keep=keep===true;const s=S(),n=s.barb||0,seed=newSeed(keep),done=n>=BARB_ZIEL;
@@ -148,6 +169,8 @@ function startBarb(keep){keep=keep===true;const s=S(),n=s.barb||0,seed=newSeed(k
   if(kind==='add')body=`<p>${ctx}</p><div class="term">${BQ.t}</div><form id="bF"><p class="hint" style="margin:4px 0">${_`1. Womit multiplizierst du die Gleichungen, damit beim Addieren <i>x</i> oder <i>y</i> wegfällt?`}</p><div class="ans" style="flex-wrap:wrap">${inp('b4','I ·','')}${inp('b5','+ II ·','')}</div><p class="hint" style="margin:4px 0">${_`Negative Zahlen sind erlaubt. 2. Löse das System.`}</p>${xy()}${btn}</form>`;
   if(kind==='gbr')body=`<p>${ctx}</p><div class="term">${BQ.t}</div><form id="bF">${step('I:','b4',_`z. B. 3x + 2y = 18`)}${step('II:','b5','')}<p class="hint" style="margin:4px 0">${_`Löse das System.`}</p>${xy()}${btn}</form>`;
   if(kind==='g3')body=`<p>${ctx}</p><div class="term">${BQ.t}</div><form id="bF"><p class="hint" style="margin:4px 0">${_`1. Eliminiere eine Unbekannte. Welche zwei Gleichungen mit nur zwei Unbekannten erhältst du?`}</p>${step('A:','b4',_`z. B. 3y − z = 4`)}${step('B:','b5','')}<p class="hint" style="margin:4px 0">${_`2. Löse das System.`}</p>${xy(1)}${btn}</form>`;
+  if(kind==='qreg')body=`<p>${BQ.ctx}</p><form class="ans" id="bF" style="flex-wrap:wrap">${inp('b1',_`Länge`,'')}<span class="unit">m</span>${inp('b2',_`Breite`,'')}<span class="unit">m</span><button class="main">${_`Prüfen`}</button></form><p class="hint" style="margin:0">${_`Stelle eine quadratische Gleichung auf und löse sie.`}</p>`;
+  if(['qlot','qspi','qfass'].includes(kind))body=`<p>${BQ.ctx}</p><form class="ans" id="bF">${inp('b1','<i>x</i> =','')}<span class="unit">${BQ.u}</span><button class="main">${_`Prüfen`}</button></form><p class="hint" style="margin:0">${_`Stelle eine quadratische Gleichung auf und löse sie. Nur eine Lösung passt zur Geschichte.`}</p>`;
   if(kind==='t3')body=`<p>${BQ.ctx}</p><form id="bF"><p class="hint" style="margin:4px 0">${_`1. Stelle das Gleichungssystem auf.`}</p>${step('I:','b4',_`z. B. x + y + z = 30`)}${step('II:','b5','')}${step('III:','b6','')}<p class="hint" style="margin:4px 0">${_`2. Löse das System.`}</p>${xy(1)}${btn}</form>`;
   if(kind==='sond')body=`<p>${ctx}</p><div class="term">${BQ.t}</div><p>${_`Wie viele Lösungen hat das System?`}</p><div class="ans" style="flex-wrap:wrap;gap:8px"><button class="sb" data-a="eine">${_`genau eine`}</button><button class="sb" data-a="keine">${_`keine`}</button><button class="sb" data-a="unendlich">${_`unendlich viele`}</button></div>`;
   if(kind==='bgl')body=`<p>${_`Löse die Bruchgleichung. Gib zuerst die Definitionsmenge an.`}</p><div class="term">${BQ.t}</div><form class="ans" id="bF" style="flex-wrap:wrap">${inp('b2','𝔻 = ℝ \\ {',_`z. B. 1; −1`)}<span class="unit">}</span>${inp('b1','𝕃 = {',_`leer lassen, wenn keine`)}<span class="unit">}</span><button class="main">${_`Prüfen`}</button></form>`;
@@ -198,13 +221,17 @@ function checkBarb(){const q=BQ,v1=$('b1').value,msg=m=>{$('bRes').innerHTML=`<p
   if(q.kind==='bgl'){const D=bNums($('b2').value),L=v1.trim()?bNums(v1):[];if(D.some(v=>!isFinite(v))||L.some(v=>!isFinite(v)))return msg(_`Gib Zahlen ein, getrennt mit Strichpunkt.`);
     const same=(A,B)=>A.length===B.length&&A.slice().sort((u,v)=>u-v).every((v,i)=>Math.abs(v-B.slice().sort((u,w)=>u-w)[i])<1e-6),dOk=same(D,q.ex),lOk=same(L,q.L);
     q.why=!dOk?_`Die Definitionsmenge stimmt nicht.`:!lOk?(L.some(v=>q.ex.includes(v))?_`Diese Zahl liegt nicht in 𝔻. Das ist eine Scheinlösung!`:_`Die Lösungsmenge stimmt nicht.`):'';return dOk&&lOk}
+  if(q.kind==='qreg'){const v=[parseNum(v1),parseNum($('b2').value)];if(v.some(x=>!isFinite(x)))return msg(_`Gib Länge und Breite als Zahlen ein.`);const A=v.slice().sort((a,b)=>b-a),T=q.two;
+    const ok=Math.abs(A[0]-T[0])<.011&&Math.abs(A[1]-T[1])<.011;if(!ok&&v.some(x=>Math.abs(x-T[0])<.011||Math.abs(x-T[1])<.011))q.why=_`Eine Zahl stimmt. Beide Lösungen der Gleichung sind Masse des Bretts.`;return ok}
+  if(['qlot','qspi','qfass'].includes(q.kind)){const v=parseNum(v1);if(!isFinite(v))return msg(_`Gib eine Zahl ein.`);const tol=x=>Math.max(.011,.005*Math.abs(x));
+    if(Math.abs(v-q.alt)<=tol(q.alt)){q.why=q.altWhy;return false}return Math.abs(v-q.ans)<=tol(q.ans)}
   if(q.kind==='text'){const v=parseNum(v1);if(!isFinite(v))return msg(_`Gib eine Zahl ein.`);return Math.abs(v-q.ans)<=Math.max(.06,.01*Math.abs(q.ans))}
 }
 function barbDone(ok,solHtml){const s=S(),p=P(),F=NPC.fidelio.name;let extra='';stat('barb',ok);
   if(ok){p.t+=1;p.score=(p.score||0)+1;if((s.barb||0)<BARB_ZIEL){s.barb=(s.barb||0)+1;
-      if(s.barb===2){s.laeuseWeg=true;extra=_` Die <b>Läuse</b> sind weg!`;setTimeout(()=>toast(ICON.kamm,_`Endlich`,_`Keine Läuse mehr`),700);quest()}
-      if(s.barb===5){s.stange=true;p.t+=3;extra=_` Der Vorrat an Lotion ist fertig, +3 Dublonen!`}
-      if(s.barb>=BARB_ZIEL){s.barbFertig=true;p.t+=5;extra=_` Figaro ist gerettet, +5 Dublonen!`}}
+      if(s.barb===4){s.laeuseWeg=true;extra=_` Die <b>Läuse</b> sind weg!`;setTimeout(()=>toast(ICON.kamm,_`Endlich`,_`Keine Läuse mehr`),700);quest()}
+      if(s.barb===2){s.stange=true;p.t+=3;extra=_` Die Stube ist wieder in Ordnung, +3 Dublonen!`}
+      if(s.barb>=BARB_ZIEL){s.barbFertig=true;p.t+=5;extra+=_` Figaro ist gerettet, +5 Dublonen!`}}
     save();hud();document.querySelectorAll('.prog i').forEach((b,i)=>b.classList.toggle('on',i<Math.min(s.barb,BARB_ZIEL)));
     if(s.barbFertig&&!s.kamm&&extra)setTimeout(fidelioKeller,1200);
     else say(F,pick([_`Bravissimo!`,_`Perfetto!`,_`Magnifico!`,_`Bellissimo! Wie eine Rasur von Figaro persönlich!`,_`Haarscharf richtig!`,_`So glatt wie eine frische Rasur!`])+(s.barb<BARB_ZIEL?_` Noch ${BARB_ZIEL-s.barb}.`:''));
@@ -290,9 +317,9 @@ function figWalk(f,x1,dur,cb,y1){const x0=parseFloat(f.style.left)*3.2,left=x1<x
   setTimeout(()=>{f.classList.remove('walk');f.style.transition='';f.style.transform='';f.style.backgroundPosition='0 0';delete f.dataset.noanim;cb&&cb()},dur)}
 function figTreppe(f,down,cb){f.style.transition='bottom .9s linear, clip-path .9s linear';requestAnimationFrame(()=>{f.style.bottom=(down?(180-130)/1.8:(180-122)/1.8)+'%';f.style.clipPath=down?'inset(0 0 100% 0)':'inset(0 0 0 0)'});setTimeout(()=>{f.style.transition='';cb&&cb()},950)}
 function fidelioKeller(){const F=NPC.fidelio.name;$('task').classList.remove('show');
-  say(F,_`Geschafft, die Rechnung geht auf! Aber der Essig reicht nie im Leben für die ganze Wache... Ich hole Nachschub aus dem Keller. Und <b>nichts anfassen</b>, hörst du?`);wachenGehen();
+  say(F,_`Perfetto, die Läuse sind weg! Aber wenn sich das herumspricht, steht morgen das ganze Dorf vor meiner Tür. Dafür reicht dieses Fass nie. Ich hole Essig aus dem Keller. Und <b>nichts anfassen</b>, hörst du?`);
   setTimeout(()=>{const f=$('fidelio');if(!f){barbKammHot();return}busy=true;figWalk(f,74,1500,()=>figWalk(f,88,700,()=>{figTreppe(f,true,()=>{f.style.display='none';busy=false;barbKammHot()})},122),170)},2200)}
-function fidelioZurueck(){const f=$('fidelio');const fin=()=>say(NPC.fidelio.name,S().kamm?_`So, der Essig ist da! Hm, wo habe ich bloss meinen Kamm hingelegt? Egal, ich habe noch einen alten. Danke für alles, komm jederzeit wieder!`:_`So, der Essig ist da! Danke für alles, komm jederzeit wieder!`,[[_`Weiter üben`,startBarb],[_`Zurück ins Dorf`,()=>go('dorf')]]);
+function fidelioZurueck(){const f=$('fidelio');const fin=()=>say(NPC.fidelio.name,S().kamm?_`So, der Essig ist da! Hm, wo habe ich bloss meinen Kamm hingelegt? Egal, ich habe noch einen alten. Grazie mille, du hast meinen Laden gerettet! Hör zu: Geh nochmals in die <b>Taverne</b>. Jetzt, wo niemand mehr Läuse hat, sitzen dort sicher Seeleute, die sich deiner <b>Crew</b> anschliessen. Und bevor ihr in See stecht, schenke ich euch einen <b>Vorrat an Lotion</b>. Auf hoher See kommen die Läuse immer zurück!`:_`So, der Essig ist da! Grazie mille, du hast meinen Laden gerettet! Hör zu: Geh nochmals in die <b>Taverne</b>. Jetzt, wo niemand mehr Läuse hat, sitzen dort sicher Seeleute, die sich deiner <b>Crew</b> anschliessen. Und bevor ihr in See stecht, schenke ich euch einen <b>Vorrat an Lotion</b>. Auf hoher See kommen die Läuse immer zurück!`,[[_`Zur Taverne`,()=>go('taverne')],[_`Weiter üben`,startBarb]]);
   if(!f||f.style.display!=='none'){fin();return}busy=true;f.style.display='';f.style.left=(88/3.2)+'%';f.style.bottom=((180-130)/1.8)+'%';f.style.clipPath='inset(0 0 100% 0)';
   figTreppe(f,false,()=>{f.style.clipPath='';figWalk(f,74,700,()=>figWalk(f,236,1500,()=>{busy=false;fin()},160),170)})}
 const me_=()=>P()?esc(db.cur):_`Du`;
@@ -406,7 +433,7 @@ SCN.barbier=function(t,force){const first=t===undefined;t=t||0;sd=61;const kamm=
   if(first&&!RM){clearInterval(barbTimer);let k=0;barbTimer=setInterval(()=>{if(scene!=='barbier'){clearInterval(barbTimer);return}SCN.barbier(++k)},120)}
 };
 ENTER.barbier=function(){layer.classList.add('warm');const s=S();boatAt='dorf';PL=player(90,170);PL._x=90;
-  const f=sprite(NPC.fidelio.eq,236,160);f.id='fidelio';figDeko(f);layer.appendChild(f);if(typeof npcAnim==='function')npcAnim(f,'figaro',{scene:'barbier'});if(S().barb===BARB_ZIEL-1&&!S().barbFertig)wachenZeigen();barbFG();
+  const f=sprite(NPC.fidelio.eq,236,160);f.id='fidelio';figDeko(f);layer.appendChild(f);if(typeof npcAnim==='function')npcAnim(f,'figaro',{scene:'barbier'});barbFG();
   hot(218,100,36,64,'Rede mit Barbier Figaro',()=>walkTo(206,()=>{if(typeof npcGeste==='function')npcGeste('figaro');talkFigaro()}));
   hot(0,130,40,50,'Zurück ins Dorf',()=>go('dorf'));tag(18,134,_`← Dorf`);
   if(s.barbFertig&&!s.kamm){say(NPC.fidelio.name,_`Ah, du schon wieder! Moment, ich hole nur schnell etwas aus dem Keller...`);setTimeout(()=>{if(scene!=='barbier')return;f.style.display='none';barbKammHot();setTimeout(()=>{if(scene==='barbier'&&f.style.display==='none'&&!S().kamm)fidelioZurueck()},9000)},1800)}
