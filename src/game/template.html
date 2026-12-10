@@ -1888,16 +1888,16 @@ function sketch(q){ // A unten links (α), C unten rechts (rechter Winkel), B ob
 // Skizze für Jakobs Aufgaben: Leuchtturm in Pixel-Art, Lichtstrahl/Sichtlinie als Hypotenuse
 // Kulisse für die Leuchtturm-Skizzen: Himmel, Sonne, Wolken, ferne Hügel, Meer mit Wellen, Klippe mit Gras
 function turmKulisse(Ay,Cx,bw){
-  let w='';for(let i=0;i<16;i++){const x=10+(i*67)%(Cx-40),y=Ay+10+(i*17)%36,l=10+i%3*6;w+=`<path d="M${x} ${y}q${l/4} -3 ${l/2} 0t${l/2} 0" fill="none" stroke="#d6eefa" stroke-width="1.4" opacity="${.5+(i%3)*.2}"/>`}
+  let w='';for(let i=0;i<16;i++){const x=10+(i*67)%(Cx-40),y=Ay+10+(i*17)%36,l=10+i%3*6;w+=`<path d="M${x} ${y}q${l/4} -3 ${l/2} 0t${l/2} 0" fill="none" stroke="#8fb8c2" stroke-width="1.3" opacity="${.5+(i%3)*.2}"/>`}
   const cloud=(x,y,s)=>`<g opacity=".9" fill="#fffaf0"><ellipse cx="${x}" cy="${y}" rx="${22*s}" ry="${7*s}"/><ellipse cx="${x-10*s}" cy="${y-5*s}" rx="${11*s}" ry="${8*s}"/><ellipse cx="${x+8*s}" cy="${y-7*s}" rx="${13*s}" ry="${10*s}"/></g>`;
   return `<defs><linearGradient id="kSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d6a0"/><stop offset=".7" stop-color="#f9ead0"/><stop offset="1" stop-color="#fdf6e6"/></linearGradient>
-     <linearGradient id="kSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa8d8"/><stop offset="1" stop-color="#2a6aa4"/></linearGradient>
+     <linearGradient id="kSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6ebe8"/><stop offset="1" stop-color="#b8d6dc"/></linearGradient>
      <linearGradient id="kRock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a8a72"/><stop offset="1" stop-color="#6a5a48"/></linearGradient>
      <radialGradient id="kSun"><stop offset="0" stop-color="#fff4c0"/><stop offset=".45" stop-color="#ffe08a" stop-opacity=".8"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient></defs>
    <rect width="440" height="${Ay}" fill="url(#kSky)"/><circle cx="64" cy="44" r="34" fill="url(#kSun)"/><circle cx="64" cy="44" r="11" fill="#fff6cf"/>
    ${cloud(170,38,1)}${cloud(260,64,.7)}
    <path d="M0 ${Ay}V${Ay-14}Q40 ${Ay-30} 86 ${Ay-16}T170 ${Ay-12}T240 ${Ay-6}L250 ${Ay}Z" fill="#c9b8a0" opacity=".55"/>
-   <rect x="0" y="${Ay}" width="${Cx}" height="${250-Ay}" fill="url(#kSea)"/><rect x="0" y="${Ay}" width="${Cx}" height="2" fill="#e8f6ff" opacity=".7"/>${w}
+   <rect x="0" y="${Ay}" width="${Cx}" height="${250-Ay}" fill="url(#kSea)"/><rect x="0" y="${Ay}" width="${Cx}" height="1.5" fill="#8aa8b0" opacity=".8"/>${w}
    <path d="M${Cx-16} ${Ay+2}Q${Cx-10} ${Ay-8} ${Cx+bw/2} ${Ay-6}Q${Cx+bw+22} ${Ay-9} ${Cx+bw+46} ${Ay-4}L440 ${Ay-2}V250H${Cx-26}Q${Cx-22} ${Ay+26} ${Cx-16} ${Ay+2}Z" fill="url(#kRock)"/>
    <path d="M${Cx-12} ${Ay-3}Q${Cx+bw/2} ${Ay-11} ${Cx+bw+46} ${Ay-6}L440 ${Ay-4}V${Ay+2}L${Cx+bw+46} ${Ay}Q${Cx+bw/2} ${Ay-4} ${Cx-12} ${Ay+1}Z" fill="#6a9a4a"/>
    <path d="M${Cx-6} ${Ay+18}l10 -4l8 6M${Cx+bw+18} ${Ay+30}l12 -6l10 5M${Cx+bw+60} ${Ay+16}l9 -3" fill="none" stroke="#5a4a3a" stroke-width="1.4"/>`}
