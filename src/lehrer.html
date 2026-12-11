@@ -42,6 +42,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:18px;max-width:52
 #cmTxt{width:100%;font:inherit;padding:8px;border:1px solid #b89a6a;border-radius:7px;margin:4px 0 6px}
 @media print{header,#ban,.noprint,button{display:none!important}body{background:#fff}.card{border:none;box-shadow:none}}
 .printcard{text-align:center;padding:30px;border:3px dashed #000;border-radius:14px}.printcard .code{font-size:48px;padding:10px 18px}
+.sav{display:block;width:52px;height:52px;margin-bottom:4px;vertical-align:middle;margin-right:8px;border-radius:4px;image-rendering:pixelated;background:#efe0bb;border:1px solid #d8c49a}
 </style>
 </head>
 <body>
@@ -190,7 +191,7 @@ async function loadStudents(){try{students=await trpc('t_students',{p_class:curC
   const ids=chapIds();
   $('hStudents').innerHTML=`<tr><th>Pseudonym</th><th class="noprint">Aktionen</th><th>Letzter Zugriff</th><th class="num">Dublonen</th><th class="num">Rang</th><th class="num">Aufgaben</th><th class="num">Orte</th>${ids.map(k=>`<th>${esc(CHAP[k]||k)}<div class="small muted">Fortschritt · richtig</div></th>`).join('')}</tr>`;
   $('tStudents').innerHTML=students.length?students.map(s=>{const ch=s.chapters||{},open=Object.values(ch).filter(x=>x.open).length;
-    return `<tr data-id="${s.id}"><td><b>${esc(s.name)}</b>${s.locked_until&&new Date(s.locked_until)>new Date()?' <span class="pill lock">gesperrt</span>':''}</td><td class="row noprint" style="max-width:250px;gap:4px"><button data-a="msg">✉</button><button data-a="reset_pin">PIN neu</button>${s.locked_until?'<button data-a="unlock">Entsperren</button>':''}<button data-a="reset_progress">Zurücksetzen</button><button class="danger" data-a="delete">Löschen</button></td><td>${fmt(s.last_seen)}</td>
+    return `<tr data-id="${s.id}"><td>${s.av&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(s.av)?`<img class="sav" src="${s.av}" alt="">`:'<span class="sav"></span>'}<b>${esc(s.name)}</b>${s.locked_until&&new Date(s.locked_until)>new Date()?' <span class="pill lock">gesperrt</span>':''}</td><td class="row noprint" style="max-width:250px;gap:4px"><button data-a="msg">✉</button><button data-a="reset_pin">PIN neu</button>${s.locked_until?'<button data-a="unlock">Entsperren</button>':''}<button data-a="reset_progress">Zurücksetzen</button><button class="danger" data-a="delete">Löschen</button></td><td>${fmt(s.last_seen)}</td>
     <td class="num">${s.dublonen}</td><td>${rank(s.score)}</td><td class="num">${s.score}</td><td class="num">${open}</td>
     ${ids.map(k=>{const x=ch[k];if(!x||!x.open)return'<td class="muted">–</td>';return`<td>${x.n}/${x.z} ${x.done?'✓':''}<div class="bar"><i style="width:${x.z?Math.min(100,100*x.n/x.z):0}%"></i></div><span class="small">${x.r} r · ${x.f} f · ${pct(x.r,x.f)}</span></td>`}).join('')}
 </tr>`}).join('')

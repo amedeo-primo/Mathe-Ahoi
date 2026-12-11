@@ -124,7 +124,7 @@ if(ONLINE){(function(){
   function store(){try{localStorage.setItem(KEY,JSON.stringify(ses))}catch(e){}}
 
   // ---- Speichern: lokal sofort, Server mit Verzögerung ----
-  save=()=>{if(!ses)return;ses.p=db.p[db.cur]||ses.p;ses.dirty=true;store();clearTimeout(pushT);pushT=setTimeout(push,2500)};
+  save=()=>{if(!ses)return;ses.p=db.p[db.cur]||ses.p;try{const p=ses.p,k=JSON.stringify(p.eq||{});if(p.avk!==k&&typeof avThumb==='function'){const u=avThumb(p.eq||{});if(u){p.av=u;p.avk=k}}}catch(e){}ses.dirty=true;store();clearTimeout(pushT);pushT=setTimeout(push,2500)};
   const chapters=()=>{let a=[];try{a=logChapters().map(c=>({id:c.k,open:!!c.open,done:!!c.done,n:c.n|0,z:c.z|0,r:c.rf[0]|0,f:c.rf[1]|0}))}catch(e){}
     try{const q=slotStats();if(q.n||q.r||q.f)a.push({id:'slot',open:true,done:false,n:q.n,z:50,r:q.r,f:q.f})}catch(e){}return a};
   async function push(){

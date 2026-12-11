@@ -540,6 +540,7 @@ create or replace function public.t_students(p_class uuid) returns json
 language sql stable security invoker set search_path = public as $$
   select coalesce(json_agg(x order by lower(x.name)), '[]') from (
     select s.id, s.name, s.last_seen, s.created_at, s.locked_until,
+      case when s.progress->>'av' ~ '^data:image/png;base64,[A-Za-z0-9+/=]+$' and char_length(s.progress->>'av') < 12000 then s.progress->>'av' end as av,
       coalesce((s.progress->>'t')::int, 0) as dublonen,
       coalesce((s.progress->>'score')::int, 0) as score,
       (select coalesce(json_object_agg(cp.chapter, json_build_object('open',cp.opened,'done',cp.done,'n',cp.n,'z',cp.z,'r',cp.r,'f',cp.f)), '{}')

@@ -83,6 +83,12 @@ function strip(e,mood){
   for(const l of L)x.drawImage(lyr(l[0],col(l[2])),0,0);
   const u=c.toDataURL();if(stripCache.size>400)stripCache.clear();stripCache.set(key,u);return u;
 }
+// kleines Porträt (Kopf und Schultern) für die Lehrerseite, als PNG im Spielstand
+function avThumb(eq){if(!LPC.ok)return null;const e=Object.assign({},DEF,eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];
+  const b=LPC.body[e.figur]?e.figur:'A',col=c=>c==='@haut'?e.haut:c==='@haar'?e.haar:c==='@farbe'?e.farbe:c;
+  let L=LPC.body[b].filter(l=>!l[3]||l[3]==='neutral');for(const cat of LAYERCATS){const it=LPC.it[cat]&&LPC.it[cat][e[cat]];if(it&&it[b])L=L.concat(it[b])}
+  L=L.slice().sort((p,q)=>p[1]-q[1]);const c=document.createElement('canvas');c.width=c.height=36;const x=c.getContext('2d');x.fillStyle='#efe0bb';x.fillRect(0,0,36,36);
+  try{for(const l of L)x.drawImage(lyr(l[0],col(l[2])),6,2,36,36,0,0,36,36);return c.toDataURL('image/png')}catch(err){return null}}
 function avatar(eq,mood,zoom){
   const e=Object.assign({},DEF,eq);
   for(const [cat,,items] of SHOP) if(!items.some(it=>it[0]===e[cat])) e[cat]=DEF[cat];
