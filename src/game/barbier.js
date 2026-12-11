@@ -335,6 +335,9 @@ SCN.barbier=function(t,force){const first=t===undefined;t=t||0;sd=61;const kamm=
    const ell=(cx,cy,rx,ry,col)=>{for(let y=-ry;y<=ry;y++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(y*y)/(ry*ry))));R(cx-w,cy+y,2*w,1,col)}};
    // Wände: warmer Putz mit Flecken, nach oben dunkler
    for(let y=0;y<122;y++)for(let x=0;x<320;x++){const n=hsh(x,y),m=Math.sin(x*.07+Math.sin(y*.11)*2)+Math.sin(y*.09+x*.03)+(hsh(x>>2,y>>2)-.5)*.6;R(x,y,1,1,m<-1.2?(n<.5?'#c8aa86':'#c2a27e'):n<.08?'#c4a47c':n<.55?'#e2c8a2':'#d8bc96')}
+   // abgebröckelter Putz: freiliegende Ziegel mit Schattenkante, feine Risse im Putz
+   for(const [px,py,pw,ph] of [[98,14,16,7],[254,62,14,9]]){for(let y=py;y<py+ph;y++)for(let x=px;x<px+pw;x++){const u=(x-px)/pw-.5,v=(y-py)/ph-.5;if(u*u*1.1+v*v*1.6+(hsh(x,y)-.5)*.12>.27)continue;const row=Math.floor((y-py)/3),mort=(y-py)%3===2||((x-px)+(row%2)*3)%6===5;R(x,y,1,1,mort?'#a89078':hsh(x>>1,row)<.5?'#a8583a':'#9a4c32');if(v<-.3||u<-.4)R(x,y,1,1,'#7a4a30')}}
+   for(const [x0,y0,n,dx] of [[140,22,12,1],[250,82,10,1]]){let x=x0;for(let k=0;k<n;k++){R(x,y0+k,1,1,'#a88a6a');if(hsh(k,x0)<.4)x+=dx}}
    // Deckenbalken in Perspektive
    R(0,0,320,10,'#4a2c16');for(let k=0;k<7;k++){const x0=-40+k*66,x1=x0+(x0-160)*.35;for(let y=0;y<18;y++){const xx=Math.round(x0+(x1-x0)*y/18);R(xx,y,10,1,y===17?'#2a180c':'#6a4024');R(xx,y,2,1,'#8a5a30')}}
    R(0,10,320,3,'#3a2414');R(0,13,320,2,'#7a4a28');for(let x=0;x<320;x+=3)R(x,15,1,1,'#00000033');
@@ -436,6 +439,10 @@ SCN.barbier=function(t,force){const first=t===undefined;t=t||0;sd=61;const kamm=
   // Kellerlaterne im Durchgang: flackernde Flamme und schwacher Schein
   {const fl=.8+Math.sin(t/2.1)*.12+((t*7)%5)/30,gr=g.createRadialGradient(97,60,0,97,60,20*fl);gr.addColorStop(0,`rgba(255,190,100,${(.32*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,190,100,0)');g.fillStyle=gr;g.fillRect(77,40,40,40);
    const f=t%4;R(95,58,4,5,'#e8a040');R(96,59-(f>>1),2,3+(f>>1),'#ffe080');R(96+(f%2),58-(f>>1),1,1,'#fff6c8')}
+  // Sonnenstrahl als Lichtvolumen vom Bogenfenster auf den Boden
+  {const gr=g.createLinearGradient(0,30,0,180);gr.addColorStop(0,'rgba(255,240,200,.14)');gr.addColorStop(1,'rgba(255,240,200,.04)');g.fillStyle=gr;g.beginPath();g.moveTo(168,34);g.lineTo(208,34);g.lineTo(228,180);g.lineTo(128,180);g.closePath();g.fill()}
+  // Dampf aus dem heissen Becken auf der Theke
+  for(let i=0;i<5;i++){const a=((t*.5+i*7)%35),al=Math.max(0,1-a/35)*.5,x=Math.round(160+Math.sin(a/5+i)*2+a*.15),y=Math.round(92-a*.9);if(al>.05){g.fillStyle=`rgba(255,255,255,${al.toFixed(2)})`;g.fillRect(x,y,2+(a/12|0),2)}}
   // Staub im Sonnenstrahl
   for(let k=0;k<16;k++){const ph=t*.04+k*1.9,y=Math.round(40+((k*37+t*.25)%130)),hw=y>120?24+(y-120)*.5:20,x=Math.round(188-(y>120?(y-120)*.2:0)+(((k*29)%40)/40*2-1)*hw*.8+Math.sin(ph)*3);R(x,y,1,1,k%3?'#fff6d866':'#ffffffaa')}
   if(first&&!RM){clearInterval(barbTimer);let k=0;barbTimer=setInterval(()=>{if(scene!=='barbier'){clearInterval(barbTimer);return}SCN.barbier(++k)},120)}
