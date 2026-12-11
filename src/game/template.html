@@ -1608,7 +1608,7 @@ const ENTER={
  },
  taverne(){
   layer.classList.add('warm');
-  const s=S();boatAt='dorf';PL=player(70,176);PL._x=70;
+  const s=S();boatAt='dorf';PL=player(70,176);PL._x=70;PL.style.zIndex=2;
   const W=_`Der Wirt`,talk=()=>say(W,s.tavBesucht?_`Noch ein Krug Wasser? Hehe. Komm später wieder, dann ist hier mehr los.`:_`Ahoi, Fremder! Willkommen im <b>«Rostigen Anker»</b>. Du suchst Leute für eine Crew? Heute ist es ruhig, die Abenteurer kommen erst später. Schau bald wieder vorbei!`,[[_`Zurück ins Dorf`,()=>go('dorf')]]);
   const w=sprite(NPC.wirt.eq,236,134);layer.appendChild(w);if(typeof npcAnim==='function')npcAnim(w,'wirt',{scene:'taverne'});
   {const e=Object.assign({},DEF,NPC.wirt.eq),front=w.style.backgroundImage,side=LPC.okR?`url(${stripR(e)})`:front;let x=236,step=0;
