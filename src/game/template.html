@@ -2435,6 +2435,7 @@ function openLog(){if(!P()){openWho();return}const ch=logChapters(),cur=ch.find(
    ${c.pre?`<p><b>${c.pre}</b></p>`:''}<p style="font-size:14px">${_`Richtig: ${c.rf[0]} · Falsch: ${c.rf[1]}`}</p>
    ${c.done?`<p>${_`Du kannst jederzeit zurückkehren und weiter üben: Jede richtige Aufgabe bringt 1 Dublone.`}</p>`:''}
    <button class="go" data-go="${c.go}" data-hk="${c.hk}">${_`Hingehen`}</button>`:(c.k==='ben'?'':`<p>${_`Noch gesperrt. Schliesse zuerst das vorherige Kapitel ab.`}</p>`)}</div>`).join('')
+   +(S().verhaftet&&SLOT_ON?`<div class="lch"><h3>${_`Taverne`}</h3><p><i>${_`Der Spielautomat beim Kamin`}</i></p><p>${_`Hier kannst du deine Dublonen beim Spielautomaten einsetzen.`}</p><button class="go" data-go="taverne">${_`Hingehen`}</button></div>`:'')
    +`<div class="lsum">${_`Dublonen`}: <b>${p.t}</b> · ${_`Rang`}: <b>${rankName(lvlOf(p))}</b> · ${_`Gelöste Aufgaben insgesamt`}: <b>${p.score||0}</b></div>`;
   p.logSeen=chaptersDone();save();$('logBtn').classList.remove('new');$('logOv').classList.add('show');$('logClose').focus()}
 $('logBody').addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(!b)return;$('logOv').classList.remove('show');const to=b.dataset.go;if(S().verhaftet){go(to==='dorf'?'barbier':to);return}if(scene===to||!b.dataset.hk){go(to);return}go('karte');setTimeout(()=>{const h=document.querySelector(`[data-k="${b.dataset.hk}"]`);h&&h.click()},60)});
