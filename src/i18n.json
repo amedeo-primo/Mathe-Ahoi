@@ -4862,5 +4862,21 @@
 "Schriften (SIL Open Font License): Press Start 2P von CodeMan38, Pixelify Sans von Stefie Justprince, STIX Two Text vom STIX-Projekt. Musik: im Spiel erzeugt.": [
 "Fonts (SIL Open Font License): Press Start 2P by CodeMan38, Pixelify Sans by Stefie Justprince, STIX Two Text by the STIX project. Music: generated in the game.",
 "Caratteri (SIL Open Font License): Press Start 2P di CodeMan38, Pixelify Sans di Stefie Justprince, STIX Two Text del progetto STIX. Musica: generata nel gioco."
+],
+"Da bist du ja! Siehst du die Schiffe und Felsen da draussen? Hilf mir, ihre Abstände und Winkel zu berechnen. Kaum ein Dreieck hat einen rechten Winkel: Dafür brauchen wir den <b>Sinussatz</b> und den <b>Kosinussatz</b>. Löse <b>{0} Aufgaben</b>, dann bekommst du ein altes <b>Kartenstück</b>.": [
+"There you are! Do you see the ships and rocks out there? Help me calculate their distances and angles. Hardly any triangle has a right angle: for that we need the <b>law of sines</b> and the <b>law of cosines</b>. Solve <b>{0} tasks</b> and you will get an old <b>map piece</b>.",
+"Eccoti! Vedi le navi e gli scogli là fuori? Aiutami a calcolarne distanze e angoli. Quasi nessun triangolo ha un angolo retto: per questo ci servono il <b>teorema del seno</b> e il <b>teorema del coseno</b>. Risolvi <b>{0} esercizi</b> e riceverai un vecchio <b>pezzo di mappa</b>."
+],
+"Ich? Auf Schatzsuche? Hoho, nein, mein Kind. Dafür bin ich zu alt, meine Knochen gehören zu diesem Leuchtturm. Aber wenn ihr eines Nachts ausläuft, leuchte ich euch sicher an den Felsen vorbei. Und hilfst du mir noch einmal, dann habe ich <b>etwas für dich</b>. Komm mit hinauf auf die <b>Galerie</b>, dort oben gibt es noch einiges zu berechnen.": [
+"Me? On a treasure hunt? Hoho, no, my child. I am too old for that, my bones belong to this lighthouse. But when you set sail one night, I will light your way safely past the rocks. And if you help me once more, I have <b>something for you</b>. Come up to the <b>gallery</b>, there is more to calculate up there.",
+"Io? A caccia di tesori? Ohoh, no, ragazzo mio. Sono troppo vecchio, le mie ossa appartengono a questo faro. Ma quando salperete una notte, vi farò luce oltre gli scogli. E se mi aiuti ancora una volta, ho <b>qualcosa per te</b>. Vieni su in <b>galleria</b>, lassù c'è ancora parecchio da calcolare."
+],
+"Kurse bestimmen": [
+"Plot courses",
+"Traccia le rotte"
+],
+"Perfekt beobachtet! Hier, mein <b>Fernrohr</b>: Du hast es dir verdient! Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>. Geh zu ihr und bring ihr das Fernrohr!": [
+"Perfectly observed! Here, my <b>spyglass</b>: you have earned it! Look: the enemy ship is out there! Now <b>Mara at the cannon</b> needs you. Go to her and bring her the spyglass!",
+"Osservato alla perfezione! Ecco il mio <b>cannocchiale</b>: te lo sei meritato! Guarda: là fuori c'è la nave nemica! Ora <b>Mara al cannone</b> ha bisogno di te. Vai da lei e portale il cannocchiale!"
 ]
 }
