@@ -201,7 +201,7 @@ header .hud .hudr{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:10px}header .hu
     <div class="lang" role="group" aria-label="Sprache / Language / Lingua"><button data-l="de">DE</button><button data-l="en">EN</button><button data-l="it">IT</button></div>
     <details class="instory" id="inStory"><summary data-i="Die Geschichte lesen">Die Geschichte lesen</summary>
     <p data-i="Schon als Kind hast du von einem <b>Schatz</b> gehört, versteckt irgendwo im nahen Archipel. Jetzt ist es so weit: Stell eine <b>Crew</b> zusammen, besorge ein <b>Schiff</b> und finde die vollständige <b>Schatzkarte</b>, dann kannst du in See stechen. Die Leute dieser Insel helfen dir aber nur, wenn du rechnen kannst wie auf hoher See.">Schon als Kind hast du von einem <b>Schatz</b> gehört, versteckt irgendwo im nahen Archipel. Jetzt ist es so weit: Stell eine <b>Crew</b> zusammen, besorge ein <b>Schiff</b> und finde die vollständige <b>Schatzkarte</b>, dann kannst du in See stechen. Die Leute dieser Insel helfen dir aber nur, wenn du rechnen kannst wie auf hoher See.</p>
-    <p class="hint" data-i="Klicke auf Personen und Gegenstände, löse ihre Aufträge, sammle Dublonen und Ausrüstung. Im Nebel warten weitere Orte.">Klicke auf Personen und Gegenstände, löse ihre Aufträge, sammle Dublonen und Ausrüstung. Im Nebel warten weitere Orte.</p>
+    <p class="hint" data-i="Klicke auf Personen und Gegenstände, löse ihre Aufträge, sammle Dublonen und Ausrüstung.">Klicke auf Personen und Gegenstände, löse ihre Aufträge, sammle Dublonen und Ausrüstung.</p>
     </details>
     <div class="inbtn"><button class="main" id="inGo" data-i="Leinen los!">Leinen los!</button><button id="inMus">♪ aus</button></div>
   </div>
@@ -1662,7 +1662,7 @@ const ENTER={
   const fh=s.flasche?{remove(){}}:hot(80,131,28,20,'Eine Flasche am Wasser',bottle);
   hot(256,130,22,22,'Ein angespültes Fass',fass);
   hot(244,0,60,70,'Zum Leuchtturm',toTurm);tag(272,72,_`Leuchtturm →`);
-  hot(0,30,40,60,'Zurück zur Karte',()=>go('karte'));tag(20,30,_`← Karte`);
+  if(s.jakob){hot(0,30,40,60,'Zurück zur Karte',()=>go('karte'));tag(20,30,_`← Karte`)}
   if(!P()){say(_`Erzähler`,_`Ahoi! Wer bist du? Wähle zuerst deinen Namen.`,[[_`Name wählen`,openWho]]);return}
   const intro=()=>{
   if(!s.strand)say(_`Erzähler`,s.zirkel?_`Zwischen Treibholz und Muscheln liegt etwas Grosses im Sand...`:_`Ein heller Morgen am Strand. Neben dir <b>glitzert etwas im Sand</b>. <i>Tipp: Klicke auf Dinge, die dir auffallen, um sie zu untersuchen.</i>`,s.zirkel?[[_`Näher hingehen`,think]]:[]);
