@@ -238,9 +238,10 @@ function barbDone(ok,solHtml){const s=S(),p=P(),F=NPC.fidelio.name;let extra='';
     save();hud();document.querySelectorAll('.prog i').forEach((b,i)=>b.classList.toggle('on',i<Math.min(s.barb,BARB_ZIEL)));
     if(s.barbFertig&&!s.kamm&&extra)setTimeout(fidelioKeller,1200);
     else say(F,pick([_`Bravissimo!`,_`Perfetto!`,_`Magnifico!`,_`Bellissimo! Wie eine Rasur von Figaro persönlich!`,_`Haarscharf richtig!`,_`So glatt wie eine frische Rasur!`])+(s.barb<BARB_ZIEL?_` Noch ${BARB_ZIEL-s.barb}.`:''));
-    figBow();}else{say(F,pick([_`Mamma mia, mein Herz!`,_`Ahimè!`,_`Santo cielo!`,_`Oh no, no, no!`])+' '+(BQ&&BQ.why?BQ.why:pick([_`Das stimmt noch nicht. Schau dir die Lösung an.`,_`Daneben, wie ein zitternder Rasierer.`])));figSob()}
-  $('bRes').innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?_`Richtig! +1 Dublone.`+extra:_`Leider falsch.`+(BQ&&BQ.why?' '+BQ.why:'')}</p>${solHtml}<p style="margin-top:12px"><button class="main" id="bNx">${_`Nächste Aufgabe`}</button> <button id="bDf">${_`Zurück ins Dorf`}</button></p>`;
-  $('bNx').onclick=()=>startBarb();$('bDf').onclick=()=>go('dorf');
+    figBow();}else{say(F,pick([_`Mamma mia, mein Herz!`,_`Ahimè!`,_`Santo cielo!`,_`Oh no, no, no!`])+' '+(BQ&&BQ.why?BQ.why:pick([_`Das stimmt noch nicht. Versuch es nochmals!`,_`Daneben, wie ein zitternder Rasierer.`])));figSob()}
+  $('bRes').innerHTML=ok?`<p class="verdict ok">${_`Richtig! +1 Dublone.`+extra}</p>${solHtml}<p style="margin-top:12px"><button class="main" id="bNx">${_`Nächste Aufgabe`}</button> <button id="bDf">${_`Zurück ins Dorf`}</button></p>`
+    :`<p class="verdict no">${_`Leider falsch.`+(BQ&&BQ.why?' '+BQ.why:'')}</p><p style="margin-top:12px"><button class="main" id="bRt">${_`Nochmals versuchen`}</button> <button id="bNx">${_`Neue Aufgabe`}</button></p>`;
+  $('bNx').onclick=()=>startBarb();if($('bDf'))$('bDf').onclick=()=>go('dorf');if($('bRt'))$('bRt').onclick=()=>startBarb(true);
 }
 // ---- Figaro-Animationen: Schere wirbeln, Schnurrbart funkelt, Verbeugung ----
 ICON.lotion=pix(12,12,R=>{R(4,0,4,2,'#c8a888');R(5,2,2,2,'#2a4ab8');R(3,4,6,8,'#2a4ab8');R(4,5,1,6,'#a8c0ff');R(4,7,4,3,'#f0e0b8');R(5,8,2,1,'#8a2a24')});
