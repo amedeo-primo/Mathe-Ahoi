@@ -112,6 +112,7 @@ create table if not exists public.access_requests(
   teacher_seen timestamptz not null default 'epoch',
   unique(class_id, name_key)
 );
+alter table public.access_requests add column if not exists kind text not null default 'join';
 create table if not exists public.request_msgs(
   id bigserial primary key,
   request_id uuid not null references public.access_requests(id) on delete cascade,
@@ -157,7 +158,7 @@ grant update (teacher_seen) on public.students to authenticated;
 grant select (chat_seen, teacher_seen) on public.students to authenticated;
 grant select (student_id), delete on public.sessions to authenticated;
 grant update (max_students) on public.classes to authenticated;
-grant select (id, class_id, name, created_at, teacher_seen), update (teacher_seen), delete on public.access_requests to authenticated;
+grant select (id, class_id, name, created_at, teacher_seen, kind), update (teacher_seen), delete on public.access_requests to authenticated;
 grant select, insert, delete on public.request_msgs to authenticated;
 grant usage on sequence public.request_msgs_id_seq to authenticated;
 
@@ -285,6 +286,33 @@ begin
     insert into request_msgs(request_id, from_teacher, body) values (rq.id, false, b);
   end if;
   return _request_state(cls.id, nm, p_pin, iph);
+end $$;
+
+-- Name oder PIN vergessen: Hilfeanfrage an die Lehrperson mit einem neuen Wunsch-PIN
+create or replace function public.s_help(p_code text, p_name text, p_pin text, p_msg text default null) returns json
+language plpgsql security definer set search_path = public, extensions as $$
+declare cls classes; rq access_requests; iph text := _client_ip_hash(); nm text := regexp_replace(trim(coalesce(p_name,'')), '\s+', ' ', 'g');
+        b text := left(trim(coalesce(p_msg,'')), 500);
+begin
+  if (select count(*) from code_attempts where ip_hash = iph and at > now() - interval '15 minutes') >= 10 then
+    return json_build_object('error','too_many');
+  end if;
+  insert into code_attempts(ip_hash) values (iph);
+  select * into cls from classes where code = upper(trim(coalesce(p_code,''))) and archived_at is null;
+  if cls.id is null then return json_build_object('error','bad_code'); end if;
+  if char_length(nm) < 2 or char_length(nm) > 20 or nm !~ '^[[:alnum:] _.\-]+$' then return json_build_object('error','bad_name'); end if;
+  if coalesce(p_pin,'') !~ '^[0-9]{4}$' then return json_build_object('error','bad_pin_format'); end if;
+  select * into rq from access_requests where class_id = cls.id and name_key = 'help:' || lower(nm);
+  if rq.id is null then
+    if (select count(*) from access_requests where class_id = cls.id) >= 10 then return json_build_object('error','too_many_requests'); end if;
+    insert into access_requests(class_id, name, name_key, pin_hash, kind) values (cls.id, nm, 'help:' || lower(nm), crypt(p_pin, gen_salt('bf', 8)), 'help') returning * into rq;
+  elsif rq.pin_hash <> crypt(p_pin, rq.pin_hash) then return json_build_object('error','name_taken');
+  end if;
+  if char_length(b) > 0 and (select count(*) from request_msgs where request_id = rq.id and not from_teacher) < 20 then
+    insert into request_msgs(request_id, from_teacher, body) values (rq.id, false, b);
+  end if;
+  return json_build_object('error','pending','msgs',
+    (select coalesce(json_agg(json_build_object('t', from_teacher, 'b', body, 'at', created_at) order by id), '[]') from request_msgs where request_id = rq.id));
 end $$;
 
 create or replace function public.s_login(p_code text, p_name text, p_pin text) returns json
@@ -544,7 +572,7 @@ end $$;
 create or replace function public.t_requests(p_class uuid) returns json
 language sql stable security invoker set search_path = public as $$
   select coalesce(json_agg(x order by x.created_at), '[]') from (
-    select r.id, r.name, r.created_at,
+    select r.id, r.name, r.created_at, r.kind,
       (select count(*) from request_msgs m where m.request_id = r.id and not m.from_teacher and m.created_at > r.teacher_seen) as unread,
       (select coalesce(json_agg(json_build_object('id', m.id, 't', m.from_teacher, 'b', m.body, 'at', m.created_at) order by m.id), '[]') from request_msgs m where m.request_id = r.id) as msgs
     from access_requests r where r.class_id = p_class) x
@@ -561,7 +589,15 @@ begin
     insert into request_msgs(request_id, from_teacher, body) values (rq.id, true, b);
   elsif p_action = 'seen' then
     update access_requests set teacher_seen = now() where id = rq.id;
+  elsif p_action = 'assign' then
+    -- Hilfeanfrage: der gewählte Schüler bekommt den Wunsch-PIN, Sperre wird aufgehoben
+    if rq.kind <> 'help' then raise exception 'action'; end if;
+    update students set pin_hash = rq.pin_hash, failed_pins = 0, lock_level = 0, locked_until = null
+      where id = b::uuid and class_id = rq.class_id returning name into b;
+    if b is null then raise exception 'not_found'; end if;
+    insert into request_msgs(request_id, from_teacher, body) values (rq.id, true, 'Dein Piratenname ist «' || b || '». Melde dich mit diesem Namen und deinem neuen PIN an.');
   elsif p_action = 'approve' then
+    if rq.kind = 'help' then raise exception 'action'; end if;
     if exists(select 1 from students where class_id = rq.class_id and name_key = rq.name_key) then raise exception 'name_exists'; end if;
     insert into students(class_id, name, name_key, pin_hash) values (rq.class_id, rq.name, rq.name_key, rq.pin_hash);
     delete from access_requests where id = rq.id;
@@ -587,7 +623,7 @@ end $$;
 -- ---------- Ausführungsrechte ----------
 revoke all on all functions in schema public from public, anon, authenticated;
 grant execute on function public.s_login(text,text,text), public.s_load(text), public.s_save(text,jsonb,jsonb,int),
-  public.s_logout(text), public.ping(), public.s_chat(text,bigint,boolean), public.s_chat_send(text,text), public.s_request(text,text,text,text) to anon, authenticated;
+  public.s_logout(text), public.ping(), public.s_chat(text,bigint,boolean), public.s_chat_send(text,text), public.s_request(text,text,text,text), public.s_help(text,text,text,text) to anon, authenticated;
 grant execute on function public.app_uid(), public.t_classes(), public.t_create_class(text), public.t_update_class(uuid,text,text),
   public.t_students(uuid), public.t_student_action(uuid,text,text), public.t_settings(int), public._new_code(), public._hash_pin(text),
   public.t_chat_threads(uuid), public.t_chat(uuid,uuid), public.t_chat_send(uuid,uuid,text), public.t_chat_delete(bigint), public.t_requests(uuid), public.t_request_action(uuid,text,text) to authenticated;

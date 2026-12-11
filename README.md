@@ -93,7 +93,7 @@ Il database usa solo PostgreSQL standard con `pgcrypto`. Gli allievi passano da 
 python3 build.py                               # versione solo locale (come prima, senza server)
 SUPABASE_URL=https://… SUPABASE_ANON_KEY=… python3 build.py
 python3 tools/i18n_check.py                    # testi senza traduzione
-python3 tests/test_db.py "postgresql://…"      # 34 test di sicurezza sul database
+python3 tests/test_db.py "postgresql://…"      # 55 test di sicurezza sul database
 python3 tests/devserver.py 8787 "postgresql://…"   # server di prova locale
 python3 tests/test_e2e.py                      # 29 test nel browser (allievi, insegnanti, offline)
 ```

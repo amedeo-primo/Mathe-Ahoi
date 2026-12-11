@@ -65,7 +65,7 @@ with sync_playwright() as p:
     d3 = b.new_context(); g3 = page(d3)
     g3.goto(BASE + '/'); g3.evaluate("localStorage.setItem('pinsel_lang','de')"); g3.reload(); g3.wait_for_load_state('networkidle'); g3.wait_for_timeout(600); g3.click('#inGo')
     g3.fill('#lgCode', code); g3.fill('#lgName', 'Möwe'); g3.fill('#lgPin', '4321'); go(g3)
-    check(g3.evaluate('P().t') == 20, '(a) zweiter Schüler startet mit eigenem, leerem Profil')
+    check(g3.evaluate('P().t') == g3.evaluate('START'), '(a) zweiter Schüler startet mit eigenem, leerem Profil')
     tok = g3.evaluate("JSON.parse(localStorage.getItem('pinsel_online')).token")
     st = g3.evaluate("""async()=>{const r=await fetch(NET.rest+'/rpc/t_students',{method:'POST',headers:authHeaders(),body:JSON.stringify({p_class:'00000000-0000-0000-0000-000000000000'})});return r.status}""")
     check(st in (401, 403), '(a) Schüler kann Lehrerfunktionen nicht aufrufen')

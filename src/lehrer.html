@@ -85,7 +85,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:18px;max-width:52
       <p class="row noprint" style="gap:8px"><span>Spielautomat «Funktionen-Jackpot» in der Taverne:</span><span id="slotState" class="pill"></span><button id="slotToggle"></button></p>
       <div class="tw"><table><thead id="hStudents"></thead><tbody id="tStudents"></tbody></table></div>
     </div>
-    <div class="card hide" id="reqCard"><h3 style="margin:0 0 6px">Zugangsanfragen</h3><p class="small muted" style="margin:0 0 8px">Die Klasse ist voll. Diese Spielerinnen und Spieler möchten mitmachen. Du kannst ihnen schreiben, sie zulassen oder ablehnen. Anfragen werden nach 30 Tagen gelöscht.</p><div id="reqList"></div></div>
+    <div class="card hide" id="reqCard"><h3 style="margin:0 0 6px">Anfragen</h3><p class="small muted" style="margin:0 0 8px"><b>Zugang:</b> Die Klasse ist voll, jemand möchte mitmachen. <b>Hilfe:</b> Jemand hat Name oder PIN vergessen. Wähle das passende Profil und klicke «Zuordnen»: Es bekommt den neuen Wunsch-PIN, und die Person sieht ihren Namen. Anfragen werden nach 30 Tagen gelöscht.</p><div id="reqList"></div></div>
     <div class="card" id="chatCard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Nachrichten</h3><div class="row"><span id="chatState" class="pill"></span><button id="chatToggle"></button></div></div>
       <div class="chatwrap"><div id="thList" role="list" aria-label="Unterhaltungen"></div>
         <div class="chatpane"><div id="cmList" aria-live="polite"></div>
@@ -173,12 +173,15 @@ async function openClass(c,toChat,toReq){curClass=c;view('vClass');slotUI();$('c
 // ---------- Zugangsanfragen (Klasse voll) ----------
 async function loadRequests(){let rs=[];try{rs=await trpc('t_requests',{p_class:curClass.id})}catch(e){$('reqCard').classList.add('hide');return}
   $('reqCard').classList.toggle('hide',!rs.length);
-  $('reqList').innerHTML=rs.map(r=>`<div class="rq" data-id="${r.id}"><div class="row" style="justify-content:space-between"><b>${esc(r.name)}</b><span class="small muted">${fmt(r.created_at)}</span></div>
+  $('reqList').innerHTML=rs.map(r=>`<div class="rq" data-id="${r.id}" data-kind="${r.kind||'join'}"><div class="row" style="justify-content:space-between"><span>${r.kind==='help'?'<span class="pill lock">Hilfe</span>':'<span class="pill">Zugang</span>'} <b>${esc(r.name)}</b></span><span class="small muted">${fmt(r.created_at)}</span></div>
     <div class="rqm">${r.msgs.length?r.msgs.map(m=>`<div class="cm ${m.t?'t':'s'}">${esc(m.b)}<div class="small muted">${m.t?'Du':esc(r.name)} · ${fmt(m.at)}</div></div>`).join(''):'<p class="small muted">Keine Nachricht.</p>'}</div>
-    <div class="row"><input class="rqIn" maxlength="500" placeholder="Antwort oder Frage an ${esc(r.name)}" aria-label="Antwort an ${esc(r.name)}" style="flex:1;min-width:200px"><button data-a="reply">Senden</button><button class="main" data-a="approve">Zulassen</button><button class="danger" data-a="reject">Ablehnen</button></div></div>`).join('');
+    <div class="row"><input class="rqIn" maxlength="500" placeholder="Antwort oder Frage an ${esc(r.name)}" aria-label="Antwort an ${esc(r.name)}" style="flex:1;min-width:200px"><button data-a="reply">Senden</button>${r.kind==='help'?`<select class="rqSt" aria-label="Profil wählen"><option value="">Profil wählen…</option>${(students||[]).map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select><button class="main" data-a="assign">Zuordnen</button><button class="danger" data-a="reject">Erledigt</button>`:`<button class="main" data-a="approve">Zulassen</button><button class="danger" data-a="reject">Ablehnen</button>`}</div></div>`).join('');
   for(const r of rs)if(r.unread)trpc('t_request_action',{p_id:r.id,p_action:'seen'}).catch(()=>{})}
 $('reqList').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const box=b.closest('.rq'),id=box.dataset.id,a=b.dataset.a,name=box.querySelector('b').textContent;
   if(a==='reply'){const v=box.querySelector('.rqIn').value.trim();if(!v)return;try{await trpc('t_request_action',{p_id:id,p_action:'reply',p_body:v});loadRequests()}catch(err){toast('Fehler: '+err.message)}return}
+  if(a==='assign'){const sid=box.querySelector('.rqSt').value;if(!sid){toast('Wähle zuerst ein Profil.');return}const sn=box.querySelector('.rqSt').selectedOptions[0].textContent;
+    if(!await ask('Zuordnen?',`<p>Das Profil <b>${esc(sn)}</b> bekommt den neuen PIN aus der Anfrage, eine Sperre wird aufgehoben. Die Person sieht danach ihren Piratennamen.</p>`))return;
+    try{await trpc('t_request_action',{p_id:id,p_action:'assign',p_body:sid});toast('Zugeordnet: '+sn);loadRequests();loadStudents()}catch(err){toast('Fehler: '+err.message)}return}
   if(a==='approve'&&!await ask('Zulassen?',`<p><b>${esc(name)}</b> bekommt ein Profil in dieser Klasse, auch wenn die Höchstzahl erreicht ist. Er oder sie meldet sich danach mit dem selbst gewählten PIN an.</p>`))return;
   if(a==='reject'&&!await ask('Ablehnen?',`<p>Die Anfrage von <b>${esc(name)}</b> wird gelöscht.</p>`))return;
   try{await trpc('t_request_action',{p_id:id,p_action:a});toast(a==='approve'?'Zugelassen.':'Abgelehnt.');loadRequests();loadStudents()}catch(err){toast('Fehler: '+(err.message==='name_exists'?'Diesen Namen gibt es in der Klasse schon.':err.message))}};
