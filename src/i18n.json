@@ -4595,10 +4595,6 @@
 "But I...!",
 "Ma io...!"
 ],
-"Psst! Neu hier? Ich bin <b>Silas</b>. Ich sitze schon seit Jahren in diesem Loch. Und weisst du, warum? Weil ich als Einziger weiss, wo <b>Knochen-Bens Schatz</b> liegt. Der Gouverneur will es aus mir herausquetschen.": [
-"Psst! New here? I'm <b>Silas</b>. I've been stuck in this hole for years. And do you know why? Because I'm the only one who knows where <b>Bones Ben's treasure</b> is. The governor wants to squeeze it out of me.",
-"Psst! Nuovo qui? Sono <b>Silas</b>. Sono chiuso in questo buco da anni. E sai perché? Perché sono l'unico a sapere dov'è il <b>tesoro di Ben Ossa</b>. Il governatore vuole strapparmelo."
-],
 "Wenn wir hier rauskommen, zeige ich dir den Weg. Aber das Schloss ist stark. Dafür bräuchte man etwas Dünnes aus <b>Stahl</b>, das sich nicht verbiegt...": [
 "If we get out of here, I'll show you the way. But the lock is strong. You would need something thin made of <b>steel</b> that doesn't bend...",
 "Se usciamo di qui, ti mostro la strada. Ma la serratura è robusta. Servirebbe qualcosa di sottile, d'<b>acciaio</b>, che non si pieghi..."
@@ -4822,5 +4818,9 @@
 "Profil": [
 "Profile",
 "Profilo"
+],
+"Psst! Neu hier? Ich bin <b>Silas</b>. Ich sitze schon seit Monaten in diesem Loch. Und weisst du, warum? Weil ich als Einziger weiss, wo <b>Knochen-Bens Schatz</b> liegt. Der Gouverneur will es aus mir herausquetschen.": [
+"Psst! New here? I'm <b>Silas</b>. I've been stuck in this hole for months. And do you know why? Because I'm the only one who knows where <b>Bones Ben's treasure</b> is. The governor wants to squeeze it out of me.",
+"Psst! Nuovo qui? Sono <b>Silas</b>. Sono chiuso in questo buco da mesi. E sai perché? Perché sono l'unico a sapere dov'è il <b>tesoro di Ben Ossa</b>. Il governatore vuole strapparmelo."
 ]
 }
