@@ -159,7 +159,7 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
      for(let i=0;i<14;i++){const u=((i*.137+t*.003*(1+i%3*.3))%1),k=hsh(i,3),xa=q[0][0]+(q[1][0]-q[0][0])*k,xb=f[0][0]+(f[1][0]-f[0][0])*k,x=Math.round(xa+(xb-xa)*u+Math.sin(t/14+i)*2),y=Math.round(q[0][1]+(f[0][1]-q[0][1])*u);if(((t>>1)+i)%4)R(x,y,1,1,i%2?'#b8c8f0':'#dce4ff')}}
    if(KP.candle){const [x,y]=KP.candle,f=(t>>1)%3;glow(x,y-2,12,.3);R(x,y-3-(f>1?1:0),2,3,'#ffb040');R(x,y-4-f%2,1,2,'#fff0b0')}}
   // Tropfen fällt von der Decke in die Pfütze, Ringe breiten sich aus
-  {const per=34,ph=t%per;if(ph<10){const y=12+Math.round(ph*ph*1.55);if(y<166)R(212,y,1,2,'#9ab0c8')}else if(ph<22){const r=(ph-10)*1.6,a=1-(ph-10)/12;g.strokeStyle=`rgba(170,190,210,${a.toFixed(2)})`;g.lineWidth=1;g.beginPath();g.ellipse(212.5,167.5,r,r*.25,0,0,7);g.stroke()}if(ph===10&&Math.random()<.5)0}
+  {const per=34,ph=t%per;if(ph<10){const y=12+Math.round(ph*ph*1.55);if(y<166)R(212,y,1,2,'#9ab0c8')}else if(ph<22){const r=(ph-10)*1.6,a=1-(ph-10)/12;g.strokeStyle=`rgba(170,190,210,${a.toFixed(2)})`;g.lineWidth=1;g.beginPath();g.ellipse(212.5,167.5,r,r*.25,0,0,7);g.stroke()}if(ph===10&&scene==='gefaengnis'&&typeof splay==='function')splay('tropfen',.35,.9+Math.random()*.2)}
   // mehrere Ratten huschen umher: rennen, halten an, schnuppern, laufen weiter (auch in den Zellen)
   {const rat=(x,y,dir,ph,run)=>{x=Math.round(x);const F=dir>0?(a,b,w,h,c)=>R(x+a,y+b,w,h,c):(a,b,w,h,c)=>R(x-a-w+1,y+b,w,h,c),leg=run?ph%2:0,sn=!run&&(ph>>1)%2;
      F(0,0,7,3,'#6a5e66');F(1,-1,5,1,'#8a7e86');F(0,2,7,1,'#4a4048');F(6,sn?-1:0,3,2,'#7a6e76');F(6,sn?-2:-1,1,1,'#9a8e96');F(8,sn?-1:0,1,1,'#ffb0b8');F(7,sn?-1:0,1,1,'#1a1a1a');
@@ -178,7 +178,7 @@ function kerkerGitter(){let c=$('kerkerFG');if(!c){c=document.createElement('can
   {const z=1.5,X=Math.round(sx(z)),Y=Math.round(sy(z,56));R(X-3,Y,7,9,'#5a4a3a');R(X-2,Y+1,5,7,'#8a7a4a');R(X,Y+3,1,3,'#1a1a1a')}
   G=keep}
 ENTER.gefaengnis=function(){const s=S(),me=()=>P()?esc(db.cur):_`Du`;layer.classList.add('night');
-  const pl=player(64,140);
+  const pl=player(64,140);if(typeof splay==='function')setTimeout(()=>splay('ketten',.45,.85),250);
   // in der Zelle im Profil, Blick zum Gang: wirkt hinter dem Gitter natürlicher
   if(LPC.ok&&LPC.okR&&P()){const e=Object.assign({},DEF,P().eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];setTimeout(()=>{if(scene==='gefaengnis'&&pl.isConnected){pl.style.backgroundImage=`url(${stripR(e)})`;pl.style.backgroundPosition='0 0'}},1600)}
   const si=sprite(NPC.silas.eq,162,109,'silas');si.id='silas';si.style.width='8.5%';layer.appendChild(si);
@@ -194,7 +194,7 @@ ENTER.gefaengnis=function(){const s=S(),me=()=>P()?esc(db.cur):_`Du`;layer.class
   hot(Math.round(KERKER_P.VX-KERKER_P.VX/1.5)-6,Math.round(KERKER_P.VY+(KERKER_P.FL-KERKER_P.VY-56)/1.5)-3,12,16,'Untersuche das Schloss',()=>say(me(),s.kamm?_`Ein dickes, rostiges Schloss. Die Zähne von Figaros Läusekamm verbiegen sich nie... Ob man damit das Schloss knacken könnte? Aber nicht, solange Brutus hier herumläuft.`:_`Ein dickes, rostiges Schloss. Mit blossen Händen geht da gar nichts.`));
   const bh=hot(100,110,40,66,'Rede mit dem Kerkermeister Brutus',()=>{if(typeof npcGeste==='function')npcGeste('brutus');say(NPC.brutus.name,pick(BR))});bh.style.zIndex=6;
   const follow=setInterval(()=>{if(scene!=='gefaengnis'||!br.isConnected){clearInterval(follow);return}const r=br.getBoundingClientRect(),st=$('stage').getBoundingClientRect();if(!st.width)return;bh.style.left=((r.left-st.left+r.width*.25)/st.width*100)+'%'},150);
-  hot(12,106,26,40,'Ein Skelett mit Piratenhut',()=>say(me(),_`Ein Skelett mit einem alten <b>Piratenhut</b>... Wer hier wohl vor mir gesessen hat? Hoffentlich ende ich nicht genauso.`));
+  hot(12,106,26,40,'Ein Skelett mit Piratenhut',()=>(typeof splay==='function'&&splay('ketten',.55),say(me(),_`Ein Skelett mit einem alten <b>Piratenhut</b>... Wer hier wohl vor mir gesessen hat? Hoffentlich ende ich nicht genauso.`)));
   if(!s.kerkerHi){s.kerkerHi=true;save();setTimeout(()=>say(_`Erzähler`,_`Die Wachen werfen dich in eine Zelle im <b>Kerker des Gouverneurs</b>. Krachend fällt die Gittertür ins Schloss.`,[[_`Weiter`,()=>say(me(),_`Na toll. Und jetzt? In der Zelle nebenan sitzt jemand... und in meiner Ecke liegt ein Skelett mit Piratenhut.`,[[_`Weiter`,kerkerEnde]])]]),400)}
 };
 

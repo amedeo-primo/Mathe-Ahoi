@@ -4903,10 +4903,6 @@
 "What do you want? I'm too busy hatching an <b>escape plan</b> to talk to you.",
 "Che vuoi? Sono troppo impegnato a escogitare un <b>piano di fuga</b> per parlare con te."
 ],
-"Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Schiffsglocke, Spielautomat und Schere: freesound_community, Kanonenschuss: Universfield (Pixabay).": [
-"Sounds (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Ship's bell, slot machine and scissors: freesound_community, cannon shot: Universfield (Pixabay).",
-"Suoni (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Campana di bordo, slot machine e forbici: freesound_community, colpo di cannone: Universfield (Pixabay)."
-],
 "So, der Essig ist da! Hm, wo habe ich bloss meinen Kamm hingelegt? Egal, ich habe noch einen alten. Grazie mille, du hast meinen Laden gerettet! Hör zu: Geh nochmals in die <b>Taverne</b>. Jetzt, wo niemand mehr Läuse hat, sitzen dort sicher Seeleute, die sich deiner <b>Crew</b> anschliessen.": [
 "There, the vinegar is here! Hm, where did I put my comb? Never mind, I still have an old one. Grazie mille, you saved my shop! Listen: go back to the <b>tavern</b>. Now that nobody has lice any more, there are sure to be sailors there who will join your <b>crew</b>.",
 "Ecco l'aceto! Hm, dove ho messo il mio pettine? Pazienza, ne ho uno vecchio. Grazie mille, mi hai salvato la bottega! Ascolta: torna in <b>taverna</b>. Ora che nessuno ha più i pidocchi, ci saranno sicuramente marinai disposti a unirsi alla tua <b>ciurma</b>."
@@ -4994,5 +4990,9 @@
 "Hier kannst du deine Dublonen beim Spielautomaten einsetzen.": [
 "Here you can bet your doubloons at the slot machine.",
 "Qui puoi puntare i tuoi dobloni alla slot machine."
+],
+"Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Schiffsglocke, Spielautomat, Schere und Ketten: freesound_community, Kanonenschuss: Universfield, Tropfen: Dragon Studio (Pixabay).": [
+"Sounds (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Ship's bell, slot machine, scissors and chains: freesound_community, cannon shot: Universfield, drops: Dragon Studio (Pixabay).",
+"Suoni (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Campana di bordo, slot machine, forbici e catene: freesound_community, colpo di cannone: Universfield, gocce: Dragon Studio (Pixabay)."
 ]
 }
