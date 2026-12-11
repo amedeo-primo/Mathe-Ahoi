@@ -71,8 +71,13 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
   {const per=34,ph=t%per;if(ph<10){const y=12+Math.round(ph*ph*1.55);if(y<166)R(212,y,1,2,'#9ab0c8')}else if(ph<22){const r=(ph-10)*1.6,a=1-(ph-10)/12;g.strokeStyle=`rgba(170,190,210,${a.toFixed(2)})`;g.lineWidth=1;g.beginPath();g.ellipse(212.5,167.5,r,r*.25,0,0,7);g.stroke()}if(ph===10&&Math.random()<.5)sfx('tick')}
   // Staub tanzt im Mondlicht unter dem Fenster
   for(let i=0;i<10;i++){const u=((i*.173+t*.004*(1+i%3*.3))%1),x=Math.round(152+u*28*.55+hsh(i,4)*14+Math.sin(t/15+i)*2),y=Math.round(34+u*100);if(((t>>1)+i)%4)R(x,y,1,1,i%2?'#a8b8d8':'#c8d4ec')}
-  // Ratte, die ab und zu über den Boden huscht
-  {const per=180,ph=t%per;if(ph<60){const x=Math.round(-10+ph*5.6),y=172;R(x,y,6,3,'#4a4048');R(x+5,y,3,2,'#5a5058');R(x+7,y,1,1,'#1a1a1a');R(x-4,y+2,4,1,'#6a5a60');R(x+1+(ph%2),y+3,1,1,'#2a2228');R(x+4-(ph%2),y+3,1,1,'#2a2228')}}
+  // mehrere Ratten huschen umher: rennen, halten an, schnuppern, laufen weiter (auch in den Zellen)
+  {const rat=(x,y,dir,ph,run)=>{x=Math.round(x);const F=dir>0?(a,b,w,h,c)=>R(x+a,y+b,w,h,c):(a,b,w,h,c)=>R(x-a-w+1,y+b,w,h,c),leg=run?ph%2:0,sn=!run&&(ph>>1)%2;
+     F(0,0,7,3,'#6a5e66');F(1,-1,5,1,'#8a7e86');F(0,2,7,1,'#4a4048');F(6,sn?-1:0,3,2,'#7a6e76');F(6,sn?-2:-1,1,1,'#9a8e96');F(8,sn?-1:0,1,1,'#ffb0b8');F(7,sn?-1:0,1,1,'#1a1a1a');
+     F(-4,1+(ph%3===0?0:1),4,1,'#6a5a60');F(-6,2+(ph%2),2,1,'#6a5a60');F(1+leg,3,1,1,'#2a2228');F(4-leg,3,1,1,'#2a2228')};
+   const R3=[[0,240,10,330,173,1.6],[57,190,300,-10,160,1.1],[121,260,40,100,131,.5]];
+   R3.forEach(([o,per,x0,x1,y,sp],k)=>{const ph=(t+o)%per,dur=Math.abs(x1-x0)/(4*sp)*1.6;if(ph>=dur+30)return;const u=Math.min(1,ph/dur),stop=(ph>dur*.45&&ph<dur*.45+14),uu=u<.45?u:(stop?.45:Math.min(1,u)),x=x0+(x1-x0)*(ph<dur*.45?ph/dur:stop?.45:(ph-14)/dur);
+     if(ph>dur+14)return;rat(x,y,x1>x0?1:-1,t+k,!stop)})}
   if(first&&!RM){clearInterval(kerkerT);let k=0;kerkerT=setInterval(()=>{if(scene!=='gefaengnis'){clearInterval(kerkerT);return}SCN.gefaengnis(++k)},140)}
 };
 // Gitter über den Zellen, vor den Gefangenen und hinter dem Kerkermeister
