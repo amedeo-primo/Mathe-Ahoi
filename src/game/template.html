@@ -703,11 +703,34 @@ const SCN={
     // schmutziges Fenster mit Sprung
     R(26,30,44,40,'#24140a');R(30,34,36,32,'#16205a');for(let k=0;k<60;k++)R(30+rnd()*36,34+rnd()*32,1,1,'#3a4a5a');R(48,34,18,15,'#080a18');R(46,34,2,32,'#24140a');R(30,48,36,2,'#24140a');
     for(let k=0;k<10;k++)R(33+k*1.3,37+k*1.6,1,1,'#a0b0d0');R(36,38,5,5,'#c0c8e0');R(38,38,4,4,'#16205a');R(24,70,48,4,'#3a2414');web(30,34,1);
-    // russiger Kamin mit Topf
-    for(let y=64;y<120;y++)for(let x=94;x<140;x++){const inA=Math.hypot(x-117,Math.max(0,98-y))<13&&y>85;if(inA)continue;const n=hsh(x,y);R(x,y,1,1,(((x/9|0)+(y/6|0))%2)?(n<.3?'#3a3440':'#5a5462'):(n<.3?'#2a2430':'#4a4452'))}
-    for(let y=0;y<60;y++)for(let x=104;x<130;x++)if(hsh(x,y)<.5-y/140)R(x,y,1,1,'#1a1008');
-    for(let y=85;y<120;y++)for(let x=104;x<131;x++)if(Math.hypot(x-117,Math.max(0,98-y))<13)R(x,y,1,1,'#120804');R(90,60,54,5,'#3a2414');R(90,60,54,1,'#6a4428');R(105,112,24,4,'#2a2228');for(let k=0;k<14;k++)R(106+rnd()*21,113+rnd()*3,2,1,'#6a6470');
-    R(117,86,1,8,'#2a2a2a');R(112,94,10,6,'#2a2a30');R(111,94,12,2,'#3a3a44');
+    // Kamin aus behauenen Bruchsteinen: Rundbogen mit Keilsteinen und Schlussstein, Sims mit Konsolen, Herdplatte, Feuerböcke
+    {const SP=['#5a5462','#625a6a','#4e4858','#6a6272','#57505e'],AX=117,AY=98;
+     let ry=64,ri=0;const rows=[];while(ry<120){const h=5+((hsh(ri,77)*3)|0);rows.push([ry,h,ri]);ry+=h;ri++}
+     for(const [y0,h,r] of rows){let x=90,k=0;while(x<145){const w=7+((hsh(k,r*13)*7)|0),col=SP[(hsh(k+r*5,3)*SP.length)|0];
+       for(let y=y0;y<Math.min(120,y0+h);y++)for(let xx=x;xx<Math.min(145,x+w);xx++){const d=Math.hypot(xx-AX,Math.max(0,AY-y));if(d<19&&y>78)continue;
+         const m=y===y0||xx===x;R(xx,y,1,1,m?'#2a2428':y===y0+1||xx===x+1?'#7a7282':y===y0+h-1||xx===x+w-1?'#3a3440':hsh(xx,y)<.12?'#4a4452':hsh(xx,y)>.94?'#8a8292':col)}
+       x+=w;k++}}
+     // Bogen: 11 Keilsteine, Schlussstein oben
+     for(let y=78;y<120;y++)for(let x=AX-20;x<=AX+20;x++){const d=Math.hypot(x-AX,Math.max(0,AY-y));if(d<13||d>=19)continue;if(y>AY&&(Math.abs(x-AX)<13))continue;
+       const a=Math.atan2(AY-y,x-AX),sec=Math.floor((a+.06)/(Math.PI/11)),edge=Math.abs(((a+.06)/(Math.PI/11))%1)<.09||d>18.2||d<13.7,key=sec===5;
+       R(x,y,1,1,edge?'#2a2428':key?(d<15?'#9a92a2':'#8a8292'):d<14.6?'#7a7282':(sec%2?'#625a6a':'#5a5462'))}
+     // Innenraum, russig nach oben
+     for(let y=85;y<120;y++)for(let x=104;x<131;x++)if(Math.hypot(x-AX,Math.max(0,AY-y))<13)R(x,y,1,1,y<96&&hsh(x,y)<.5?'#1a0c06':'#120804');
+     for(let y=66;y<84;y++)for(let x=109;x<126;x++)if(hsh(x,y)<.24-(84-y)/70)R(x,y,1,1,'#2a2024');
+     // Herdplatte und Feuerböcke
+     R(94,116,46,4,'#6a6272');R(94,116,46,1,'#8a8292');R(94,119,46,1,'#3a3440');for(let x=98;x<138;x+=9)R(x,117,1,2,'#2a2428');
+     for(const fx of [107,126]){R(fx,104,2,12,'#1e1e24');R(fx-1,103,4,2,'#2e2e36');R(fx-2,114,6,2,'#1e1e24');R(fx,103,1,1,'#6a6a78')}
+     // Sims: dicker Balken mit Maserung auf geschwungenen Konsolen
+     R(86,57,62,8,'#4a2c16');R(86,57,62,1,'#8a5a30');R(86,58,62,1,'#6a4224');R(86,64,62,1,'#24140a');for(let x=88;x<146;x+=3)if(hsh(x,9)<.6)R(x,60+((x>>2)%3),2,1,'#3a2210');
+     for(const cx of [88,140]){for(let r=0;r<9;r++){const w=6-Math.round(r*.5);R(cx+(cx<100?0:6-w),65+r,w,1,r===0?'#6a4224':'#4a2c16');R(cx+(cx<100?0:6-w),65+r,1,1,'#2a180c')}}
+     // auf dem Sims: Messingleuchter, Buddelschiff, Totenschädel
+     for(const lx of [92,141]){R(lx,53,3,4,'#c8a050');R(lx-1,56,5,1,'#8a6420');R(lx+1,46,1,7,'#e8dcc0');R(lx+1,44,1,2,'#ffd040')}
+     {const bx=104,by=50;R(bx,by,20,7,'#2a5a3a');R(bx+20,by+2,3,3,'#2a5a3a');R(bx+23,by+2,2,3,'#a8703a');R(bx+1,by+1,18,1,'#6aa070');R(bx+4,by+5,12,1,'#6a3e1e');R(bx+9,by+1,1,4,'#3a2414');R(bx+6,by+2,3,3,'#e8dcc0');R(bx+10,by+2,3,2,'#e8dcc0');R(bx+3,by+6,14,1,'#3a6a8a');R(bx-1,by+7,22,1,'#24140a')}
+     {const sx=130,sy=50;R(sx,sy,6,5,'#e8dcc0');R(sx+1,sy+5,4,2,'#d8ccb0');R(sx+1,sy+2,2,2,'#2a1a10');R(sx+4,sy+2,1,2,'#2a1a10');R(sx+2,sy+5,1,1,'#2a1a10');R(sx+4,sy+5,1,1,'#2a1a10');R(sx,sy,6,1,'#fff6e0')}
+     // Feuerhaken und Zange, Holzstapel rechts
+     R(146,90,1,30,'#2e2e36');R(145,90,3,2,'#2e2e36');R(147,93,2,1,'#2e2e36');R(149,92,1,28,'#2e2e36');R(151,92,1,28,'#2e2e36');R(148,90,5,2,'#4a4a56');R(145,119,9,1,'#1e1e24');
+     for(const [lx,ly] of [[154,112],[160,112],[157,107],[163,107],[160,102]]){R(lx,ly,6,5,'#6a4224');R(lx+1,ly+1,4,3,'#b8885a');R(lx+2,ly+2,2,1,'#8a5a30')}}
+    R(117,86,1,8,'#2a2a2a');R(112,94,10,6,'#2a2a30');R(111,94,12,2,'#3a3a44');R(113,95,2,1,'#6a6a78');R(114,92,6,1,'#5a5a66');
     // Regale mit Tiefe und Konsolen, darauf verschiedene Flaschen, Krüge und Gläser
     for(const [y,tilt] of [[36,.03],[58,-.025],[80,.02]]){
       for(let x=168;x<268;x++){const yy=y+Math.round((x-238)*tilt);R(x,yy-2,1,2,'#7a5030');R(x,yy,1,3,'#5e3a1a');R(x,yy+3,1,1,'#2a180c')}
@@ -729,14 +752,25 @@ const SCN={
      R(x1-6,y0+38,3,6,'#2e2e36');R(x1-5,y0+40,2,2,'#c8a050');
 }
     // Spielautomat «Funktionen-Schatz»: Holzgehäuse mit Messing, gewölbter Aufsatz, drei Walzen hinter Glas, Hebel, Münzschale
-    {const x=64,y=66;R(x-2,y+54,34,3,'#00000060');
-     R(x+2,y+50,3,5,'#3a2414');R(x+25,y+50,3,5,'#3a2414');
-     R(x,y+12,30,40,'#5a3618');R(x+1,y+13,28,38,'#7a4a24');R(x+1,y+13,3,38,'#9a6234');R(x+26,y+13,3,38,'#5a3618');for(let q=y+16;q<y+50;q+=6)R(x+4,q,22,1,'#6a4020');
-     for(let r=0;r<12;r++){const w=Math.round(15*Math.sqrt(1-((12-r)/12)**2));R(x+15-w,y+r,2*w,1,r<2?'#c8a050':'#7a1e1a');if(r>1)R(x+15-w,y+r,1,1,'#c8a050');if(r>1)R(x+14+w,y+r,1,1,'#c8a050')}R(x,y+11,30,2,'#c8a050');
-     R(x+4,y+15,22,13,'#c8a050');R(x+5,y+16,20,11,'#140a04');for(const [k,c] of [[0,'#c0242c'],[1,'#1d4ed8'],[2,'#2f8a3a']]){R(x+6+k*7,y+17,5,9,'#f6e8c4');R(x+7+k*7,y+19,3,4,c);R(x+6+k*7,y+17,5,1,'#d8c8a0');R(x+6+k*7,y+25,5,1,'#b8a880')}R(x+5,y+21,20,1,'#e0343c55');R(x+6,y+17,1,8,'#ffffff66');
-     R(x+7,y+30,16,4,'#3a2414');R(x+8,y+31,14,2,'#c8a050');R(x+10,y+31,10,1,'#140a04');
-     R(x+6,y+38,18,7,'#c8a050');R(x+7,y+39,16,5,'#3a2a14');R(x+9,y+41,3,2,'#f2c94c');R(x+14,y+42,3,1,'#f2c94c');
-     R(x+30,y+26,4,6,'#c8a050');R(x+31,y+14,2,13,'#a8a8b4');R(x+31,y+14,1,13,'#d8d8e0');R(x+29,y+10,6,5,'#c0242c');R(x+30,y+10,2,2,'#ff8a8a')}
+    {const x=64,y=66,GO='#d8a840',GH='#f2d070',GD='#8a6420';R(x-3,y+54,36,3,'#00000060');
+     // Löwenfüsse
+     for(const fx of [x+1,x+25]){R(fx,y+51,5,3,GD);R(fx,y+51,5,1,GO);R(fx,y+54,1,1,GO);R(fx+2,y+54,1,1,GO);R(fx+4,y+54,1,1,GO)}
+     // Gehäuse: Mahagoni mit Maserung, gekehlte Kanten, Messingecken
+     for(let yy=y+12;yy<y+52;yy++)for(let xx=x;xx<x+30;xx++){const u=(xx-x)/30,gr=Math.sin((xx-x)*.9+Math.sin((yy-y)*.25)*2)>.75;R(xx,yy,1,1,xx===x||xx===x+29?'#2a160a':u<.1?'#9a5a30':u>.88?'#4a2410':gr?'#5e3218':'#723c1e')}
+     for(const [cx,cy] of [[x,y+12],[x+26,y+12],[x,y+48],[x+26,y+48]]){R(cx,cy,4,4,GO);R(cx,cy,4,1,GH);R(cx+1,cy+1,2,2,GD)}
+     // Aufsatz: Halbkuppel mit Sonnenstrahlen und Schatzkiste als Emblem
+     for(let r=0;r<12;r++){const w=Math.round(15*Math.sqrt(1-((12-r)/12)**2));for(let k=-w;k<w;k++){const a=Math.atan2(12-r,k+.5),ray=Math.floor(a/(Math.PI/9))%2;R(x+15+k,y+r,1,1,r<2||Math.abs(k)>=w-1?GO:ray?'#8a1e1a':'#a8282a')}}
+     R(x,y+11,30,2,GO);R(x,y+11,30,1,GH);R(x+11,y+4,8,5,'#6a3e1e');R(x+11,y+4,8,2,'#8a5a2b');R(x+11,y+6,8,1,GO);R(x+14,y+6,2,2,GH);R(x+12,y+3,6,1,GO);R(x+14,y+1,2,2,'#ffe890');
+     // Walzenfenster mit Messingrahmen, Glasreflex, Gewinnlinie
+     R(x+3,y+15,24,14,GO);R(x+3,y+15,24,1,GH);R(x+3,y+28,24,1,GD);R(x+4,y+16,22,12,'#140a04');
+     for(const [k,c] of [[0,'#c0242c'],[1,'#1d4ed8'],[2,'#2f8a3a']]){const rx=x+5+k*7;for(let q=0;q<10;q++)R(rx,y+17+q,6,1,q<2||q>7?'#c8b890':'#f6ecd0');R(rx+1,y+19,4,1,c);R(rx+2,y+20,2,2,c);R(rx+1,y+22,4,1,c);R(rx,y+17,6,1,'#8a7a5a');R(rx,y+26,6,1,'#8a7a5a')}
+     R(x+4,y+21,22,1,'#e0343c88');R(x+5,y+17,1,9,'#ffffff55');R(x+6,y+17,1,3,'#ffffff44');
+     // Münzschlitz, Zierleiste, Ausgabeschale mit Münzen
+     R(x+8,y+31,14,5,GD);R(x+9,y+32,12,3,GO);R(x+11,y+33,8,1,'#140a04');R(x+9,y+32,12,1,GH);
+     for(let xx=x+3;xx<x+27;xx+=2)R(xx,y+37,1,1,GO);
+     R(x+5,y+40,20,8,GD);R(x+6,y+41,18,6,'#2a1a0a');R(x+5,y+40,20,1,GH);for(const [cx,cy] of [[x+8,y+44],[x+12,y+45],[x+16,y+44],[x+11,y+43],[x+19,y+45]]){R(cx,cy,3,2,'#f2c94c');R(cx,cy,1,1,'#fff0a0')}
+     // Hebel mit Messinggelenk und roter Kugel
+     R(x+30,y+24,4,8,GO);R(x+30,y+24,4,1,GH);R(x+31,y+26,2,4,GD);R(x+31,y+13,2,12,'#a8a8b4');R(x+31,y+13,1,12,'#e0e0e8');R(x+29,y+8,6,6,'#c0242c');R(x+30,y+9,2,2,'#ff9a9a');R(x+33,y+12,1,1,'#7a1410')}
     // Fässer mit tropfendem Hahn
     for(const [bx,by] of [[184,96],[212,96],[240,96]]){R(bx,by,24,20,'#6a4422');R(bx+2,by-2,20,24,'#6a4422');R(bx+4,by,3,20,'#7a5030');R(bx,by+4,24,2,'#3a3a44');R(bx,by+14,24,2,'#3a3a44');R(bx+10,by+8,4,4,'#24140a');R(bx+11,by+12,2,4,'#a88050')}
     // Steuerrad an der Wand, Karte über dem Automaten, Netz mit Muscheln und Anker
@@ -1558,9 +1592,27 @@ const ENTER={
      else{w.dataset.noanim=1;const T=Math.abs(v-x)/40;w.style.backgroundSize='900% 100%';w.style.backgroundImage=side;w.classList.add('walk');w.style.transform=v<x?'translateX(-50%) scaleX(-1)':'translateX(-50%)';w.style.transition=`left ${T}s linear`;w.style.left=(v/3.2)+'%';x=v;setTimeout(()=>{w.style.transition='none';next()},T*1000)}};
    setTimeout(next,800)}
   {const c=document.createElement('canvas');c.width=320;c.height=180;const x=c.getContext('2d'),P=(a,b,ww,h,col)=>{x.fillStyle=col;x.fillRect(a,b,ww,h)};
-   P(160,122,160,44,'#5a3820');P(160,118,160,6,'#7a5030');P(160,124,160,2,'#2a1a0c');for(let k=166;k<320;k+=26){P(k,130,20,30,'#4a2e18');P(k+2,132,16,26,'#5a3820')}P(160,160,160,4,'#24140a');
-   for(let i=0;i<260;i++){const xx=160+Math.random()*160,yy=118+Math.random()*46;P(xx,yy,1+(Math.random()*3|0),1,Math.random()<.5?'#3a2414':'#6a4a2a')}for(let i=0;i<8;i++){const xx=166+Math.random()*150;P(xx,119,6+Math.random()*10,1,'#8a6a2a')}P(240,116,8,3,'#a0a8b8');P(248,117,10,2,'#8a6a2a');P(300,113,3,5,'#2f6a32');
-   P(262,108,7,10,'#c8d0e0');P(262,107,7,2,'#f0f2fa');P(200,110,6,8,'#c8d0e0');P(220,112,10,6,'#f0e8d0');
+   const hs=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)},GO='#d8a840',GH='#f2d070',GD='#8a6420';
+   // Front: Sockel, erhabene Füllungen zwischen Lisenen, Messing-Fussleiste
+   P(160,124,160,42,'#4a2c16');
+   for(let xx=160;xx<320;xx++)for(let yy=126;yy<160;yy++)if(hs(xx,yy)<.08)P(xx,yy,1,1,'#3e2412');
+   for(let k=0;k<6;k++){const px=166+k*26,py=130,pw=20,ph=26;P(px,py,pw,ph,'#5a3820');P(px,py,pw,1,'#8a5a32');P(px,py,1,ph,'#7a4c2a');P(px,py+ph-1,pw,1,'#2a180c');P(px+pw-1,py,1,ph,'#2e1a0c');
+     P(px+3,py+3,pw-6,ph-6,'#644024');P(px+3,py+3,pw-6,1,'#2e1a0c');P(px+3,py+3,1,ph-6,'#2e1a0c');P(px+3,py+ph-4,pw-6,1,'#8a5a32');P(px+pw-4,py+3,1,ph-6,'#7a4c2a');
+     for(let q=0;q<3;q++)P(px+5,py+7+q*6,pw-10,1,'#5a3820');P(px+pw/2-2,py+ph/2-2,4,4,GD);P(px+pw/2-1,py+ph/2-1,2,2,GO)}
+   for(let k=0;k<7;k++){const lx=163+k*26;P(lx,126,3,34,'#3a2212');P(lx,126,1,34,'#6a4224');P(lx,126,3,2,GD);P(lx,158,3,2,GD)}
+   P(160,158,160,2,'#2a180c');P(160,160,160,5,'#24140a');P(160,161,160,1,GO);P(160,162,160,1,GD);for(let xx=170;xx<320;xx+=30){P(xx,159,2,4,'#3a3a44');P(xx,159,2,1,'#8a8a96')}
+   // Platte: dick, Vorderkante gerundet, Maserung, Bierringe, Messingreling
+   P(156,116,164,8,'#7a5030');P(156,116,164,1,'#a8784a');P(156,117,164,1,'#8a5c36');for(let xx=156;xx<320;xx++){if(hs(xx,1)<.5)P(xx,118+((xx>>3)%3),3,1,'#6a4428');}P(156,122,164,1,'#a8784a');P(156,123,164,2,'#2a1a0c');P(158,124,162,1,'#3a2414');
+   for(const [cx,cy] of [[178,119],[214,120],[288,119]]){for(let a=0;a<14;a++){const u=a/14*Math.PI*2;P(cx+Math.round(Math.cos(u)*3),cy+Math.round(Math.sin(u)*1),1,1,'#5a3820')}}
+   for(let xx=158;xx<320;xx++)P(xx,114,1,1,xx%12===0?GH:GO);for(let xx=166;xx<320;xx+=24){P(xx,114,1,3,GD)}
+   // Zapfhahn aus Messing mit drei Griffen, Krüge, Flaschen, Lappen, Münzen
+   {const tx=246;P(tx,104,18,3,GD);P(tx,104,18,1,GH);for(const k of [0,7,14]){P(tx+k+1,96,2,8,'#2a1a10');P(tx+k,94,4,3,k===7?'#c0242c':'#e8dcc0');P(tx+k+1,107,2,5,GO);P(tx+k+1,111,1,2,GH)}P(tx-1,112,20,2,GD)}
+   for(const [mx,my] of [[198,108],[272,109],[284,110]]){P(mx,my,7,8,'#a0a8b8');P(mx,my,7,1,'#f0f2fa');P(mx,my-1,6,2,'#fff8e8');P(mx+7,my+2,2,4,'#a0a8b8');P(mx+1,my+1,1,6,'#e0e8f0');P(mx,my+3,7,1,'#7a8290');P(mx,my+6,7,1,'#7a8290')}
+   P(222,104,4,12,'#2f6a32');P(223,101,2,3,'#2f6a32');P(223,100,2,1,'#c8a870');P(223,105,1,9,'#ffffff44');P(222,108,4,3,'#e8dcc0');
+   P(230,108,3,8,'#6a2a1e');P(231,106,1,2,'#6a2a1e');P(230,105,3,1,'#e8dcc0');P(231,103,1,2,'#ffd040');
+   P(206,112,12,4,'#c8c0a8');P(207,111,9,1,'#d8d0b8');P(209,113,6,1,'#a8a088');
+   for(const [cx,cy] of [[300,113],[303,114],[301,111]]){P(cx,cy,3,2,'#f2c94c');P(cx,cy,1,1,'#fff0a0')}
+   P(312,104,4,12,'#3a4a7a');P(313,101,2,3,'#3a4a7a');P(313,100,2,1,'#c8a870');
    const im=document.createElement('img');im.src=c.toDataURL();im.alt='';im.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;filter:brightness(.62) sepia(.25)';layer.appendChild(im);if(typeof tavSchlaefer==='function')tavSchlaefer();if(S().barbFertig&&typeof tavVoll==='function')tavVoll(im)}
   hot(212,90,50,60,'Rede mit dem Wirt',()=>walkTo(150,()=>{if(typeof npcGeste==='function')npcGeste('wirt');talk()}));
   hot(60,62,40,64,'Spielautomat',()=>walkTo(96,()=>{if(!SLOT_ON){say(W,_`Der alte Spielautomat? Den habe ich abgeschlossen. Vielleicht schliesse ich ihn ein andermal wieder auf.`);return}
