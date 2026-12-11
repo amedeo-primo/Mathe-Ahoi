@@ -1583,7 +1583,7 @@ const orb=a=>[ORB.cx+ORB.rx*Math.cos(a*Math.PI/180),ORB.cy-ORB.ry*Math.sin(a*Mat
 const POS={hafen:orb(ANG.hafen),grotte:orb(ANG.grotte),turm:orb(ANG.turm)};
 let boatAt='hafen';
 const boatImg=pix(24,24,R=>{R(3,15,18,4,'#7a4a24');R(5,19,14,2,'#5e3a1a');R(11,3,2,12,'#3a2414');R(5,5,6,8,'#f4ecd6');R(13,4,7,9,'#f4ecd6');R(11,1,5,3,'#140a04');R(13,2,1,1,'#fff')});
-function go(sc){scene=sc;if(bg.width!==320){bg.width=320;bg.height=180}layer.innerHTML='';layer.classList.remove('night','warm');status.textContent='';$('task').classList.remove('show');$('task').innerHTML='';CUR=null;$('dark').style.background='none';SCN[sc]();(ENTER[sc]||(()=>{}))();musicPlay(sc)}
+function go(sc){scene=sc;if(bg.width!==320){bg.width=320;bg.height=180}layer.innerHTML='';layer.classList.remove('night','warm');status.textContent='';$('task').classList.remove('show');$('task').innerHTML='';CUR=null;$('dark').style.background='none';SCN[sc]();(ENTER[sc]||(()=>{}))();if(P()&&S().verhaftet&&sc!=='gefaengnis'){hot(240,2,78,14,'Zurück in den Kerker',()=>go('gefaengnis'));tag(244,4,_`⛓ Zurück in den Kerker`)}musicPlay(sc)}
 const ENTER={
  karte(){
   if(P()&&!S().strand){go('strand');return}
@@ -1658,7 +1658,7 @@ const ENTER={
   hot(60,62,40,64,'Spielautomat',()=>walkTo(62,()=>{if(!SLOT_ON){say(W,_`Der alte Spielautomat? Den habe ich abgeschlossen. Vielleicht schliesse ich ihn ein andermal wieder auf.`);return}
     const st=S();if(!st.slotSeen){st.slotSeen=true;save();say(W,_`Spiel ruhig, wenn du willst. Aber meine Gäste haben den Kopf zu sehr im Nebel, um daraus schlau zu werden. Eine Drehung kostet eine Dublone, und mehr als ${SLOT_CAP} am Tag spuckt die alte Kiste nicht aus.`,[[_`Spielen`,openSlot],[_`Lieber nicht`,()=>say(W,_`Wie du willst.`)]]);return}openSlot()}));tag(80,58,_`Spielautomat`);
   hot(0,40,22,120,'Zurück ins Dorf',()=>walkTo(14,()=>go('dorf')));tag(20,24,_`← Dorf`);
-  const ground=hot(0,150,320,30,'Hierhin gehen',()=>{});ground.classList.add('ground');ground.addEventListener('click',e=>{const r=ground.getBoundingClientRect();walkTo(Math.max(14,Math.min(150,(e.clientX-r.left)/r.width*320)))});
+  const ground=hot(0,150,320,30,'Hierhin gehen',()=>{});ground.classList.add('ground');layer.insertBefore(ground,layer.firstChild);ground.addEventListener('click',e=>{const r=ground.getBoundingClientRect();walkTo(Math.max(14,Math.min(150,(e.clientX-r.left)/r.width*320)))});
   if(!s.tavBesucht){setTimeout(()=>{if(scene!=='taverne')return;walkTo(150,()=>{talk();s.tavBesucht=true;save();quest()})},1600)}else if(s.barbFertig)say(_`Erzähler`,_`Die Taverne ist brechend voll. Es wird gesungen, getrunken und gestritten.`);else say(_`Erzähler`,_`Die Taverne ist fast leer. Nur der Wirt poliert seine Krüge.`);
  },
  dorf(){
@@ -2431,7 +2431,7 @@ function openLog(){if(!P()){openWho();return}const ch=logChapters(),cur=ch.find(
    <button class="go" data-go="${c.go}" data-hk="${c.hk}">${_`Hingehen`}</button>`:(c.k==='ben'?'':`<p>${_`Noch gesperrt. Schliesse zuerst das vorherige Kapitel ab.`}</p>`)}</div>`).join('')
    +`<div class="lsum">${_`Dublonen`}: <b>${p.t}</b> · ${_`Rang`}: <b>${rankName(lvlOf(p))}</b> · ${_`Gelöste Aufgaben insgesamt`}: <b>${p.score||0}</b></div>`;
   p.logSeen=chaptersDone();save();$('logBtn').classList.remove('new');$('logOv').classList.add('show');$('logClose').focus()}
-$('logBody').addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(!b)return;$('logOv').classList.remove('show');const to=b.dataset.go;if(scene===to||!b.dataset.hk){go(to);return}go('karte');setTimeout(()=>{const h=document.querySelector(`[data-k="${b.dataset.hk}"]`);h&&h.click()},60)});
+$('logBody').addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(!b)return;$('logOv').classList.remove('show');const to=b.dataset.go;if(S().verhaftet){go(to==='dorf'?'barbier':to);return}if(scene===to||!b.dataset.hk){go(to);return}go('karte');setTimeout(()=>{const h=document.querySelector(`[data-k="${b.dataset.hk}"]`);h&&h.click()},60)});
 $('logBtn').onclick=openLog;$('logClose').onclick=()=>$('logOv').classList.remove('show');
 $('shopBtn').onclick=()=>openShop('laden');$('avHead').onclick=()=>openShop('figur');
 $('inv').addEventListener('click',openBag);$('inv').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBag()}});$('bagClose').onclick=()=>$('bagOv').classList.remove('show');

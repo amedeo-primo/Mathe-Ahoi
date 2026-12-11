@@ -2,11 +2,16 @@
 NPC.silas={name:'Silas',eq:{figur:'A',haut:'olive',frisur:'unkempt',haar:'black',bart:'none',shirt:'weste',farbe:'gray',hose:'dunkel',schuhe:'none'}};
 NPC.brutus={name:'Kerkermeister Brutus',eq:{figur:'A',haut:'bronze',frisur:'dreadlocks_long',haar:'black',bart:'walrus',shirt:'weste',farbe:'black',guertel:'doppel',hose:'dunkel',schuhe:'stiefel',schultern:'none'}};
 function verhaftung(){const s=S();if(s.verhaftet||!$('stage'))return;busy=true;
-  wachenZeigen();const ws=[0,1,2].map(i=>document.getElementById('wache'+i)).filter(Boolean);
-  ws.forEach((f,i)=>{const x1=parseFloat(f.style.left)*3.2;f.style.left=(-30/3.2)+'%';f.classList.remove('kratz','stampf');setTimeout(()=>figWalk(f,x1,1300),i*200)});
+  // Gäste verdrücken sich, die Spielfigur stellt sich vor die Theke
+  document.querySelectorAll('.gast').forEach((f,i)=>setTimeout(()=>{f.style.transition='opacity .6s';f.style.opacity=0;setTimeout(()=>f.remove(),700)},i*150));
+  document.querySelectorAll('.hs[data-k="Gast"]').forEach(h=>h.remove());
+  if(typeof walkTo==='function')walkTo(165);
+  const mk=(eq,i,x1)=>{const f=sprite(eq,-30,176,'wache');f.id='wache'+i;f._eq=eq;f.style.zIndex=3;const h=document.createElement('i');h.className='helm';h.style.backgroundImage=`url(${ICON.helm})`;f.appendChild(h);
+    if(!i){const p=document.createElement('i');p.className='fed';p.style.backgroundImage=`url(${ICON.feder2})`;f.appendChild(p)}layer.appendChild(f);setTimeout(()=>figWalk(f,x1,x1*9,()=>{if(!i)f.style.transform='translateX(-50%) scaleX(-1)'}),300+i*500)};
+  setTimeout(()=>{mk(WACHE[0],0,205);mk(WACHE[1],1,122)},900);
   setTimeout(()=>{busy=false;const W=_`Sergeant der Wache`;
     say(W,_`Erwischt! Hast du das <b>Dekret des Gouverneurs</b> nicht gelesen? Es ist verboten, ohne Erlaubnis eine <b>Crew</b> zusammenzustellen. Du bist verhaftet!`,
-      [[_`Aber ich...!`,()=>{s.verhaftet=true;save();quest();const d=$('dark');d.style.transition='background 1s';d.style.background='#000';setTimeout(()=>{d.style.transition='';go('gefaengnis')},1100)}]])},1900)}
+      [[_`Aber ich...!`,()=>{s.verhaftet=true;save();quest();const d=$('dark');d.style.transition='background 1s';d.style.background='#000';setTimeout(()=>{d.style.transition='';go('gefaengnis')},1100)}]])},900+500+205*9+400)}
 let kerkerBG=null,kerkerT=null;
 const KERKER_P={VX:292,VY:74,FL:150,CH:170,XR:360,ZE:3.3,CELLS:[[1.0,1.62,92,30],[1.95,2.6,92,30]],TORCH:[[1.8,100],[2.8,100]]};
 SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
@@ -153,7 +158,7 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
      for(let i=0;i<14;i++){const u=((i*.137+t*.003*(1+i%3*.3))%1),k=hsh(i,3),xa=q[0][0]+(q[1][0]-q[0][0])*k,xb=f[0][0]+(f[1][0]-f[0][0])*k,x=Math.round(xa+(xb-xa)*u+Math.sin(t/14+i)*2),y=Math.round(q[0][1]+(f[0][1]-q[0][1])*u);if(((t>>1)+i)%4)R(x,y,1,1,i%2?'#b8c8f0':'#dce4ff')}}
    if(KP.candle){const [x,y]=KP.candle,f=(t>>1)%3;glow(x,y-2,12,.3);R(x,y-3-(f>1?1:0),2,3,'#ffb040');R(x,y-4-f%2,1,2,'#fff0b0')}}
   // Tropfen fällt von der Decke in die Pfütze, Ringe breiten sich aus
-  {const per=34,ph=t%per;if(ph<10){const y=12+Math.round(ph*ph*1.55);if(y<166)R(212,y,1,2,'#9ab0c8')}else if(ph<22){const r=(ph-10)*1.6,a=1-(ph-10)/12;g.strokeStyle=`rgba(170,190,210,${a.toFixed(2)})`;g.lineWidth=1;g.beginPath();g.ellipse(212.5,167.5,r,r*.25,0,0,7);g.stroke()}if(ph===10&&Math.random()<.5)sfx('tick')}
+  {const per=34,ph=t%per;if(ph<10){const y=12+Math.round(ph*ph*1.55);if(y<166)R(212,y,1,2,'#9ab0c8')}else if(ph<22){const r=(ph-10)*1.6,a=1-(ph-10)/12;g.strokeStyle=`rgba(170,190,210,${a.toFixed(2)})`;g.lineWidth=1;g.beginPath();g.ellipse(212.5,167.5,r,r*.25,0,0,7);g.stroke()}if(ph===10&&Math.random()<.5)0}
   // mehrere Ratten huschen umher: rennen, halten an, schnuppern, laufen weiter (auch in den Zellen)
   {const rat=(x,y,dir,ph,run)=>{x=Math.round(x);const F=dir>0?(a,b,w,h,c)=>R(x+a,y+b,w,h,c):(a,b,w,h,c)=>R(x-a-w+1,y+b,w,h,c),leg=run?ph%2:0,sn=!run&&(ph>>1)%2;
      F(0,0,7,3,'#6a5e66');F(1,-1,5,1,'#8a7e86');F(0,2,7,1,'#4a4048');F(6,sn?-1:0,3,2,'#7a6e76');F(6,sn?-2:-1,1,1,'#9a8e96');F(8,sn?-1:0,1,1,'#ffb0b8');F(7,sn?-1:0,1,1,'#1a1a1a');
