@@ -84,7 +84,9 @@
 #logBtn.new{animation:lpulse 1.2s ease-in-out infinite}@keyframes lpulse{50%{box-shadow:0 0 0 3px var(--edge),0 0 14px 4px #ffd34d}}.avbtns{display:flex;flex-direction:column;gap:6px}
 header{display:grid;grid-template-columns:1fr auto;align-items:start;gap:12px 16px}
 header .hud{grid-column:1/-1;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(#3e2412,#2a1608);border:3px solid var(--gold);border-radius:8px;box-shadow:0 0 0 3px var(--edge),4px 4px 0 3px #0006}
-header .hud .hudr{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:10px}header .hud .hudr>*{flex:1 1 auto;justify-content:center;padding:6px 10px}header .hud #inv{flex:3 1 150px;justify-content:flex-start}header .hudlang{align-self:start;margin-top:6px}header .hud .hudr>.coinbox{display:flex;flex-direction:column;gap:6px;padding:0;flex:1 1 180px}header .hud .coinbox>.chip{justify-content:center;padding:6px 10px}header .hud .coinbox>.shopb{padding:3px 10px;font-size:.9em}
+header .hud .hudr{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:10px}header .hud .hudr>*{flex:1 1 auto;justify-content:center;padding:6px 10px}header .hud #inv{flex:3 1 150px;justify-content:flex-start}header .hudlang{align-self:start;margin-top:6px}header .hud{align-items:stretch}header .hud .avbox{align-items:stretch}@media(max-width:760px){header .hud .avbox{align-self:start}}header .hud .avbtns{justify-content:stretch}header .hud .avbtns>*{flex:1 1 0;min-height:0}
+header .hud .hudr{align-items:stretch}header .hud .hudr>.hcol{display:grid;grid-template-rows:1fr 1fr;grid-template-columns:1fr;justify-content:stretch;gap:6px;padding:0;flex:1 1 150px;min-width:0}header .hud .hcol>*{min-height:34px;margin:0;align-self:stretch;overflow:hidden}header .hud .avbtns{display:grid;grid-template-rows:1fr 1fr}header .hud .hcol>.chip{justify-content:center;padding:4px 10px}
+header .hud .coinbox{flex-basis:180px}header .hud .invbox{flex:2 1 200px}header .hud .invbox>#inv{justify-content:flex-start}header .hud .musbox{flex:0 1 150px}header .hud .musbox .lang{display:flex;gap:4px;margin:0;align-self:stretch}header .hud .musbox .lang button{flex:1 1 0;min-height:0;padding:0 4px}
 .swap{min-height:30px;padding:2px 8px;font:400 9px var(--px)}
 .avhead:hover{border-color:#fff3c4}
 .intro{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4vh 12px 1.5vh;background:#140a04;overflow:auto}
@@ -157,13 +159,13 @@ header .hud .hudr{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:10px}header .hu
 <div class="wrap">
 <header>
   <div><h1 data-i="Mathe Ahoi!">Mathe Ahoi!</h1><p class="byline" data-i="Autor: Amedeo Primo, Kantonsschule Wiedikon · erstellt mit Claude (Anthropic)">Autor: Amedeo Primo, Kantonsschule Wiedikon · erstellt mit Claude (Anthropic)</p></div>
-    <div class="lang hudlang" role="group" aria-label="Sprache / Language / Lingua"><button data-l="de">DE</button><button data-l="en">EN</button><button data-l="it">IT</button></div>
   <div class="hud">
     <div class="avbox"><button class="avhead" id="avHead" data-ia="aria-label|Deine Figur gestalten" aria-label="Deine Figur gestalten"><span id="avHeadImg"></span><small id="pnm">–</small><small id="lvlTxt">Landratte</small></button><div class="avbtns"><button class="swap" id="who">Spieler wechseln</button><button class="swap" id="restart" data-i="Neustart">Neustart</button></div></div>
-    <div class="hudr"><div class="coinbox"><div class="chip"><span class="coin"></span><b id="tokens">–</b><span data-i="Dublonen">Dublonen</span></div><button class="chip shopb" id="shopBtn" data-i="Laden">Laden</button></div>
-    <div class="chip inv" id="inv" role="button" tabindex="0" style="cursor:pointer" data-ia="aria-label|Inventar" aria-label="Inventar"><span>Beutel</span></div>
-    <button class="chip" id="logBtn" data-i="Logbuch">Logbuch</button>
-    <button class="chip" id="mus" aria-pressed="false" data-ia="aria-label|Musik ein oder aus" aria-label="Musik ein oder aus">♪ aus</button></div>
+    <div class="hudr"><div class="hcol coinbox"><div class="chip"><span class="coin"></span><b id="tokens">–</b><span data-i="Dublonen">Dublonen</span></div><button class="chip shopb" id="shopBtn" data-i="Laden">Laden</button></div>
+    <div class="hcol invbox"><div class="chip inv" id="inv" role="button" tabindex="0" style="cursor:pointer" data-ia="aria-label|Inventar" aria-label="Inventar"><span>Beutel</span></div>
+    <button class="chip" id="logBtn" data-i="Logbuch">Logbuch</button></div>
+    <div class="hcol musbox"><button class="chip" id="mus" aria-pressed="false" data-ia="aria-label|Musik ein oder aus" aria-label="Musik ein oder aus">♪ aus</button>
+    <div class="lang hudlang" role="group" aria-label="Sprache / Language / Lingua"><button data-l="de">DE</button><button data-l="en">EN</button><button data-l="it">IT</button></div></div></div>
   </div>
 </header>
 
@@ -1781,8 +1783,8 @@ function runTour(done){const p=P();if(!p||p.tour){done&&done();return}
   if(!$('intro').classList.contains('hide')||document.querySelector('.ov.show')){clearTimeout(runTour.w);runTour.w=setTimeout(()=>runTour(done),500);return}
   if(!$('tour').hidden)return;
   const st=[['#avHead',_`Das ist deine <b>Figur</b>. Klicke darauf, um sie jederzeit zu verändern.`],['#tokens',_`Für jede gelöste Aufgabe bekommst du <b>Dublonen</b>.`],['#shopBtn',_`Im <b>Laden</b> kaufst du mit deinen Dublonen coole Extras für deine Figur.`],
-    ['#inv',_`Im <b>Beutel</b> sind alle Gegenstände, die du findest. Klicke darauf, um sie anzusehen.`],['#chatBtn',_`Hast du ein Problem oder eine Frage? Hier schreibst du deiner <b>Lehrperson</b>.`],['#logBtn',_`Im <b>Logbuch</b> siehst du deine Fortschritte in allen Kapiteln.`],['#mus',_`Hier schaltest du die <b>Musik</b> ein oder aus.`],
-    ['#quest',_`Hier steht dein aktueller <b>Auftrag</b>. Tippe auf das Symbol, um ihn auf- oder zuzuklappen.`]]
+    ['#inv',_`Im <b>Beutel</b> sind alle Gegenstände, die du findest. Klicke darauf, um sie anzusehen.`],['#logBtn',_`Im <b>Logbuch</b> siehst du deine Fortschritte in allen Kapiteln.`],['#mus',_`Hier schaltest du die <b>Musik</b> ein oder aus.`],
+    ['#chatBtn',_`Hast du ein Problem oder eine Frage? Hier schreibst du deiner <b>Lehrperson</b>.`],['#quest',_`Hier steht dein aktueller <b>Auftrag</b>. Tippe auf das Symbol, um ihn auf- oder zuzuklappen.`]]
     .filter(([q])=>{const e=document.querySelector(q);return e&&e.offsetParent!==null});
   const T=$('tour'),ring=T.querySelector('.tring'),bub=T.querySelector('.tbub');let i=0;
   const place=()=>{if(T.hidden||i>=st.length)return;const e=document.querySelector(st[i][0]);if(!e)return;const r=(e.closest('.chip,.avhead')||e).getBoundingClientRect();

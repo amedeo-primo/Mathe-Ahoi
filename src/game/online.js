@@ -149,7 +149,7 @@ if(ONLINE){(function(){
   </style>`);
   document.body.insertAdjacentHTML('beforeend',`<div class="ov" id="chatOv" role="dialog" aria-modal="true" aria-labelledby="chatT"><div class="dlg"><div id="chatBody"></div></div></div>`);
   const cb=document.createElement('button');cb.className='chip';cb.id='chatBtn';cb.style.display='none';cb.innerHTML=`<span></span><i aria-hidden="true"></i>`;
-  const hr=document.querySelector('header .hudr');if(hr)hr.insertBefore(cb,$('logBtn')||null);
+  const hr=document.querySelector('header .hudr');if(hr)hr.appendChild(cb);
   let chat={msgs:[],last:0,enabled:false,unread:0},chatT=0;
   const chatLbl=()=>{cb.querySelector('span').textContent=_`Nachrichten`;cb.querySelector('i').textContent=chat.unread>9?'9+':chat.unread;cb.classList.toggle('new',chat.unread>0);cb.setAttribute('aria-label',_`Nachrichten`+(chat.unread?' ('+chat.unread+')':''))};
   const fmtT=d=>new Date(d).toLocaleString(LANG==='de'?'de-CH':LANG,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
