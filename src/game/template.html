@@ -2251,8 +2251,9 @@ function startTurm(keep){keep=keep===true;const s=S(),n=s.turm||0,seed=newSeed(k
         jakobCrew(_`Ausgezeichnet! Hier ist meine <b>Laterne</b>. Damit findest du auch nachts deinen Weg.`)}
       else say(_`Der alte Wärter Jakob`,pick([_`Richtig! Das Schiff fährt sicher vorbei.`,_`Genau so, mein Kind.`,_`Stimmt! Du hast ein gutes Auge.`])+(s.laterne?'':_` Noch ${TURM_ZIEL-s.turm} bis zur Laterne.`));
     }else say(_`Der alte Wärter Jakob`,pick([_`Hm, das stimmt nicht ganz. Welche Seite liegt dem Winkel gegenüber?`,_`Noch nicht. Schau dir die Skizze nochmals an.`]));
-    $('gRes').innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?_`Richtig! +1 Dublone.`+extra:_`Leider falsch.`}</p><div class="sol">${TQ.sol}</div><p style="margin-top:12px"><button class="main" id="nx">${_`Nächste Aufgabe`}</button> <button id="tm">${_`Zur Karte`}</button></p>`;
-    $('nx').onclick=startTurm;$('tm').onclick=()=>go('karte')});
+    $('gRes').innerHTML=ok?`<p class="verdict ok">${_`Richtig! +1 Dublone.`+extra}</p><div class="sol">${TQ.sol}</div><p style="margin-top:12px"><button class="main" id="nx">${_`Nächste Aufgabe`}</button> <button id="tm">${_`Zur Karte`}</button></p>`
+      :`<p class="verdict no">${_`Leider falsch. Schau dir die Skizze nochmals an und versuche es noch einmal.`}</p><p style="margin-top:12px"><button class="main" id="rt">${_`Nochmals versuchen`}</button> <button id="nx">${_`Neue Aufgabe`}</button></p>`;
+    $('nx').onclick=startTurm;if($('tm'))$('tm').onclick=()=>go('karte');if($('rt'))$('rt').onclick=()=>{TQ.done=false;$('gRes').innerHTML='';const i=$('aIn');i.value='';i.focus()}});
 }
 // ---------- Galerie: Sinussatz und Kosinussatz (Navigatorin Ada) ----------
 var GAL_ZIEL=5,GAL_ORDER=['sws','wsw','sss','ssa','swsx'],GQ=null;
@@ -2341,8 +2342,9 @@ function startGal(keep){keep=keep===true;const s=S(),n=s.gal||0,seed=newSeed(kee
         S().taverne=true;save();quest();say(A_,_`Hervorragend gerechnet! Hier, dieses <b>Kartenstück</b> lag seit Jahren in der Lampe. Viel erkennt man darauf noch nicht, aber vielleicht passt es zu deinem.`,[[_`Weiter`,()=>say(A_,tavTip(),[[_`Zum Dorf gehen`,toDorf],[_`Weiter üben`,startGal]])]])}
       else say(A_,pick([_`Genau! So rechnet man auf hoher See.`,_`Richtig, das Schiff ist sicher.`,_`Stimmt! Kein rechter Winkel hält dich auf.`])+(s.sextant?'':_` Noch ${GAL_ZIEL-s.gal} bis zum Sextanten.`));
     }else say(A_,pick([_`Nicht ganz. Kennst du zwei Seiten und den Winkel dazwischen? Dann hilft der Kosinussatz.`,_`Noch nicht. Welche Seite liegt welchem Winkel gegenüber?`]));
-    $('gRes').innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?_`Richtig! +1 Dublone.`+extra:_`Leider falsch.`}</p><div class="sol">${GQ.sol}</div><p style="margin-top:12px"><button class="main" id="nx">${_`Nächste Aufgabe`}</button> <button id="tm">${_`Zur Karte`}</button></p>`;
-    $('nx').onclick=startGal;$('tm').onclick=()=>go('karte')});
+    $('gRes').innerHTML=ok?`<p class="verdict ok">${_`Richtig! +1 Dublone.`+extra}</p><div class="sol">${GQ.sol}</div><p style="margin-top:12px"><button class="main" id="nx">${_`Nächste Aufgabe`}</button> <button id="tm">${_`Zur Karte`}</button></p>`
+      :`<p class="verdict no">${_`Leider falsch. Schau dir die Skizze nochmals an und versuche es noch einmal.`}</p><p style="margin-top:12px"><button class="main" id="rt">${_`Nochmals versuchen`}</button> <button id="nx">${_`Neue Aufgabe`}</button></p>`;
+    $('nx').onclick=startGal;if($('tm'))$('tm').onclick=()=>go('karte');if($('rt'))$('rt').onclick=()=>{GQ.done=false;$('gRes').innerHTML='';const i=$('aIn');i.value='';i.focus()}});
 }
 // ---------- Grotte: Schlussprüfung mit Gerade, Parabel und Dreieck ----------
 function talkBen(){
