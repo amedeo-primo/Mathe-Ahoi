@@ -23,7 +23,7 @@ if(TESTLAUF){(function(){
   p.querySelector('#tlSolve').onclick=()=>{
     if(!$('task').classList.contains('show')){toast(ICON.auftrag,'Testlauf','Keine Aufgabe offen.');return}
     if($('aIn')&&TPQ){fill('aIn',dec(TPQ.ans));sub('aF');return}
-    if($('fF')&&typeof FQ!=='undefined'&&FQ){fill('f1',FQ.x);fill('f2',FQ.y);if($('f3'))fill('f3',FQ.z);sub('fF');return}
+    if($('fWall')&&typeof fluchtSolve==='function'){fluchtSolve();return}
     if($('bF')&&BQ){if(BQ.two){fill('b1',BQ.two[0]);fill('b2',BQ.two[1])}else fill('b1',dec(BQ.ans));sub('bF');return}
     if(JQ&&H.cur===JQ&&$('jm')){
       if(JQ.kind==='schnitt'){fill('jm',dec(JQ.sx));fill('jq',dec(JQ.sy));sub('jF');return}

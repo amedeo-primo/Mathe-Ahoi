@@ -5206,5 +5206,17 @@
 "Siehst du die Kritzeleien an der Wand, gleich über dem Skelett? Das war <b>Knochen-Ben</b>. Er kannte einen <b>geheimen Gang</b>, aber er hat ihn nie öffnen können. Die Zeichen sind Gleichungen, ich werde nicht schlau daraus. Und solange Brutus hier herumläuft, können wir nichts ausprobieren. Wenn wir den nur irgendwie loswerden könnten...": [
 "See the scribbles on the wall, right above the skeleton? That was <b>Bones Ben</b>. He knew of a <b>secret passage</b>, but he never managed to open it. The marks are equations, I can't make head or tail of them. And as long as Brutus is wandering around, we can't try anything. If only we could get rid of him somehow...",
 "Vedi gli scarabocchi sul muro, proprio sopra lo scheletro? Era <b>Ben l'Osso</b>. Conosceva un <b>passaggio segreto</b>, ma non è mai riuscito ad aprirlo. I segni sono equazioni, io non ci capisco niente. E finché Brutus gira qui intorno, non possiamo provare nulla. Se solo potessimo liberarcene in qualche modo..."
+],
+"(<i>x</i>; <i>y</i>) = Zeile; Spalte. <i>z</i> = wie oft drücken.": [
+"(<i>x</i>; <i>y</i>) = row; column. <i>z</i> = how many presses.",
+"(<i>x</i>; <i>y</i>) = riga; colonna. <i>z</i> = quante volte premere."
+],
+"(<i>x</i>; <i>y</i>) = Zeile; Spalte.": [
+"(<i>x</i>; <i>y</i>) = row; column.",
+"(<i>x</i>; <i>y</i>) = riga; colonna."
+],
+"Fertig gedrückt": [
+"Done pressing",
+"Ho finito di premere"
 ]
 }
