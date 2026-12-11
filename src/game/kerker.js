@@ -41,14 +41,39 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
       L*=1/(1+.16*(z-1));const q=.06,lv=Math.floor(Math.min(1.15,L)/q+B4[(y&3)*4+(x&3)]/16)*q;
       put(x,y,Math.min(255,col[0]*lv*1.1),Math.min(255,col[1]*lv*.95),Math.min(255,col[2]*lv*.82))}
     G.putImageData(im,0,0);
-    // Fackelhalter an der Wand
+    const sx=z=>VX-VX/z,sy=(z,h)=>VY+(FL-VY-h)/z,dim=(rgb,z,f=1)=>{const k=f*.62/(1+.16*(z-1));return `rgb(${rgb.map(v=>Math.round(v*k)).join(',')})`};
+    // Mauerstärke: Laibung an der hinteren Bogenseite und Bogenunterseite (die Zellen liegen in einer dicken Mauer)
+    for(const [a,b,Hs,Ha] of CELLS){const zc=(a+b)/2,w=(b-a)/2,top=z=>Hs+Math.sqrt(Math.max(0,1-((z-zc)/w)**2))*Ha,T=16;
+      for(let h=0;h<top(b-.001);h+=.5){const y=Math.round(sy(b,h)),x1=Math.round(sx(b)),x0=Math.round(x1-T/b);for(let x=x0;x<x1;x++){const course=Math.floor(h/9),mort=(h%9)<b*.9||((x-x0)%Math.max(3,Math.round(9/b))===0);R(x,y,1,1,mort?dim([60,50,56],b):dim(stoneC(course,x-x0,9),b,1.25))}}
+      for(let z=a;z<=b;z+=.002){const h=top(z),y=Math.round(sy(z,h)),x1=Math.round(sx(z)),x0=Math.round(x1-T/z);for(let x=x0;x<=x1;x++)R(x,y,1,Math.max(1,Math.round(1.2/z)),dim([84,74,80],z,.9))}
+      // Sockel der Zelle: Schwelle aus Stein
+      for(let z=a;z<=b;z+=.002){const y=Math.round(sy(z,0));R(Math.round(sx(z)),y-1,1,2,dim([120,108,112],z))}}
+    // Treppe am Ende des Gangs hinauf zum Ausgang, oben warmes Licht
+    {const z=KP.ZE,x0=Math.round(sx(z))+12,x1=Math.round(VX+(XR-VX)/z)-4,yF=Math.round(sy(z,0)),yC=Math.round(sy(z,CH));
+     R(x0,yC+3,x1-x0,yF-yC-3,'#120c10');for(let k=0;k<7;k++){const sxk=x0+2+k*Math.round((x1-x0-6)/7),syk=yF-1-k*3;R(sxk,syk,x1-sxk,3,k%2?'#3a3034':'#443a3e');R(sxk,syk,x1-sxk,1,'#6a5a5a')}
+     const gr=G.createLinearGradient(0,yC,0,yC+14);gr.addColorStop(0,'rgba(255,200,110,.55)');gr.addColorStop(1,'rgba(255,200,110,0)');G.fillStyle=gr;G.fillRect(x1-14,yC+3,14,14);R(x1-10,yC+3,8,1,'#ffd890');
+     R(x0-1,yC+2,1,yF-yC-2,'#2a2228');R(x0,yC+2,x1-x0,1,'#2a2228')}
+    // Ketten mit Fussfesseln an der Wand zwischen den Zellen
+    for(const z of [1.83,2.77]){const x=Math.round(sx(z)),y=Math.round(sy(z,70)),s=1/z;for(let k=0;k<Math.round(22*s);k++)R(x+(k%2),y+k,1,1,k%3?'#4a4a56':'#7a7a88');R(x-Math.round(2*s),y+Math.round(22*s),Math.max(2,Math.round(5*s)),Math.max(1,Math.round(2*s)),'#5a5a66')}
+    // Schlüsselbund am Haken über dem Tisch, Fass, Bank, Knochen, Spinnweben
+    R(300,118,1,6,'#3a3a44');for(let a2=0;a2<10;a2++)R(300+Math.round(Math.cos(a2*.63)*3),126+Math.round(Math.sin(a2*.63)*3),1,1,'#c8a050');R(298,128,1,5,'#a88040');R(302,129,1,5,'#a88040');
+    {const bx=262,by=128;R(bx,by,14,18,'#4a2e18');R(bx+1,by-1,12,20,'#4a2e18');R(bx+2,by,2,18,'#6a4426');R(bx,by+4,14,1,'#3a3a44');R(bx,by+13,14,1,'#3a3a44');R(bx+1,by-1,12,1,'#7a5030')}
+    R(228,140,30,3,'#5a3a20');R(228,140,30,1,'#7a5030');R(230,143,2,8,'#3a2414');R(254,143,2,8,'#3a2414');
+    for(const [x,y] of [[150,166],[176,172],[96,176]]){R(x,y,6,1,'#c8c0a8');R(x-1,y-1,2,3,'#c8c0a8');R(x+5,y-1,2,3,'#c8c0a8')}
+    for(let k=0;k<10;k++){R(VX-40+k*3,Math.round(sy(5,CH))+k,1,1,'#8a8a8a66');R(VX-40+k*4,Math.round(sy(5,CH)),1,k,'#8a8a8a44')}
+    // Skelett eines früheren Gefangenen mit Piratenhut, an die Wand gelehnt in der eigenen Zelle
+    {const x=16,y=112,B='#c8c0a8',S='#9a9280',K='#2a2228';
+     R(x+3,y+2,8,7,B);R(x+4,y+4,2,2,K);R(x+8,y+4,2,2,K);R(x+6,y+7,2,1,K);R(x+4,y+9,6,2,S);for(let k=0;k<3;k++)R(x+5+k*2,y+9,1,1,K);
+     R(x-2,y,18,2,'#1a1418');R(x-3,y-2,3,2,'#1a1418');R(x+14,y-2,3,2,'#1a1418');R(x+2,y-5,10,5,'#1a1418');R(x+1,y-1,12,1,'#c8a050');R(x+5,y-4,4,3,B);R(x+6,y-3,1,1,K);R(x+7,y-3,1,1,K);R(x-3,y-3,1,1,'#c8a050');R(x+16,y-3,1,1,'#c8a050')
+     R(x+6,y+11,2,10,B);for(let k=0;k<4;k++)R(x+3,y+13+k*2,8,1,B);R(x+2,y+12,2,9,S);R(x+10,y+12,2,9,S);R(x+1,y+20,3,2,B);R(x+10,y+20,3,2,B);
+     R(x+4,y+21,6,2,B);R(x+3,y+23,2,8,B);R(x+9,y+23,2,8,B);R(x+3,y+31,4,1,B);R(x+9,y+31,4,1,B);R(x-2,y+19,4,1,'#4a4a56');R(x-3,y+10,1,10,'#4a4a56')}
+    // Eimer in der eigenen Zelle
+    R(44,128,8,7,'#5a3a22');R(44,128,8,1,'#7a5030');R(45,130,6,1,'#3a2414');
     for(const [tz,th] of KP.TORCH){const s=1/tz,x=Math.round(VX-VX/tz),y=Math.round(VY+(FL-VY-th)/tz);R(x-Math.round(1*s*1.3),y,Math.max(1,Math.round(3*s)),Math.round(14*s),'#3a2414');R(x-Math.round(3*s),y+Math.round(12*s),Math.round(7*s),Math.max(1,Math.round(2*s)),'#3a3a44')}
     // Pfütze, Strohhalme, Tisch des Kerkermeisters vorne rechts
     ell(212,168,24,4,'#2a3644');ell(212,168,20,3,'#3a4a5a');R(198,167,10,1,'#9aaabb');R(214,169,6,1,'#6a7a8a');
     for(let k2=0;k2<10;k2++){const x=Math.round(hsh(k2,91)*200)+110,y=150+Math.round(hsh(91,k2)*26);R(x,y,3,1,'#a89040')}
     R(284,149,32,4,'#7a5030');R(284,149,32,1,'#a8703a');R(286,153,3,15,'#5a3a1e');R(311,153,3,13,'#5a3a1e');ell(296,147,4,2,'#c8a050');R(294,146,1,4,'#c8a050');R(302,143,6,6,'#8a8a96');R(303,141,4,2,'#a8a8b4');R(310,144,2,5,'#f0e8d0');
-    // Eimer in der eigenen Zelle
-    R(30,128,8,7,'#5a3a22');R(30,128,8,1,'#7a5030');R(31,130,6,1,'#3a2414');
     G=g}
   g.drawImage(kerkerBG,0,0);
   // Fackeln mit flackernder Flamme
@@ -83,11 +108,20 @@ ENTER.gefaengnis=function(){const s=S(),me=()=>P()?esc(db.cur):_`Du`;layer.class
     if(n===0)say(NPC.silas.name,_`Psst! Neu hier? Ich bin <b>Silas</b>. Ich sitze schon seit Monaten in diesem Loch. Und weisst du, warum? Weil ich als Einziger weiss, wo <b>Knochen-Bens Schatz</b> liegt. Der Gouverneur will es aus mir herausquetschen.`,[[_`Weiter`,silas]]);
     else if(n===1)say(NPC.silas.name,_`Wenn wir hier rauskommen, zeige ich dir den Weg. Aber das Schloss ist stark. Dafür bräuchte man etwas Dünnes aus <b>Stahl</b>, das sich nicht verbiegt...`,[[_`Weiter`,()=>{say(me(),s.kamm?_`Etwas Dünnes aus Stahl, das sich nicht verbiegt... Figaros <b>Läusekamm</b>! Den habe ich noch. Aber Brutus schaut gerade her. Ich muss auf den richtigen Moment warten.`:_`Etwas Dünnes aus Stahl... Hätte ich bloss bei Figaro besser aufgepasst!`,[[_`Weiter`,ende]])}]]);
     else ende()};
-  const ende=()=>{say(_`Erzähler`,_`<b>Fortsetzung folgt!</b> Hier endet das Abenteuer vorläufig. Bald geht es weiter: Kannst du mit Silas aus dem Kerker fliehen?`);toast(ICON.kamm,_`Fortsetzung folgt`,_`Neue Kapitel kommen bald`)};
+  const ende=()=>{say(_`Erzähler`,_`<b>Fortsetzung folgt!</b> Hier endet das Abenteuer vorläufig. Bald geht es weiter: Kannst du mit Silas aus dem Kerker fliehen?`,[[_`Weiter`,kerkerEnde]])};
   const BR=[_`Ruhe da drin! Noch ein Wort und es gibt nur Wasser und altes Brot!`,_`Glotz nicht so! Aus diesem Kerker ist noch keiner entkommen.`,_`Der Gouverneur entscheidet morgen, was mit dir passiert. Hehehe.`,_`Was ist? Willst du Ärger?`];
   hot(140,50,46,62,'Rede mit dem Gefangenen Silas',silas);
   hot(Math.round(KERKER_P.VX-KERKER_P.VX/1.5)-6,Math.round(KERKER_P.VY+(KERKER_P.FL-KERKER_P.VY-56)/1.5)-3,12,16,'Untersuche das Schloss',()=>say(me(),s.kamm?_`Ein dickes, rostiges Schloss. Die Zähne von Figaros Läusekamm verbiegen sich nie... Ob man damit das Schloss knacken könnte? Aber nicht, solange Brutus hier herumläuft.`:_`Ein dickes, rostiges Schloss. Mit blossen Händen geht da gar nichts.`));
   const bh=hot(100,110,40,66,'Rede mit dem Kerkermeister Brutus',()=>{if(typeof npcGeste==='function')npcGeste('brutus');say(NPC.brutus.name,pick(BR))});bh.style.zIndex=6;
   const follow=setInterval(()=>{if(scene!=='gefaengnis'||!br.isConnected){clearInterval(follow);return}const r=br.getBoundingClientRect(),st=$('stage').getBoundingClientRect();if(!st.width)return;bh.style.left=((r.left-st.left+r.width*.25)/st.width*100)+'%'},150);
-  if(!s.kerkerHi){s.kerkerHi=true;save();setTimeout(()=>say(_`Erzähler`,_`Die Wachen werfen dich in eine Zelle im <b>Kerker des Gouverneurs</b>. Krachend fällt die Gittertür ins Schloss.`,[[_`Weiter`,()=>say(me(),_`Na toll. Und jetzt? In der Zelle nebenan sitzt jemand...`)]]),400)}
+  hot(12,106,26,40,'Ein Skelett mit Piratenhut',()=>say(me(),_`Ein Skelett mit einem alten <b>Piratenhut</b>... Wer hier wohl vor mir gesessen hat? Hoffentlich ende ich nicht genauso.`));
+  if(!s.kerkerHi){s.kerkerHi=true;save();setTimeout(()=>say(_`Erzähler`,_`Die Wachen werfen dich in eine Zelle im <b>Kerker des Gouverneurs</b>. Krachend fällt die Gittertür ins Schloss.`,[[_`Weiter`,()=>say(me(),_`Na toll. Und jetzt? In der Zelle nebenan sitzt jemand... und in meiner Ecke liegt ein Skelett mit Piratenhut.`,[[_`Weiter`,kerkerEnde]])]]),400)}
 };
+
+// Bildschirm am vorläufigen Ende: neue Kapitel kommen bald, Logbuch zum Weiterüben
+function kerkerEnde(){['dWho','dTxt','dOpts'].forEach(i=>{const e=$(i);if(e)e.innerHTML=''});let o=$('endOv');if(!o){o=document.createElement('div');o.id='endOv';o.className='ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}
+  o.innerHTML=`<div class="dlg" style="max-width:480px;text-align:center"><h2 style="margin-top:0">${_`Fortsetzung folgt!`}</h2>
+   <p>${_`Hier endet das Abenteuer vorläufig. <b>Neue Kapitel kommen bald:</b> Kannst du mit Silas aus dem Kerker fliehen?`}</p>
+   <p>${_`Bis dahin kannst du im <b>Logbuch</b> alle Kapitel, die du schon gelöst hast, wieder öffnen und weiter üben. Jede richtige Aufgabe bringt eine Dublone.`}</p>
+   <div class="row" style="justify-content:center;gap:10px;margin-top:14px"><button class="main" id="endLog">${_`Logbuch öffnen`}</button><button id="endOk">${_`Im Kerker bleiben`}</button></div></div>`;
+  o.classList.add('show');const close=()=>o.classList.remove('show');$('endOk').onclick=close;$('endLog').onclick=()=>{close();openLog()};$('endOk').focus()}
