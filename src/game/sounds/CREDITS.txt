@@ -16,4 +16,5 @@ schere.mp3  «Scissors», freesound_community, https://pixabay.com/sound-effects
 tropfen.mp3  «Droplets in a cave», Dragon Studio, https://pixabay.com/sound-effects/droplets-in-a-cave-482871/ (Pixabay Content License; ein einzelner Tropfen)
 kerkertuer.mp3  «Closing Metal Door», freesound_community, https://pixabay.com/sound-effects/closing-metal-door-44280/ (Pixabay Content License; Ausschnitt)
 
-ketten.mp3  «Chains», freesound_community, https://pixabay.com/sound-effects/chains-57257/ (Pixabay Content License; Ausschnitt)
+
+ketten.mp3, ketten2.mp3  «Metal Chain», freesound_community, https://pixabay.com/sound-effects/metal-chain-7056/ (Pixabay Content License; zwei Ausschnitte)

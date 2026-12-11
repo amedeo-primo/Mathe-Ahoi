@@ -144,7 +144,7 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
   // Tropfen fällt von der Decke in die Pfütze, Ringe breiten sich aus
   {const per=34,ph=t%per;if(ph<10){const y=12+Math.round(ph*ph*1.55);if(y<166)R(212,y,1,2,'#9ab0c8')}else if(ph<22){const r=(ph-10)*1.6,a=1-(ph-10)/12;g.strokeStyle=`rgba(170,190,210,${a.toFixed(2)})`;g.lineWidth=1;g.beginPath();g.ellipse(212.5,167.5,r,r*.25,0,0,7);g.stroke()}if(ph===10&&scene==='gefaengnis'&&typeof splay==='function')splay('tropfen',.35,.9+Math.random()*.2)}
   // ab und zu rasseln irgendwo Ketten
-  if(scene==='gefaengnis'&&typeof splay==='function'&&Math.random()<.004)splay('ketten',.22+Math.random()*.15,.8+Math.random()*.3);
+  if(scene==='gefaengnis'&&typeof splay==='function'&&Math.random()<.004)splay(Math.random()<.5?'ketten':'ketten2',.3+Math.random()*.15,.9+Math.random()*.2);
   // mehrere Ratten huschen umher: rennen, halten an, schnuppern, laufen weiter (auch in den Zellen)
   {const rat=(x,y,dir,ph,run)=>{x=Math.round(x);const F=dir>0?(a,b,w,h,c)=>R(x+a,y+b,w,h,c):(a,b,w,h,c)=>R(x-a-w+1,y+b,w,h,c),leg=run?ph%2:0,sn=!run&&(ph>>1)%2;
      F(0,0,7,3,'#6a5e66');F(1,-1,5,1,'#8a7e86');F(0,2,7,1,'#4a4048');F(6,sn?-1:0,3,2,'#7a6e76');F(6,sn?-2:-1,1,1,'#9a8e96');F(8,sn?-1:0,1,1,'#ffb0b8');F(7,sn?-1:0,1,1,'#1a1a1a');
