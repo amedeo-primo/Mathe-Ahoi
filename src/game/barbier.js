@@ -228,9 +228,8 @@ function checkBarb(){const q=BQ,v1=$('b1').value,msg=m=>{$('bRes').innerHTML=`<p
     if(Math.abs(v-q.alt)<=tol(q.alt)){q.why=q.altWhy;return false}return Math.abs(v-q.ans)<=tol(q.ans)}
   if(q.kind==='text'){const v=parseNum(v1);if(!isFinite(v))return msg(_`Gib eine Zahl ein.`);return Math.abs(v-q.ans)<=Math.max(.06,.01*Math.abs(q.ans))}
 }
-// Figaro jubelt auf Italienisch (Sprachausgabe des Browsers, nur wenn Ton an ist)
-function figBravo(){try{if(typeof MUS!=='undefined'&&!MUS.on)return;const ss=window.speechSynthesis;if(!ss)return;const u=new SpeechSynthesisUtterance(pick(['Bravissimo!','Mamma mia!','Perfetto!','Fantastico!','Bravo, bravo!','Magnifico!']));
-  u.lang='it-IT';const v=ss.getVoices().filter(v=>/^it/i.test(v.lang));if(v.length)u.voice=v.find(x=>/male|uomo|luca|cosimo|diego/i.test(x.name))||v[0];u.rate=1.05;u.pitch=1.15;u.volume=1;ss.cancel();ss.speak(u)}catch(e){}}
+// Figaro freut sich: zweimal Schere schnippen, dann Münzen
+function figBravo(){if(typeof sfx==='function')sfx('snip')}
 function barbDone(ok,solHtml){const s=S(),p=P(),F=NPC.fidelio.name;let extra='';stat('barb',ok);if(ok)figBravo();
   if(ok){p.t+=1;p.score=(p.score||0)+1;if((s.barb||0)<BARB_ZIEL){s.barb=(s.barb||0)+1;
       if(s.barb===4){s.laeuseWeg=true;extra=_` Die <b>Läuse</b> sind weg!`;setTimeout(()=>toast(ICON.kamm,_`Endlich`,_`Keine Läuse mehr`),700);quest()}

@@ -844,12 +844,6 @@ const SCN={
    {const d=(t*1.5)%16;if(d<12)R(223,112+d,1,2,'#c8a050')}
    // Ratte huscht an der Wand entlang
    {const ph=t%300;if(ph<80){const x=Math.round(330-ph*4.5),y=117;R(x,y,7,3,'#2a2028');R(x-2,y+1,2,2,'#2a2028');R(x-3,y+1,1,1,'#ff8080');R(x+7,y+1,6,1,'#3a3038');R(x+1,y+3,1,1,'#2a2028');R(x+5,y+3,1,1,'#2a2028')}}
-   // Mondlicht fällt schräg durch das schmutzige Fenster, mit tanzendem Staub
-   {const poly=(pts)=>{g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath()};
-    const gr=g.createLinearGradient(48,50,110,168);gr.addColorStop(0,'rgba(150,176,240,.16)');gr.addColorStop(1,'rgba(150,176,240,.02)');g.fillStyle=gr;poly([[30,34],[66,34],[132,172],[78,178]]);g.fill();
-    g.fillStyle='rgba(160,184,240,.10)';poly([[30,34],[48,34],[100,176],[80,178]]);g.fill();
-    g.fillStyle='rgba(170,190,240,.10)';g.beginPath();g.ellipse(104,172,30,6,0,0,7);g.fill();
-    for(let i=0;i<16;i++){const u=((i*.137+t*.0025*(1+i%3*.4))%1),v=hsh(i,9),x=Math.round(36+u*80+v*22+Math.sin(t/20+i)*2),y=Math.round(40+u*126+Math.sin(t/13+i*2)*3);if(((t>>2)+i)%5)R(x,y,1,1,i%3?'#b8c8f0':'#e0e8ff')}}
    // Feuerschein flackert über Boden und Wände
    {const fk=.07+.05*Math.sin(t*.9)+.04*Math.sin(t*2.3+1)+((t*17)%7)/120,rr=120+Math.sin(t*.7)*10;const gr=g.createRadialGradient(117,104,10,117,112,rr);gr.addColorStop(0,`rgba(255,140,50,${fk.toFixed(3)})`);gr.addColorStop(1,'rgba(255,140,50,0)');g.fillStyle=gr;g.fillRect(0,0,320,180)}
    // Pfeifenrauch zieht unter der Decke
@@ -1505,6 +1499,10 @@ function sfx(kind){if(!MUS.on||!MUS.ctx)return;sLoadAll();const c=MUS.ctx,t=c.cu
   if(kind==='segel'){splay('segel',.8);return}
   if(kind==='boom'&&splay('kanone',.9))return;
   if(kind==='coin'){splay('coins',.75);return}
+  if(kind==='snip'){const n=Math.floor(c.sampleRate*.05),bf=c.createBuffer(1,n,c.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+    [0,.16].forEach((dt,k)=>{const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=bf;f.type='bandpass';f.frequency.value=k?5200:4300;f.Q.value=6;g.gain.value=.9;s.connect(f).connect(g).connect(c.destination);s.start(t+dt);
+      const o=c.createOscillator(),og=c.createGain();o.type='triangle';o.frequency.value=k?2900:2500;og.gain.setValueAtTime(.08,t+dt);og.gain.exponentialRampToValueAtTime(.0001,t+dt+.12);o.connect(og).connect(c.destination);o.start(t+dt);o.stop(t+dt+.15)});
+    setTimeout(()=>splay('coins',.6),380);return}
   if(kind==='hit'&&splay('kanone',.55,.72))return;
   if(kind==='meow'){const r=.9+Math.random()*.25,D=.75+Math.random()*.25,o=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain(),src=c.createGain(),out=c.createGain(),lp=c.createBiquadFilter();
     o.type='sawtooth';const f0=o.frequency;f0.setValueAtTime(560*r,t);f0.linearRampToValueAtTime(820*r,t+D*.28);f0.linearRampToValueAtTime(760*r,t+D*.5);f0.exponentialRampToValueAtTime(430*r,t+D);
@@ -1569,7 +1567,7 @@ const layer=$('layer'),status=$('status');
 function hot(x,y,w,h,label,fn,locked){const b=document.createElement('button');b.dataset.k=label;label=tr(label);b.className='hs'+(locked?' locked':'');b.style.cssText=`left:${x/3.2}%;top:${y/1.8}%;width:${w/3.2}%;height:${h/1.8}%`;b.setAttribute('aria-label',label);
   b.onmouseenter=b.onfocus=()=>status.textContent=label;b.onmouseleave=b.onblur=()=>status.textContent='';b.onclick=()=>{if(!busy)fn()};layer.appendChild(b);return b}
 function tag(x,y,t,lock){const s=document.createElement('span');s.className='tag'+(lock?' lock':'');s.style.left=x/3.2+'%';s.style.top=y/1.8+'%';s.textContent=t;layer.appendChild(s)}
-function say(who,txt,opts=[]){$('dWho').textContent=who;$('dTxt').innerHTML=txt;$('dOpts').innerHTML='';for(const [l,fn] of opts){const b=document.createElement('button');b.textContent=l;b.onclick=fn;$('dOpts').appendChild(b)}}
+function say(who,txt,opts=[]){if(typeof S==='function'&&P()&&S().verhaftet&&scene!=='gefaengnis'){const NO=[_`Zurück ins Dorf`,_`Zur Karte`,_`Zum Dorf gehen`,_`Zum Dorf`,_`Zum Leuchtturm gehen`];opts=opts.filter(o=>!NO.includes(o[0]))}$('dWho').textContent=who;$('dTxt').innerHTML=txt;$('dOpts').innerHTML='';for(const [l,fn] of opts){const b=document.createElement('button');b.textContent=l;b.onclick=fn;$('dOpts').appendChild(b)}}
 function hud(){quest();const p=P();if(p&&$('logBtn')&&typeof chaptersDone==='function')$('logBtn').classList.toggle('new',chaptersDone()>(p.logSeen||0));$('tokens').textContent=p?p.t:'–';$('lvlTxt').textContent=rankName(p?lvlOf(p):0);if(LPC.ok)$('avHeadImg').innerHTML=avatar(p?p.eq:{});$('who').textContent=(CONFIG.url||CONFIG.rest)?(p?_`Abmelden`:_`Anmelden`):_`Profil`;$('pnm').textContent=p?db.cur:'–';
   const s=S();$('inv').innerHTML=_`<span>Beutel</span>`+(s.kamm?`<img src="${ICON.kamm}" alt="" title="${_`Läusekamm`}">`:'')+(s.lotion?`<img src="${ICON.lotion}" alt="" title="${_`Lotion`}">`:'')+(s.zirkel?`<img src="${ICON.zirkel}" alt="${_`Zirkel`}" title="${_`Zirkel`}">`:'')+(s.fernrohr?`<img src="${ICON.fernrohr}" alt="${_`Fernrohr`}" title="${_`Fernrohr`}">`:'')+(s.fackel&&!s.licht?`<img src="${ICON.fackel}" alt="${_`Fackel`}" title="${_`Fackel`}">`:'')+(s.laterne?`<img src="${ICON.laterne}" alt="${_`Laterne`}" title="${_`Laterne`}">`:'')+(mapPieces()?`<img src="${ICON.karte}" alt="${_`Schatzkarte`}" title="${_`Schatzkarte`}">`:'')+(s.kompass?`<img src="${ICON.kompass}" alt="${_`Goldkompass`}" title="${_`Goldkompass`}">`:'')+(!s.kamm&&!s.zirkel&&!s.fernrohr&&!(s.fackel&&!s.licht)&&!s.kompass&&!s.laterne&&!mapPieces()?'<small style="opacity:.7">'+_`leer`+'</small>':'')}
 // Die Barke fährt nur über das Meer: auf einer Ellipse rund um die Insel
@@ -1583,7 +1581,7 @@ const orb=a=>[ORB.cx+ORB.rx*Math.cos(a*Math.PI/180),ORB.cy-ORB.ry*Math.sin(a*Mat
 const POS={hafen:orb(ANG.hafen),grotte:orb(ANG.grotte),turm:orb(ANG.turm)};
 let boatAt='hafen';
 const boatImg=pix(24,24,R=>{R(3,15,18,4,'#7a4a24');R(5,19,14,2,'#5e3a1a');R(11,3,2,12,'#3a2414');R(5,5,6,8,'#f4ecd6');R(13,4,7,9,'#f4ecd6');R(11,1,5,3,'#140a04');R(13,2,1,1,'#fff')});
-function go(sc){scene=sc;if(bg.width!==320){bg.width=320;bg.height=180}layer.innerHTML='';layer.classList.remove('night','warm');status.textContent='';$('task').classList.remove('show');$('task').innerHTML='';CUR=null;$('dark').style.background='none';SCN[sc]();(ENTER[sc]||(()=>{}))();if(P()&&S().verhaftet&&sc!=='gefaengnis'){hot(240,2,78,14,'Zurück in den Kerker',()=>go('gefaengnis'));tag(244,4,_`⛓ Zurück in den Kerker`)}musicPlay(sc)}
+function go(sc){scene=sc;if(bg.width!==320){bg.width=320;bg.height=180}layer.innerHTML='';layer.classList.remove('night','warm');status.textContent='';$('task').classList.remove('show');$('task').innerHTML='';CUR=null;$('dark').style.background='none';SCN[sc]();(ENTER[sc]||(()=>{}))();if(P()&&S().verhaftet&&sc!=='gefaengnis'){const EX=['Zurück zur Karte','Zur Karte','Zurück ins Dorf','Zum Dorf','Zum Hafen','Zum Leuchtturm','Zur Schatzhöhle'];layer.querySelectorAll('.hs').forEach(h=>{if(EX.includes(h.dataset.k))h.remove()});layer.querySelectorAll('.tag').forEach(e=>{if(/^←|→$/.test(e.textContent.trim()))e.remove()});hot(240,2,78,14,'Zurück in den Kerker',()=>go('gefaengnis'));tag(244,4,_`⛓ Zurück in den Kerker`)}musicPlay(sc)}
 const ENTER={
  karte(){
   if(P()&&!S().strand){go('strand');return}
