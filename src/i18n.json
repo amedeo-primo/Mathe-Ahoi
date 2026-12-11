@@ -4994,5 +4994,161 @@
 "Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Schiffsglocke, Spielautomat, Schere, Ketten und Kerkertür: freesound_community, Kanonenschuss: Universfield, Tropfen: Dragon Studio (Pixabay).": [
 "Sounds (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Ship's bell, slot machine, scissors, chains and dungeon door: freesound_community, cannon shot: Universfield, drops: Dragon Studio (Pixabay).",
 "Suoni (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Campana di bordo, slot machine, forbici, catene e porta della cella: freesound_community, colpo di cannone: Universfield, gocce: Dragon Studio (Pixabay)."
+],
+"Mauer mit Steinen in 6 Zeilen und 6 Spalten": [
+"Wall with stones in 6 rows and 6 columns",
+"Muro con pietre in 6 righe e 6 colonne"
+],
+"Zeile": [
+"row",
+"riga"
+],
+"Spalte": [
+"column",
+"colonna"
+],
+"STEIN {0} VON {1}": [
+"STONE {0} OF {1}",
+"PIETRA {0} DI {1}"
+],
+"Knochen-Bens Inschrift": [
+"Bones Ben's inscription",
+"L'iscrizione di Ben l'Osso"
+],
+"In die Mauer ist eine Gleichung geritzt. Die Lösung (<i>x</i>; <i>y</i>) nennt den Stein, den du drücken musst: <b>Zeile <i>x</i>, Spalte <i>y</i></b>.": [
+"Equations are scratched into the wall. The solution (<i>x</i>; <i>y</i>) names the stone you have to press: <b>row <i>x</i>, column <i>y</i></b>.",
+"Nel muro sono incise delle equazioni. La soluzione (<i>x</i>; <i>y</i>) indica la pietra da premere: <b>riga <i>x</i>, colonna <i>y</i></b>."
+],
+"Die zweite Inschrift ist schwerer zu lesen. Tipp: Multipliziere die erste Gleichung zuerst mit dem Hauptnenner.": [
+"The second inscription is harder to read. Tip: first multiply the first equation by the common denominator.",
+"La seconda iscrizione è più difficile da leggere. Suggerimento: moltiplica prima la prima equazione per il denominatore comune."
+],
+"Die letzte Inschrift hat drei Unbekannte. <i>x</i> und <i>y</i> nennen den Stein, <i>z</i> sagt, <b>wie oft</b> du ihn drücken musst.": [
+"The last inscription has three unknowns. <i>x</i> and <i>y</i> name the stone, <i>z</i> says <b>how many times</b> you have to press it.",
+"L'ultima iscrizione ha tre incognite. <i>x</i> e <i>y</i> indicano la pietra, <i>z</i> dice <b>quante volte</b> premerla."
+],
+"Stein drücken": [
+"Press stone",
+"Premi la pietra"
+],
+"Bitte ganze Zahlen eingeben.": [
+"Please enter whole numbers.",
+"Inserisci numeri interi."
+],
+"Probe": [
+"Check",
+"Verifica"
+],
+"Klack! Der Stein gibt nach. +1 Dublone.": [
+"Clack! The stone gives way. +1 doubloon.",
+"Clac! La pietra cede. +1 doblone."
+],
+"Nächste Inschrift": [
+"Next inscription",
+"Prossima iscrizione"
+],
+"Hörst du das? Da knirscht etwas hinter der Wand!": [
+"Do you hear that? Something is grinding behind the wall!",
+"Senti? Qualcosa scricchiola dietro il muro!"
+],
+"Er bewegt sich! Weiter so.": [
+"It's moving! Keep going.",
+"Si muove! Continua così."
+],
+"Klack! Ben, du alter Fuchs.": [
+"Clack! Ben, you old fox.",
+"Clac! Ben, vecchia volpe."
+],
+"Noch {0}, dann sind wir hier raus.": [
+"{0} more, then we're out of here.",
+"Ancora {0}, poi siamo fuori."
+],
+"Der Stein bewegt sich nicht. Prüfe deine Rechnung und versuche es nochmals.": [
+"The stone doesn't move. Check your calculation and try again.",
+"La pietra non si muove. Controlla i calcoli e riprova."
+],
+"Neue Inschrift": [
+"New inscription",
+"Nuova iscrizione"
+],
+"Nichts. Rechne nochmals nach, Ben hat sich sicher nicht verrechnet.": [
+"Nothing. Calculate again, Ben surely didn't make a mistake.",
+"Niente. Rifai i conti, Ben di sicuro non ha sbagliato."
+],
+"Ha! Der ist weg. Jetzt schnell: Knochen-Bens Inschrift an der Wand!": [
+"Ha! He's gone. Quick now: Bones Ben's inscription on the wall!",
+"Ah! Se n'è andato. Svelto: l'iscrizione di Ben sul muro!"
+],
+"Ich werfe Figaros Läusekamm durch die Gitter... direkt auf Brutus' Tisch!": [
+"I throw Figaro's lice comb through the bars... right onto Brutus' table!",
+"Lancio il pettine dei pidocchi di Figaro tra le sbarre... dritto sul tavolo di Brutus!"
+],
+"Was krabbelt da?! Aaargh, LÄUSE! In meinen Haaren! Ich muss sofort zu Figaro!": [
+"What's crawling there?! Aaargh, LICE! In my hair! I have to go to Figaro right now!",
+"Cos'è che striscia?! Aaargh, PIDOCCHI! Nei miei capelli! Devo correre da Figaro!"
+],
+"Pass auf...": [
+"Watch this...",
+"Guarda qua..."
+],
+"IIIH! Eine Ratte an meinem Bein! Ich hole den Kammerjäger!": [
+"EEEK! A rat on my leg! I'm fetching the rat catcher!",
+"IIIH! Un topo sulla gamba! Vado a chiamare il disinfestatore!"
+],
+"Inschrift": [
+"Inscription",
+"Iscrizione"
+],
+"Die Steine sinken in die Mauer. Mit einem dumpfen Grollen dreht sich die Wand hinter Knochen-Bens Skelett und gibt einen engen <b>Gang</b> frei. Kühle Meeresluft weht herein.": [
+"The stones sink into the wall. With a dull rumble the wall behind Bones Ben's skeleton turns and reveals a narrow <b>passage</b>. Cool sea air blows in.",
+"Le pietre affondano nel muro. Con un rombo sordo la parete dietro lo scheletro di Ben ruota e apre uno stretto <b>passaggio</b>. Entra aria fresca di mare."
+],
+"Du hast es geschafft! Ich bin dabei: Ab heute gehöre ich zu deiner <b>Crew</b>. Und schau, in Bens Tasche steckt ein altes <b>Kartenstück</b>!": [
+"You did it! I'm in: from today I'm part of your <b>crew</b>. And look, there's an old <b>map piece</b> in Ben's pocket!",
+"Ce l'hai fatta! Ci sto: da oggi faccio parte della tua <b>ciurma</b>. E guarda, nella tasca di Ben c'è un vecchio <b>pezzo di mappa</b>!"
+],
+"Nichts wie raus!": [
+"Let's get out of here!",
+"Via di qui!"
+],
+"Der Gang endet in einer Höhle am Strand. Ihr seid frei! <b>Silas</b> gehört jetzt zu deiner Crew. <b>Fortsetzung folgt...</b>": [
+"The passage ends in a cave on the beach. You are free! <b>Silas</b> is now part of your crew. <b>To be continued...</b>",
+"Il passaggio finisce in una grotta sulla spiaggia. Siete liberi! <b>Silas</b> ora fa parte della tua ciurma. <b>Continua...</b>"
+],
+"Los, die Inschrift an der Wand! Bevor Brutus zurückkommt.": [
+"Come on, the inscription on the wall! Before Brutus comes back.",
+"Forza, l'iscrizione sul muro! Prima che torni Brutus."
+],
+"Zur Inschrift": [
+"To the inscription",
+"All'iscrizione"
+],
+"Was für ein Fluchtplan?": [
+"What escape plan?",
+"Quale piano di fuga?"
+],
+"Siehst du die Kritzeleien an der Wand, gleich über dem Skelett? Das war <b>Knochen-Ben</b>. Er kannte einen <b>geheimen Gang</b>, aber er hat ihn nie öffnen können. Die Zeichen sind Gleichungen, ich werde nicht schlau daraus. Und solange Brutus hier herumläuft, können wir nichts ausprobieren.": [
+"See the scribbles on the wall, right above the skeleton? That was <b>Bones Ben</b>. He knew of a <b>secret passage</b>, but he never managed to open it. The marks are equations, I can't make head or tail of them. And as long as Brutus is wandering around, we can't try anything.",
+"Vedi gli scarabocchi sul muro, proprio sopra lo scheletro? Era <b>Ben l'Osso</b>. Conosceva un <b>passaggio segreto</b>, ma non è mai riuscito ad aprirlo. I segni sono equazioni, io non ci capisco niente. E finché Brutus gira qui intorno, non possiamo provare nulla."
+],
+"Ich habe Figaros Läusekamm. Voller Läuse!": [
+"I have Figaro's lice comb. Full of lice!",
+"Ho il pettine dei pidocchi di Figaro. Pieno di pidocchi!"
+],
+"Und wenn wir Brutus verjagen?": [
+"And what if we chase Brutus away?",
+"E se cacciassimo via Brutus?"
+],
+"Hmm. Vielleicht weiss der Gefangene nebenan, wie man hier rauskommt.": [
+"Hmm. Maybe the prisoner next door knows how to get out of here.",
+"Mmh. Forse il prigioniero accanto sa come uscire di qui."
+],
+"<b>Frei!</b> Silas ist in deiner Crew. Fortsetzung folgt...": [
+"<b>Free!</b> Silas is in your crew. To be continued...",
+"<b>Libero!</b> Silas è nella tua ciurma. Continua..."
+],
+"<b>Auftrag:</b> Flieh aus dem Kerker. Vielleicht weiss Silas in der Nachbarzelle, wie ({0}/3).": [
+"<b>Task:</b> Escape from the dungeon. Maybe Silas in the next cell knows how ({0}/3).",
+"<b>Missione:</b> Fuggi dalla prigione. Forse Silas nella cella accanto sa come ({0}/3)."
 ]
 }

@@ -4,7 +4,7 @@ if(TESTLAUF){(function(){
     F5={...F4,tavBesucht:true,laeuse:true},F6={...F5,barb:4,barbFertig:true,laeuseWeg:true,stange:true,kamm:true,lotion:true};
   const PRE=[['Anfang: Strand',{}, 'strand'],['K1 Jo: Anfang',B,'hafen'],['K1 Jo: letzte Aufgabe',{...B,jo:5},'hafen'],['K2 Mara: Anfang',F1,'hafen'],['K2 Mara: letzte Aufgabe',{...F1,hafen:5},'hafen'],
     ['K3 Leuchtturm: Fackel bringen',F2,'turm'],['K3 Leuchtturm: letzte Aufgabe',{...F2,licht:true,turm:5},'turm'],['K4 Galerie: Anfang',F3,'galerie'],['K4 Galerie: letzte Aufgabe',{...F3,gal:4},'galerie'],
-    ['Taverne offen (vor Figaro)',F4,'dorf'],['K5 Figaro: Anfang',F5,'barbier'],['K5 Figaro: letzte Aufgabe',{...F5,barb:3},'barbier'],['Taverne voll (nach Figaro)',F6,'taverne'],['Kerker',{...F6,verhaftet:true},'gefaengnis']];
+    ['Taverne offen (vor Figaro)',F4,'dorf'],['K5 Figaro: Anfang',F5,'barbier'],['K5 Figaro: letzte Aufgabe',{...F5,barb:3},'barbier'],['Taverne voll (nach Figaro)',F6,'taverne'],['Kerker',{...F6,verhaftet:true},'gefaengnis'],['K6 Flucht: Anfang',{...F6,verhaftet:true,kerkerHi:true},'gefaengnis'],['K6 Flucht: letzter Stein',{...F6,verhaftet:true,kerkerHi:true,brutusWeg:true,flucht:2,fluchtSteine:[[2,3],[5,1]]},'gefaengnis']];
   const st=document.createElement('style');st.textContent=`#tlPanel{opacity:.6;transition:opacity .2s;position:fixed;right:8px;bottom:8px;flex-wrap:nowrap!important;z-index:9999;background:#1d1208ee;color:#fff3d6;border:2px solid #ffd34d;border-radius:8px;padding:8px;font:400 14px var(--ui);display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:96vw}@media(max-width:700px){#tlPanel{flex-wrap:wrap!important}}
 #tlPanel:hover,#tlPanel:focus-within{opacity:1}#tlPanel b{font-family:var(--px);font-size:10px;color:#ffd34d;margin-right:4px}#tlPanel select,#tlPanel button{font:400 14px var(--ui);padding:4px 8px;border-radius:4px;border:1px solid #ffd34d;background:#3a2414;color:#fff3d6;cursor:pointer}#tlPanel button.main{background:#ffd34d;color:#2a1608}#tlPanel.min>:not(#tlMin):not(b){display:none}`;document.head.appendChild(st);
   const p=document.createElement('div');p.id='tlPanel';p.setAttribute('role','region');p.setAttribute('aria-label','Testlauf');
@@ -23,6 +23,7 @@ if(TESTLAUF){(function(){
   p.querySelector('#tlSolve').onclick=()=>{
     if(!$('task').classList.contains('show')){toast(ICON.auftrag,'Testlauf','Keine Aufgabe offen.');return}
     if($('aIn')&&TPQ){fill('aIn',dec(TPQ.ans));sub('aF');return}
+    if($('fF')&&typeof FQ!=='undefined'&&FQ){fill('f1',FQ.x);fill('f2',FQ.y);if($('f3'))fill('f3',FQ.z);sub('fF');return}
     if($('bF')&&BQ){if(BQ.two){fill('b1',BQ.two[0]);fill('b2',BQ.two[1])}else fill('b1',dec(BQ.ans));sub('bF');return}
     if(JQ&&H.cur===JQ&&$('jm')){
       if(JQ.kind==='schnitt'){fill('jm',dec(JQ.sx));fill('jq',dec(JQ.sy));sub('jF');return}
