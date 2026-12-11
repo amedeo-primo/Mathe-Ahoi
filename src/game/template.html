@@ -116,7 +116,18 @@ header .hud .coinbox{flex-basis:180px}header .hud .invbox{flex:2 1 200px}header 
 .lock4 i{flex:1;aspect-ratio:1;background:#3a2414;border:2px solid #140a04;border-radius:2px}
 .lock4 i.on{background:var(--gold);box-shadow:0 0 8px #f2c94c}
 /* Dialog im Stil alter Adventures */
-.dlgbox{max-width:none;width:auto;margin-top:14px;padding:14px 16px;min-height:96px}
+.dlgbox{max-width:none;width:auto;margin-top:14px;padding:14px 16px;min-height:96px}#dTxt:empty::before{content:attr(data-ph);opacity:.5;font-style:italic}
+.sframe{position:relative;padding:10px;border-radius:10px;box-shadow:0 0 0 3px var(--edge),0 0 0 5px #b8862c,4px 4px 0 5px #0006;
+ background:radial-gradient(circle at 24px 5px,#f2d070 0 1.6px,#8a6420 2.2px,transparent 2.8px) 0 0/48px 100% repeat-x,radial-gradient(circle at 24px calc(100% - 5px),#f2d070 0 1.6px,#8a6420 2.2px,transparent 2.8px) 0 0/48px 100% repeat-x,
+ radial-gradient(circle at 5px 24px,#f2d070 0 1.6px,#8a6420 2.2px,transparent 2.8px) 0 0/100% 48px repeat-y,radial-gradient(circle at calc(100% - 5px) 24px,#f2d070 0 1.6px,#8a6420 2.2px,transparent 2.8px) 0 0/100% 48px repeat-y,
+ repeating-linear-gradient(0deg,#5a3418 0 3px,#4e2c14 3px 4px,#623a1c 4px 7px,#4a2a12 7px 8px)}
+.sframe .stage{border:2px solid #1e0e06;border-radius:3px;box-shadow:inset 0 0 0 1px #8a5a2b}
+.sframe .sc{position:absolute;width:42px;height:42px;z-index:2;pointer-events:none;background:linear-gradient(135deg,#ffe890,#d8a840 45%,#8a6420);clip-path:polygon(0 0,100% 0,100% 40%,40% 40%,40% 100%,0 100%);filter:drop-shadow(1px 1px 0 #2a160a)}
+.sframe .sc::after{content:"";position:absolute;left:5px;top:5px;width:6px;height:6px;border-radius:50%;background:#5a4010;box-shadow:inset 1px 1px 0 #ffe890}
+.sframe .tl{left:-3px;top:-3px}.sframe .tr{right:-3px;top:-3px;transform:scaleX(-1)}.sframe .bl{left:-3px;bottom:-3px;transform:scaleY(-1)}.sframe .br{right:-3px;bottom:-3px;transform:scale(-1,-1)}
+header .sign{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 8px;margin-bottom:6px;border-radius:6px;color:#d8a840;
+ background:repeating-linear-gradient(0deg,#6a4020 0 4px,#5a3418 4px 5px,#724626 5px 9px,#4e2c14 9px 10px);box-shadow:inset 0 0 0 2px #2a160a,inset 0 0 0 4px #b8862c,inset 0 0 0 6px #2a160a,3px 3px 0 #0006}
+header .sign .anc{width:24px;height:24px;flex:none;filter:drop-shadow(2px 2px 0 #2a160a)}
 .dlgbox .who{font:400 11px var(--px);color:var(--gold);margin-bottom:6px}
 .dlgbox .txt{font:400 22px/1.45 var(--ui);color:#fff3d6}
 .dlgbox .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -158,7 +169,7 @@ header .hud .coinbox{flex-basis:180px}header .hud .invbox{flex:2 1 200px}header 
 <body>
 <div class="wrap">
 <header>
-  <div><h1 data-i="Mathe Ahoi!">Mathe Ahoi!</h1><p class="byline" data-i="Autor: Amedeo Primo, Kantonsschule Wiedikon · erstellt mit Claude (Anthropic)">Autor: Amedeo Primo, Kantonsschule Wiedikon · erstellt mit Claude (Anthropic)</p></div>
+  <div><div class="sign"><svg class="anc" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><g fill="currentColor"><rect x="6" y="0" width="4" height="4"/><rect x="7" y="1" width="2" height="2" fill="#3a200c"/><rect x="7" y="4" width="2" height="10"/><rect x="4" y="5" width="8" height="2"/><rect x="1" y="9" width="2" height="3"/><rect x="13" y="9" width="2" height="3"/><rect x="2" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="4" y="13" width="3" height="2"/><rect x="9" y="13" width="3" height="2"/><rect x="0" y="8" width="2" height="2"/><rect x="14" y="8" width="2" height="2"/></g></svg><h1 data-i="Mathe Ahoi!">Mathe Ahoi!</h1><svg class="anc" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><g fill="currentColor"><rect x="6" y="0" width="4" height="4"/><rect x="7" y="1" width="2" height="2" fill="#3a200c"/><rect x="7" y="4" width="2" height="10"/><rect x="4" y="5" width="8" height="2"/><rect x="1" y="9" width="2" height="3"/><rect x="13" y="9" width="2" height="3"/><rect x="2" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="4" y="13" width="3" height="2"/><rect x="9" y="13" width="3" height="2"/><rect x="0" y="8" width="2" height="2"/><rect x="14" y="8" width="2" height="2"/></g></svg></div><p class="byline" data-i="Autor: Amedeo Primo, Kantonsschule Wiedikon · erstellt mit Claude (Anthropic)">Autor: Amedeo Primo, Kantonsschule Wiedikon · erstellt mit Claude (Anthropic)</p></div>
   <div class="hud">
     <div class="avbox"><button class="avhead" id="avHead" data-ia="aria-label|Deine Figur gestalten" aria-label="Deine Figur gestalten"><span id="avHeadImg"></span><small id="pnm">–</small><small id="lvlTxt">Landratte</small></button><div class="avbtns"><button class="swap" id="who">Spieler wechseln</button><button class="swap" id="restart" data-i="Neustart">Neustart</button></div></div>
     <div class="hudr"><div class="hcol coinbox"><div class="chip"><span class="coin"></span><b id="tokens">–</b><span data-i="Dublonen">Dublonen</span></div><button class="chip shopb" id="shopBtn" data-i="Laden">Laden</button></div>
@@ -169,14 +180,14 @@ header .hud .coinbox{flex-basis:180px}header .hud .invbox{flex:2 1 200px}header 
   </div>
 </header>
 
-<div class="stage" id="stage">
+<div class="sframe"><i class="sc tl"></i><i class="sc tr"></i><i class="sc bl"></i><i class="sc br"></i><div class="stage" id="stage">
   <canvas class="bg" id="bg" width="320" height="180"></canvas>
   <div id="layer"></div>
   <div class="dark" id="dark"></div>
   <div class="status" id="status"></div>
-</div>
+</div></div>
 
-<div class="dlgbox dlg" id="dlg"><div class="who" id="dWho"></div><div class="txt" id="dTxt"></div><div class="opts" id="dOpts"></div></div>
+<div class="dlgbox dlg" id="dlg"><div class="who" id="dWho"></div><div class="txt" id="dTxt" data-ia="data-ph|Klicke in der Szene auf Personen und Gegenstände, um mit ihnen zu sprechen."></div><div class="opts" id="dOpts"></div></div>
 
 <section class="task" id="task"></section>
 <details class="hint" style="color:#ead8b0;text-align:center;margin-top:18px"><summary data-i="Figuren: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Autorinnen und Autoren">Figuren: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Autorinnen und Autoren</summary><p id="lpcCred" style="font-size:12px"></p><p style="font-size:12px" data-i="Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound).">Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound).</p></details>
