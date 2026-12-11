@@ -194,7 +194,7 @@ ENTER.gefaengnis=function(){const s=S(),me=()=>P()?esc(db.cur):_`Du`;layer.class
   hot(Math.round(KERKER_P.VX-KERKER_P.VX/1.5)-6,Math.round(KERKER_P.VY+(KERKER_P.FL-KERKER_P.VY-56)/1.5)-3,12,16,'Untersuche das Schloss',()=>say(me(),s.kamm?_`Ein dickes, rostiges Schloss. Die Zähne von Figaros Läusekamm verbiegen sich nie... Ob man damit das Schloss knacken könnte? Aber nicht, solange Brutus hier herumläuft.`:_`Ein dickes, rostiges Schloss. Mit blossen Händen geht da gar nichts.`));
   const bh=hot(100,110,40,66,'Rede mit dem Kerkermeister Brutus',()=>{if(typeof npcGeste==='function')npcGeste('brutus');say(NPC.brutus.name,pick(BR))});bh.style.zIndex=6;
   const follow=setInterval(()=>{if(scene!=='gefaengnis'||!br.isConnected){clearInterval(follow);return}const r=br.getBoundingClientRect(),st=$('stage').getBoundingClientRect();if(!st.width)return;bh.style.left=((r.left-st.left+r.width*.25)/st.width*100)+'%'},150);
-  hot(12,106,26,40,'Ein Skelett mit Piratenhut',()=>(typeof splay==='function'&&splay('ketten',.55),say(me(),_`Ein Skelett mit einem alten <b>Piratenhut</b>... Wer hier wohl vor mir gesessen hat? Hoffentlich ende ich nicht genauso.`)));
+  hot(12,106,26,40,'Ein Skelett mit Piratenhut',()=>say(me(),_`Ein Skelett mit einem alten <b>Piratenhut</b>... Wer hier wohl vor mir gesessen hat? Hoffentlich ende ich nicht genauso.`));
   if(!s.kerkerHi){s.kerkerHi=true;save();setTimeout(()=>say(_`Erzähler`,_`Die Wachen werfen dich in eine Zelle im <b>Kerker des Gouverneurs</b>. Krachend fällt die Gittertür ins Schloss.`,[[_`Weiter`,()=>say(me(),_`Na toll. Und jetzt? In der Zelle nebenan sitzt jemand... und in meiner Ecke liegt ein Skelett mit Piratenhut.`,[[_`Weiter`,kerkerEnde]])]]),400)}
 };
 
