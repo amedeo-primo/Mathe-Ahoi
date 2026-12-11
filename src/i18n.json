@@ -4879,10 +4879,6 @@
 "Psst, come closer! They say someone in the governor's prison knows the way to the treasure.",
 "Psst, avvicinati! Si dice che nella prigione del governatore ci sia qualcuno che conosce la strada per il tesoro."
 ],
-"Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Schiffsglocke und Spielautomat: freesound_community, Kanonenschuss: Universfield (Pixabay).": [
-"Sounds (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Ship's bell and slot machine: freesound_community, cannon shot: Universfield (Pixabay).",
-"Suoni (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Campana di bordo e slot machine: freesound_community, colpo di cannone: Universfield (Pixabay)."
-],
 "Ha! Darauf habe ich mein Leben lang gewartet. Ich bin dabei!": [
 "Ha! I've waited my whole life for this. I'm in!",
 "Ah! Ho aspettato questo momento tutta la vita. Ci sto!"
@@ -4926,5 +4922,9 @@
 "Was willst du? Ich bin zu beschäftigt, einen <b>Fluchtplan</b> auszuhecken, um mit dir zu reden.": [
 "What do you want? I'm too busy hatching an <b>escape plan</b> to talk to you.",
 "Che vuoi? Sono troppo impegnato a escogitare un <b>piano di fuga</b> per parlare con te."
+],
+"Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Schiffsglocke, Spielautomat und Schere: freesound_community, Kanonenschuss: Universfield (Pixabay).": [
+"Sounds (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Ship's bell, slot machine and scissors: freesound_community, cannon shot: Universfield (Pixabay).",
+"Suoni (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Campana di bordo, slot machine e forbici: freesound_community, colpo di cannone: Universfield (Pixabay)."
 ]
 }
