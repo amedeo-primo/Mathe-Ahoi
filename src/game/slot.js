@@ -1,7 +1,7 @@
 // ---------- Funktionen-Schatz: Spielautomat in der Taverne (Graphen skizzieren, 𝔻 und 𝕎) ----------
 // Übernommen aus dem eigenständigen «Funktionen-Schatz» und an Mathe Ahoi angepasst:
 // gleiche Dublonen wie im Spiel, Fortschritt im Spielstand (P().slot), Freischaltung pro Klasse durch die Lehrperson.
-var SLOT_ON=!(typeof CONFIG!=='undefined'&&CONFIG&&CONFIG.url); // ohne Server immer an; online entscheidet die Klasse
+var SLOT_ON=(typeof TESTLAUF!=='undefined'&&TESTLAUF)||!(typeof CONFIG!=='undefined'&&CONFIG&&CONFIG.url); // ohne Server immer an; online entscheidet die Klasse
 const SLOT_CAP=12,SLOT_COST=1;
 (function(){
 const R='ℝ',fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,rt=a=>`√<span class="rad">${a}</span>`;

@@ -24,11 +24,11 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
         const cl=cellAt(z,hL),pz=z*z/VX;
         if(cl&&cl.k==='in'){const dep=(cl.top-hL)/cl.top;col=hL<10?(hsh(x,y)<.5?[110,96,48]:[94,82,40]):[30+dep*4,24,34];if(hL>=10&&hL%8<z*1.1)col=[22,18,26]}
         else if(cl&&cl.k==='ring'){const sec=Math.floor(((z-cl.a)/(cl.b-cl.a))*9),edge=(hL-cl.top)<z*1||(hL-cl.top)>7-z*1;col=edge?[42,34,40]:sec===4?[176,164,168]:(sec%2?[142,130,136]:[133,122,128])}
-        else{const course=Math.floor(hL/9),off=(course%2)*.04,u=(z+off)/.08,fy=hL%9,fu=u%1,mw=pz/.08*1.2,mort=fy<z*.9||fu<mw;col=mort?[34,28,32]:stoneC(Math.floor(u),course,1);if(!mort){if(fy>9-z*1.1)col=col.map(v=>v*1.32);else if(fy<z*1.9)col=col.map(v=>v*.68);else if(fu<mw*2.2)col=col.map(v=>v*1.15);else if(fu>1-mw*1.4)col=col.map(v=>v*.8);if(hsh(Math.floor(u)*3,course)<.12&&fy<4)col=[col[0]*.8,col[1]*1.02,col[2]*.78]}}}
+        else{const course=Math.floor(hL/9),off=(course%2)*.04,u=(z+off)/.08,fy=hL%9,fu=u%1,mw=pz/.08*1.2,mort=fy<z*.9||fu<mw;col=mort?[34,28,32]:stoneC(Math.floor(u),course,1);if(!mort){if(fy>9-z*1.1)col=col.map(v=>v*1.32);else if(fy<z*1.9)col=col.map(v=>v*.68);else if(fu<mw*2.2)col=col.map(v=>v*1.15);else if(fu>1-mw*1.4)col=col.map(v=>v*.8);if(hsh(Math.floor(u)*3,course)<.12&&fy<4)col=[col[0]*.8,col[1]*1.02,col[2]*.78];const cr=hsh(Math.floor(u),course*7);if(cr<.1&&Math.abs(fu-.3-Math.sin(fy*.9)*.08)<mw*.8)col=col.map(v=>v*.55);const st=Math.sin(z*37)*.5+.5;if(st>.93&&hL<110&&hL>20)col=col.map(v=>v*(.78+.12*(hL%3===0)))}}}
       else{const zF=y>VY?(FL-VY)/(y-VY):1e9,xw=VX+(x-VX)*zF;
         if(zF<ZE&&xw>=0&&xw<=XR){z=zF;// Boden: Steinplatten
           const row=Math.floor(z/.16),off=(row%2)*15,cx=Math.floor((xw+off)/30),fz=(z/.16)%1,fx=((xw+off)/30)%1,pzz=z*z/(FL-VY)/.16,pxx=z/30;
-          col=(fz<pzz*1.3||fx<pxx*1.2)?[34,28,32]:stoneC(cx,row,3);if(fz<pzz*2.6&&fz>=pzz*1.3)col=col.map(v=>v*1.3);else if(fz>1-pzz*1.5)col=col.map(v=>v*.7);else if(fx<pxx*2.6&&fx>=pxx*1.2)col=col.map(v=>v*1.12)}
+          col=(fz<pzz*1.3||fx<pxx*1.2)?[34,28,32]:stoneC(cx,row,3);if(fz<pzz*2.6&&fz>=pzz*1.3)col=col.map(v=>v*1.3);else if(fz>1-pzz*1.5)col=col.map(v=>v*.7);else if(fx<pxx*2.6&&fx>=pxx*1.2)col=col.map(v=>v*1.12);if(hsh(cx,row*5)<.15&&Math.abs(fx-.5-Math.sin(fz*6+cx)*.15)<pxx)col=col.map(v=>v*.6);if(Math.hypot(x-212,(y-168)*3)<46&&hsh(x>>1,y)<.18)col=col.map(v=>v*1.35)}
         else{const zR=x>VX?(XR-VX)/(x-VX):1e9,hR=FL-VY-(y-VY)*zR;
           if(x>VX&&zR<ZE&&hR>=0&&hR<=CH){z=zR;const course=Math.floor(hR/9),u=(z+(course%2)*.04)/.08,pz=z*z/(XR-VX);col=((hR%9)<z*.9||(u%1)<pz/.08*1.2)?[42,34,40]:stoneC(Math.floor(u),course,5)}
           else{const zC=y<VY?(FL-VY-CH)/(y-VY):1e9,xc=VX+(x-VX)*zC;
@@ -51,14 +51,13 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
     // Ketten mit Fussfesseln an der Wand zwischen den Zellen
     for(const z of [1.83,2.77]){const x=Math.round(sx(z)),y=Math.round(sy(z,70)),s=1/z;for(let k=0;k<Math.round(22*s);k++)R(x+(k%2),y+k,1,1,k%3?'#4a4a56':'#7a7a88');R(x-Math.round(2*s),y+Math.round(22*s),Math.max(2,Math.round(5*s)),Math.max(1,Math.round(2*s)),'#5a5a66')}
     // Schlüsselbund am Haken über dem Tisch, Fass, Bank, Knochen, Spinnweben
-    for(const [x,y] of [[150,166],[176,172],[96,176]]){R(x,y,6,1,'#c8c0a8');R(x-1,y-1,2,3,'#c8c0a8');R(x+5,y-1,2,3,'#c8c0a8')}
     for(let k=0;k<10;k++){R(VX-40+k*3,Math.round(sy(5,CH))+k,1,1,'#8a8a8a66');R(VX-40+k*4,Math.round(sy(5,CH)),1,k,'#8a8a8a44')}
 
     // ---- Wendeltreppe aus Stein am Ende des Gangs: Rundbogen, gekrümmte Turmwand, Spindel, keilförmige Stufen, Fackel ----
-    {const z=KP.ZE,L=Math.round(sx(z)+20),Rt=Math.round(VX+(XR-VX)/z-12),cx=Math.round((L+Rt)/2),yb=Math.round(sy(z,0)),ys=Math.round(sy(z,96)),rx=(Rt-L)/2,top=y0=>ys-Math.round(Math.sqrt(Math.max(0,1-((y0-cx)/rx)**2))*rx*.55);
+    {const z=KP.ZE,mid=Math.round((sx(z)+VX+(XR-VX)/z)/2)+4,L=mid-19,Rt=mid+19,cx=mid,yb=Math.round(sy(z,0)),ys=Math.round(sy(z,74)),rx=(Rt-L)/2,top=y0=>ys-Math.round(Math.sqrt(Math.max(0,1-((y0-cx)/rx)**2))*rx*.55);
      const inOp=(x,y)=>x>=L&&x<=Rt&&y<=yb&&y>=top(x);
      // Turmwand innen: gekrümmte Steinlagen, warm von der Fackel, oben heller (Licht von oben)
-     const TX=cx+Math.round(rx*.55),TY=ys+4;
+     const TX=cx+5,TY=ys+6;
      for(let y=ys-Math.round(rx*.6);y<=yb;y++)for(let x=L;x<=Rt;x++){if(!inOp(x,y))continue;const u=(x-cx)/rx,curv=Math.round(u*u*5),yy=y+curv,course=Math.floor(yy/5),off=(course%2)*4,bx=Math.floor((x+off)/(8-Math.abs(u)*3)),mort=yy%5===0||((x+off)%Math.max(4,Math.round(8-Math.abs(u)*3)))===0;
        const d=Math.hypot(x-TX,(y-TY)*1.2),lw=Math.max(0,1-d/34),shade=.35+.25*(1-Math.abs(u))+lw*.9+(y<ys?.25:0),n=hsh(bx,course),b=[[116,100,96],[124,108,100],[108,94,92]][Math.floor(n*3)];
        R(x,y,1,1,mort?`rgb(${Math.round(30+lw*40)},${Math.round(22+lw*20)},${Math.round(24+lw*8)})`:`rgb(${Math.min(255,Math.round(b[0]*shade*1.1))},${Math.min(255,Math.round(b[1]*shade*.95))},${Math.min(255,Math.round(b[2]*shade*.8))})`)}
@@ -76,12 +75,19 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
      for(let y=top(cx)-2;y<=yb;y++)for(let x=cx-RI;x<=cx+RI;x++){const u=(x-cx)/RI,sh=.45+.55*Math.max(0,Math.cos((u+.35)*1.4)),seam=((y-yb)%6===0);R(x,y,1,1,seam?'#3a3034':`rgb(${Math.round(150*sh)},${Math.round(132*sh)},${Math.round(122*sh)})`)}
      steps.filter(s=>Math.sin((s[0]+s[1])/2)>=0).sort((p,q)=>q[3]-p[3]).forEach(drawStep);
      const gl=G.createLinearGradient(0,top(cx)-8,0,ys+6);gl.addColorStop(0,'rgba(255,214,140,.45)');gl.addColorStop(1,'rgba(255,214,140,0)');G.fillStyle=gl;G.fillRect(L,top(cx)-8,Rt-L,ys-top(cx)+14);G.restore();
-     // Fackelhalter in der Turmwand
-     R(TX-1,TY,2,7,'#3a2414');R(TX-2,TY+6,4,1,'#2e2e36');R(TX-3,TY-1,6,2,'#2e2e36');
+     // Fackelhalter an der Spindel: Eisenring um den Pfeiler, Arm, Fackel
+     R(cx-4,TY+4,9,1,'#2e2e36');R(cx-4,TY+5,9,1,'#4a4a56');R(TX-1,TY+2,3,2,'#2e2e36');R(TX,TY-1,2,6,'#5a3a1e');R(TX,TY-1,1,6,'#7a5030');R(TX-1,TY-2,4,2,'#3a2a1a');
      // Rundbogen aus Keilsteinen mit Schlussstein, Gewände
      for(let x=L-5;x<=Rt+5;x++)for(let y=top(cx)-6;y<=yb;y++){const inner=inOp(x,y)||(x>=L&&x<=Rt&&y>=ys);if(inner)continue;const dx=(x-cx)/(rx+5),dy=(ys-y)/((rx+5)*.55),r=Math.hypot(dx,Math.max(0,dy));if(y<ys&&r>1)continue;if(y>=ys&&(x<L-5||x>Rt+5))continue;
        let c;if(y<ys){const a=Math.atan2(Math.max(0,dy),dx),sec=Math.floor(a/(Math.PI/9)),edge=Math.abs((a/(Math.PI/9))%1)<.12;c=edge?'#2a2228':sec===4?'#b8aaa4':(sec%2?'#9a8c86':'#8c7e78')}else{const row=Math.floor((yb-y)/6),edge=(yb-y)%6===0;c=edge?'#2a2228':(row%2?'#9a8c86':'#8c7e78')}R(x,y,1,1,c)}
-     KP.stair=[TX,TY-1]}
+     KP.stair=[TX+1,TY-2]}
+    // Lichtschacht in der Decke: vergittertes Loch, Nachthimmel, Mondfleck auf dem Boden
+    {const z0=1.55,z1=1.95,xa=150,xb=205,P=(xw,z,h)=>[VX+(xw-VX)/z,VY+(FL-VY-h)/z];const q=[P(xa,z0,CH),P(xb,z0,CH),P(xb,z1,CH),P(xa,z1,CH)];
+     G.fillStyle='#0c1230';G.beginPath();q.forEach(([a,b],i)=>i?G.lineTo(a,b):G.moveTo(a,b));G.closePath();G.fill();G.fillStyle='#1a2a5a';G.fillRect(Math.round((q[0][0]+q[1][0])/2),Math.round(q[0][1])+1,1,1);
+     for(let k=0;k<=4;k++){const xw=xa+(xb-xa)*k/4,[a1,b1]=P(xw,z0,CH),[a2,b2]=P(xw,z1,CH);G.strokeStyle='#2a2a34';G.lineWidth=1;G.beginPath();G.moveTo(a1,b1);G.lineTo(a2,b2);G.stroke()}
+     for(const zz of [z0,(z0+z1)/2,z1]){const [a1,b1]=P(xa,zz,CH),[a2,b2]=P(xb,zz,CH);G.strokeStyle='#3a3a44';G.beginPath();G.moveTo(a1,b1);G.lineTo(a2,b2);G.stroke()}
+     const f=[P(xa+8,z0+.05,0),P(xb+8,z0+.05,0),P(xb+8,z1+.05,0),P(xa+8,z1+.05,0)];G.fillStyle='rgba(150,180,240,.16)';G.beginPath();f.forEach(([a,b],i)=>i?G.lineTo(a,b):G.moveTo(a,b));G.closePath();G.fill();
+     KP.shaft={q,f}}
     // ---- Tisch des Kerkermeisters vorne rechts: schwere Bohlen, Zarge, Beine mit Querstrebe; Buch, Feder, Tintenfass, Kerze, Krug, Brot, Schlüsselbund ----
     {const x0=258,x1=318,yt=138,yf=147,ell2=(cx,cy,rx,ry,c)=>{for(let y=-ry;y<=ry;y++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(y*y)/(ry*ry))));R(cx-w,cy+y,2*w,1,c)}};
      ell2(288,177,34,4,'rgba(10,6,8,.55)');
@@ -122,6 +128,8 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
      // Beine: eines angezogen, eines ausgestreckt
      bone(12,30,19,24,1);bone(19,24,22,34,1);R(ox+21,oy+35,4,2,Bm);
      bone(5,31,13,35,1);bone(13,35,24,37,1);R(ox+24,oy+36,4,2,Bm);
+     for(let k=0;k<7;k++){P(-3+k,-3-Math.round(k*.4),'#8a8a8a');P(-3,-3+k,'#6a6a6a')}for(let k=1;k<5;k++)for(let q=0;q<=k;q++)P(-3+q,-3+k-q,(q+k)%2?'#7a7a7a':'#5a5a5a');
+     R(ox+27,oy+28,4,9,'#2a5a3a');R(ox+28,oy+25,2,3,'#2a5a3a');R(ox+28,oy+24,2,1,'#8a6a3a');R(ox+28,oy+29,1,6,'#6aa070');R(ox+26,oy+37,7,1,'rgba(0,0,0,.4)');
 }
     // Eimer in der eigenen Zelle
     R(50,130,8,7,'#5a3a22');R(50,130,8,1,'#7a5030');R(51,132,6,1,'#3a2414');
@@ -132,11 +140,17 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
     G=g}
   g.drawImage(kerkerBG,0,0);
   // Fackeln mit flackernder Flamme
-  for(const [tz,th] of KERKER_P.TORCH){const s=1/tz,fx=Math.round(KERKER_P.VX-KERKER_P.VX/tz),fy=Math.round(KERKER_P.VY+(KERKER_P.FL-KERKER_P.VY-th)/tz),f=(t+fx)%4,h=Math.max(2,Math.round((6+(f%2)*2)*s*1.3)),w=Math.max(2,Math.round(4*s*1.3));R(fx-(w>>1),fy-h,w,h,'#ff9a30');R(fx-(w>>2),fy-h-1+(f>1?1:0),Math.max(1,w>>1),h-1,'#ffe080');R(fx,fy-h-1,1,1,'#fff4c0');if(f===1&&s>.5)R(fx+(t%2?2:-3),fy-h-4,1,1,'#ffb040')}
-  {const KP=KERKER_P,fl=.85+Math.sin(t/2.3)*.1+((t*7)%5)/40;
+  {const flame=(fx,fy,s,ph)=>{const f=ph%6,H=[7,9,8,10,7,9][f]*s*1.4,W=Math.max(2,Math.round(4.5*s*1.3)),sway=[0,1,0,-1,0,1][f];
+     for(let k=0;k<H;k++){const u=k/H,w=Math.max(1,Math.round(W*(1-u*u)*(u<.25?.8+u:1))),x=Math.round(fx-w/2+sway*u*u*2),y=Math.round(fy-k);R(x,y,w,1,u<.35?'#ffe8a0':u<.7?'#ff9a30':'#d84a20');if(u<.5&&w>2)R(x+1,y,w-2,1,'#fff6d0')}
+     for(let q=0;q<2;q++){const a=((ph*3+q*7)%14)/14,sx2=Math.round(fx+Math.sin(ph*.7+q*2)*3*s),sy2=Math.round(fy-H-a*14*s);if(a<.8)R(sx2,sy2,1,1,a<.4?'#ffd060':'#ff7a30')}};
+   for(const [tz,th] of KERKER_P.TORCH){const s=1/tz,fx=Math.round(KERKER_P.VX-KERKER_P.VX/tz),fy=Math.round(KERKER_P.VY+(KERKER_P.FL-KERKER_P.VY-th)/tz);flame(fx,fy,s,t+fx)}}
+  {const KP=KERKER_P,fl=.75+Math.sin(t/1.7)*.15+Math.sin(t*1.3)*.08+((t*7)%5)/30;
    const glow=(x,y,r,a)=>{const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(255,170,70,${(a*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,170,70,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r)};
-   for(const [tz,th] of KP.TORCH){const x=KP.VX-KP.VX/tz,y=KP.VY+(KP.FL-KP.VY-th)/tz;glow(x,y-4/tz,34/tz,.28)}
-   if(KP.stair){const [x,y]=KP.stair,f=t%4;glow(x,y-3,14,.35);R(x-1,y-4-(f%2),3,4+(f%2),'#ff9a30');R(x,y-5-(f>1?1:0),1,3,'#ffe080');R(x,y-6,1,1,'#fff4c0')}
+   for(const [tz,th] of KP.TORCH){const x=KP.VX-KP.VX/tz,y=KP.VY+(KP.FL-KP.VY-th)/tz;glow(x,y-6/tz,(40+Math.sin(t/2+tz)*4)/tz,.34);glow(x,y-6/tz,14/tz,.35)}
+   if(KP.stair){const [x,y]=KP.stair,f=t%6,H=[4,5,4,6,4,5][f];glow(x,y-3,18,.4);for(let k=0;k<H;k++){const w=k<H*.6?2:1;R(x-(w>>1)+(k>H*.6&&f%2?1:0),y-k,w,1,k<2?'#ffe8a0':k<H-1?'#ff9a30':'#d84a20')}}
+   if(KP.shaft){const {q,f}=KP.shaft,pts=[q[0],q[1],q[2],q[3],f[0],f[1],f[2],f[3]],hull=(P)=>{P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];for(const p of P){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(const p of P.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}return lo.slice(0,-1).concat(up.slice(0,-1))};
+     const HL=hull(pts),gr=g.createLinearGradient(0,q[0][1],0,f[0][1]);gr.addColorStop(0,'rgba(160,190,250,.20)');gr.addColorStop(1,'rgba(160,190,250,.06)');g.fillStyle=gr;g.beginPath();HL.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.closePath();g.fill();
+     for(let i=0;i<14;i++){const u=((i*.137+t*.003*(1+i%3*.3))%1),k=hsh(i,3),xa=q[0][0]+(q[1][0]-q[0][0])*k,xb=f[0][0]+(f[1][0]-f[0][0])*k,x=Math.round(xa+(xb-xa)*u+Math.sin(t/14+i)*2),y=Math.round(q[0][1]+(f[0][1]-q[0][1])*u);if(((t>>1)+i)%4)R(x,y,1,1,i%2?'#b8c8f0':'#dce4ff')}}
    if(KP.candle){const [x,y]=KP.candle,f=(t>>1)%3;glow(x,y-2,12,.3);R(x,y-3-(f>1?1:0),2,3,'#ffb040');R(x,y-4-f%2,1,2,'#fff0b0')}}
   // Tropfen fällt von der Decke in die Pfütze, Ringe breiten sich aus
   {const per=34,ph=t%per;if(ph<10){const y=12+Math.round(ph*ph*1.55);if(y<166)R(212,y,1,2,'#9ab0c8')}else if(ph<22){const r=(ph-10)*1.6,a=1-(ph-10)/12;g.strokeStyle=`rgba(170,190,210,${a.toFixed(2)})`;g.lineWidth=1;g.beginPath();g.ellipse(212.5,167.5,r,r*.25,0,0,7);g.stroke()}if(ph===10&&Math.random()<.5)sfx('tick')}

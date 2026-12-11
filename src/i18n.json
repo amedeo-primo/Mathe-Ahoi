@@ -4854,5 +4854,13 @@
 "Im Kerker bleiben": [
 "Stay in the dungeon",
 "Resta in prigione"
+],
+"Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Schiffsglocke: freesound_community, Kanonenschuss: Universfield (Pixabay).": [
+"Sounds (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Ship's bell: freesound_community, cannon shot: Universfield (Pixabay).",
+"Suoni (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Campana di bordo: freesound_community, colpo di cannone: Universfield (Pixabay)."
+],
+"Schriften (SIL Open Font License): Press Start 2P von CodeMan38, Pixelify Sans von Stefie Justprince, STIX Two Text vom STIX-Projekt. Musik: im Spiel erzeugt.": [
+"Fonts (SIL Open Font License): Press Start 2P by CodeMan38, Pixelify Sans by Stefie Justprince, STIX Two Text by the STIX project. Music: generated in the game.",
+"Caratteri (SIL Open Font License): Press Start 2P di CodeMan38, Pixelify Sans di Stefie Justprince, STIX Two Text del progetto STIX. Musica: generata nel gioco."
 ]
 }
