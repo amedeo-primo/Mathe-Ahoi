@@ -178,7 +178,7 @@ function kerkerGitter(){let c=$('kerkerFG');if(!c){c=document.createElement('can
   {const z=1.5,X=Math.round(sx(z)),Y=Math.round(sy(z,56));R(X-3,Y,7,9,'#5a4a3a');R(X-2,Y+1,5,7,'#8a7a4a');R(X,Y+3,1,3,'#1a1a1a')}
   G=keep}
 ENTER.gefaengnis=function(){const s=S(),me=()=>P()?esc(db.cur):_`Du`;layer.classList.add('night');
-  const pl=player(64,140);if(typeof splay==='function')setTimeout(()=>splay('ketten',.45,.85),250);
+  const pl=player(64,140);if(typeof splay==='function')setTimeout(()=>splay('kerkertuer',.7),150);
   // in der Zelle im Profil, Blick zum Gang: wirkt hinter dem Gitter natürlicher
   if(LPC.ok&&LPC.okR&&P()){const e=Object.assign({},DEF,P().eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];setTimeout(()=>{if(scene==='gefaengnis'&&pl.isConnected){pl.style.backgroundImage=`url(${stripR(e)})`;pl.style.backgroundPosition='0 0'}},1600)}
   const si=sprite(NPC.silas.eq,162,109,'silas');si.id='silas';si.style.width='8.5%';layer.appendChild(si);
