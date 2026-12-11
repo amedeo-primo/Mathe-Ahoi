@@ -84,7 +84,7 @@
 #logBtn.new{animation:lpulse 1.2s ease-in-out infinite}@keyframes lpulse{50%{box-shadow:0 0 0 3px var(--edge),0 0 14px 4px #ffd34d}}.avbtns{display:flex;flex-direction:column;gap:6px}
 header{display:grid;grid-template-columns:1fr auto;align-items:start;gap:12px 16px}
 header .hud{grid-column:1/-1;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(#3e2412,#2a1608);border:3px solid var(--gold);border-radius:8px;box-shadow:0 0 0 3px var(--edge),4px 4px 0 3px #0006}
-header .hud .hudr{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:10px}header .hud .hudr>*{flex:1 1 auto;justify-content:center;padding:6px 10px}header .hud #inv{flex:3 1 150px;justify-content:flex-start}header .hudlang{align-self:start;margin-top:6px}header .hud{align-items:stretch}header .hud .avbox{align-items:stretch}@media(max-width:760px){header .hud .avbox{align-self:start}}header .hud .avbtns{justify-content:stretch}header .hud .avbtns>*{flex:1 1 0;min-height:0}
+header .hud .hudr{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:10px}header .hud .hudr>*{flex:1 1 auto;justify-content:center;padding:6px 10px}header .hud #inv{flex:3 1 150px;justify-content:flex-start}header .hudlang{align-self:start;margin-top:6px}header .hud{align-items:stretch}header .hud .avbox{align-items:stretch}@media(max-width:760px){header .hud .avbox{align-self:start}}@media(max-width:480px){.coinbox .chip>span[data-i]{font-size:11px}.coinbox .chip{gap:4px;white-space:nowrap;overflow:hidden}}@media(max-width:400px){.coinbox .chip>span[data-i]{display:none}}header .hud .avbtns{justify-content:stretch}header .hud .avbtns>*{flex:1 1 0;min-height:0}
 header .hud .hudr{align-items:stretch}header .hud .hudr>.hcol{display:grid;grid-template-rows:1fr 1fr;grid-template-columns:1fr;justify-content:stretch;gap:6px;padding:0;flex:1 1 150px;min-width:0}header .hud .hcol>*{min-height:34px;margin:0;align-self:stretch;overflow:hidden}header .hud .avbtns{display:grid;grid-template-rows:1fr 1fr}header .hud .hcol>.chip{justify-content:center;padding:4px 10px}
 header .hud .coinbox{flex-basis:180px}header .hud .invbox{flex:2 1 200px}header .hud .invbox>#inv{justify-content:flex-start}header .hud .musbox{flex:0 1 150px}header .hud .musbox .lang{display:flex;gap:4px;margin:0;align-self:stretch}header .hud .musbox .lang button{flex:1 1 0;min-height:0;padding:0 4px}
 .swap{min-height:30px;padding:2px 8px;font:400 9px var(--px)}
@@ -1669,7 +1669,8 @@ const ENTER={
   const B=dorfBox,cxm=b=>Math.max(14,Math.min(306,b[0]+b[2]/2)),hb=(b,l,fn)=>hot(b[0],b[1],Math.max(10,b[2]),b[3],l,fn);
   const later=_`Hier ist noch geschlossen. Versuch es später noch einmal.`;
   hb(B.taverne,'Zur Taverne',at(250,()=>S().taverne?go('taverne'):say(N,_`Die <b>Taverne «Zum Rostigen Anker»</b> ist noch geschlossen. Versuch es später noch einmal.`)));
-  hb(B.zimmerei,'Zur Zimmerei',at(cxm(B.zimmerei),()=>say(N,_`Die <b>Zimmerei</b> ist noch geschlossen. Versuch es später noch einmal.`)));
+  {const z=B.zimmerei,bb=B.barbier,f=at(cxm(z),()=>say(N,_`Die <b>Zimmerei</b> ist noch geschlossen. Versuch es später noch einmal.`));
+   if(bb&&bb[0]>z[0]&&bb[0]<z[0]+z[2]){hot(z[0],z[1],bb[0]-z[0],z[3],'Zur Zimmerei',f);const r0=bb[0]+Math.max(10,bb[2]);if(z[0]+z[2]-r0>4)hot(r0,z[1],z[0]+z[2]-r0,z[3],'Zur Zimmerei',f)}else hb(z,'Zur Zimmerei',f)}
   hb(B.kirche,'Zur Kirche',at(cxm(B.kirche),()=>say(N,_`Die <b>Kirche</b> ist noch geschlossen. Versuch es später noch einmal.`)));
   B.laden=[B.laden[0],Math.max(0,B.laden[1]),B.laden[2],Math.min(B.laden[3],140-Math.max(0,B.laden[1]))];
   hb(B.laden,'Zum Kartenladen',at(22,()=>say(N,_`Der <b>Kartenladen</b> ist noch geschlossen. Versuch es später noch einmal.`)));
@@ -1857,7 +1858,7 @@ function talkMara(){
     const feuer=()=>{asked.f=1;say(M,_`Meine <b>Fackel</b>? Die kannst du haben, wenn du mir hilfst, das feindliche Schiff zu versenken. Aber ohne <b>Fernrohr</b> sehe ich es nicht! <b>Ausguck Jo</b> hat eins, frag ihn.`,asked.c?[toJo]:[[_`Willst du in meine Crew?`,crew],toJo])};
     say(M,_`Ahoi, Landratte! Ich bin Mara, die beste Kanonierin dieser Insel. Was führt dich an meine Kanone?`,[[_`Ich brauche Feuer für den Leuchtturm.`,feuer],[_`Willst du in meine Crew?`,crew]]);return}
   if(h<HAFEN_ZIEL)say(_`Kanonierin Mara`,h===0?_`Ahoi! Da draussen lauert ein feindliches Schiff. <b>Dein Auftrag:</b> Zeichne die Flugbahn der Kanonenkugel richtig ein, dann trifft die Kanone. Versenkst du <b>${HAFEN_ZIEL} Schiffe</b>, schenke ich dir meine <b>Fackel</b>.`:_`Schon ${h} von ${HAFEN_ZIEL} Schiffen versenkt. Noch ${HAFEN_ZIEL-h}, dann gehört die <b>Fackel</b> dir!`,[[_`Zur Kanone`,startHafen],[_`Später`,()=>say(_`Kanonierin Mara`,_`Die Kanone wartet auf dich.`)]]);
-  else say(_`Kanonierin Mara`,s.fackel?_`Bring die Fackel zum alten Wärter im <b>Leuchtturm</b>. Für jedes weitere versenkte Schiff gibt es eine Dublone.`:_`Bravo!`,[[_`Weiter üben`,startHafen],[_`Zur Karte`,()=>go('karte')]]);
+  else say(_`Kanonierin Mara`,s.fackel?(s.licht?_`Gut gezielt! Für jedes weitere versenkte Schiff gibt es eine Dublone.`:_`Bring die Fackel zum alten Wärter im <b>Leuchtturm</b>. Für jedes weitere versenkte Schiff gibt es eine Dublone.`):_`Bravo!`,[[_`Weiter üben`,startHafen],[_`Zur Karte`,()=>go('karte')]]);
 }
 function startHafen(keep){keep=keep===true;
   const s=S(),h=s.hafen||0,seed=newSeed(keep),kind=seeded(seed,()=>h<ORDER.length?ORDER[h]:pick(['sp','nf','nor']));
@@ -2259,9 +2260,9 @@ const toDorf=()=>{go('karte');setTimeout(()=>{const b=document.querySelector('[d
 function talkAda(){
   const s=S(),n=s.gal||0,A_=_`Der alte Wärter Jakob`;if(!P()){say(A_,_`Ahoi, wer bist du?`,[[_`Name wählen`,openWho]]);return}
   if(!s.laterne){say(A_,_`Hilf mir zuerst unten im Leuchtturm.`,[[_`Hinunter zum Leuchtturm`,()=>go('turm')]]);return}
-  if(!s.sextant)say(A_,n===0?_`Da bist du ja! Siehst du die Schiffe und Felsen da draussen? Hilf mir, ihre Abstände und Winkel zu berechnen. Kaum ein Dreieck hat einen rechten Winkel: Dafür brauchen wir den <b>Sinussatz</b> und den <b>Kosinussatz</b>. Löse <b>${GAL_ZIEL} Aufgaben</b>, dann bekommst du ein altes <b>Kartenstück</b>.`:_`Schon ${n} von ${GAL_ZIEL} Aufgaben gelöst. Mit deinen Augen sehe ich wieder alles!`,[[_`Aufgabe lösen`,startGal],[_`Später`,()=>say(A_,_`Ich bleibe hier oben auf Wache.`)]]);
+  if(!s.sextant)say(A_,n===0?_`Da bist du ja! Siehst du die Schiffe und Felsen da draussen? Hilf mir, ihre Abstände und Winkel zu berechnen. Kaum ein Dreieck hat einen rechten Winkel: Dafür brauchen wir den <b>Sinussatz</b> und den <b>Kosinussatz</b>. Löse <b>${GAL_ZIEL} Aufgaben</b>, dann bekommst du ein altes <b>Kartenstück</b>.`:_`Schon ${n} von ${GAL_ZIEL} Aufgaben gelöst. Mit deiner Hilfe behalte ich die See im Blick!`,[[_`Aufgabe lösen`,startGal],[_`Später`,()=>say(A_,_`Ich bleibe hier oben auf Wache.`)]]);
   else if(!s.taverne){s.taverne=true;save();quest();say(A_,tavTip(),[[_`Zum Dorf gehen`,toDorf],[_`Weiter üben`,startGal]])}
-  else say(A_,_`Danke! Jede weitere Aufgabe bringt eine Dublone. Und vergiss nicht die <b>Taverne</b> im Dorf!`,[[_`Weiter üben`,startGal],[_`Zum Dorf gehen`,toDorf]]);
+  else say(A_,s.tavBesucht?_`Danke! Jede weitere Aufgabe bringt eine Dublone.`:_`Danke! Jede weitere Aufgabe bringt eine Dublone. Und vergiss nicht die <b>Taverne</b> im Dorf!`,[[_`Weiter üben`,startGal],[_`Zum Dorf gehen`,toDorf]]);
 }
 const g1=v=>(Math.round(v*10)/10).toFixed(1),f4=v=>(Math.round(v*10000)/10000).toFixed(4),sq=x=>`${x}<sup>2</sup>`;
 // Lageplan-Skizze: Punkte mit Symbolen, bekannte Seiten/Winkel, gesuchte Grösse rot

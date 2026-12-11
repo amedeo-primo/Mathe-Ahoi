@@ -2280,7 +2280,7 @@
 "La mappa del tesoro è completa! La <b>grotta del tesoro</b> è a nord-est. Vuoi esercitarti ancora? Ogni esercizio vale un doblone."
 ],
 "Danke! Jede weitere Aufgabe bringt eine Dublone.": [
-"Thanks! Every further task earns a doubloon.",
+"Thank you! Every further task earns a doubloon.",
 "Grazie! Ogni altro esercizio vale un doblone."
 ],
 "Skizze: Lageplan mit Leuchtturm und Schiffen": [
@@ -2502,10 +2502,6 @@
 "Von hier oben habe ich jahrelang jedes Schiff gesehen. Doch meine Augen sind nicht mehr so gut. Hilf mir, die Abstände und Winkel da draussen zu berechnen. Kaum ein Dreieck hat einen rechten Winkel: Dafür brauchen wir den <b>Sinussatz</b> und den <b>Kosinussatz</b>. Löse <b>{0} Aufgaben</b>, dann bekommst du meinen alten <b>Sextanten</b> und ein weiteres <b>Kartenstück</b>.": [
 "For years I saw every ship from up here. But my eyes are not so good any more. Help me calculate the distances and angles out there. Hardly any triangle has a right angle: for that we need the <b>law of sines</b> and the <b>law of cosines</b>. Solve <b>{0} tasks</b> and you get my old <b>sextant</b> and another <b>map piece</b>.",
 "Per anni da quassù ho visto ogni nave. Ma i miei occhi non sono più così buoni. Aiutami a calcolare distanze e angoli là fuori. Quasi nessun triangolo ha un angolo retto: per questo servono il <b>teorema dei seni</b> e il <b>teorema del coseno</b>. Risolvi <b>{0} esercizi</b> e avrai il mio vecchio <b>sestante</b> e un altro <b>pezzo di mappa</b>."
-],
-"Schon {0} von {1} Aufgaben gelöst. Mit deinen Augen sehe ich wieder alles!": [
-"{0} of {1} tasks solved already. With your eyes I can see everything again!",
-"Già {0} esercizi su {1} risolti. Con i tuoi occhi vedo di nuovo tutto!"
 ],
 "Von der Galerie aus peilst du zwei Schiffe an. Schiff A ist {0} m entfernt, Schiff B {1} m. Zwischen den beiden Peilungen liegt ein Winkel von {2}°. Wie weit <i>d</i> sind die Schiffe voneinander entfernt?": [
 "From the gallery you take bearings on two ships. Ship A is {0} m away, ship B {1} m. The angle between the two bearings is {2}°. How far apart <i>d</i> are the ships?",
@@ -4914,5 +4910,21 @@
 "⛓ Zurück in den Kerker": [
 "⛓ Back to the dungeon",
 "⛓ Torna in prigione"
+],
+"Schon {0} von {1} Aufgaben gelöst. Mit deiner Hilfe behalte ich die See im Blick!": [
+"{0} of {1} tasks solved already. With your help I can keep an eye on the sea!",
+"Già {0} esercizi su {1} risolti. Con il tuo aiuto tengo d'occhio il mare!"
+],
+"In Deckung! Die <b>Wachen des Gouverneurs</b>!": [
+"Take cover! The <b>governor's guards</b>!",
+"Al riparo! Le <b>guardie del governatore</b>!"
+],
+"Gut gezielt! Für jedes weitere versenkte Schiff gibt es eine Dublone.": [
+"Good shot! Every further ship you sink earns a doubloon.",
+"Bel colpo! Ogni altra nave affondata vale un doblone."
+],
+"Was willst du? Ich bin zu beschäftigt, einen <b>Fluchtplan</b> auszuhecken, um mit dir zu reden.": [
+"What do you want? I'm too busy hatching an <b>escape plan</b> to talk to you.",
+"Che vuoi? Sono troppo impegnato a escogitare un <b>piano di fuga</b> per parlare con te."
 ]
 }

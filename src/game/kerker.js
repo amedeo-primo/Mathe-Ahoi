@@ -3,15 +3,16 @@ NPC.silas={name:'Silas',eq:{figur:'A',haut:'olive',frisur:'unkempt',haar:'black'
 NPC.brutus={name:'Kerkermeister Brutus',eq:{figur:'A',haut:'bronze',frisur:'dreadlocks_long',haar:'black',bart:'walrus',shirt:'weste',farbe:'black',guertel:'doppel',hose:'dunkel',schuhe:'stiefel',schultern:'none'}};
 function verhaftung(){const s=S();if(s.verhaftet||!$('stage'))return;busy=true;
   // Gäste verdrücken sich, die Spielfigur stellt sich vor die Theke
-  document.querySelectorAll('.gast').forEach((f,i)=>setTimeout(()=>{f.style.transition='opacity .6s';f.style.opacity=0;setTimeout(()=>f.remove(),700)},i*150));
+  say(_`Gast`,_`In Deckung! Die <b>Wachen des Gouverneurs</b>!`);
+  document.querySelectorAll('.gast').forEach((f,i)=>{f.style.animation='none';const x0=parseFloat(f.style.left)*3.2;setTimeout(()=>figWalk(f,350,Math.round((350-x0)*4.5),()=>f.remove()),200+i*180)});
   document.querySelectorAll('.hs[data-k="Gast"]').forEach(h=>h.remove());
   if(typeof walkTo==='function')walkTo(165);
   const mk=(eq,i,x1)=>{const f=sprite(eq,-30,176,'wache');f.id='wache'+i;f._eq=eq;f.style.zIndex=3;const h=document.createElement('i');h.className='helm';h.style.backgroundImage=`url(${ICON.helm})`;f.appendChild(h);
     if(!i){const p=document.createElement('i');p.className='fed';p.style.backgroundImage=`url(${ICON.feder2})`;f.appendChild(p)}layer.appendChild(f);setTimeout(()=>figWalk(f,x1,x1*9,()=>{if(!i)f.style.transform='translateX(-50%) scaleX(-1)'}),300+i*500)};
-  setTimeout(()=>{mk(WACHE[0],0,205);mk(WACHE[1],1,122)},900);
+  setTimeout(()=>{mk(WACHE[0],0,205);mk(WACHE[1],1,122)},1600);
   setTimeout(()=>{busy=false;const W=_`Sergeant der Wache`;
     say(W,_`Erwischt! Hast du das <b>Dekret des Gouverneurs</b> nicht gelesen? Es ist verboten, ohne Erlaubnis eine <b>Crew</b> zusammenzustellen. Du bist verhaftet!`,
-      [[_`Aber ich...!`,()=>{s.verhaftet=true;save();quest();const d=$('dark');d.style.transition='background 1s';d.style.background='#000';setTimeout(()=>{d.style.transition='';go('gefaengnis')},1100)}]])},900+500+205*9+400)}
+      [[_`Aber ich...!`,()=>{s.verhaftet=true;save();quest();const d=$('dark');d.style.transition='background 1s';d.style.background='#000';setTimeout(()=>{d.style.transition='';go('gefaengnis')},1100)}]])},1600+500+205*9+400)}
 let kerkerBG=null,kerkerT=null;
 const KERKER_P={VX:292,VY:74,FL:150,CH:170,XR:360,ZE:3.3,CELLS:[[1.0,1.62,92,30],[1.95,2.6,92,30]],TORCH:[[1.8,100],[2.8,100]]};
 SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
@@ -178,15 +179,15 @@ function kerkerGitter(){let c=$('kerkerFG');if(!c){c=document.createElement('can
   G=keep}
 ENTER.gefaengnis=function(){const s=S(),me=()=>P()?esc(db.cur):_`Du`;layer.classList.add('night');
   const pl=player(64,140);
+  // in der Zelle im Profil, Blick zum Gang: wirkt hinter dem Gitter natürlicher
+  if(LPC.ok&&LPC.okR&&P()){const e=Object.assign({},DEF,P().eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];setTimeout(()=>{if(scene==='gefaengnis'&&pl.isConnected){pl.style.backgroundImage=`url(${stripR(e)})`;pl.style.backgroundPosition='0 0'}},1600)}
   const si=sprite(NPC.silas.eq,162,109,'silas');si.id='silas';si.style.width='8.5%';layer.appendChild(si);
   const br=sprite(NPC.brutus.eq,120,176,'brutus');br.id='brutus';br._eq=NPC.brutus.eq;br.style.zIndex=5;br.style.width='21%';layer.appendChild(br);if(typeof npcAnim==='function'){npcAnim(si,'silas',{scene:'gefaengnis'});npcAnim(br,'brutus',{scene:'gefaengnis'})}
   kerkerGitter();
   // der Kerkermeister geht vor den Zellen auf und ab
   if(!RM){let dir=1;const step=()=>{if(scene!=='gefaengnis'||!br.isConnected)return;if(br.dataset.talk){setTimeout(step,1500);return}const x1=dir>0?256:100;dir=-dir;figWalk(br,x1,3600,()=>setTimeout(step,1600+Math.random()*1800))};setTimeout(step,1200)}
   const silas=()=>{if(typeof npcGeste==='function')npcGeste('silas');const n=s.silasTalk||0;s.silasTalk=n+1;save();
-    if(n===0)say(NPC.silas.name,_`Psst! Neu hier? Ich bin <b>Silas</b>. Ich sitze schon seit Monaten in diesem Loch. Und weisst du, warum? Weil ich als Einziger weiss, wo <b>Knochen-Bens Schatz</b> liegt. Der Gouverneur will es aus mir herausquetschen.`,[[_`Weiter`,silas]]);
-    else if(n===1)say(NPC.silas.name,_`Wenn wir hier rauskommen, zeige ich dir den Weg. Aber das Schloss ist stark. Dafür bräuchte man etwas Dünnes aus <b>Stahl</b>, das sich nicht verbiegt...`,[[_`Weiter`,()=>{say(me(),s.kamm?_`Etwas Dünnes aus Stahl, das sich nicht verbiegt... Figaros <b>Läusekamm</b>! Den habe ich noch. Aber Brutus schaut gerade her. Ich muss auf den richtigen Moment warten.`:_`Etwas Dünnes aus Stahl... Hätte ich bloss bei Figaro besser aufgepasst!`,[[_`Weiter`,ende]])}]]);
-    else ende()};
+    say(NPC.silas.name,_`Was willst du? Ich bin zu beschäftigt, einen <b>Fluchtplan</b> auszuhecken, um mit dir zu reden.`,n===0?[[_`Weiter`,ende]]:[])};
   const ende=()=>{say(_`Erzähler`,_`<b>Fortsetzung folgt!</b> Hier endet das Abenteuer vorläufig. Bald geht es weiter: Kannst du mit Silas aus dem Kerker fliehen?`,[[_`Weiter`,kerkerEnde]])};
   const BR=[_`Ruhe da drin! Noch ein Wort und es gibt nur Wasser und altes Brot!`,_`Glotz nicht so! Aus diesem Kerker ist noch keiner entkommen.`,_`Der Gouverneur entscheidet morgen, was mit dir passiert. Hehehe.`,_`Was ist? Willst du Ärger?`];
   hot(140,50,46,62,'Rede mit dem Gefangenen Silas',silas);
