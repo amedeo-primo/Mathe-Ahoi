@@ -55,32 +55,32 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
 
     // ---- Wendeltreppe aus Stein am Ende des Gangs: Rundbogen, gekrümmte Turmwand, Spindel, keilförmige Stufen, Fackel ----
     {const z=KP.ZE,mid=Math.round((sx(z)+VX+(XR-VX)/z)/2)+4,L=mid-19,Rt=mid+19,cx=mid,yb=Math.round(sy(z,0)),ys=Math.round(sy(z,74)),rx=(Rt-L)/2,top=y0=>ys-Math.round(Math.sqrt(Math.max(0,1-((y0-cx)/rx)**2))*rx*.55);
-     const inOp=(x,y)=>x>=L&&x<=Rt&&y<=yb&&y>=top(x);
-     // Turmwand innen: gekrümmte Steinlagen, warm von der Fackel, oben heller (Licht von oben)
-     const TX=cx+5,TY=ys+6;
-     for(let y=ys-Math.round(rx*.6);y<=yb;y++)for(let x=L;x<=Rt;x++){if(!inOp(x,y))continue;const u=(x-cx)/rx,curv=Math.round(u*u*5),yy=y+curv,course=Math.floor(yy/5),off=(course%2)*4,bx=Math.floor((x+off)/(8-Math.abs(u)*3)),mort=yy%5===0||((x+off)%Math.max(4,Math.round(8-Math.abs(u)*3)))===0;
-       const d=Math.hypot(x-TX,(y-TY)*1.2),lw=Math.max(0,1-d/34),shade=.35+.25*(1-Math.abs(u))+lw*.9+(y<ys?.25:0),n=hsh(bx,course),b=[[116,100,96],[124,108,100],[108,94,92]][Math.floor(n*3)];
-       R(x,y,1,1,mort?`rgb(${Math.round(30+lw*40)},${Math.round(22+lw*20)},${Math.round(24+lw*8)})`:`rgb(${Math.min(255,Math.round(b[0]*shade*1.1))},${Math.min(255,Math.round(b[1]*shade*.95))},${Math.min(255,Math.round(b[2]*shade*.8))})`)}
-     // Stufen: hinter der Spindel zuerst, dann Spindel, dann die vorderen Stufen
-     const N=10,RO=rx*.92,RI=4,RY=7,steps=[];for(let k=0;k<N;k++){const a0=Math.PI*.62-k*.46,a1=a0-.46,yk=yb-2-k*4;steps.push([a0,a1,yk,k])}
-     const P2=(a,r,yk)=>[cx+Math.cos(a)*r,yk+Math.sin(a)*r*RY/RO];
-     const poly=(pts,c)=>{G.fillStyle=c;G.beginPath();pts.forEach(([a,b],i)=>i?G.lineTo(a,b):G.moveTo(a,b));G.closePath();G.fill()};
-     const drawStep=([a0,a1,yk,k])=>{const lit=Math.max(0,.4+.6*Math.cos((a0+a1)/2-.2)),c1=k>6?.75:1,T=(v,f)=>Math.min(255,Math.round(v*f*c1));
-       const pa=[P2(a0,RI,yk),P2(a0,RO,yk),P2(a1,RO,yk),P2(a1,RI,yk)];
-       if(Math.sin((a0+a1)/2)>-.2){const f0=P2(a0,RO,yk),f1=P2(a0,RI,yk);poly([f0,f1,[f1[0],f1[1]+4],[f0[0],f0[1]+4]],`rgb(${T(70,.6+lit*.4)},${T(58,.6+lit*.4)},${T(56,.6+lit*.4)})`)}
-       poly(pa,`rgb(${T(150,.55+lit*.5)},${T(132,.55+lit*.45)},${T(120,.55+lit*.4)})`);
-       G.strokeStyle=`rgba(230,210,190,${(.35+lit*.4).toFixed(2)})`;G.lineWidth=1;G.beginPath();G.moveTo(pa[0][0],pa[0][1]+.5);G.lineTo(pa[1][0],pa[1][1]+.5);G.stroke()};
-     G.save();G.beginPath();for(let x=L;x<=Rt;x++)G.lineTo(x,top(x));G.lineTo(Rt,yb+1);G.lineTo(L,yb+1);G.closePath();G.clip();
-     steps.filter(s=>Math.sin((s[0]+s[1])/2)<0).sort((p,q)=>q[3]-p[3]).forEach(drawStep);
-     for(let y=top(cx)-2;y<=yb;y++)for(let x=cx-RI;x<=cx+RI;x++){const u=(x-cx)/RI,sh=.45+.55*Math.max(0,Math.cos((u+.35)*1.4)),seam=((y-yb)%6===0);R(x,y,1,1,seam?'#3a3034':`rgb(${Math.round(150*sh)},${Math.round(132*sh)},${Math.round(122*sh)})`)}
-     steps.filter(s=>Math.sin((s[0]+s[1])/2)>=0).sort((p,q)=>q[3]-p[3]).forEach(drawStep);
-     const gl=G.createLinearGradient(0,top(cx)-8,0,ys+6);gl.addColorStop(0,'rgba(255,214,140,.45)');gl.addColorStop(1,'rgba(255,214,140,0)');G.fillStyle=gl;G.fillRect(L,top(cx)-8,Rt-L,ys-top(cx)+14);G.restore();
-     // Fackelhalter an der Spindel: Eisenring um den Pfeiler, Arm, Fackel
-     R(cx-4,TY+4,9,1,'#2e2e36');R(cx-4,TY+5,9,1,'#4a4a56');R(TX-1,TY+2,3,2,'#2e2e36');R(TX,TY-1,2,6,'#5a3a1e');R(TX,TY-1,1,6,'#7a5030');R(TX-1,TY-2,4,2,'#3a2a1a');
-     // Rundbogen aus Keilsteinen mit Schlussstein, Gewände
+     const inOp=(x,y)=>x>=L&&x<=Rt&&y<=yb&&y>=top(x),Pp=(x,y,c)=>{if(inOp(x,y))R(x,y,1,1,c)};
+     const NX=Rt-11,NW=7,TX=NX-1,TY=yb-21;
+     const lit=(x,y)=>Math.max(0,1-Math.hypot(x-TX,(y-TY)*1.1)/30);
+     const col=(c,f)=>`rgb(${Math.min(255,Math.round(c[0]*f))},${Math.min(255,Math.round(c[1]*f*.93))},${Math.min(255,Math.round(c[2]*f*.82))})`;
+     // Treppenschacht: gekrümmte Aussenwand aus Steinlagen, dunkel, nur von der Fackel beleuchtet
+     for(let y=top(cx)-1;y<=yb;y++)for(let x=L;x<=Rt;x++){if(!inOp(x,y))continue;const u=(x-L)/(Rt-L)*2-1,yy=y+Math.round(u*u*4),course=Math.floor(yy/5),off=(course%2)*5,mort=yy%5===0||(x+off)%9===0,n=hsh(Math.floor((x+off)/9),course),f=.16+lit(x,y)*.85;
+       R(x,y,1,1,mort?col([40,30,30],.6+f*.6):col([[110,96,92],[120,104,98],[100,88,86]][Math.floor(n*3)],f))}
+     // Stufen: steigen von vorne links nach hinten rechts um die Spindel, oben im Dunkeln
+     const N=8;for(let k=N-1;k>=0;k--){const y=yb-k*4,xl=L+1+Math.round(k*1.6+k*k*.18),xr=NX;if(xl>=xr-1)continue;const fade=Math.max(.15,1-k/(N-.5));
+       for(let x=xl;x<xr;x++){const lw=lit(x,y-2),e=(x===xl?.6:1);
+         Pp(x,y-3,col([178,160,144],((.22+lw*.95)*fade+.04)*e));Pp(x,y-2,col([150,134,122],((.18+lw*.8)*fade+.03)*e));
+         Pp(x,y-1,col([92,80,76],((.14+lw*.6)*fade+.02)*e));Pp(x,y,col([78,68,66],((.12+lw*.5)*fade+.02)*e))}
+       for(let q=-3;q<=0;q++)Pp(xl-1,y+q,'#120c10');
+       if(k<4)for(let x=xl+2;x<xr-1;x+=5+((x*7+k)%3))Pp(x,y-1,col([40,32,32],1))}
+     // Spindel: runder Steinpfeiler, links von der Fackel beleuchtet
+     for(let y=top(NX)-1;y<=yb;y++)for(let x=NX;x<NX+NW;x++){if(!inOp(x,y))continue;const u=(x-NX)/(NW-1),sh=.25+.75*Math.max(0,Math.cos((u+.15)*1.5)),f=sh*(.25+lit(x,y)*.95),seam=(yb-y)%6===0;
+       R(x,y,1,1,seam?col([40,30,30],.5+f*.5):col([140,124,114],f))}
+     for(let y=top(NX);y<=yb;y++)Pp(NX+NW,y,'#0e0a0c');
+     // Hauch von Licht aus dem oberen Stockwerk
+     {const gl=G.createLinearGradient(0,top(cx)-2,0,top(cx)+14);gl.addColorStop(0,'rgba(255,210,150,.22)');gl.addColorStop(1,'rgba(255,210,150,0)');G.save();G.beginPath();for(let x=L;x<=Rt;x++)G.lineTo(x,top(x));G.lineTo(Rt,top(cx)+14);G.lineTo(L,top(cx)+14);G.closePath();G.clip();G.fillStyle=gl;G.fillRect(L,top(cx)-2,Rt-L+1,16);G.restore()}
+     // Fackelhalter: Eisenring um die Spindel, Fackel an ihrer beleuchteten Seite
+     R(NX-1,TY+5,NW+2,1,'#2e2e36');R(NX-1,TY+6,NW+2,1,'#4a4a56');R(TX-1,TY+3,2,2,'#2e2e36');R(TX-1,TY,2,6,'#5a3a1e');R(TX-1,TY,1,6,'#7a5030');R(TX-2,TY-1,4,2,'#3a2a1a');
+     // Rundbogen aus Keilsteinen mit Schlussstein, Gewände (gedämpft wie die Wände)
      for(let x=L-5;x<=Rt+5;x++)for(let y=top(cx)-6;y<=yb;y++){const inner=inOp(x,y)||(x>=L&&x<=Rt&&y>=ys);if(inner)continue;const dx=(x-cx)/(rx+5),dy=(ys-y)/((rx+5)*.55),r=Math.hypot(dx,Math.max(0,dy));if(y<ys&&r>1)continue;if(y>=ys&&(x<L-5||x>Rt+5))continue;
-       let c;if(y<ys){const a=Math.atan2(Math.max(0,dy),dx),sec=Math.floor(a/(Math.PI/9)),edge=Math.abs((a/(Math.PI/9))%1)<.12;c=edge?'#2a2228':sec===4?'#b8aaa4':(sec%2?'#9a8c86':'#8c7e78')}else{const row=Math.floor((yb-y)/6),edge=(yb-y)%6===0;c=edge?'#2a2228':(row%2?'#9a8c86':'#8c7e78')}R(x,y,1,1,c)}
-     KP.stair=[TX+1,TY-2]}
+       const lw=Math.max(0,1-Math.hypot(x-TX,y-TY)/40)*.5;let c;if(y<ys){const a=Math.atan2(Math.max(0,dy),dx),sec=Math.floor(a/(Math.PI/9)),edge=Math.abs((a/(Math.PI/9))%1)<.12;c=edge?'#1c161a':col(sec===4?[118,106,100]:(sec%2?[100,90,86]:[92,82,78]),.72+lw)}else{const row=Math.floor((yb-y)/6),edge=(yb-y)%6===0;c=edge?'#1c161a':col(row%2?[100,90,86]:[92,82,78],.62+lw)}R(x,y,1,1,c)}
+     KP.stair=[TX,TY-1]}
     // Lichtschacht in der Decke: vergittertes Loch, Nachthimmel, Mondfleck auf dem Boden
     {const z0=1.55,z1=1.95,xa=150,xb=205,P=(xw,z,h)=>[VX+(xw-VX)/z,VY+(FL-VY-h)/z];const q=[P(xa,z0,CH),P(xb,z0,CH),P(xb,z1,CH),P(xa,z1,CH)];
      G.fillStyle='#0c1230';G.beginPath();q.forEach(([a,b],i)=>i?G.lineTo(a,b):G.moveTo(a,b));G.closePath();G.fill();G.fillStyle='#1a2a5a';G.fillRect(Math.round((q[0][0]+q[1][0])/2),Math.round(q[0][1])+1,1,1);
@@ -108,16 +108,16 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
      R(236,156,16,3,'#6a4426');R(236,156,16,1,'#8a5a36');R(237,159,2,14,'#4a2e18');R(249,159,2,14,'#4a2e18');ell2(244,174,9,2,'rgba(10,6,8,.45)');
      KP.candle=[283,138]}
     // ---- Skelett eines Piraten: an die Zellenwand gelehnt, ein Knie angezogen, Arm am Ring angekettet, Dreispitz mit Totenkopf ----
-    {const ox=10,oy=103,Bl='#ece2c8',Bm='#c8bc9e',Bs='#8e8470',O='#2e2622',P=(x,y,c)=>R(ox+x,oy+y,1,1,c);
+    {const ox=10,oy=103,Bl='#a89e88',Bm='#867c6a',Bs='#5c5448',O='#1a1416',P=(x,y,c)=>R(ox+x,oy+y,1,1,c);
      const bone=(x0,y0,x1,y1,w)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let k=0;k<=n;k++){const x=Math.round(x0+(x1-x0)*k/n),y=Math.round(y0+(y1-y0)*k/n);for(let q=-1;q<=w;q++)P(x,y+q,q===-1||q===w?O:q===0?Bl:Bm)}P(Math.round(x0)-1,Math.round(y0),O);P(Math.round(x1)+1,Math.round(y1),O)};
      // Kette zum Wandring
      for(let k=0;k<8;k++)P(-2+(k%2),14+k,k%2?'#5a5a66':'#8a8a96');R(ox-4,oy+12,4,3,'#4a4a56');R(ox-3,oy+13,2,1,'#1a1a22');
      // Dreispitz
      const HAT=['K................K','KK.....KKKK.....KK','.KK..KKKKKKKK..KK.','.KKKKKKKWWKKKKKKK.','..KKKKKKWWKKKKKK..','..GKKKKKKKKKKKKG..','...GGGGGGGGGGGG...'];
-     HAT.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=r[x];if(c==='.')continue;P(x-1,y-4,c==='K'?'#16121a':c==='W'?'#e8e0d0':'#d8a840')}});
+     HAT.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=r[x];if(c==='.')continue;P(x-1,y-4,c==='K'?'#121016':c==='W'?'#9a9486':'#7a6232')}});
      // Schädel
      const SK=['...OOOOOO...','..OLLLLLLMO..','.OLLLLLLLMMO.','.OLLLLLLLMMO.','.OLOOLLLOOMO.','.OLOOLLLOOSO.','.OMLLLOLLLSO.','..OMLOOOLSO..','..OMWOWOWSO..','...OOOOOOO...'];
-     SK.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=r[x];if(c==='.')continue;P(x+2,y+3,c==='O'?O:c==='L'?Bl:c==='M'?Bm:c==='S'?Bs:'#d8d0b8')}});
+     SK.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=r[x];if(c==='.')continue;P(x+2,y+3,c==='O'?O:c==='L'?Bl:c==='M'?Bm:c==='S'?Bs:'#968e7c')}});
      // Wirbelsäule, Rippenbogen, Becken
      for(let y=13;y<29;y++){P(8,y,y%2?Bm:Bl);P(7,y,O);P(9,y,O)}
      for(let k=0;k<4;k++){const y=16+k*3,L2=5-Math.floor(k/2);for(let q=1;q<=L2;q++){const yy=y+Math.floor(q*q/9);P(8-q-1,yy,q===L2?Bm:Bl);P(8+q+1,yy,q===L2?Bs:Bm);P(8-q-1,yy+1,O);P(8+q+1,yy+1,O)}}
@@ -128,8 +128,8 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
      // Beine: eines angezogen, eines ausgestreckt
      bone(12,30,19,24,1);bone(19,24,22,34,1);R(ox+21,oy+35,4,2,Bm);
      bone(5,31,13,35,1);bone(13,35,24,37,1);R(ox+24,oy+36,4,2,Bm);
-     for(let k=0;k<7;k++){P(-3+k,-3-Math.round(k*.4),'#8a8a8a');P(-3,-3+k,'#6a6a6a')}for(let k=1;k<5;k++)for(let q=0;q<=k;q++)P(-3+q,-3+k-q,(q+k)%2?'#7a7a7a':'#5a5a5a');
-     R(ox+27,oy+28,4,9,'#2a5a3a');R(ox+28,oy+25,2,3,'#2a5a3a');R(ox+28,oy+24,2,1,'#8a6a3a');R(ox+28,oy+29,1,6,'#6aa070');R(ox+26,oy+37,7,1,'rgba(0,0,0,.4)');
+     for(let k=0;k<7;k++){P(-3+k,-3-Math.round(k*.4),'#5a5a5c');P(-3,-3+k,'#4a4a4c')}for(let k=1;k<5;k++)for(let q=0;q<=k;q++)P(-3+q,-3+k-q,(q+k)%2?'#505052':'#3e3e40');
+     R(ox+27,oy+28,4,9,'#1c3426');R(ox+28,oy+25,2,3,'#1c3426');R(ox+28,oy+24,2,1,'#5a4628');R(ox+28,oy+29,1,6,'#3e6448');R(ox+26,oy+37,7,1,'rgba(0,0,0,.4)');
 }
     // Eimer in der eigenen Zelle
     R(50,130,8,7,'#5a3a22');R(50,130,8,1,'#7a5030');R(51,132,6,1,'#3a2414');
