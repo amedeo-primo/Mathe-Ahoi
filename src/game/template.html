@@ -15,6 +15,11 @@
 @keyframes sw{from{background-position:12.5% 0}to{background-position:112.5% 0}}
 .spr.big{width:17%}.kerkerBtn{position:absolute;right:1.2%;top:2.5%;z-index:5;font:400 10px/1.3 var(--px);color:#fff3d6;background:#140a04e0;border:2px solid var(--gold);border-radius:4px;padding:6px 8px;min-height:0;cursor:pointer;box-shadow:none}.kerkerBtn:hover{background:#3a2414}.plaus{position:absolute;left:48%;top:26%;width:4.4%;aspect-ratio:1.3;background:#2a1408;border:1px solid #f6e6c0;border-radius:45%;pointer-events:none;animation:plRun 2.6s linear infinite,plHop .4s ease-in-out infinite alternate}@keyframes plRun{from{transform:rotate(var(--a)) translateX(820%) rotate(calc(-1*var(--a))) scaleY(.9)}to{transform:rotate(calc(var(--a) + 360deg)) translateX(820%) rotate(calc(-1*var(--a) - 360deg)) scaleY(.9)}}@keyframes plHop{from{margin-top:0}to{margin-top:-4%}}
 .hs{position:absolute;background:transparent;border:2px dashed transparent;border-radius:4px;min-height:0;padding:0;box-shadow:none;cursor:pointer}
+#stage.use,#stage.use *{cursor:var(--uc)!important}.useHint{position:absolute;left:50%;top:3%;transform:translateX(-50%);z-index:9;font:400 10px/1.3 var(--px);color:#fff3d6;background:#140a04e0;border:2px solid var(--gold);border-radius:4px;padding:6px 10px;pointer-events:none;white-space:nowrap}
+.bagrow .useBtn{margin-top:6px;min-height:0;padding:5px 10px;font-size:11px}
+.plFly{position:absolute;width:1.4%;aspect-ratio:1.3;background:#2a1408;border:1px solid #f6e6c0;border-radius:45%;z-index:7;pointer-events:none}
+.plaus.plB{width:4.2%;animation-name:plRunB,plHop}@keyframes plRunB{from{transform:rotate(var(--a)) translateX(var(--r,520%)) rotate(calc(-1*var(--a)))}to{transform:rotate(calc(var(--a) + 360deg)) translateX(var(--r,520%)) rotate(calc(-1*var(--a) - 360deg))}}
+.zappel{animation:zap .16s ease-in-out infinite alternate}@keyframes zap{from{translate:0 0;rotate:-5deg}to{translate:0 -4%;rotate:5deg}}
 .hs:hover,.hs:focus-visible{border-color:#fff3c4aa;background:#fff3c411}
 .hs.locked{cursor:default}
 .tag{position:absolute;transform:translate(-50%,-100%);font:400 9px/1.3 var(--px);color:#fff3d6;background:#140a04cc;padding:3px 5px;border-radius:2px;white-space:nowrap;pointer-events:none}
@@ -1596,7 +1601,7 @@ const orb=a=>[ORB.cx+ORB.rx*Math.cos(a*Math.PI/180),ORB.cy-ORB.ry*Math.sin(a*Mat
 const POS={hafen:orb(ANG.hafen),grotte:orb(ANG.grotte),turm:orb(ANG.turm)};
 let boatAt='hafen';
 const boatImg=pix(24,24,R=>{R(3,15,18,4,'#7a4a24');R(5,19,14,2,'#5e3a1a');R(11,3,2,12,'#3a2414');R(5,5,6,8,'#f4ecd6');R(13,4,7,9,'#f4ecd6');R(11,1,5,3,'#140a04');R(13,2,1,1,'#fff')});
-function go(sc){scene=sc;if(bg.width!==320){bg.width=320;bg.height=180}layer.innerHTML='';layer.classList.remove('night','warm');status.textContent='';$('task').classList.remove('show');$('task').innerHTML='';CUR=null;$('dark').style.background='none';SCN[sc]();(ENTER[sc]||(()=>{}))();if(P()&&S().verhaftet&&sc!=='gefaengnis'){const EX=['Zurück zur Karte','Zur Karte','Zurück ins Dorf','Zum Dorf','Zum Hafen','Zum Leuchtturm','Zur Schatzhöhle'];layer.querySelectorAll('.hs').forEach(h=>{if(EX.includes(h.dataset.k))h.remove()});layer.querySelectorAll('.tag').forEach(e=>{if(/^←|→$/.test(e.textContent.trim()))e.remove()});const kb=document.createElement('button');kb.className='kerkerBtn';kb.dataset.k='Zurück in den Kerker';kb.textContent=_`⛓ Zurück in den Kerker`;kb.onclick=()=>{if(!busy)go('gefaengnis')};layer.appendChild(kb)}musicPlay(sc)}
+function go(sc){try{useEnd()}catch(e){}scene=sc;if(bg.width!==320){bg.width=320;bg.height=180}layer.innerHTML='';layer.classList.remove('night','warm');status.textContent='';$('task').classList.remove('show');$('task').innerHTML='';CUR=null;$('dark').style.background='none';SCN[sc]();(ENTER[sc]||(()=>{}))();if(P()&&S().verhaftet&&sc!=='gefaengnis'){const EX=['Zurück zur Karte','Zur Karte','Zurück ins Dorf','Zum Dorf','Zum Hafen','Zum Leuchtturm','Zur Schatzhöhle'];layer.querySelectorAll('.hs').forEach(h=>{if(EX.includes(h.dataset.k))h.remove()});layer.querySelectorAll('.tag').forEach(e=>{if(/^←|→$/.test(e.textContent.trim()))e.remove()});const kb=document.createElement('button');kb.className='kerkerBtn';kb.dataset.k='Zurück in den Kerker';kb.textContent=_`⛓ Zurück in den Kerker`;kb.onclick=()=>{if(!busy)go('gefaengnis')};layer.appendChild(kb)}musicPlay(sc)}
 const ENTER={
  karte(){
   if(P()&&!S().strand){go('strand');return}
@@ -1822,15 +1827,28 @@ function walkTo(x,fn){const d=PL;if(!d||!d.isConnected){fn&&fn();return}clearTim
   d._front=d._front||front;d._tm=setTimeout(()=>{d.classList.remove('walk');d.style.backgroundImage=d._front;d.style.backgroundPosition='0 0';d.style.transform='';d.style.transition='none';fn&&fn()},T*1000+60)}
 function openBag(){const s=S(),it=[];
   if(s.lotion)it.push([ICON.lotion,_`Lotion`,_`Eine Flasche von Figaros Lotion gegen Läuse, aus Essig und Lavendelöl. Sie riecht scharf.`]);
-  if(s.kamm)it.push([ICON.kamm,_`Läusekamm`,_`Figaros stählerner Läusekamm, noch voller lebender <b>Läuse</b>. Er riecht nach Wundermittel. Ob er noch zu etwas gut ist?`]);
+  if(s.kamm)it.push([ICON.kamm,_`Läusekamm`,s.kammLeer?_`Figaros stählerner Läusekamm. Die Läuse sitzen jetzt bei Brutus.`:_`Figaros stählerner Läusekamm, noch voller lebender <b>Läuse</b>. Er riecht nach Wundermittel. Ob er noch zu etwas gut ist?`,'kamm']);
   if(s.zirkel)it.push([ICON.zirkel,_`Zirkel`,_`Am Strand gefunden. Damit zeichnet man Kreise und misst Abstände auf Seekarten.`]);
   if(s.fernrohr)it.push([ICON.fernrohr,_`Fernrohr`,_`Von Ausguck Jo. Damit sieht man weit hinaus aufs Meer.`]);
   if(s.fackel&&!s.licht)it.push([ICON.fackel,_`Fackel`,_`Von Kanonierin Mara. Feuer für den Leuchtturm.`]);
   if(s.laterne)it.push([ICON.laterne,_`Laterne`,_`Vom alten Wärter Jakob. Sie geht auch im kältesten Wind nicht aus.`]);
   if(s.kompass)it.push([ICON.kompass,_`Goldkompass`,_`Ein glänzender Kompass aus Gold.`]);
   if(mapPieces())it.push([ICON.karte,_`Schatzkarte`,_`Ein paar Fetzen einer Schatzkarte. Sie sind noch viel zu klein, um etwas darauf zu erkennen.`]);
-  $('bagBody').innerHTML=it.length?it.map(([ic,n,d])=>`<div class="bagrow"><img src="${ic}" alt=""><div><b>${n}</b><p>${d}</p></div></div>`).join(''):`<p style="color:#fff3d6">${_`Dein Beutel ist noch leer. Sieh dich gut um!`}</p>`;
+  const canUse=k=>USE_ON[k]&&scene&&$('stage')&&!busy;
+  $('bagBody').innerHTML=it.length?it.map(([ic,n,d,k])=>`<div class="bagrow"><img src="${ic}" alt=""><div><b>${n}</b><p>${d}</p>${k&&canUse(k)?`<button class="useBtn" data-use="${k}">${_`Benutzen`}</button>`:''}</div></div>`).join(''):`<p style="color:#fff3d6">${_`Dein Beutel ist noch leer. Sieh dich gut um!`}</p>`;
+  $('bagBody').querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>useStart(b.dataset.use));
   $('bagOv').classList.add('show')}
+// Gegenstand benutzen: im Beutel wählen, dann in der Szene auf ein Ziel klicken
+const USE_ON={};let USE=null;
+function useStart(k){$('bagOv').classList.remove('show');const st=$('stage');if(!st)return;USE=k;
+  const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,32,32);st.style.setProperty('--uc',`url(${c.toDataURL()}) 16 16, crosshair`)};im.src=ICON[k];
+  st.style.setProperty('--uc','crosshair');st.classList.add('use');let h=$('useHint');if(!h){h=document.createElement('div');h.id='useHint';h.className='useHint';st.appendChild(h)}
+  h.textContent=_`Worauf willst du den Gegenstand anwenden? (Esc: abbrechen)`}
+function useEnd(){USE=null;const st=$('stage');if(st)st.classList.remove('use');const h=$('useHint');if(h)h.remove()}
+$('stage').addEventListener('click',e=>{if(!USE)return;e.preventDefault();e.stopPropagation();const k=USE,t=e.target.closest('[data-k]');useEnd();
+  if(!(USE_ON[k]&&USE_ON[k](t?t.dataset.k:'',e)))say(P()?esc(db.cur):_`Du`,pick([_`Das bringt nichts.`,_`Hm, nein. Das funktioniert so nicht.`,_`Damit komme ich hier nicht weiter.`]))},true);
+document.addEventListener('keydown',e=>{if(USE&&e.key==='Escape')useEnd()});
+document.addEventListener('click',e=>{if(USE&&!e.target.closest('#stage,.useBtn'))useEnd()},true);
 function runTour(done){const p=P();if(!p||p.tour){done&&done();return}
   if(!$('intro').classList.contains('hide')||document.querySelector('.ov.show')){clearTimeout(runTour.w);runTour.w=setTimeout(()=>runTour(done),500);return}
   if(!$('tour').hidden)return;

@@ -318,7 +318,7 @@ function barbKammHot(){const s=S();if(s.kamm||!$('stage'))return;const old=docum
 }
 // Figaro geht durch den Bogen die Kellertreppe hinunter und kommt wieder herauf
 function figWalk(f,x1,dur,cb,y1){const x0=parseFloat(f.style.left)*3.2,left=x1<x0;f.dataset.noanim=1;const weq=f.id==='fidelio'?NPC.fidelio.eq:f._eq;if(weq&&LPC.ok){const e=Object.assign({},DEF,weq);let u;if(LPC.okR){for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];u=stripR(e)}else u=strip(e);f.style.backgroundImage=`url(${u})`;f.style.backgroundSize='900% 100%'}f.style.transform=left?'translateX(-50%) scaleX(-1)':'';f.classList.add('walk');f.style.transition=`left ${dur}ms linear, bottom ${dur}ms linear`;f.style.left=(x1/3.2)+'%';if(y1)f.style.bottom=((180-y1)/1.8)+'%';
-  setTimeout(()=>{f.classList.remove('walk');f.style.transition='';f.style.transform='';f.style.backgroundPosition='0 0';delete f.dataset.noanim;cb&&cb()},dur)}
+  clearTimeout(f._fw);f._fw=setTimeout(()=>{f.classList.remove('walk');f.style.transition='';f.style.transform='';f.style.backgroundPosition='0 0';delete f.dataset.noanim;cb&&cb()},dur)}
 function figTreppe(f,down,cb){f.style.transition='bottom .9s linear, clip-path .9s linear';requestAnimationFrame(()=>{f.style.bottom=(down?(180-130)/1.8:(180-122)/1.8)+'%';f.style.clipPath=down?'inset(0 0 100% 0)':'inset(0 0 0 0)'});setTimeout(()=>{f.style.transition='';cb&&cb()},950)}
 function fidelioKeller(){const F=NPC.fidelio.name;$('task').classList.remove('show');
   const geh=()=>say(F,_`Und jetzt, mit deinem Permesso: Wenn sich das herumspricht, steht morgen das ganze Dorf vor meiner Tür. Dafür reicht dieses Fass nie. Ich hole Essig aus dem <b>Keller</b>. Und <b>nichts anfassen</b>, capito?`,[[_`Va bene!`,weg]]);

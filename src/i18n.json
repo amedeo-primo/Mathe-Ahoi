@@ -5079,14 +5079,6 @@
 "Ha! He's gone. Quick now: Bones Ben's inscription on the wall!",
 "Ah! Se n'è andato. Svelto: l'iscrizione di Ben sul muro!"
 ],
-"Ich werfe Figaros Läusekamm durch die Gitter... direkt auf Brutus' Tisch!": [
-"I throw Figaro's lice comb through the bars... right onto Brutus' table!",
-"Lancio il pettine dei pidocchi di Figaro tra le sbarre... dritto sul tavolo di Brutus!"
-],
-"Was krabbelt da?! Aaargh, LÄUSE! In meinen Haaren! Ich muss sofort zu Figaro!": [
-"What's crawling there?! Aaargh, LICE! In my hair! I have to go to Figaro right now!",
-"Cos'è che striscia?! Aaargh, PIDOCCHI! Nei miei capelli! Devo correre da Figaro!"
-],
 "Pass auf...": [
 "Watch this...",
 "Guarda qua..."
@@ -5131,10 +5123,6 @@
 "See the scribbles on the wall, right above the skeleton? That was <b>Bones Ben</b>. He knew of a <b>secret passage</b>, but he never managed to open it. The marks are equations, I can't make head or tail of them. And as long as Brutus is wandering around, we can't try anything.",
 "Vedi gli scarabocchi sul muro, proprio sopra lo scheletro? Era <b>Ben l'Osso</b>. Conosceva un <b>passaggio segreto</b>, ma non è mai riuscito ad aprirlo. I segni sono equazioni, io non ci capisco niente. E finché Brutus gira qui intorno, non possiamo provare nulla."
 ],
-"Ich habe Figaros Läusekamm. Voller Läuse!": [
-"I have Figaro's lice comb. Full of lice!",
-"Ho il pettine dei pidocchi di Figaro. Pieno di pidocchi!"
-],
 "Und wenn wir Brutus verjagen?": [
 "And what if we chase Brutus away?",
 "E se cacciassimo via Brutus?"
@@ -5150,5 +5138,73 @@
 "<b>Auftrag:</b> Flieh aus dem Kerker. Vielleicht weiss Silas in der Nachbarzelle, wie ({0}/3).": [
 "<b>Task:</b> Escape from the dungeon. Maybe Silas in the next cell knows how ({0}/3).",
 "<b>Missione:</b> Fuggi dalla prigione. Forse Silas nella cella accanto sa come ({0}/3)."
+],
+"Figaros stählerner Läusekamm. Die Läuse sitzen jetzt bei Brutus.": [
+"Figaro's steel lice comb. The lice are now living on Brutus.",
+"Il pettine d'acciaio di Figaro. Ora i pidocchi stanno da Brutus."
+],
+"Benutzen": [
+"Use",
+"Usa"
+],
+"Worauf willst du den Gegenstand anwenden? (Esc: abbrechen)": [
+"What do you want to use the item on? (Esc: cancel)",
+"Su cosa vuoi usare l'oggetto? (Esc: annulla)"
+],
+"Das bringt nichts.": [
+"That doesn't help.",
+"Non serve a niente."
+],
+"Hm, nein. Das funktioniert so nicht.": [
+"Hm, no. That doesn't work like that.",
+"Mmh, no. Così non funziona."
+],
+"Damit komme ich hier nicht weiter.": [
+"That won't get me anywhere here.",
+"Con questo qui non vado avanti."
+],
+"He, Brutus! Komm mal her, das musst du dir ansehen!": [
+"Hey, Brutus! Come over here, you have to see this!",
+"Ehi, Brutus! Vieni qui, devi vedere questa cosa!"
+],
+"Was ist? Wehe, das ist wieder ein Trick!": [
+"What is it? This had better not be another trick!",
+"Che c'è? Guai a te se è un altro trucco!"
+],
+"Halt still, du hast da etwas im Bart. Ich kämme es dir schnell raus...": [
+"Hold still, you've got something in your beard. Let me quickly comb it out...",
+"Stai fermo, hai qualcosa nella barba. Te la pettino via in un attimo..."
+],
+"Was krabbelt da?! Aaargh, LÄUSE! Überall Läuse! Es juckt, es JUCKT!": [
+"What's crawling there?! Aaargh, LICE! Lice everywhere! It itches, it ITCHES!",
+"Cos'è che striscia?! Aaargh, PIDOCCHI! Pidocchi dappertutto! Che prurito, che PRURITO!"
+],
+"Ich muss sofort zum Barbier! Und wehe, ihr rührt euch vom Fleck!": [
+"I have to go to the barber right now! And don't you dare move!",
+"Devo correre subito dal barbiere! E guai a voi se vi muovete!"
+],
+"Hahaha! Genial! Der ist weg. Jetzt schnell: Knochen-Bens Inschrift an der Wand!": [
+"Hahaha! Brilliant! He's gone. Quick now: Bones Ben's inscription on the wall!",
+"Ahahah! Geniale! Se n'è andato. Svelto: l'iscrizione di Ben sul muro!"
+],
+"Die Läuse sind schon bei Brutus. Der Kamm ist jetzt leer.": [
+"The lice are already on Brutus. The comb is empty now.",
+"I pidocchi sono già da Brutus. Ora il pettine è vuoto."
+],
+"Ich stochere mit dem Kamm im Schloss herum... Nichts. Die feinen Zähne sind viel zu kurz für dieses dicke Schloss.": [
+"I poke around in the lock with the comb... Nothing. The fine teeth are far too short for this thick lock.",
+"Frugo nella serratura con il pettine... Niente. I denti sottili sono troppo corti per questa serratura così grossa."
+],
+"Bleib mir mit dem Ding vom Leib! Ich habe hier drin schon genug Probleme.": [
+"Keep that thing away from me! I've got enough problems in here already.",
+"Tieni lontana quella cosa! Ho già abbastanza problemi qui dentro."
+],
+"Der arme Kerl hat keine Haare mehr. Und auch keine Läuse.": [
+"The poor fellow has no hair left. And no lice either.",
+"Il poveretto non ha più capelli. E nemmeno pidocchi."
+],
+"Siehst du die Kritzeleien an der Wand, gleich über dem Skelett? Das war <b>Knochen-Ben</b>. Er kannte einen <b>geheimen Gang</b>, aber er hat ihn nie öffnen können. Die Zeichen sind Gleichungen, ich werde nicht schlau daraus. Und solange Brutus hier herumläuft, können wir nichts ausprobieren. Wenn wir den nur irgendwie loswerden könnten...": [
+"See the scribbles on the wall, right above the skeleton? That was <b>Bones Ben</b>. He knew of a <b>secret passage</b>, but he never managed to open it. The marks are equations, I can't make head or tail of them. And as long as Brutus is wandering around, we can't try anything. If only we could get rid of him somehow...",
+"Vedi gli scarabocchi sul muro, proprio sopra lo scheletro? Era <b>Ben l'Osso</b>. Conosceva un <b>passaggio segreto</b>, ma non è mai riuscito ad aprirlo. I segni sono equazioni, io non ci capisco niente. E finché Brutus gira qui intorno, non possiamo provare nulla. Se solo potessimo liberarcene in qualche modo..."
 ]
 }

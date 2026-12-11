@@ -57,13 +57,44 @@ function fluchtDone(ok,X,Y){const s=S(),p=P(),n=s.flucht||0;stat('flucht',ok);
   else{$('fRes').innerHTML=`<p class="verdict no">${_`Der Stein bewegt sich nicht. Prüfe deine Rechnung und versuche es nochmals.`}</p><p style="margin-top:12px"><button class="main" id="fRt">${_`Nochmals versuchen`}</button> <button id="fNx">${_`Neue Inschrift`}</button></p>`;
     $('fRt').onclick=()=>startFlucht(true);$('fNx').onclick=()=>startFlucht();say(NPC.silas.name,_`Nichts. Rechne nochmals nach, Ben hat sich sicher nicht verrechnet.`)}}
 function closeTask(){const t=$('task');if(t){t.classList.remove('show');t.innerHTML=''}}
-// Brutus verschwindet: Läuse aus dem Kamm (oder eine Ratte, falls der Kamm fehlt)
-function brutusWeg(){const s=S(),br=$('brutus'),W=NPC.brutus.name;busy=true;
-  const go=()=>{s.brutusWeg=true;save();if(br){br.dataset.talk='1';figWalk(br,340,2600,()=>br.remove())}document.querySelectorAll('[data-k="Rede mit dem Kerkermeister Brutus"]').forEach(h=>h.remove());
-    setTimeout(()=>{busy=false;say(NPC.silas.name,_`Ha! Der ist weg. Jetzt schnell: Knochen-Bens Inschrift an der Wand!`);fluchtHot()},2800)};
-  if(s.kamm){say(me_(),_`Ich werfe Figaros Läusekamm durch die Gitter... direkt auf Brutus' Tisch!`);
-    setTimeout(()=>say(W,_`Was krabbelt da?! Aaargh, LÄUSE! In meinen Haaren! Ich muss sofort zu Figaro!`),1500);setTimeout(go,3300)}
-  else{say(NPC.silas.name,_`Pass auf...`);setTimeout(()=>say(W,_`IIIH! Eine Ratte an meinem Bein! Ich hole den Kammerjäger!`),1400);setTimeout(go,3000)}}
+// Brutus verschwindet: der Spieler kommt selbst darauf, Figaros Läusekamm zu benutzen (Beutel → Benutzen → Brutus)
+function figStop(f){clearTimeout(f._fw);const st=$('stage').getBoundingClientRect(),r=f.getBoundingClientRect();if(st.width){f.style.transition='none';f.style.left=((r.left+r.width/2-st.left)/st.width*100)+'%'}f.classList.remove('walk');delete f.dataset.noanim}
+function headPos(el,fy){const st=$('stage'),L=st.getBoundingClientRect(),cs=getComputedStyle(st),bl=parseFloat(cs.borderLeftWidth)||0,bt=parseFloat(cs.borderTopWidth)||0;L.x0=L.left+bl;L.y0=L.top+bt;L.w=st.clientWidth;L.h=st.clientHeight;const r=el.getBoundingClientRect();return[(r.left+r.width/2-L.x0)/L.w*100,(r.top+r.height*fy-L.y0)/L.h*100]}
+function laeuseRueber(from,to,n,cb){const [x0,y0]=from,[x1,y1]=to;let k=0;
+  for(let i=0;i<n;i++)setTimeout(()=>{const l=document.createElement('i');l.className='plFly';$('layer').appendChild(l);const H=3+Math.floor(Math.random()*2),fr=[];
+    for(let j=0;j<=H*2;j++){const t=j/(H*2),up=j%2?-(5+Math.random()*4):0;fr.push({left:(x0+(x1-x0)*t+(Math.random()-.5)*1.2)+'%',top:(y0+(y1-y0)*t+up)+'%',transform:`rotate(${(Math.random()-.5)*120}deg)`})}
+    const an=l.animate(fr,{duration:1100+Math.random()*400,easing:'linear',fill:'forwards'});an.onfinish=()=>{l.remove();if(++k===n)cb&&cb()}},i*110)}
+function laeuseAuf(f,n){for(let k=0;k<n;k++){const l=document.createElement('i');l.className='plaus plB';l.style.setProperty('--a',(k*360/n)+'deg');l.style.setProperty('--r',(380+Math.random()*260)+'%');l.style.top=(20+Math.random()*12)+'%';l.style.animationDelay=(-k*.29)+'s,'+(-k*.17)+'s';l.style.animationDuration=(1.4+Math.random()*.8)+'s,.25s';f.appendChild(l)}}
+function brutusLaeuse(){const s=S(),br=$('brutus'),pl=(PL&&PL.isConnected)?PL:document.querySelector('#layer .spr.big'),W=NPC.brutus.name;if(!br||!pl||s.brutusWeg)return;busy=true;br.dataset.talk='1';figStop(br);
+  const face=left=>{br.dataset.noanim=1;br.style.transform=left?'translateX(-50%) scaleX(-1)':''};
+  const zick=(xs,i,cb)=>{if(i>=xs.length){cb();return}const x0=parseFloat(br.style.left)*3.2,x=xs[i];figWalk(br,x,Math.max(260,Math.abs(x-x0)*9),()=>zick(xs,i+1,cb))};
+  say(me_(),_`He, Brutus! Komm mal her, das musst du dir ansehen!`);
+  setTimeout(()=>{const x0=parseFloat(br.style.left)*3.2;figWalk(br,98,Math.max(600,Math.abs(x0-98)*14),()=>{face(true);
+    say(W,_`Was ist? Wehe, das ist wieder ein Trick!`);
+    setTimeout(()=>{face(true);say(me_(),_`Halt still, du hast da etwas im Bart. Ich kämme es dir schnell raus...`);
+      // Kamm durch das Gitter strecken
+      const k=document.createElement('img');k.src=ICON.kamm;k.alt='';k.style.cssText='position:absolute;width:4%;image-rendering:pixelated;z-index:7;pointer-events:none';$('layer').appendChild(k);
+      const A=headPos(pl,.42),B=headPos(br,.3);k.animate([{left:A[0]+'%',top:A[1]+'%',transform:'translate(-50%,-50%) rotate(0deg)'},{left:(B[0]-3)+'%',top:(B[1]+2)+'%',transform:'translate(-50%,-50%) rotate(-20deg)'},{left:(B[0]-2)+'%',top:(B[1]+1)+'%',transform:'translate(-50%,-50%) rotate(15deg)'},{left:(B[0]-3)+'%',top:(B[1]+2)+'%',transform:'translate(-50%,-50%) rotate(-20deg)'}],{duration:1400,fill:'forwards'});
+      setTimeout(()=>laeuseRueber([B[0]-3,B[1]+3],headPos(br,.27),12,()=>{laeuseAuf(br,12);s.kammLeer=true;save()}),900);
+      setTimeout(()=>{k.animate([{opacity:1},{left:A[0]+'%',top:A[1]+'%',opacity:0}],{duration:700,fill:'forwards'}).onfinish=()=>k.remove()},1700);
+      setTimeout(()=>{if(typeof npcGeste==='function')npcGeste('brutus');say(W,_`Was krabbelt da?! Aaargh, LÄUSE! Überall Läuse! Es juckt, es JUCKT!`);br.classList.add('zappel');
+        zick([150,92,165,104,178,96,140],0,()=>{say(W,_`Ich muss sofort zum Barbier! Und wehe, ihr rührt euch vom Fleck!`);
+          figWalk(br,266,1500,()=>{br.classList.remove('zappel');br.style.transition='bottom 1.6s linear, width 1.6s linear, opacity 1.6s ease-in';
+            requestAnimationFrame(()=>{br.style.bottom=((180-104)/1.8)+'%';br.style.width='9%';br.style.opacity='0'});
+            setTimeout(()=>{br.remove();s.brutusWeg=true;save();document.querySelectorAll('[data-k="Rede mit dem Kerkermeister Brutus"]').forEach(h=>h.remove());busy=false;
+              say(NPC.silas.name,_`Hahaha! Genial! Der ist weg. Jetzt schnell: Knochen-Bens Inschrift an der Wand!`);fluchtHot()},1700)})})},3200)},1800)})},1300)}
+// Notlösung ohne Kamm (sollte im normalen Spielverlauf nicht vorkommen)
+function brutusRatte(){const s=S(),br=$('brutus'),W=NPC.brutus.name;busy=true;say(NPC.silas.name,_`Pass auf...`);
+  setTimeout(()=>say(W,_`IIIH! Eine Ratte an meinem Bein! Ich hole den Kammerjäger!`),1400);
+  setTimeout(()=>{s.brutusWeg=true;save();if(br){br.dataset.talk='1';figStop(br);figWalk(br,340,2600,()=>br.remove())}document.querySelectorAll('[data-k="Rede mit dem Kerkermeister Brutus"]').forEach(h=>h.remove());
+    setTimeout(()=>{busy=false;say(NPC.silas.name,_`Ha! Der ist weg. Jetzt schnell: Knochen-Bens Inschrift an der Wand!`);fluchtHot()},2800)},3000)}
+if(FLUCHT_ON)USE_ON.kamm=(k,e)=>{const s=S();{const br=$('brutus');if(br&&e){const r=br.getBoundingClientRect();if(e.clientX>r.left+r.width*.3&&e.clientX<r.right-r.width*.3&&e.clientY>r.top+r.height*.15&&e.clientY<r.bottom)k='Rede mit dem Kerkermeister Brutus'}}if(scene!=='gefaengnis'||!s.verhaftet||s.fluchtFertig)return false;
+  if(s.kammLeer){say(me_(),_`Die Läuse sind schon bei Brutus. Der Kamm ist jetzt leer.`);return true}
+  if(k==='Rede mit dem Kerkermeister Brutus'){brutusLaeuse();return true}
+  if(k==='Untersuche das Schloss'){say(me_(),_`Ich stochere mit dem Kamm im Schloss herum... Nichts. Die feinen Zähne sind viel zu kurz für dieses dicke Schloss.`);return true}
+  if(k==='Rede mit dem Gefangenen Silas'){say(NPC.silas.name,_`Bleib mir mit dem Ding vom Leib! Ich habe hier drin schon genug Probleme.`);return true}
+  if(k==='Ein Skelett mit Piratenhut'){say(me_(),_`Der arme Kerl hat keine Haare mehr. Und auch keine Läuse.`);return true}
+  return false};
 function fluchtHot(){if(document.querySelector('[data-k="Knochen-Bens Inschrift"]'))return;
   hot(2,58,44,40,'Knochen-Bens Inschrift',()=>startFlucht());tag(24,60,_`Inschrift`)}
 function fluchtFinale(){const s=S();s.fluchtFertig=true;s.verhaftet=false;s.frei=true;save();quest();hud();
@@ -76,11 +107,11 @@ function fluchtFinale(){const s=S();s.fluchtFertig=true;s.verhaftet=false;s.frei
 if(FLUCHT_ON){
   const enterK=ENTER.gefaengnis;ENTER.gefaengnis=function(){enterK();const s=S();if(!s||s.fluchtFertig)return;
     document.querySelectorAll('[data-k="Rede mit dem Gefangenen Silas"]').forEach(h=>h.remove());
-    hot(140,50,46,62,'Rede mit dem Gefangenen Silas',()=>{if(typeof npcGeste==='function')npcGeste('silas');const S_=NPC.silas.name;
+    hot(140,50,46,62,'Rede mit dem Gefangenen Silas',()=>{if(typeof npcGeste==='function')npcGeste('silas');const S_=NPC.silas.name;const s=S();
       if(s.brutusWeg){say(S_,_`Los, die Inschrift an der Wand! Bevor Brutus zurückkommt.`,[[_`Zur Inschrift`,()=>startFlucht()]]);return}
       say(S_,_`Was willst du? Ich bin zu beschäftigt, einen <b>Fluchtplan</b> auszuhecken, um mit dir zu reden.`,[[_`Was für ein Fluchtplan?`,()=>
-        say(S_,_`Siehst du die Kritzeleien an der Wand, gleich über dem Skelett? Das war <b>Knochen-Ben</b>. Er kannte einen <b>geheimen Gang</b>, aber er hat ihn nie öffnen können. Die Zeichen sind Gleichungen, ich werde nicht schlau daraus. Und solange Brutus hier herumläuft, können wir nichts ausprobieren.`,
-          [[s.kamm?_`Ich habe Figaros Läusekamm. Voller Läuse!`:_`Und wenn wir Brutus verjagen?`,brutusWeg]])]])});
+        say(S_,_`Siehst du die Kritzeleien an der Wand, gleich über dem Skelett? Das war <b>Knochen-Ben</b>. Er kannte einen <b>geheimen Gang</b>, aber er hat ihn nie öffnen können. Die Zeichen sind Gleichungen, ich werde nicht schlau daraus. Und solange Brutus hier herumläuft, können wir nichts ausprobieren. Wenn wir den nur irgendwie loswerden könnten...`,
+          s.kamm?[]:[[_`Und wenn wir Brutus verjagen?`,brutusRatte]])]])});
     if(s.brutusWeg){const br=$('brutus');if(br)br.remove();document.querySelectorAll('[data-k="Rede mit dem Kerkermeister Brutus"]').forEach(h=>h.remove());fluchtHot()}};
   const drawK=SCN.gefaengnis;SCN.gefaengnis=function(t){drawK(t);const s=S();if(!s||s.fluchtFertig)return;
     // eingeritzte Zeichen: helle Kratzer über dem Skelett
