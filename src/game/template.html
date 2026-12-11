@@ -798,6 +798,18 @@ const SCN={
    {const d=(t*1.5)%16;if(d<12)R(223,112+d,1,2,'#c8a050')}
    // Ratte huscht an der Wand entlang
    {const ph=t%300;if(ph<80){const x=Math.round(330-ph*4.5),y=117;R(x,y,7,3,'#2a2028');R(x-2,y+1,2,2,'#2a2028');R(x-3,y+1,1,1,'#ff8080');R(x+7,y+1,6,1,'#3a3038');R(x+1,y+3,1,1,'#2a2028');R(x+5,y+3,1,1,'#2a2028')}}
+   // Mondlicht fällt schräg durch das schmutzige Fenster, mit tanzendem Staub
+   {const poly=(pts)=>{g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath()};
+    const gr=g.createLinearGradient(48,50,110,168);gr.addColorStop(0,'rgba(150,176,240,.16)');gr.addColorStop(1,'rgba(150,176,240,.02)');g.fillStyle=gr;poly([[30,34],[66,34],[132,172],[78,178]]);g.fill();
+    g.fillStyle='rgba(160,184,240,.10)';poly([[30,34],[48,34],[100,176],[80,178]]);g.fill();
+    g.fillStyle='rgba(170,190,240,.10)';g.beginPath();g.ellipse(104,172,30,6,0,0,7);g.fill();
+    for(let i=0;i<16;i++){const u=((i*.137+t*.0025*(1+i%3*.4))%1),v=hsh(i,9),x=Math.round(36+u*80+v*22+Math.sin(t/20+i)*2),y=Math.round(40+u*126+Math.sin(t/13+i*2)*3);if(((t>>2)+i)%5)R(x,y,1,1,i%3?'#b8c8f0':'#e0e8ff')}}
+   // Feuerschein flackert über Boden und Wände
+   {const fk=.07+.05*Math.sin(t*.9)+.04*Math.sin(t*2.3+1)+((t*17)%7)/120,rr=120+Math.sin(t*.7)*10;const gr=g.createRadialGradient(117,104,10,117,112,rr);gr.addColorStop(0,`rgba(255,140,50,${fk.toFixed(3)})`);gr.addColorStop(1,'rgba(255,140,50,0)');g.fillStyle=gr;g.fillRect(0,0,320,180)}
+   // Pfeifenrauch zieht unter der Decke
+   for(let i=0;i<5;i++){const x=((i*83+t*.25*(1+i%2*.5))%420)-50,y=24+i*7+Math.sin(t/25+i)*3;g.fillStyle='rgba(200,186,170,.05)';g.beginPath();g.ellipse(x,y,34+i*4,5,0,0,7);g.fill();g.beginPath();g.ellipse(x+20,y-3,20,4,0,0,7);g.fill()}
+   // Vordergrund: dunkler Stützpfosten links, Feuerschein auf seiner rechten Kante
+   {R(0,0,7,180,'#120804');R(6,0,1,180,'#5a2e12');for(let y=0;y<180;y+=2)if(hsh(6,y)<.5)R(6,y,1,1,'#a8501c');R(0,40,9,3,'#1e0e06');R(0,130,9,3,'#1e0e06');R(7,41,2,1,'#7a3a14');R(7,131,2,1,'#7a3a14')}
    // düstere Vignette und Rauchschleier
    {const gv=g.createRadialGradient(160,100,60,160,100,210);gv.addColorStop(0,'rgba(10,4,0,0)');gv.addColorStop(1,'rgba(10,4,0,.55)');g.fillStyle=gv;g.fillRect(0,0,320,180);g.fillStyle='rgba(120,110,100,.06)';g.fillRect(0,(t%40)/2,320,40)}
    if(first&&!RM){clearInterval(tavTimer);let k=0;tavTimer=setInterval(()=>{if(scene!=='taverne'){clearInterval(tavTimer);fireBed(false);return}SCN.taverne(++k)},90)}
