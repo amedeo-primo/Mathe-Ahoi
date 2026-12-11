@@ -40,14 +40,21 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
     R(184,128,6,6,'#8a5a30');R(185,126,4,2,'#a8703a');R(186,129,1,3,'#c8904a');
     R(240,100,30,3,'#5a3a22');for(let k2=0;k2<4;k2++)R(242+k2*7,103,2,8,'#3a2414');
     // Boden: unregelmässige Steinplatten mit Lichtkanten, nasse Stellen
-    R(0,140,320,40,'#3a3036');
-    for(let row=0;row<6;row++){const y0=140+[0,5,11,18,26,35][row],h=[5,6,7,8,9,10][row],sc=.55+row*.1,off=row%2?17:0;
-      for(let x=-off;x<320;){const w=Math.round((22+hsh(row,x)*14)*sc*1.6);const k=hsh(x,row*3),base=k<.33?[94,84,88]:k<.66?[86,78,84]:[100,90,92];
-        for(let yy=0;yy<h-1;yy++)for(let xx=1;xx<w-1;xx++){const n=hsh(x+xx,y0+yy),f=1+(n-.5)*.14;R(x+xx,y0+yy,1,1,`rgb(${base.map(v=>Math.round(v*f)).join(',')})`)}
-        R(x+1,y0,w-2,1,'#a89aa0');x+=w}}
+    // Seitenwände in Zentralperspektive (Fluchtpunkt in Augenhöhe), Steinlagen laufen in die Tiefe
+    const VX=160,VY=96,CL=26,CR=294,FB=140;
+    const side=(cxx,dir)=>{const ext=x=>(x-cxx)/(VX-cxx);for(let x=dir<0?0:CR+1;dir<0?x<cxx:x<320;x++){const u=dir<0?(cxx-x)/cxx:(x-cxx)/(320-cxx),yt=Math.round(-u*30),yb2=Math.round(FB+(FB-VY)*u*1.1);
+        for(let y=Math.max(0,yt);y<Math.min(180,yb2);y++){const yc=VY+(y-VY)/(1+u*1.1),course=Math.floor(yc/10),jx=Math.floor((u*u*8+course%2*.5)),n=hsh(course,jx);
+          const mort=Math.abs(yc-course*10)<.55/(1+u*.4)||Math.abs((u*u*8+course%2*.5)%1)<.05;R(x,y,1,1,mort?'#2a2228':n<.33?'#5a5058':n<.66?'#625860':'#6a6066')}
+        R(x,Math.max(0,yb2-1),1,2,'#1e181e')}
+      for(let y=0;y<FB;y++)R(cxx+(dir<0?-1:0),y,1,1,'#1e181e')};
+    side(CL,-1);side(CR,1);
+    // Boden: Steinplatten laufen auf den Fluchtpunkt zu, Fugen, Lichtkanten
+    {const rows=[140,145,151,158,166,175,186];for(let y=140;y<180;y++){const r=rows.findIndex((v,k)=>y>=v&&y<rows[k+1]),s=(y-VY)/(FB-VY),fy=(y-rows[r])/(rows[r+1]-rows[r]);
+      for(let x=0;x<320;x++){const xb=VX+(x-VX)/s,col=Math.floor((xb+(r%2)*13)/26),fx=((xb+(r%2)*13)/26)-col,k=hsh(col,r*3),base=k<.33?[94,84,88]:k<.66?[86,78,84]:[100,90,92],n=hsh(x,y),f=1+(n-.5)*.14;
+        if(fx<.04/s||fy<.12){R(x,y,1,1,fy<.12&&fx>=.04/s?'#a89aa0':'#2a2228');continue}R(x,y,1,1,`rgb(${base.map(v=>Math.round(v*f)).join(',')})`)}}}
     ell(212,168,24,4,'#2a3644');ell(212,168,20,3,'#3a4a5a');R(198,167,10,1,'#9aaabb');R(214,169,6,1,'#6a7a8a');
-    for(let k2=0;k2<10;k2++){const x=Math.round(hsh(k2,91)*300)+10,y=150+Math.round(hsh(91,k2)*26);R(x,y,3,1,'#a89040')}
-    R(0,140,320,1,'#1e181e');
+    for(let k2=0;k2<10;k2++){const x=Math.round(hsh(k2,91)*260)+30,y=150+Math.round(hsh(91,k2)*26);R(x,y,3,1,'#a89040')}
+    R(CL,140,CR-CL,1,'#1e181e');
     // Tisch des Kerkermeisters mit Schlüsselbund, Krug und Kerze
     R(284,149,32,4,'#7a5030');R(284,149,32,1,'#a8703a');R(286,153,3,15,'#5a3a1e');R(311,153,3,13,'#5a3a1e');ell(296,147,4,2,'#c8a050');R(294,146,1,4,'#c8a050');R(302,143,6,6,'#8a8a96');R(303,141,4,2,'#a8a8b4');R(310,144,2,5,'#f0e8d0');
     // Licht: weiche Lichtkegel der Fackeln, kühles Mondlicht, feine Rasterung
@@ -60,6 +67,10 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
   g.drawImage(kerkerBG,0,0);
   // Fackeln mit flackernder Flamme
   for(const fx of [112,208,16,304]){R(fx-1,76,2,4,'#3a3a44');R(fx-3,74,6,2,'#3a3a44');R(fx-2,64,4,11,'#5a3a1e');R(fx-1,64,1,11,'#7a5030');R(fx-4,62,8,3,'#3a2a1a');const f=(t+fx)%4,h=6+(f%2)*2;R(fx-2,62-h,4,h,'#ff9a30');R(fx-1,62-h-2+(f>1?1:0),2,h-1,'#ffe080');R(fx,60-h-1,1,2,'#fff4c0');if(f===1)R(fx+(t%2?2:-3),52-h,1,1,'#ffb040')}
+  // Tropfen fällt von der Decke in die Pfütze, Ringe breiten sich aus
+  {const per=34,ph=t%per;if(ph<10){const y=12+Math.round(ph*ph*1.55);if(y<166)R(212,y,1,2,'#9ab0c8')}else if(ph<22){const r=(ph-10)*1.6,a=1-(ph-10)/12;g.strokeStyle=`rgba(170,190,210,${a.toFixed(2)})`;g.lineWidth=1;g.beginPath();g.ellipse(212.5,167.5,r,r*.25,0,0,7);g.stroke()}if(ph===10&&Math.random()<.5)sfx('tick')}
+  // Staub tanzt im Mondlicht unter dem Fenster
+  for(let i=0;i<10;i++){const u=((i*.173+t*.004*(1+i%3*.3))%1),x=Math.round(152+u*28*.55+hsh(i,4)*14+Math.sin(t/15+i)*2),y=Math.round(34+u*100);if(((t>>1)+i)%4)R(x,y,1,1,i%2?'#a8b8d8':'#c8d4ec')}
   // Ratte, die ab und zu über den Boden huscht
   {const per=180,ph=t%per;if(ph<60){const x=Math.round(-10+ph*5.6),y=172;R(x,y,6,3,'#4a4048');R(x+5,y,3,2,'#5a5058');R(x+7,y,1,1,'#1a1a1a');R(x-4,y+2,4,1,'#6a5a60');R(x+1+(ph%2),y+3,1,1,'#2a2228');R(x+4-(ph%2),y+3,1,1,'#2a2228')}}
   if(first&&!RM){clearInterval(kerkerT);let k=0;kerkerT=setInterval(()=>{if(scene!=='gefaengnis'){clearInterval(kerkerT);return}SCN.gefaengnis(++k)},140)}
