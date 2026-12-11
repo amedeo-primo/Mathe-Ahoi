@@ -38,4 +38,4 @@ function schnarch(){if(!MUS.on||!MUS.ctx)return;const c=MUS.ctx,t=c.currentTime,
 function tavSchlaefer(){const e=document.createElement('div');e.className='schlaefer';e.style.backgroundImage=`url(${SCHLAEFER_IMG})`;e.style.left=(270/3.2)+'%';e.style.bottom=((180-178)/1.8)+'%';
   for(let j=0;j<3;j++){const z=document.createElement('span');z.className='zz';z.textContent='z';e.appendChild(z)}layer.appendChild(e);
   const T=[_`Chrrrrr... pfffff...`,_`Grmpf... mmmh... chrrr...`,_`Rrrrchhh... grunz... schmatz...`,_`*schnarch* ... *grunz* ... *schnarch*`,_`Hmpf... chrrrr... pffft...`];
-  hot(248,150,44,28,'Schlafender Pirat',()=>walkTo(150,()=>{schnarch();say(_`Schlafender Pirat`,pick(T))})).style.zIndex=3}
+  hot(248,150,44,28,'Schlafender Pirat',()=>walkTo(165,()=>{schnarch();say(_`Schlafender Pirat`,pick(T))})).style.zIndex=3}

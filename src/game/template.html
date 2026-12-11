@@ -1619,7 +1619,7 @@ const ENTER={
  },
  taverne(){
   layer.classList.add('warm');
-  const s=S();boatAt='dorf';PL=player(70,176);PL._x=70;PL.style.zIndex=2;
+  const s=S();boatAt='dorf';PL=player(62,176);PL._x=62;PL.style.zIndex=2;
   const W=_`Der Wirt`,talk=()=>say(W,s.tavBesucht?_`Noch ein Krug Wasser? Hehe. Komm später wieder, dann ist hier mehr los.`:_`Ahoi, Fremder! Willkommen im <b>«Rostigen Anker»</b>. Du suchst Leute für eine Crew? Heute ist es ruhig, die Abenteurer kommen erst später. Schau bald wieder vorbei!`,[[_`Zurück ins Dorf`,()=>go('dorf')]]);
   const w=sprite(NPC.wirt.eq,236,134);layer.appendChild(w);if(typeof npcAnim==='function')npcAnim(w,'wirt',{scene:'taverne'});
   {const e=Object.assign({},DEF,NPC.wirt.eq),front=w.style.backgroundImage,side=LPC.okR?`url(${stripR(e)})`:front;let x=236,step=0;
@@ -1652,8 +1652,8 @@ const ENTER={
    for(const [cx,cy] of [[300,113],[303,114],[301,111]]){P(cx,cy,3,2,'#f2c94c');P(cx,cy,1,1,'#fff0a0')}
    P(312,104,4,12,'#3a4a7a');P(313,101,2,3,'#3a4a7a');P(313,100,2,1,'#c8a870');
    const im=document.createElement('img');im.src=c.toDataURL();im.alt='';im.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;filter:brightness(.62) sepia(.25)';layer.appendChild(im);if(typeof tavSchlaefer==='function')tavSchlaefer();if(S().barbFertig&&typeof tavVoll==='function')tavVoll(im)}
-  hot(212,90,50,60,'Rede mit dem Wirt',()=>walkTo(150,()=>{if(typeof npcGeste==='function')npcGeste('wirt');talk()}));
-  hot(60,62,40,64,'Spielautomat',()=>walkTo(96,()=>{if(!SLOT_ON){say(W,_`Der alte Spielautomat? Den habe ich abgeschlossen. Vielleicht schliesse ich ihn ein andermal wieder auf.`);return}
+  hot(212,90,50,60,'Rede mit dem Wirt',()=>walkTo(165,()=>{if(typeof npcGeste==='function')npcGeste('wirt');talk()}));
+  hot(60,62,40,64,'Spielautomat',()=>walkTo(62,()=>{if(!SLOT_ON){say(W,_`Der alte Spielautomat? Den habe ich abgeschlossen. Vielleicht schliesse ich ihn ein andermal wieder auf.`);return}
     const st=S();if(!st.slotSeen){st.slotSeen=true;save();say(W,_`Spiel ruhig, wenn du willst. Aber meine Gäste haben den Kopf zu sehr im Nebel, um daraus schlau zu werden. Eine Drehung kostet eine Dublone, und mehr als ${SLOT_CAP} am Tag spuckt die alte Kiste nicht aus.`,[[_`Spielen`,openSlot],[_`Lieber nicht`,()=>say(W,_`Wie du willst.`)]]);return}openSlot()}));tag(80,58,_`Spielautomat`);
   hot(0,40,22,120,'Zurück ins Dorf',()=>walkTo(14,()=>go('dorf')));tag(20,24,_`← Dorf`);
   const ground=hot(0,150,320,30,'Hierhin gehen',()=>{});ground.classList.add('ground');ground.addEventListener('click',e=>{const r=ground.getBoundingClientRect();walkTo(Math.max(14,Math.min(150,(e.clientX-r.left)/r.width*320)))});
