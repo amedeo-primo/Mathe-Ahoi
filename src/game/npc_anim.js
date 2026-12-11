@@ -6,15 +6,15 @@ const NPCST={};
 function npcAnim(el,key,o={}){if(RM||!el||!NPCA[key])return null;const A=NPCA[key],old=NPCST[key];if(old)clearInterval(old.t);
   const st={el,key,mode:'idle',k:Math.floor(Math.random()*6),busy:0,last:Date.now(),w:o.watch?o.watch():0};NPCST[key]=st;
   const show=i=>{el.style.backgroundImage=`url(${A.src})`;el.style.backgroundSize=`${A.n*100}% 100%`;el.style.backgroundPosition=`${i/(A.n-1)*100}% 0`};
-  const play=(name,ms,hold,cb)=>{const [a,n]=A.idx[name];st.busy=1;el.classList.add('gest');let i=0;const step=()=>{if(!el.isConnected)return;show(a+Math.min(i,n-1));if(++i<n)setTimeout(step,ms);else setTimeout(()=>{st.busy=0;el.classList.remove('gest');st.last=Date.now();cb&&cb()},hold)};step()};
+  const play=(name,ms,hold,cb)=>{const fr=Array.isArray(name)?name:(()=>{const [a,n]=A.idx[name];return Array.from({length:n},(_,k)=>a+k)})(),n=fr.length;st.busy=1;el.classList.add('gest');let i=0;const step=()=>{if(!el.isConnected)return;show(fr[Math.min(i,n-1)]);if(++i<n)setTimeout(step,ms);else setTimeout(()=>{st.busy=0;el.classList.remove('gest');st.last=Date.now();cb&&cb()},hold)};step()};
   st.play=play;st.show=show;
   setTimeout(()=>{if(!el.isConnected)return;st.t=setInterval(()=>{if(!el.isConnected||(o.scene&&scene!==o.scene)){clearInterval(st.t);return}if(st.busy||el.dataset.noanim)return;
-    if(o.watch){const v=o.watch();if(v>st.w){st.w=v;st.mode='idle';play('emote',220,1400);return}st.w=v}
-    if(o.dance){st.k++;const e=A.idx.emote,sp=A.idx.spell,seq=[e[0],e[0]+1,e[0]+2,e[0]+1,sp[0]+3,sp[0]+4,sp[0]+3,e[0]];show(seq[(st.k+(o.dance===2?4:0))%seq.length]);return}
+    if(o.watch){const v=o.watch();if(v>st.w){st.w=v;st.mode='idle';play([A.idx.emote[0],A.idx.emote[0]+1,A.idx.emote[0]],260,900);return}st.w=v}
+    if(o.dance){st.k++;const e=A.idx.emote,sp=A.idx.spell,seq=[e[0],e[0]+1,sp[0]+1,sp[0]+2,sp[0]+1,e[0]+1,A.idx.idle[0],A.idx.idle[0]+1];show(seq[(st.k+(o.dance===2?4:0))%seq.length]);return}
     if(st.mode==='sit'){show(A.idx.sit[0]+1);return}
     if(o.sit&&A.idx.sit&&Date.now()-st.last>o.sit){st.mode='sit';show(A.idx.sit[0]+1);return}
     st.k++;if(st.k%9===0){show(A.idx.blink[0]);return}show(A.idx.idle[0]+(st.k>>1)%2)},300)},o.delay||0);return st}
-function npcGeste(key){const st=NPCST[key];if(!st||!st.el.isConnected||RM||st.el.dataset.noanim)return;st.last=Date.now();if(st.mode==='sit')st.mode='idle';if(!st.busy)st.play('spell',120,500)}
+function npcGeste(key){const st=NPCST[key];if(!st||!st.el.isConnected||RM||st.el.dataset.noanim)return;st.last=Date.now();if(st.mode==='sit')st.mode='idle';if(!st.busy){const sp=NPCA[key].idx.spell[0];st.play([sp+1,sp+2,sp+1,sp+2,sp+1],160,300)}}
 function jakobAnim(el,delay){npcAnim(el,'jakob',{scene:'turm',delay,sit:22000,watch:()=>S().licht?1:0})}
 function jakobGeste(){npcGeste('jakob')}
 
