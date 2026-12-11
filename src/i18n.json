@@ -3403,10 +3403,6 @@
 "The <b>barber</b> has no customers right now and is dozing behind the door. Come back when something itches.",
 "Il <b>barbiere</b> non ha clienti e sonnecchia dietro la porta. Torna quando ti prude qualcosa."
 ],
-"Figaros stählerner Läusekamm. Er riecht nach Wundermittel, und ein paar Läuse zappeln noch darin. Ob er noch zu etwas gut ist?": [
-"Figaro's steel lice comb. It smells of miracle tonic, and a few lice are still wriggling in it. Might it still be good for something?",
-"Il pettine d'acciaio di Figaro. Puzza di intruglio miracoloso e qualche pidocchio ci si dimena ancora. Servirà a qualcosa?"
-],
 "Kapitel 5 · Dorf: Barbier Figaro": [
 "Chapter 5 · Village: Figaro the barber",
 "Capitolo 5 · Villaggio: il barbiere Figaro"
@@ -4147,17 +4143,9 @@
 "A bottle of Figaro's lotion against lice, made of vinegar and lavender oil. It smells sharp.",
 "Una bottiglia della lozione di Figaro contro i pidocchi, di aceto e olio di lavanda. Ha un odore pungente."
 ],
-"Da liegen Figaros stählerner <b>Läusekamm</b> und eine Flasche <b>Lotion</b>. Er hat gesagt, die Zähne des Kamms verbiegen sich nie... und ein paar Läuse zappeln noch darin.": [
-"There lie Figaro's steel <b>lice comb</b> and a bottle of <b>lotion</b>. He said the comb's teeth never bend... and a few lice are still wriggling in it.",
-"Lì ci sono il <b>pettine d'acciaio</b> di Figaro e una bottiglia di <b>lozione</b>. Ha detto che i denti del pettine non si piegano mai... e qualche pidocchio ci si dimena ancora."
-],
 "Kamm und Lotion einstecken": [
 "Pocket the comb and the lotion",
 "Intascare pettine e lozione"
-],
-"Läusekamm und Lotion": [
-"Lice comb and lotion",
-"Pettine e lozione"
 ],
 "Psst... Wer weiss, wofür die noch gut sind.": [
 "Psst... Who knows what they might be good for.",
@@ -4543,14 +4531,6 @@
 "Perfetto, the lice are gone! But when word gets around, tomorrow the whole village will be at my door. This barrel will never be enough. I'll fetch vinegar from the cellar. And <b>don't touch anything</b>, you hear?",
 "Perfetto, i pidocchi sono spariti! Ma se si sparge la voce, domani tutto il villaggio sarà alla mia porta. Questo barile non basterà mai. Vado a prendere aceto in cantina. E <b>non toccare niente</b>, capito?"
 ],
-"So, der Essig ist da! Hm, wo habe ich bloss meinen Kamm hingelegt? Egal, ich habe noch einen alten. Grazie mille, du hast meinen Laden gerettet! Hör zu: Geh nochmals in die <b>Taverne</b>. Jetzt, wo niemand mehr Läuse hat, sitzen dort sicher Seeleute, die sich deiner <b>Crew</b> anschliessen. Und bevor ihr in See stecht, schenke ich euch einen <b>Vorrat an Lotion</b>. Auf hoher See kommen die Läuse immer zurück!": [
-"There, the vinegar is here! Hm, where did I put my comb? Never mind, I still have an old one. Grazie mille, you saved my shop! Listen: go back to the <b>tavern</b>. Now that nobody has lice any more, there are sure to be sailors there who will join your <b>crew</b>. And before you set sail, I will give you a <b>supply of lotion</b>. On the high seas the lice always come back!",
-"Ecco l'aceto! Hm, dove ho messo il mio pettine? Pazienza, ne ho uno vecchio. Grazie mille, mi hai salvato la bottega! Ascolta: torna in <b>taverna</b>. Ora che nessuno ha più i pidocchi, ci saranno sicuramente marinai disposti a unirsi alla tua <b>ciurma</b>. E prima che salpiate vi regalerò una <b>scorta di lozione</b>. In alto mare i pidocchi tornano sempre!"
-],
-"So, der Essig ist da! Grazie mille, du hast meinen Laden gerettet! Hör zu: Geh nochmals in die <b>Taverne</b>. Jetzt, wo niemand mehr Läuse hat, sitzen dort sicher Seeleute, die sich deiner <b>Crew</b> anschliessen. Und bevor ihr in See stecht, schenke ich euch einen <b>Vorrat an Lotion</b>. Auf hoher See kommen die Läuse immer zurück!": [
-"There, the vinegar is here! Grazie mille, you saved my shop! Listen: go back to the <b>tavern</b>. Now that nobody has lice any more, there are sure to be sailors there who will join your <b>crew</b>. And before you set sail, I will give you a <b>supply of lotion</b>. On the high seas the lice always come back!",
-"Ecco l'aceto! Grazie mille, mi hai salvato la bottega! Ascolta: torna in <b>taverna</b>. Ora che nessuno ha più i pidocchi, ci saranno sicuramente marinai disposti a unirsi alla tua <b>ciurma</b>. E prima che salpiate vi regalerò una <b>scorta di lozione</b>. In alto mare i pidocchi tornano sempre!"
-],
 "Beide Seiten mal": [
 "Multiply both sides by",
 "Moltiplico entrambi i membri per"
@@ -4926,5 +4906,25 @@
 "Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Schiffsglocke, Spielautomat und Schere: freesound_community, Kanonenschuss: Universfield (Pixabay).": [
 "Sounds (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Ship's bell, slot machine and scissors: freesound_community, cannon shot: Universfield (Pixabay).",
 "Suoni (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Campana di bordo, slot machine e forbici: freesound_community, colpo di cannone: Universfield (Pixabay)."
+],
+"So, der Essig ist da! Hm, wo habe ich bloss meinen Kamm hingelegt? Egal, ich habe noch einen alten. Grazie mille, du hast meinen Laden gerettet! Hör zu: Geh nochmals in die <b>Taverne</b>. Jetzt, wo niemand mehr Läuse hat, sitzen dort sicher Seeleute, die sich deiner <b>Crew</b> anschliessen.": [
+"There, the vinegar is here! Hm, where did I put my comb? Never mind, I still have an old one. Grazie mille, you saved my shop! Listen: go back to the <b>tavern</b>. Now that nobody has lice any more, there are sure to be sailors there who will join your <b>crew</b>.",
+"Ecco l'aceto! Hm, dove ho messo il mio pettine? Pazienza, ne ho uno vecchio. Grazie mille, mi hai salvato la bottega! Ascolta: torna in <b>taverna</b>. Ora che nessuno ha più i pidocchi, ci saranno sicuramente marinai disposti a unirsi alla tua <b>ciurma</b>."
+],
+"So, der Essig ist da! Grazie mille, du hast meinen Laden gerettet! Hör zu: Geh nochmals in die <b>Taverne</b>. Jetzt, wo niemand mehr Läuse hat, sitzen dort sicher Seeleute, die sich deiner <b>Crew</b> anschliessen.": [
+"There, the vinegar is here! Grazie mille, you saved my shop! Listen: go back to the <b>tavern</b>. Now that nobody has lice any more, there are sure to be sailors there who will join your <b>crew</b>.",
+"Ecco l'aceto! Grazie mille, mi hai salvato la bottega! Ascolta: torna in <b>taverna</b>. Ora che nessuno ha più i pidocchi, ci saranno sicuramente marinai disposti a unirsi alla tua <b>ciurma</b>."
+],
+"Läusekamm voller Läuse und Lotion": [
+"Lice comb full of lice and lotion",
+"Pettine pieno di pidocchi e lozione"
+],
+"Da liegen Figaros stählerner <b>Läusekamm</b> und eine Flasche <b>Lotion</b>. Er hat gesagt, die Zähne des Kamms verbiegen sich nie... und darin zappeln noch ein paar lebende <b>Läuse</b>!": [
+"There lie Figaro's steel <b>lice comb</b> and a bottle of <b>lotion</b>. He said the comb's teeth never bend... and a few live <b>lice</b> are still wriggling in it!",
+"Lì ci sono il <b>pettine d'acciaio</b> di Figaro e una bottiglia di <b>lozione</b>. Ha detto che i denti del pettine non si piegano mai... e ci si dimenano ancora alcuni <b>pidocchi</b> vivi!"
+],
+"Figaros stählerner Läusekamm, noch voller lebender <b>Läuse</b>. Er riecht nach Wundermittel. Ob er noch zu etwas gut ist?": [
+"Figaro's steel lice comb, still full of live <b>lice</b>. It smells of miracle tonic. Might it still be good for something?",
+"Il pettine d'acciaio di Figaro, ancora pieno di <b>pidocchi</b> vivi. Puzza di intruglio miracoloso. Servirà a qualcosa?"
 ]
 }
