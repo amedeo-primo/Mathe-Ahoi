@@ -710,9 +710,9 @@ const SCN={
     R(117,86,1,8,'#2a2a2a');R(112,94,10,6,'#2a2a30');R(111,94,12,2,'#3a3a44');
     // Regale mit Tiefe und Konsolen, darauf verschiedene Flaschen, Krüge und Gläser
     for(const [y,tilt] of [[36,.03],[58,-.025],[80,.02]]){
-      for(let x=168;x<308;x++){const yy=y+Math.round((x-238)*tilt);R(x,yy-2,1,2,'#7a5030');R(x,yy,1,3,'#5e3a1a');R(x,yy+3,1,1,'#2a180c')}
-      for(const bx of [176,238,298]){const yy=y+Math.round((bx-238)*tilt);R(bx,yy+3,2,5,'#3a2414');for(let q=0;q<4;q++)R(bx+2-q,yy+3+q,1,1,'#3a2414')}
-      let x=171;while(x<300){const yy=y-2+Math.round((x-238)*tilt),typ=(hsh(x,y*3)*7)|0,col=['#2f6a32','#6a2a1e','#3a4a7a','#8a6a2a','#5a2a5a','#2a5a5a'][(hsh(x,y*5)*6)|0],hi='#ffffff55';
+      for(let x=168;x<268;x++){const yy=y+Math.round((x-238)*tilt);R(x,yy-2,1,2,'#7a5030');R(x,yy,1,3,'#5e3a1a');R(x,yy+3,1,1,'#2a180c')}
+      for(const bx of [176,222,260]){const yy=y+Math.round((bx-238)*tilt);R(bx,yy+3,2,5,'#3a2414');for(let q=0;q<4;q++)R(bx+2-q,yy+3+q,1,1,'#3a2414')}
+      let x=171;while(x<258){const yy=y-2+Math.round((x-238)*tilt),typ=(hsh(x,y*3)*7)|0,col=['#2f6a32','#6a2a1e','#3a4a7a','#8a6a2a','#5a2a5a','#2a5a5a'][(hsh(x,y*5)*6)|0],hi='#ffffff55';
         if(typ===0){R(x,yy-11,5,11,col);R(x+1,yy-14,3,3,col);R(x+2,yy-17,1,3,col);R(x+2,yy-18,1,1,'#c8a870');R(x+1,yy-10,1,8,hi);R(x,yy-7,5,3,'#e8dcc0');R(x+1,yy-6,3,1,'#8a2a24');x+=7}
         else if(typ===1){for(let q=0;q<8;q++){const w=Math.round(3+Math.sin(q/7*Math.PI)*2.5);R(x+4-w,yy-1-q,2*w,1,col)}R(x+3,yy-11,2,3,col);R(x+3,yy-12,2,1,'#c8a870');R(x+2,yy-7,1,4,hi);x+=10}
         else if(typ===2){R(x,yy-9,6,9,col);R(x+1,yy-11,4,2,col);R(x+2,yy-13,2,2,col);R(x+1,yy-8,1,6,hi);R(x+1,yy-6,4,2,'#d8c8a0');x+=8}
@@ -721,7 +721,13 @@ const SCN={
         else if(typ===5&&hsh(x,y)<.5){R(x-1,yy-4,11,4,col);R(x+10,yy-3,3,2,col);R(x,yy-3,8,1,hi);x+=14}
         else{R(x,yy-13,4,13,col);R(x+1,yy-16,2,3,col);R(x+1,yy-17,2,1,'#c8a870');R(x+1,yy-12,1,10,hi);x+=6}
         x+=hsh(x,y*9)<.3?3:1}}
-    R(166,30,3,58,'#3a2414');R(307,30,3,58,'#3a2414');web(270,14,1);
+    R(166,30,3,58,'#3a2414');R(267,30,3,58,'#3a2414');web(270,14,1);
+    // Küchentür hinter dem Tresen: Bohlentür mit Eisenbändern, Bullauge mit Goldrand, warmes Küchenlicht dahinter
+    {const x0=276,x1=308,y0=54,y1=118;R(x0-4,y0-6,x1-x0+8,6,'#2a160a');R(x0-4,y0-6,x1-x0+8,1,'#6a4428');R(x0-4,y0,4,y1-y0,'#2a160a');R(x1,y0,4,y1-y0,'#2a160a');R(x0-3,y0,1,y1-y0,'#5a3a20');
+     for(let x=x0;x<x1;x++){const pl=(x-x0)/8|0;for(let y=y0;y<y1;y++)R(x,y,1,1,(x-x0)%8===0?'#24140a':hsh(x,y)<.04?'#3a2212':pl%2?'#5a3418':'#4e2e16')}
+     for(const yb of [y0+8,y1-14]){R(x0,yb,x1-x0,3,'#2e2e36');R(x0,yb,x1-x0,1,'#5a5a66');for(let x=x0+3;x<x1;x+=6)R(x,yb+1,1,1,'#8a8a96')}
+     R(x1-6,y0+38,3,6,'#2e2e36');R(x1-5,y0+40,2,2,'#c8a050');
+}
     // Spielautomat «Funktionen-Schatz»: Holzgehäuse mit Messing, gewölbter Aufsatz, drei Walzen hinter Glas, Hebel, Münzschale
     {const x=64,y=66;R(x-2,y+54,34,3,'#00000060');
      R(x+2,y+50,3,5,'#3a2414');R(x+25,y+50,3,5,'#3a2414');
@@ -739,7 +745,6 @@ const SCN={
     for(let k=0;k<26;k++)for(let q=0;q<5;q++)if((k+q)%3===0)R(2+k-q,22+q*7+Math.round(Math.sin(k/3)*2),1,1,'#8a7a60');for(const [x,y,c] of [[6,30,'#f0d8c8'],[14,38,'#e8a080'],[9,46,'#f4e8e0']])R(x,y,3,2,c);
     R(9,54,2,18,'#5a5a66');R(4,56,12,2,'#5a5a66');R(3,68,4,3,'#5a5a66');R(13,68,4,3,'#5a5a66');R(6,70,8,2,'#5a5a66');R(9,52,2,2,'#4a4a56');
     // schiefes Bild
-    for(let k=0;k<20;k++)R(270+k*1.4,92+Math.round(k*.35),2,1,'#8a6a40');R(272,94,26,15,'#2a5a8a');R(276,101,18,4,'#4a2c16');R(284,96,1,6,'#c0c8e0');
     // schmutziger Dielenboden
     // Dielen laufen in die Tiefe auf einen Fluchtpunkt zu
     for(let y=120;y<180;y++){const sc=(y-40)/140;for(let x=0;x<320;x++){const xb=160+(x-160)/sc,pl=Math.floor((xb+400)/26),u=((xb+400)%26)/26,n=hsh(x,y),sh=hsh(pl,3);let cc=sh<.33?(n<.5?'#6a4426':'#704a2a'):sh<.66?(n<.5?'#62401f':'#684626'):(n<.5?'#744c2c':'#7a5230');
@@ -768,7 +773,7 @@ const SCN={
     // Treppe zu den Kammern, links an der Wand
     for(let k=0;k<9;k++){const sx2=0,sy2=118-k*9,w=24-k*1;R(sx2,sy2,w,3,'#7a4a24');R(sx2,sy2,w,1,'#a8703a');R(sx2,sy2+3,w,6,'#4a2c16')}for(let k=0;k<10;k++)R(22-k,118-k*9-12,2,14,'#3a2414');for(let y=0;y<84;y++)R(24-Math.round(y/9),106-y,2,1,'#5a3a20');
     // Licht nur von Feuer und Kerzen, sonst warme Dämmerung (gerastert in Stufen)
-    {const im=G.getImageData(0,0,320,180),D=im.data,B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],SRC=[[117,104,1.3,95],[118,40,.75,105],[232,34,.75,105],[79,86,.22,28],[40,40,.18,40],[44,134,.6,42],[140,142,.6,42]];
+    {const im=G.getImageData(0,0,320,180),D=im.data,B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],SRC=[[117,104,1.3,95],[118,40,.75,105],[232,34,.75,105],[292,76,.55,30],[79,86,.22,28],[40,40,.18,40],[44,134,.6,42],[140,142,.6,42]];
      for(let y=0;y<180;y++)for(let x=0;x<320;x++){let L=.27;for(const [sx,sy,I,Rr] of SRC){const d=Math.hypot(x-sx,(y-sy)*1.15);if(d<Rr)L+=I*Math.pow(1-d/Rr,1.6)}L=Math.min(1.15,L);const q=.13,lv=Math.floor(L/q+B4[(y&3)*4+(x&3)]/16)*q,i=(y*320+x)*4;
        D[i]=Math.min(255,D[i]*lv*1.06);D[i+1]=Math.min(255,D[i+1]*lv*.95);D[i+2]=Math.min(255,D[i+2]*lv*.78)}
      G.putImageData(im,0,0)}
@@ -812,6 +817,11 @@ const SCN={
    {R(0,0,7,180,'#120804');R(6,0,1,180,'#5a2e12');for(let y=0;y<180;y+=2)if(hsh(6,y)<.5)R(6,y,1,1,'#a8501c');R(0,40,9,3,'#1e0e06');R(0,130,9,3,'#1e0e06');R(7,41,2,1,'#7a3a14');R(7,131,2,1,'#7a3a14')}
    // düstere Vignette und Rauchschleier
    {const gv=g.createRadialGradient(160,100,60,160,100,210);gv.addColorStop(0,'rgba(10,4,0,0)');gv.addColorStop(1,'rgba(10,4,0,.55)');g.fillStyle=gv;g.fillRect(0,0,320,180);g.fillStyle='rgba(120,110,100,.06)';g.fillRect(0,(t%40)/2,320,40)}
+   // Bullauge der Küchentür mit Goldrand; dahinter flackert das Küchenfeuer
+   {const cx=292,cy=76,fk=(t*7+(t>>2))%9;for(let y=-8;y<=8;y++)for(let x=-8;x<=8;x++){const d=Math.hypot(x,y);if(d>8.2)continue;const px=cx+x,py=cy+y;
+     if(d>7.7)R(px,py,1,1,'#3a2808');else if(d>5.2&&d<=5.9)R(px,py,1,1,'#4a3008');else if(d>5.6){R(px,py,1,1,x+y<-3?'#ffe890':x+y>4?'#a87820':'#e8b840');if(Math.abs(d-7)<.5&&((Math.round(Math.atan2(y,x)*8/Math.PI)+16)%2===0))R(px,py,1,1,'#5a4010')}
+     else R(px,py,1,1,d<1.8+(fk>6?.6:0)?'#fff4d0':((x-y+fk)%6===0?'#ffc070':d<3.6?'#f8b060':'#d8783a'))}
+    R(cx-3,cy-3,2,1,'#ffffff');R(cx-3,cy-2,1,1,'#ffffff');const gr=g.createRadialGradient(cx,cy,5,cx,cy,22);gr.addColorStop(0,`rgba(255,200,110,${(.22+fk*.012).toFixed(3)})`);gr.addColorStop(1,'rgba(255,200,110,0)');g.fillStyle=gr;g.fillRect(cx-22,cy-22,44,44)}
    if(first&&!RM){clearInterval(tavTimer);let k=0;tavTimer=setInterval(()=>{if(scene!=='taverne'){clearInterval(tavTimer);fireBed(false);return}SCN.taverne(++k)},90)}
   },
  dorf(t){const first=t===undefined;t=t||0;sd=41;
