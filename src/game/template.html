@@ -13,7 +13,7 @@
 .spr{position:absolute;background-repeat:no-repeat;background-size:900% 100%;image-rendering:pixelated;pointer-events:none;width:15%;aspect-ratio:48/60;transform:translateX(-50%)}
 .spr.walk{animation:sw .8s steps(8) infinite}
 @keyframes sw{from{background-position:12.5% 0}to{background-position:112.5% 0}}
-.spr.big{width:17%}
+.spr.big{width:17%}.kerkerBtn{position:absolute;right:1.2%;top:2.5%;z-index:5;font:400 10px/1.3 var(--px);color:#fff3d6;background:#140a04e0;border:2px solid var(--gold);border-radius:4px;padding:6px 8px;min-height:0;cursor:pointer;box-shadow:none}.kerkerBtn:hover{background:#3a2414}.plaus{position:absolute;left:48%;top:26%;width:4.4%;aspect-ratio:1.3;background:#2a1408;border:1px solid #f6e6c0;border-radius:45%;pointer-events:none;animation:plRun 2.6s linear infinite,plHop .4s ease-in-out infinite alternate}@keyframes plRun{from{transform:rotate(var(--a)) translateX(820%) rotate(calc(-1*var(--a))) scaleY(.9)}to{transform:rotate(calc(var(--a) + 360deg)) translateX(820%) rotate(calc(-1*var(--a) - 360deg)) scaleY(.9)}}@keyframes plHop{from{margin-top:0}to{margin-top:-4%}}
 .hs{position:absolute;background:transparent;border:2px dashed transparent;border-radius:4px;min-height:0;padding:0;box-shadow:none;cursor:pointer}
 .hs:hover,.hs:focus-visible{border-color:#fff3c4aa;background:#fff3c411}
 .hs.locked{cursor:default}
@@ -1394,8 +1394,10 @@ function stripR(e){const key=JSON.stringify(e);if(stripRC.has(key))return stripR
   let L=LPC.body[b].filter(l=>!l[3]||l[3]==='neutral');for(const cat of LAYERCATS){const it=LPC.it[cat]&&LPC.it[cat][e[cat]];if(it&&it[b])L=L.concat(it[b])}
   L=L.slice().sort((p,q)=>p[1]-q[1]);const c=document.createElement('canvas');c.width=FW*9;c.height=FH;const x=c.getContext('2d');for(const l of L)x.drawImage(lyrR(l[0],col(l[2])),0,0);
   const u=c.toDataURL();stripRC.set(key,u);return u}
+function plausAdd(d){if(!d||d.querySelector('.plaus'))return;for(let k=0;k<6;k++){const l=document.createElement('i');l.className='plaus';l.style.setProperty('--a',(k*60)+'deg');l.style.animationDelay=(-k*.37)+'s,'+(-k*.23)+'s';d.appendChild(l)}}
+function plausSync(){const s=P()&&S(),on=!!(s&&s.laeuse&&!s.laeuseWeg);document.querySelectorAll('.spr.big').forEach(d=>{if(on)plausAdd(d);else d.querySelectorAll('.plaus').forEach(l=>l.remove())})}
 function player(x1,y){ // Spielfigur läuft von links ins Bild und dreht sich dann zum Publikum
-  const d=sprite(P()?P().eq:{},x1,y,'big');layer.appendChild(d);
+  const d=sprite(P()?P().eq:{},x1,y,'big');layer.appendChild(d);if(P()&&S().laeuse&&!S().laeuseWeg)plausAdd(d);
   if(!LPC.ok||!LPC.okR||!P())return d;
   const e=Object.assign({},DEF,P().eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];
   const front=d.style.backgroundImage;d.style.backgroundImage=`url(${stripR(e)})`;d.classList.add('walk');d.style.transition='none';d.style.left=(-8/3.2)+'%';
@@ -1582,7 +1584,7 @@ const orb=a=>[ORB.cx+ORB.rx*Math.cos(a*Math.PI/180),ORB.cy-ORB.ry*Math.sin(a*Mat
 const POS={hafen:orb(ANG.hafen),grotte:orb(ANG.grotte),turm:orb(ANG.turm)};
 let boatAt='hafen';
 const boatImg=pix(24,24,R=>{R(3,15,18,4,'#7a4a24');R(5,19,14,2,'#5e3a1a');R(11,3,2,12,'#3a2414');R(5,5,6,8,'#f4ecd6');R(13,4,7,9,'#f4ecd6');R(11,1,5,3,'#140a04');R(13,2,1,1,'#fff')});
-function go(sc){scene=sc;if(bg.width!==320){bg.width=320;bg.height=180}layer.innerHTML='';layer.classList.remove('night','warm');status.textContent='';$('task').classList.remove('show');$('task').innerHTML='';CUR=null;$('dark').style.background='none';SCN[sc]();(ENTER[sc]||(()=>{}))();if(P()&&S().verhaftet&&sc!=='gefaengnis'){const EX=['Zurück zur Karte','Zur Karte','Zurück ins Dorf','Zum Dorf','Zum Hafen','Zum Leuchtturm','Zur Schatzhöhle'];layer.querySelectorAll('.hs').forEach(h=>{if(EX.includes(h.dataset.k))h.remove()});layer.querySelectorAll('.tag').forEach(e=>{if(/^←|→$/.test(e.textContent.trim()))e.remove()});hot(240,2,78,14,'Zurück in den Kerker',()=>go('gefaengnis'));tag(244,4,_`⛓ Zurück in den Kerker`)}musicPlay(sc)}
+function go(sc){scene=sc;if(bg.width!==320){bg.width=320;bg.height=180}layer.innerHTML='';layer.classList.remove('night','warm');status.textContent='';$('task').classList.remove('show');$('task').innerHTML='';CUR=null;$('dark').style.background='none';SCN[sc]();(ENTER[sc]||(()=>{}))();if(P()&&S().verhaftet&&sc!=='gefaengnis'){const EX=['Zurück zur Karte','Zur Karte','Zurück ins Dorf','Zum Dorf','Zum Hafen','Zum Leuchtturm','Zur Schatzhöhle'];layer.querySelectorAll('.hs').forEach(h=>{if(EX.includes(h.dataset.k))h.remove()});layer.querySelectorAll('.tag').forEach(e=>{if(/^←|→$/.test(e.textContent.trim()))e.remove()});const kb=document.createElement('button');kb.className='kerkerBtn';kb.dataset.k='Zurück in den Kerker';kb.textContent=_`⛓ Zurück in den Kerker`;kb.onclick=()=>{if(!busy)go('gefaengnis')};layer.appendChild(kb)}musicPlay(sc)}
 const ENTER={
  karte(){
   if(P()&&!S().strand){go('strand');return}
@@ -1678,7 +1680,7 @@ const ENTER={
   hb(B.brunnen,'Zum Brunnen',at(cxm(B.brunnen)-20,()=>say(me(),_`Ein alter <b>Brunnen</b>. Tief unten glitzert das Wasser. Ob da unten wohl etwas liegt?`)));
   hb(B.brett,'Zum Anschlagbrett',at(cxm(B.brett),()=>say(N,_`Am <b>Anschlagbrett</b> hängen drei Zettel:<br>«Gesucht: kräftige Hände für die Zimmerei.»<br>«<b>Bekanntmachung des Gouverneurs: Illegale Crews sind verboten!</b> Wer ohne Erlaubnis eine Crew anheuert, kommt in den Kerker!»<br>«Frischer Fisch jeden Morgen am Hafen.»`)));
   const pet=()=>{sfx('meow');const st=S();if(!P())return;if(st.laeuse){say(N,_`Die Katze schnurrt und reibt sich an deinem Bein. Am Kopf juckt es dich immer noch...`);return}
-    st.laeuse=true;save();quest();say(me(),_`Du streichelst die Katze. Sie schnurrt zufrieden... Moment, warum juckt es plötzlich so am Kopf? Igitt, <b>Läuse</b>! Sobald ich Zeit habe, sollte ich wohl zum <b>Barbier</b> gehen.`)};
+    st.laeuse=true;save();quest();plausSync();say(me(),_`Du streichelst die Katze. Sie schnurrt zufrieden... Moment, warum juckt es plötzlich so am Kopf? Igitt, <b>Läuse</b>! Sobald ich Zeit habe, sollte ich wohl zum <b>Barbier</b> gehen.`)};
   hot(dorfCat-14,146,30,22,'Streichle die Katze',()=>walkTo(Math.max(14,dorfCat-26),pet));
   hot(138,148,32,26,'Streichle die rote Katze',at(134,pet));
   if(B.barbier)hb(B.barbier,'Zum Barbier',at(cxm(B.barbier),()=>S().laeuse||S().barb?go('barbier'):say(N,_`Der <b>Barbier</b> hat gerade keine Kundschaft und döst hinter der Tür. Komm wieder, wenn dich etwas juckt.`)));

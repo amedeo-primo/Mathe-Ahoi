@@ -232,7 +232,7 @@ function checkBarb(){const q=BQ,v1=$('b1').value,msg=m=>{$('bRes').innerHTML=`<p
 function figBravo(){if(typeof sfx==='function')sfx('snip')}
 function barbDone(ok,solHtml){const s=S(),p=P(),F=NPC.fidelio.name;let extra='';stat('barb',ok);if(ok)figBravo();
   if(ok){p.t+=1;p.score=(p.score||0)+1;if((s.barb||0)<BARB_ZIEL){s.barb=(s.barb||0)+1;
-      if(s.barb===4){s.laeuseWeg=true;extra=_` Die <b>Läuse</b> sind weg!`;setTimeout(()=>toast(ICON.kamm,_`Endlich`,_`Keine Läuse mehr`),700);quest()}
+      if(s.barb===4){s.laeuseWeg=true;setTimeout(plausSync,50);extra=_` Die <b>Läuse</b> sind weg!`;setTimeout(()=>toast(ICON.kamm,_`Endlich`,_`Keine Läuse mehr`),700);quest()}
       if(s.barb===2){s.stange=true;p.t+=3;extra=_` Die Stube ist wieder in Ordnung, +3 Dublonen!`}
       if(s.barb>=BARB_ZIEL){s.barbFertig=true;p.t+=5;extra+=_` Figaro ist gerettet, +5 Dublonen!`}}
     save();hud();document.querySelectorAll('.prog i').forEach((b,i)=>b.classList.toggle('on',i<Math.min(s.barb,BARB_ZIEL)));
