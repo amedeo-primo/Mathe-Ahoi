@@ -339,10 +339,10 @@ SCN.barbier=function(t,force){const first=t===undefined;t=t||0;sd=61;const kamm=
    R(0,0,320,10,'#4a2c16');for(let k=0;k<7;k++){const x0=-40+k*66,x1=x0+(x0-160)*.35;for(let y=0;y<18;y++){const xx=Math.round(x0+(x1-x0)*y/18);R(xx,y,10,1,y===17?'#2a180c':'#6a4024');R(xx,y,2,1,'#8a5a30')}}
    R(0,10,320,3,'#3a2414');R(0,13,320,2,'#7a4a28');for(let x=0;x<320;x+=3)R(x,15,1,1,'#00000033');
    // Steinbogen links: Durchgang ins Hinterzimmer
-   {const cx=86,cy=52,r=22;for(let y=cy-r;y<120;y++)for(let x=cx-r;x<cx+r;x++){if(y<cy&&Math.hypot(x-cx,y-cy)>r)continue;const d=(y-(cy-r))/(120-(cy-r));R(x,y,1,1,y>104?(hsh(x,y)<.5?'#8a5a34':'#7e5230'):d<.3?'#f6c878':'#e8a860')}
+   {const cx=86,cy=52,r=22;for(let y=cy-r;y<120;y++)for(let x=cx-r;x<cx+r;x++){if(y<cy&&Math.hypot(x-cx,y-cy)>r)continue;const d=(y-(cy-r))/(120-(cy-r));const lw=Math.max(0,1-Math.hypot(x-(cx+11),(y-60)*1.2)/24),n=hsh(x>>1,y>>1),dk=1-d*.55,c=y>104?[60,40,26]:[[46,32,26],[52,36,28],[40,28,22]][Math.floor(n*3)],br=(.55+lw*1.6)*dk;R(x,y,1,1,`rgb(${Math.min(255,Math.round(c[0]*br*1.3))},${Math.min(255,Math.round(c[1]*br*1.1))},${Math.round(c[2]*br*.8)})`)}
      // Kellerabgang: Treppe nach unten, Laterne, Fass
-     for(let y=34;y<104;y++)for(let x=cx-20;x<cx+21;x++){if(Math.hypot(x-cx,y-cy)>r-1&&y<cy)continue;if(((x>>2)+(y>>2)*3)%7===0)R(x,y,1,1,'#d89048')}
-     R(cx-12,104,28,16,'#4a3a3a');R(cx-10,105,24,15,'#120a06');for(let i=0;i<5;i++){const y=105+i*3;R(cx-10,y,24,2,['#b07a4a','#8a5a34','#5e3c22','#3a2414','#22160c'][i]);R(cx-10,y+2,24,1,'#0a0604')}R(cx-12,104,28,1,'#9a8e94');
+     for(let y=34;y<104;y++)for(let x=cx-20;x<cx+21;x++){if(Math.hypot(x-cx,y-cy)>r-1&&y<cy)continue;const yy=y+(x>>3)%2*3;if(yy%6===0||(x+(Math.floor(yy/6)%2)*4)%8===0){const lw=Math.max(0,1-Math.hypot(x-(cx+11),(y-60)*1.2)/24);R(x,y,1,1,`rgba(14,8,6,${(.7-lw*.4).toFixed(2)})`)}}
+     R(cx-12,104,28,16,'#4a3a3a');R(cx-10,105,24,15,'#120a06');for(let i=0;i<5;i++){const y=105+i*3;R(cx-10,y,24,2,['#6a4a30','#523822','#3a2818','#261a10','#160e08'][i]);R(cx-10,y+2,24,1,'#0a0604')}R(cx-12,104,28,1,'#9a8e94');
      R(cx+14,88,2,32,'#6a4024');R(cx+14,88,8,2,'#8a5a30');R(cx-12,88,2,16,'#6a4024');R(cx-12,88,26,1,'#8a5a30');
      R(cx+8,56,6,8,'#3a2a1a');R(cx+9,58,4,5,'#ffe080');R(cx+10,54,2,2,'#3a2a1a');
      ell(cx+15,78,5,2,'#6a4024');R(cx+10,78,10,12,'#8a5a30');R(cx+10,81,10,1,'#3a2a1a');R(cx+10,86,10,1,'#3a2a1a');ell(cx+15,90,5,2,'#5a3a1e');
@@ -420,7 +420,7 @@ SCN.barbier=function(t,force){const first=t===undefined;t=t||0;sd=61;const kamm=
    // Vordergrund links: Flaschen und Pinsel
    for(const [x,h,cl] of [[2,22,'#2a4ab8'],[9,16,'#3a5ac8'],[15,26,'#5a3a1e']]){R(x,180-h,6,h,cl);R(x+2,180-h-4,2,4,cl);R(x+1,180-h+2,1,h-4,'#ffffff44')}for(let k=0;k<5;k++)R(22+k,152,1,10,'#3a2a1a');R(21,162,8,18,'#7a5030');
    // Licht: Sonne durchs Bogenfenster, warmes Licht aus dem Hinterzimmer, gerastert
-   {const im=G.getImageData(0,0,320,180),D=im.data,B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],SRC=[[86,92,.55,70],[188,60,.6,100],[33,52,.25,40],[160,60,.35,140]];
+   {const im=G.getImageData(0,0,320,180),D=im.data,B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],SRC=[[97,60,.16,22],[188,60,.6,100],[33,52,.25,40],[160,60,.35,140]];
     for(let y=0;y<180;y++)for(let x=0;x<320;x++){let L=.42;for(const [sx,sy,I,Rr] of SRC){const d=Math.hypot(x-sx,(y-sy)*1.1);if(d<Rr)L+=I*Math.pow(1-d/Rr,1.5)}
       if(y>120){const hw=24+(y-120)*.5;if(Math.abs(x-188+(y-120)*.2)<hw)L+=.2}
       L=Math.min(1.15,L);const q=.12,lv=Math.floor(L/q+B4[(y&3)*4+(x&3)]/16)*q,i=(y*320+x)*4,cool=x>250?.04:0;D[i]=Math.min(255,D[i]*lv*(1.04-cool));D[i+1]=Math.min(255,D[i+1]*lv*.97);D[i+2]=Math.min(255,D[i+2]*lv*(.86+cool*2))}
@@ -433,6 +433,9 @@ SCN.barbier=function(t,force){const first=t===undefined;t=t||0;sd=61;const kamm=
   {const cx=262,cy=44,ell=(a,b,rx,ry,col)=>{for(let y=-ry;y<=ry;y++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(y*y)/(ry*ry))));R(a-w,b+y,2*w,1,col)}};
    R(cx,0,1,cy-12,'#3a3a44');for(let k=-8;k<=8;k+=4)R(cx+k,cy-9+Math.abs(k)/4,1,17-Math.abs(k)/4,'#c8a050');ell(cx,cy-9,9,3,'#c8a050');R(cx-9,cy+8,19,2,'#a88a3a');R(cx-6,cy+3,13,1,'#8a6a2a');
    const hop=(t>>3)%5===0?-2:0,fl=(t>>2)%9===0,turn=(t>>4)%2;R(cx-2,cy-1+hop,4,3,'#f0d020');R(cx+(turn?1:-3),cy-2+hop,2,2,'#f0d020');R(cx+(turn?3:-4),cy-1+hop,1,1,'#e87020');R(cx+(turn?1:-2),cy-2+hop,1,1,'#1a1a1a');R(cx+(turn?-3:2),cy+hop,1+(fl?1:0),fl?1:2,'#d0b010')}
+  // Kellerlaterne im Durchgang: flackernde Flamme und schwacher Schein
+  {const fl=.8+Math.sin(t/2.1)*.12+((t*7)%5)/30,gr=g.createRadialGradient(97,60,0,97,60,20*fl);gr.addColorStop(0,`rgba(255,190,100,${(.32*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,190,100,0)');g.fillStyle=gr;g.fillRect(77,40,40,40);
+   const f=t%4;R(95,58,4,5,'#e8a040');R(96,59-(f>>1),2,3+(f>>1),'#ffe080');R(96+(f%2),58-(f>>1),1,1,'#fff6c8')}
   // Staub im Sonnenstrahl
   for(let k=0;k<16;k++){const ph=t*.04+k*1.9,y=Math.round(40+((k*37+t*.25)%130)),hw=y>120?24+(y-120)*.5:20,x=Math.round(188-(y>120?(y-120)*.2:0)+(((k*29)%40)/40*2-1)*hw*.8+Math.sin(ph)*3);R(x,y,1,1,k%3?'#fff6d866':'#ffffffaa')}
   if(first&&!RM){clearInterval(barbTimer);let k=0;barbTimer=setInterval(()=>{if(scene!=='barbier'){clearInterval(barbTimer);return}SCN.barbier(++k)},120)}
