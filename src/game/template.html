@@ -1192,7 +1192,7 @@ function fogCv(list){const key=list.map(f=>f.join(',')).join(';');if(fogCache[ke
 let mapShore=null;
 function mapPaint(t,f){f=f||0;g.drawImage(mapBase,0,0);
   // Brandung: Schaumsaum läuft an den Strand und zieht sich zurück
-  if(!mapShore){mapShore=[];for(let y=0;y<180;y++)for(let X=0;X<320;X++){const d=islD(X*3/32,y*3/32);if(d>1.0&&d<1.075)mapShore.push([X,y,d])}}
+  if(!mapShore){mapShore=[];const md=mapBase.getContext('2d').getImageData(0,0,320,180).data,isW=(r,g2,b)=>(b>r+30&&b>=g2)||(r>225&&g2>225&&b>195&&Math.abs(r-g2)<8);for(let y=0;y<180;y++)for(let X=0;X<320;X++){const d=islD(X*3/32,y*3/32);if(d<=1.0||d>=1.075)continue;const o=(y*320+X)*4;if(isW(md[o],md[o+1],md[o+2]))mapShore.push([X,y,d])}}
   {const ph=(f%40)/40,w=1.0+.065*(1-Math.abs(ph*2-1));g.fillStyle='#eef6f4';for(const [X,y,d] of mapShore){if(Math.abs(d-w)<.006&&hsh(X,y+(f>>3))<.8)g.fillRect(X,y,1,1)}g.fillStyle='rgba(238,246,244,.35)';for(const [X,y,d] of mapShore)if(d<w-.004&&hsh(X*3,y)<.25)g.fillRect(X,y,1,1)}
   // Schatten unter den Nebelwolken und ziehende Wolkenschatten
   {const fl=typeof fogList==='function'?fogList():[];g.fillStyle='rgba(20,34,40,.13)';for(const [fx,fy] of fl){const lx=fx*32/3+7,ly=fy*32/3+9;g.beginPath();g.ellipse(lx,ly,24,11,0,0,7);g.fill()}
