@@ -95,24 +95,7 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
      const f=[P(xa+8,z0+.05,0),P(xb+8,z0+.05,0),P(xb+8,z1+.05,0),P(xa+8,z1+.05,0)];G.fillStyle='rgba(150,180,240,.16)';G.beginPath();f.forEach(([a,b],i)=>i?G.lineTo(a,b):G.moveTo(a,b));G.closePath();G.fill();
      KP.shaft={q,f}}
     // ---- Tisch des Kerkermeisters vorne rechts: schwere Bohlen, Zarge, Beine mit Querstrebe; Buch, Feder, Tintenfass, Kerze, Krug, Brot, Schlüsselbund ----
-    {const x0=258,x1=318,yt=138,yf=147,ell2=(cx,cy,rx,ry,c)=>{for(let y=-ry;y<=ry;y++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(y*y)/(ry*ry))));R(cx-w,cy+y,2*w,1,c)}};
-     ell2(288,177,34,4,'rgba(10,6,8,.55)');
-     for(const [lx,ly,h,c] of [[x0+8,yf,16,'#3e2614'],[x1-10,yf,16,'#3e2614']])R(lx,ly,4,h,c);
-     for(let y=yt;y<yf;y++){const k=(y-yt)/(yf-yt),xa=Math.round(x0+6-k*6),xb=Math.round(x1-4+k*2);for(let x=xa;x<xb;x++){const pl=Math.floor((y-yt)/3),gap=(y-yt)%3===2,gr=Math.sin(x*.7+pl*3)>.82;R(x,y,1,1,gap?'#3a2212':gr?'#6a4224':pl%2?'#7e5232':'#8a5a36')}}
-     R(x0+6,yt,x1-x0-10,1,'#b0804c');R(x0,yf,x1-x0+2,1,'#c08a52');R(x0,yf+1,x1-x0+2,5,'#5a3a1e');R(x0,yf+1,x1-x0+2,1,'#7a5030');R(x0,yf+5,x1-x0+2,1,'#2a180c');
-     for(const lx of [x0+1,x1-4]){R(lx,yf+6,5,24,'#4a2e18');R(lx,yf+6,1,24,'#7a5030');R(lx+4,yf+6,1,24,'#2a180c')}R(x0+5,yf+22,x1-x0-8,3,'#4a2e18');R(x0+5,yf+22,x1-x0-8,1,'#6a4426');
-     // aufgeschlagenes Buch mit Zeilen und Feder im Tintenfass
-     R(266,139,22,6,'#e8dcc0');R(276,139,2,6,'#b8a888');R(266,145,22,1,'#6a5a40');for(let k=0;k<3;k++){R(268,140+k*2,7,1,'#8a7a60');R(279,140+k*2,7,1,'#8a7a60')}R(265,139,1,6,'#5a2a1a');R(288,139,1,6,'#5a2a1a');
-     R(291,139,4,4,'#1a1a22');R(291,139,4,1,'#4a4a56');R(293,131,1,8,'#e8e4dc');R(292,131,2,3,'#ffffff');
-     // Zinnkrug, Brotlaib, Kerze auf Teller
-     R(298,134,7,8,'#7a7a88');R(298,134,7,1,'#b8b8c4');R(299,135,1,6,'#a8a8b4');R(305,136,2,4,'#7a7a88');R(298,141,7,1,'#4a4a56');
-     ell2(311,142,5,2,'#a8743a');ell2(311,141,4,1,'#c8904e');R(309,141,1,1,'#e0b070');
-     ell2(283,146,4,1,'#8a8a96');R(282,139,3,7,'#efe6d2');R(282,139,1,7,'#ffffff');R(284,142,1,3,'#d8ccb0');
-     // Schlüsselbund hängt über die Tischkante
-     for(let a=0;a<12;a++)R(272+Math.round(Math.cos(a*.52)*3),151+Math.round(Math.sin(a*.52)*3),1,1,'#c8a050');R(270,153,1,6,'#a88040');R(274,154,1,5,'#a88040');R(270,158,2,1,'#a88040');R(274,158,2,1,'#a88040');
-     // Hocker
-     R(236,156,16,3,'#6a4426');R(236,156,16,1,'#8a5a36');R(237,159,2,14,'#4a2e18');R(249,159,2,14,'#4a2e18');ell2(244,174,9,2,'rgba(10,6,8,.45)');
-     KP.candle=[283,138]}
+    kerkerTisch(R);KP.candle=[283,138];
     // ---- Skelett eines Piraten: an die Zellenwand gelehnt, ein Knie angezogen, Arm am Ring angekettet, Dreispitz mit Totenkopf ----
     {const ox=10,oy=103,Bl='#a89e88',Bm='#867c6a',Bs='#5c5448',O='#1a1416',P=(x,y,c)=>R(ox+x,oy+y,1,1,c);
      const bone=(x0,y0,x1,y1,w)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let k=0;k<=n;k++){const x=Math.round(x0+(x1-x0)*k/n),y=Math.round(y0+(y1-y0)*k/n);for(let q=-1;q<=w;q++)P(x,y+q,q===-1||q===w?O:q===0?Bl:Bm)}P(Math.round(x0)-1,Math.round(y0),O);P(Math.round(x1)+1,Math.round(y1),O)};
@@ -160,6 +143,8 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
    if(KP.candle){const [x,y]=KP.candle,f=(t>>1)%3;glow(x,y-2,12,.3);R(x,y-3-(f>1?1:0),2,3,'#ffb040');R(x,y-4-f%2,1,2,'#fff0b0')}}
   // Tropfen fällt von der Decke in die Pfütze, Ringe breiten sich aus
   {const per=34,ph=t%per;if(ph<10){const y=12+Math.round(ph*ph*1.55);if(y<166)R(212,y,1,2,'#9ab0c8')}else if(ph<22){const r=(ph-10)*1.6,a=1-(ph-10)/12;g.strokeStyle=`rgba(170,190,210,${a.toFixed(2)})`;g.lineWidth=1;g.beginPath();g.ellipse(212.5,167.5,r,r*.25,0,0,7);g.stroke()}if(ph===10&&scene==='gefaengnis'&&typeof splay==='function')splay('tropfen',.35,.9+Math.random()*.2)}
+  // ab und zu rasseln irgendwo Ketten
+  if(scene==='gefaengnis'&&typeof splay==='function'&&Math.random()<.004)splay('ketten',.22+Math.random()*.15,.8+Math.random()*.3);
   // mehrere Ratten huschen umher: rennen, halten an, schnuppern, laufen weiter (auch in den Zellen)
   {const rat=(x,y,dir,ph,run)=>{x=Math.round(x);const F=dir>0?(a,b,w,h,c)=>R(x+a,y+b,w,h,c):(a,b,w,h,c)=>R(x-a-w+1,y+b,w,h,c),leg=run?ph%2:0,sn=!run&&(ph>>1)%2;
      F(0,0,7,3,'#6a5e66');F(1,-1,5,1,'#8a7e86');F(0,2,7,1,'#4a4048');F(6,sn?-1:0,3,2,'#7a6e76');F(6,sn?-2:-1,1,1,'#9a8e96');F(8,sn?-1:0,1,1,'#ffb0b8');F(7,sn?-1:0,1,1,'#1a1a1a');
@@ -169,6 +154,25 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
      if(ph>dur+14)return;rat(x,y,x1>x0?1:-1,t+k,!stop)})}
   if(first&&!RM){clearInterval(kerkerT);let k=0;kerkerT=setInterval(()=>{if(scene!=='gefaengnis'){clearInterval(kerkerT);return}SCN.gefaengnis(++k)},140)}
 };
+// Tisch und Hocker des Kerkermeisters; wird im Hintergrund und auf einer Vordergrund-Ebene gezeichnet, damit Brutus dahinter gehen kann
+function kerkerTisch(R){const x0=258,x1=318,yt=138,yf=147,ell2=(cx,cy,rx,ry,c)=>{for(let y=-ry;y<=ry;y++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(y*y)/(ry*ry))));R(cx-w,cy+y,2*w,1,c)}};
+     ell2(288,177,34,4,'rgba(10,6,8,.55)');
+     for(const [lx,ly,h,c] of [[x0+8,yf,16,'#3e2614'],[x1-10,yf,16,'#3e2614']])R(lx,ly,4,h,c);
+     for(let y=yt;y<yf;y++){const k=(y-yt)/(yf-yt),xa=Math.round(x0+6-k*6),xb=Math.round(x1-4+k*2);for(let x=xa;x<xb;x++){const pl=Math.floor((y-yt)/3),gap=(y-yt)%3===2,gr=Math.sin(x*.7+pl*3)>.82;R(x,y,1,1,gap?'#3a2212':gr?'#6a4224':pl%2?'#7e5232':'#8a5a36')}}
+     R(x0+6,yt,x1-x0-10,1,'#b0804c');R(x0,yf,x1-x0+2,1,'#c08a52');R(x0,yf+1,x1-x0+2,5,'#5a3a1e');R(x0,yf+1,x1-x0+2,1,'#7a5030');R(x0,yf+5,x1-x0+2,1,'#2a180c');
+     for(const lx of [x0+1,x1-4]){R(lx,yf+6,5,24,'#4a2e18');R(lx,yf+6,1,24,'#7a5030');R(lx+4,yf+6,1,24,'#2a180c')}R(x0+5,yf+22,x1-x0-8,3,'#4a2e18');R(x0+5,yf+22,x1-x0-8,1,'#6a4426');
+     // aufgeschlagenes Buch mit Zeilen und Feder im Tintenfass
+     R(266,139,22,6,'#e8dcc0');R(276,139,2,6,'#b8a888');R(266,145,22,1,'#6a5a40');for(let k=0;k<3;k++){R(268,140+k*2,7,1,'#8a7a60');R(279,140+k*2,7,1,'#8a7a60')}R(265,139,1,6,'#5a2a1a');R(288,139,1,6,'#5a2a1a');
+     R(291,139,4,4,'#1a1a22');R(291,139,4,1,'#4a4a56');R(293,131,1,8,'#e8e4dc');R(292,131,2,3,'#ffffff');
+     // Zinnkrug, Brotlaib, Kerze auf Teller
+     R(298,134,7,8,'#7a7a88');R(298,134,7,1,'#b8b8c4');R(299,135,1,6,'#a8a8b4');R(305,136,2,4,'#7a7a88');R(298,141,7,1,'#4a4a56');
+     ell2(311,142,5,2,'#a8743a');ell2(311,141,4,1,'#c8904e');R(309,141,1,1,'#e0b070');
+     ell2(283,146,4,1,'#8a8a96');R(282,139,3,7,'#efe6d2');R(282,139,1,7,'#ffffff');R(284,142,1,3,'#d8ccb0');
+     // Schlüsselbund hängt über die Tischkante
+     for(let a=0;a<12;a++)R(272+Math.round(Math.cos(a*.52)*3),151+Math.round(Math.sin(a*.52)*3),1,1,'#c8a050');R(270,153,1,6,'#a88040');R(274,154,1,5,'#a88040');R(270,158,2,1,'#a88040');R(274,158,2,1,'#a88040');
+     // Hocker
+     R(236,156,16,3,'#6a4426');R(236,156,16,1,'#8a5a36');R(237,159,2,14,'#4a2e18');R(249,159,2,14,'#4a2e18');ell2(244,174,9,2,'rgba(10,6,8,.45)');
+}
 // Gitter über den Zellen, vor den Gefangenen und hinter dem Kerkermeister
 function kerkerGitter(){let c=$('kerkerFG');if(!c){c=document.createElement('canvas');c.id='kerkerFG';c.width=320;c.height=180;c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;z-index:4';layer.appendChild(c)}
   const x=c.getContext('2d'),keep=G;G=x;x.clearRect(0,0,320,180);const {VX,VY,FL,CELLS}=KERKER_P,sx=z=>VX-VX/z,sy=(z,h)=>VY+(FL-VY-h)/z;
@@ -182,10 +186,12 @@ ENTER.gefaengnis=function(){const s=S(),me=()=>P()?esc(db.cur):_`Du`;layer.class
   // in der Zelle im Profil, Blick zum Gang: wirkt hinter dem Gitter natürlicher
   if(LPC.ok&&LPC.okR&&P()){const e=Object.assign({},DEF,P().eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];setTimeout(()=>{if(scene==='gefaengnis'&&pl.isConnected){pl.style.backgroundImage=`url(${stripR(e)})`;pl.style.backgroundPosition='0 0'}},1600)}
   const si=sprite(NPC.silas.eq,162,109,'silas');si.id='silas';si.style.width='8.5%';layer.appendChild(si);
-  const br=sprite(NPC.brutus.eq,120,176,'brutus');br.id='brutus';br._eq=NPC.brutus.eq;br.style.zIndex=5;br.style.width='21%';layer.appendChild(br);if(typeof npcAnim==='function'){npcAnim(si,'silas',{scene:'gefaengnis'});npcAnim(br,'brutus',{scene:'gefaengnis'})}
+  const br=sprite(NPC.brutus.eq,120,166,'brutus');br.id='brutus';br._eq=NPC.brutus.eq;br.style.zIndex=5;br.style.width='21%';layer.appendChild(br);if(typeof npcAnim==='function'){npcAnim(si,'silas',{scene:'gefaengnis'});npcAnim(br,'brutus',{scene:'gefaengnis'})}
   kerkerGitter();
+  {let c=$('kerkerTi');if(!c){c=document.createElement('canvas');c.id='kerkerTi';c.width=320;c.height=180;c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;z-index:6'}layer.appendChild(c);
+   const x=c.getContext('2d');x.clearRect(0,0,320,180);kerkerTisch((a,b,w,h,col)=>{if(col.startsWith('rgba'))return;x.fillStyle=col;x.fillRect(a,b,w,h)})}
   // der Kerkermeister geht vor den Zellen auf und ab
-  if(!RM){let dir=1;const step=()=>{if(scene!=='gefaengnis'||!br.isConnected)return;if(br.dataset.talk){setTimeout(step,1500);return}const x1=dir>0?256:100;dir=-dir;figWalk(br,x1,3600,()=>setTimeout(step,1600+Math.random()*1800))};setTimeout(step,1200)}
+  if(!RM){let dir=1;const step=()=>{if(scene!=='gefaengnis'||!br.isConnected)return;if(br.dataset.talk){setTimeout(step,1500);return}const x1=dir>0?290:100;dir=-dir;figWalk(br,x1,4400,()=>setTimeout(step,1600+Math.random()*1800))};setTimeout(step,1200)}
   const silas=()=>{if(typeof npcGeste==='function')npcGeste('silas');const n=s.silasTalk||0;s.silasTalk=n+1;save();
     say(NPC.silas.name,_`Was willst du? Ich bin zu beschäftigt, einen <b>Fluchtplan</b> auszuhecken, um mit dir zu reden.`,n===0?[[_`Weiter`,ende]]:[])};
   const ende=()=>{say(_`Erzähler`,_`<b>Fortsetzung folgt!</b> Hier endet das Abenteuer vorläufig. Bald geht es weiter: Kannst du mit Silas aus dem Kerker fliehen?`,[[_`Weiter`,kerkerEnde]])};
