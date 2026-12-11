@@ -471,14 +471,15 @@ ICON.flasche=pix(4,10,R=>{R(1,0,2,3,'#3a8a3a');R(0,3,4,7,'#2a7a2a');R(1,4,1,4,'#
 .gast .zzz:nth-child(2){animation-delay:.8s}.gast .zzz:nth-child(3){animation-delay:1.6s}
 @keyframes gZ{0%{opacity:0;translate:0 0}30%{opacity:1}100%{opacity:0;translate:-30px -10px}}`;document.head.appendChild(st)})();
 const GAESTE=[
-  {k:'g0',x:14,y:177,eq:{figur:'A',haut:'light',frisur:'long',haar:'ginger',bart:'beard',kopf:'kapitaen',shirt:'jacke',farbe:'maroon',schultern:'epgold',guertel:'leder',hose:'dunkel',schuhe:'stiefel'},a:'lach',krug:1,t:()=>_`Ich bin Kapitän Rotbart! Na ja, eigentlich nur Matrose Rotbart. Aber eine Crew? Da wäre ich dabei!`},
-  {k:'g3',x:112,y:177,eq:{figur:'A',haut:'bronze',frisur:'dreadlocks_long',haar:'black',bart:'medium',kopf:'totenkopftuch',shirt:'weste',farbe:'black',guertel:'doppel',hose:'dunkel',schuhe:'stiefel',ohr:'silber'},a:'lach',krug:1,t:()=>_`Noch ein Rum, Wirt! Und einen für meinen Papagei. Der ist leider unsichtbar.`},
-  {k:'g2',x:212,y:177,eq:{figur:'A',haut:'taupe',frisur:'buzzcut',haar:'gray',bart:'walrus',kopf:'muetze',shirt:'hemd',farbe:'red',guertel:'leder',hose:'braun',schuhe:'stiefel'},a:'lach',krug:1,t:()=>_`Pssst, komm näher! Man sagt, im Gefängnis des Gouverneurs sitzt einer, der den Weg zum Schatz kennt.`}];
+  {k:'g0',side:1,x:26,y:177,eq:{figur:'A',haut:'light',frisur:'long',haar:'ginger',bart:'beard',kopf:'kapitaen',shirt:'jacke',farbe:'maroon',schultern:'epgold',guertel:'leder',hose:'dunkel',schuhe:'stiefel'},a:'lach',t:()=>_`Ich bin Kapitän Rotbart! Na ja, eigentlich nur Matrose Rotbart. Aber eine Crew? Da wäre ich dabei!`},
+  {k:'g3',x:112,y:177,eq:{figur:'A',haut:'bronze',frisur:'dreadlocks_long',haar:'black',bart:'medium',kopf:'totenkopftuch',shirt:'weste',farbe:'black',guertel:'doppel',hose:'dunkel',schuhe:'stiefel',ohr:'silber'},a:'lach',t:()=>_`Noch ein Rum, Wirt! Und einen für meinen Papagei. Der ist leider unsichtbar.`},
+  {k:'g2',x:212,y:177,eq:{figur:'A',haut:'taupe',frisur:'buzzcut',haar:'gray',bart:'walrus',kopf:'muetze',shirt:'hemd',farbe:'red',guertel:'leder',hose:'braun',schuhe:'stiefel'},a:'lach',t:()=>_`Pssst, komm näher! Man sagt, im Gefängnis des Gouverneurs sitzt einer, der den Weg zum Schatz kennt.`}];
 function tavVoll(cover){
   GAESTE.forEach((g,i)=>{const f=sprite(g.eq,g.x,g.y,'gast');f.id='gast'+i;f.style.animationDelay=(i*.7)+'s';
     if(g.krug){const k=document.createElement('i');k.className='krug';k.style.backgroundImage=`url(${ICON.krug})`;k.style.animationDelay=(i*.9)+'s';f.appendChild(k)}
     if(g.fl){const sl=document.createElement('i');sl.className='seil';f.appendChild(sl);const k=document.createElement('i');k.className='fl';k.style.backgroundImage=`url(${ICON.flasche})`;f.appendChild(k)}
     if(g.zzz)for(let j=0;j<3;j++){const z=document.createElement('span');z.className='zzz';z.textContent='z';f.appendChild(z)}
-    if(g.bar)layer.insertBefore(f,cover);else layer.appendChild(f);if(typeof npcAnim==='function')npcAnim(f,g.k,{scene:'taverne',dance:g.tanz});if(g.tanz)f.classList.add(g.tanz===1?'tanzA':'tanzB');
+    if(g.side&&LPC.ok&&LPC.okR){const e=Object.assign({},DEF,g.eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];f.style.backgroundImage=`url(${stripR(e)})`;f.style.backgroundPosition='0 0';f.dataset.noanim=1}
+    if(g.bar)layer.insertBefore(f,cover);else layer.appendChild(f);if(!g.side&&typeof npcAnim==='function')npcAnim(f,g.k,{scene:'taverne',dance:g.tanz});if(g.tanz)f.classList.add(g.tanz===1?'tanzA':'tanzB');
     const hx=g.a==='liegt'?g.x-24:g.x-12,hy=g.a==='liegt'?g.y-16:g.y-50;
     hot(hx,hy,g.a==='liegt'?48:24,g.a==='liegt'?16:50,'Gast',()=>walkTo(g.x<60?62:165,()=>{if(typeof npcGeste==='function')npcGeste(g.k);if(!S().verhaftet&&typeof verhaftung==='function')say(_`Gast`,g.t(),[[_`Weiter`,verhaftung]]);else say(_`Gast`,g.t())}))})}
