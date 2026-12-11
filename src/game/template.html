@@ -914,33 +914,34 @@ const SCN={
        R(24,46,100,20,'#8a5a2b');R(28,50,92,12,'#c8a070');R(40,53,8,6,'#3a2414');R(56,55,50,2,'#3a2414');for(let k=0;k<5;k++)R(200+k*3,100+k*2,2,50-k*2,'#c8a070')});
      const zb=ZF,wb=220/zb,hb=150/zb;M.drawImage(T,0,0,220,150,cx(zb)-wb*.55,sy(zb)-hb,wb,hb);dorfBox.zimmerei=[cx(zb)-wb*.55,sy(zb)-hb,wb,hb]}
     // rechte Seite, von hinten nach vorne (unregelmässige Fluchten)
-    // Kirche aus Bruchstein, Pixel für Pixel in Szenengrösse: Glockenturm mit Schieferhelm und Kreuz, Uhr, Schallarkaden, Rosette, Spitzbogenportal, Lanzettfenster, Strebepfeiler
-    {const z=2.45,yb=Math.round(sy(z)),Cx=Math.round(cx(z)-9),GL=[],P=(x,y,c)=>R(x,y,1,1,c);
-     const stone=(x,y)=>{const row=Math.floor(y/3),off=(row%2)*3,m=(y%3===0&&hsh(x>>1,row)<.7)||((x+off)%6===0&&hsh(x,row)<.5),n=hsh(Math.floor((x+off)/6),row);return m?'#8a8076':n<.35?'#b0a494':n<.7?'#bcb0a0':'#c8bcac'};
-     const ptA=(x0,y0,w,h,fn)=>{const r=w*.62,cyb=y0+Math.ceil(w*.5);for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){let ins=true;if(y<cyb){const dy=(cyb-y);ins=Math.hypot(x+.5-x0,dy)<=w*.95&&Math.hypot(x0+w-(x+.5),dy)<=w*.95}if(ins)fn(x,y)}};
-     const FW=34,FT=yb-44,TW=8,TT=yb-78,ST=yb-100;
-     // Schiffsdach hinter der Fassade
-     for(let y=FT-16;y<FT;y++){const hw=Math.round(FW-(y-(FT-16))*0+(y-(FT-16))*0)+Math.round((y-(FT-16))/16*FW);for(let x=Cx-hw;x<Cx+hw;x++)P(x,y,(y%3===0)?'#3a3e4c':((x+y)%5===0)?'#4a4e5e':'#5a6070')}
+    // Kolonialkirche, Pixel für Pixel in Szenengrösse: weisser Putz, Glockengiebel mit Voluten und zwei Glocken, Pilaster, Rundbogenportal mit Giebel, Okulus
+    {const z=2.45,yb=Math.round(sy(z)),Cx=Math.round(cx(z)-9),GL=[],P=(x,y,c)=>R(x,y,1,1,c),HW=21,FT=yb-34;
+     const wall=(x,y)=>hsh(x,y)<.06?'#d8d0c4':hsh(x+1,y)<.04?'#e4dccf':'#f2ece2';
+     const rarch=(x0,y0,w,h,fn)=>{const r=w/2,cyb=y0+r;for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){if(y<cyb&&Math.hypot(x+.5-(x0+r),y+.5-cyb)>r)continue;fn(x,y)}};
+     // Ziegeldach seitlich hinter dem Giebel
+     for(let y=FT-4;y<FT;y++)for(let x=Cx-HW+1;x<Cx+HW-1;x++)P(x,y,y%2?'#a85a3a':'#8a4428');
      // Fassade
-     for(let y=FT;y<yb;y++)for(let x=Cx-FW;x<Cx+FW;x++)P(x,y,stone(x,y));for(let x=Cx-FW-1;x<Cx+FW+1;x++){P(x,FT,'#d8ccbc');P(x,FT+1,'#8a8076')}
-     // Strebepfeiler
-     for(const bx of [Cx-FW-2,Cx-14,Cx+11,Cx+FW-1]){for(let y=FT+2;y<yb;y++){const w=y<FT+16?2:3;for(let k=0;k<w;k++)P(bx+k,y,k===0?'#d8ccbc':'#9a8e80')}P(bx,FT+15,4,'#d8ccbc');R(bx-1,FT+15,4,1,'#d8ccbc')}
-     // Turm über der Fassade
-     for(let y=TT;y<FT;y++)for(let x=Cx-TW;x<Cx+TW;x++)P(x,y,x===Cx-TW?'#d8ccbc':x===Cx+TW-1?'#7a7068':stone(x,y));R(Cx-TW-1,TT,2*TW+2,1,'#d8ccbc');R(Cx-TW-1,FT-1,2*TW+2,1,'#9a8e80');
-     for(const ax of [Cx-6,Cx+2]){ptA(ax,TT+3,4,8,(x,y)=>P(x,y,'#141418'));P(ax+1,TT+8,'#a8803a');P(ax+2,TT+8,'#a8803a');P(ax+1,TT+9,'#8a6a30');P(ax+2,TT+9,'#8a6a30')}
-     {const ccx=Cx-.5,ccy=TT+20;for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){const d=Math.hypot(x+.5,y);if(d<=4)P(Math.round(ccx+x),ccy+y,d>3.2?'#c8a050':'#ece4d0')}P(Cx,ccy-1,'#2a2a34');P(Cx,ccy-2,'#2a2a34');P(Cx+1,ccy,'#2a2a34')}
-     // Schieferhelm mit goldenem Kreuz
-     for(let y=ST;y<TT;y++){const hw=Math.round((y-ST)/(TT-ST)*(TW+2));for(let x=Cx-hw;x<Cx+hw;x++)P(x,y,x<Cx-hw+1?'#8a90a0':x>=Cx+hw-1?'#2e3240':(y%3===0)?'#3a3e4c':'#5a6070')}
-     R(Cx-1,ST-6,2,6,'#d8a840');R(Cx-3,ST-4,6,1,'#d8a840');P(Cx-1,ST-6,'#ffe890');
-     // Rosette mit Masswerk
-     {const rx=Cx-.5,ry=FT+10;for(let y=-6;y<=6;y++)for(let x=-6;x<=6;x++){const d=Math.hypot(x+.5,y);if(d>6)continue;const X=Math.round(rx+x),Y=ry+y;if(d>4.8){P(X,Y,'#d8ccbc');continue}const a=Math.atan2(y,x+.5),sp=d<1.2||Math.abs(((a/(Math.PI/4))%1+1)%1-.5)<.13;if(sp)P(X,Y,'#5a5048');else{P(X,Y,'#000001');GL.push([X,Y,d<2.6?0:1+(Math.floor((a+Math.PI)/(Math.PI/4))%4)])}}}
-     // Portal: Archivolten, Holztür mit Beschlägen, Stufen
-     ptA(Cx-9,yb-22,18,22,(x,y)=>P(x,y,'#d8ccbc'));ptA(Cx-8,yb-21,16,21,(x,y)=>P(x,y,'#9a8e80'));ptA(Cx-7,yb-20,14,20,(x,y)=>P(x,y,'#c8bcac'));
-     ptA(Cx-6,yb-19,12,19,(x,y)=>P(x,y,(x-Cx+6)%3===0?'#3a2414':'#6a3e1e'));R(Cx,yb-15,1,15,'#2a160a');R(Cx-6,yb-11,12,1,'#2e2e36');R(Cx-6,yb-5,12,1,'#2e2e36');P(Cx-2,yb-8,'#d8a840');P(Cx+2,yb-8,'#d8a840');
-     R(Cx-12,yb-1,24,1,'#8a8076');R(Cx-11,yb-2,22,1,'#a89c8c');
-     // Lanzettfenster mit Bleiruten
-     for(const wx of [Cx-27,Cx-21,Cx+17,Cx+23]){ptA(wx-1,FT+8,6,20,(x,y)=>P(x,y,'#d8ccbc'));ptA(wx,FT+9,4,18,(x,y)=>{const lead=(y-FT)%5===0;P(x,y,lead?'#3a3430':'#000001');if(!lead)GL.push([x,y,hsh(wx,y>>2)<.6?0:1+((y>>2)+wx)%4])})}
-     dorfBox.kirche=[Cx-FW-2,ST-6,2*FW+4,yb-ST+6];dorfChurchGlass=GL}
+     for(let y=FT;y<yb;y++)for(let x=Cx-HW;x<Cx+HW;x++)P(x,y,wall(x,y));
+     R(Cx-HW-1,FT,2*HW+2,2,'#d8d0c4');R(Cx-HW-1,FT,2*HW+2,1,'#ffffff');R(Cx-HW-1,FT+2,2*HW+2,1,'#b8b0a4');
+     R(Cx-HW-1,yb-3,2*HW+2,3,'#b8b0b8');R(Cx-HW-1,yb-3,2*HW+2,1,'#d0c8d0');
+     // Pilaster und Eckstreben
+     for(const px of [Cx-HW,Cx-11,Cx+9,Cx+HW-2]){R(px,FT+3,2,yb-FT-6,'#e6dfd2');R(px+1,FT+3,1,yb-FT-6,'#c8c0b4');R(px-1,FT+3,4,1,'#d8d0c4');R(px-1,yb-4,4,1,'#c8c0b4')}
+     // Glockengiebel mit Voluten
+     const gw=y=>{const k=FT-y;return k<=6?HW-2-Math.round(k*1.2):k<=14?9:k<=20?6:3};
+     for(let y=FT-24;y<FT;y++){const hw=gw(y);for(let x=Cx-hw;x<Cx+hw;x++)P(x,y,wall(x,y));P(Cx-hw,y,'#d8d0c4');P(Cx+hw-1,y,'#c8c0b4')}
+     for(const s of [-1,1]){const vx=Cx+s*10,vy=FT-6;for(let a=0;a<10;a++){const u=a/10*Math.PI*1.6+(s<0?0:Math.PI);P(Math.round(vx+Math.cos(u)*2),Math.round(vy+Math.sin(u)*2),'#c8c0b4')}}
+     R(Cx-10,FT-15,20,1,'#d8d0c4');R(Cx-7,FT-21,14,1,'#d8d0c4');
+     for(const bx of [Cx-7,Cx+2]){rarch(bx,FT-13,5,9,(x,y)=>P(x,y,'#26242e'));R(bx+1,FT-9,3,3,'#c89030');P(bx+2,FT-6,'#8a6020');P(bx+1,FT-9,'#e8b850')}
+     rarch(Cx-2,FT-20,4,5,(x,y)=>P(x,y,'#26242e'));P(Cx-1,FT-18,'#c89030');P(Cx,FT-18,'#c89030');
+     R(Cx-1,FT-31,2,7,'#5a5a6a');R(Cx-3,FT-29,6,2,'#5a5a6a');
+     // Okulus, Portal mit Dreiecksgiebel, Seitenfenster
+     {const ox=Cx-.5,oy=FT+7;for(let y=-3;y<=3;y++)for(let x=-3;x<=3;x++){const d=Math.hypot(x+.5,y);if(d>3.2)continue;const X=Math.round(ox+x),Y=oy+y;if(d>2.2)P(X,Y,'#c8c0b4');else{P(X,Y,'#000001');GL.push([X,Y,0])}}}
+     for(let r=0;r<4;r++)R(Cx-8+r*2,FT+15-r,16-r*4,1,r===0?'#c8c0b4':'#e0d8cc');
+     rarch(Cx-6,FT+16,12,yb-FT-19,(x,y)=>P(x,y,'#c8c0b4'));rarch(Cx-5,FT+17,10,yb-FT-20,(x,y)=>P(x,y,(x-Cx+5)%3===0?'#3a2414':'#5e3a1a'));R(Cx,FT+22,1,yb-FT-25,'#2a160a');P(Cx-2,yb-10,'#d9a441');P(Cx+2,yb-10,'#d9a441');
+     for(const wx of [Cx-17,Cx+13]){rarch(wx-1,FT+8,6,13,(x,y)=>P(x,y,'#c8c0b4'));rarch(wx,FT+9,4,11,(x,y)=>{P(x,y,'#000001');GL.push([x,y,(y-FT)%4===0?3:0])})}
+     for(const wx of [Cx-9,Cx+6])rarch(wx,FT+5,3,5,(x,y)=>{P(x,y,'#000001');GL.push([x,y,0])});
+     R(Cx-9,yb-1,18,1,'#a8a0a8');
+     dorfBox.kirche=[Cx-HW-1,FT-31,2*HW+2,yb-FT+31];dorfChurchGlass=GL}
     gap('gasseR',ER(2.3),2.1,2.38,100);house('',ER(1.85),1.6,2.1,120,50,'#efe2c4','#6a4a8a',.04,{chim:1});house('',ER(1.4)+4,1.22,1.6,165,36,'#d8c8a8','#4a8a4a',-.03);
     // linke Seite, von hinten nach vorne
     house('',EL(3.8)+3,3.4,ZF,140,34,'#d8c8a8','#8a3a2a',.03);house('',EL(3.15)-3,2.9,3.4,110,52,'#efe2c4','#6a4a8a',-.05);house('',EL(2.6)+4,2.35,2.9,170,40,'#e8d29a','#4a8a4a',.04,{chim:1});
@@ -997,8 +998,8 @@ const SCN={
        const L=.3*r+.59*g2+.11*b,q=9,f=v=>Math.max(0,Math.min(255,Math.floor(v/q+th)*q));out=[f(r*.30+L*.08+6),f(g2*.33+L*.11+10),f(b*.48+L*.22+30)]}
       d[o]=out[0];d[o+1]=out[1];d[o+2]=out[2];d[o+3]=255}
      // warmes Licht aus Laternen und Fenstern fällt auf Pflaster und Wände
-     {const LS=[];for(const [lx,ly,lyb] of dorfLamps){LS.push([lx,ly,46,.75]);LS.push([lx,lyb-2,30,.5])}
-      {const cnt={};for(let y=0;y<180;y++)for(let x=0;x<320;x++)if(isLit[y*320+x]){const k=(x/10|0)+','+(y/10|0);cnt[k]=(cnt[k]||0)+1}for(const k in cnt)if(cnt[k]>8){const [a,b]=k.split(',').map(Number);LS.push([a*10+5,b*10+5,18+cnt[k]/5,.16])}}
+     {const LS=[];for(const [lx,ly,lyb] of dorfLamps){LS.push([lx,ly,20,.55]);LS.push([lx,lyb-1,14,.4])}
+      {const cnt={};for(let y=0;y<180;y++)for(let x=0;x<320;x++)if(isLit[y*320+x]){const k=(x/10|0)+','+(y/10|0);cnt[k]=(cnt[k]||0)+1}for(const k in cnt)if(cnt[k]>8){const [a,b]=k.split(',').map(Number);LS.push([a*10+5,b*10+9,9+cnt[k]/12,.12])}}
       for(let y=0;y<180;y++)for(let x=0;x<320;x++){const p=y*320+x;if(dorfSky[p]||isLit[p])continue;let I=0;for(const [lx,ly,lr,li] of LS){const dd=Math.hypot(x-lx,(y-ly)*1.2);if(dd<lr)I+=li*Math.pow(1-dd/lr,1.8)}if(I<.02)continue;I=Math.min(1,I);
        const o=p*4,th=(B[y&1][x&1]+.5)/4,q=9,f=v=>Math.max(0,Math.min(255,Math.floor(v/q+th)*q));d[o]=f(d[o]*(1+I*1.6)+I*44);d[o+1]=f(d[o+1]*(1+I*1.05)+I*22);d[o+2]=f(d[o+2]*(1+I*.1))}}
      // Kirchenfenster leuchten bunt
@@ -1013,9 +1014,9 @@ const SCN={
    for(let k=0;k<12;k++){const x=(k*53+7)%320,y=(k*17+3)%44;if(dorfSky[y*320+x]&&(t+k*5)%30<3)R(x-1,y,3,1,'#ffffff'),R(x,y-1,1,3,'#ffffff')}
    [[60,10,1],[220,20,.8]].forEach(([x0,y0,sc],i)=>{const cx=Math.round((x0+t*.025*(i+1))%400)-50;g.fillStyle='rgba(20,28,70,.75)';g.fillRect(cx+10*sc,y0-3,22*sc,2);g.fillRect(cx+2*sc,y0-1,40*sc,3);g.fillRect(cx+6*sc,y0+2,30*sc,1)});
    // warmes Licht von Fenstern und Laternen
-   {const fl=.85+Math.sin(t/3)*.08+((t*7)%11)/120;for(const [x,y,r] of dorfGlow){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(255,200,90,${(.32*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,200,90,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r)}
-    for(const [x,y,yb] of dorfLamps){let gr=g.createRadialGradient(x,y,0,x,y,16);gr.addColorStop(0,`rgba(255,210,110,${(.45*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,210,110,0)');g.fillStyle=gr;g.fillRect(x-16,y-16,32,32);
-      g.save();g.translate(x,yb);g.scale(2.4,.5);gr=g.createRadialGradient(0,0,0,0,0,14);gr.addColorStop(0,`rgba(255,190,80,${(.3*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,190,80,0)');g.fillStyle=gr;g.fillRect(-14,-14,28,28);g.restore()}}
+   {const fl=.85+Math.sin(t/3)*.08+((t*7)%11)/120;for(const [x,y,r0] of dorfGlow){const r=Math.min(9,r0*.5);const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(255,200,90,${(.18*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,200,90,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r)}
+    for(const [x,y,yb] of dorfLamps){let gr=g.createRadialGradient(x,y,0,x,y,8);gr.addColorStop(0,`rgba(255,210,110,${(.4*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,210,110,0)');g.fillStyle=gr;g.fillRect(x-8,y-8,16,16);
+      g.save();g.translate(x,yb);g.scale(1.8,.45);gr=g.createRadialGradient(0,0,0,0,0,8);gr.addColorStop(0,`rgba(255,190,80,${(.22*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,190,80,0)');g.fillStyle=gr;g.fillRect(-8,-8,16,16);g.restore()}}
    for(const [sx,sy] of [])for(let i=0;i<5;i++){const a=(t*.6+i*7+sx)%32,al=Math.max(0,1-a/32)*.6;g.fillStyle=`rgba(90,110,180,${al.toFixed(2)})`;g.fillRect(Math.round(sx+a*.4+Math.sin(a/4)*1.5),Math.round(sy+20-a*1.1),2+(a/12|0),2)}
    // Wirtshausschild: Eisenarm mit Schnörkel, Holzschild mit Krug und Anker
    {const sw=Math.round(Math.sin(t/8)*1.5),x=160,y=58,K='#070a24';R(x,y,20,2,K);R(x+18,y-4,2,8,K);for(let a=0;a<10;a++){const u=a/10*Math.PI*1.6;R(x+5+Math.round(Math.cos(u)*3),y-3+Math.round(Math.sin(u)*3),1,1,K)}for(let k=0;k<4;k++)R(x+2+k*2,y+2+k,1,1,K);
@@ -1656,7 +1657,7 @@ const ENTER={
   hot(138,148,32,26,'Streichle die rote Katze',at(134,pet));
   if(B.barbier)hb(B.barbier,'Zum Barbier',at(cxm(B.barbier),()=>S().laeuse||S().barb?go('barbier'):say(N,_`Der <b>Barbier</b> hat gerade keine Kundschaft und döst hinter der Tür. Komm wieder, wenn dich etwas juckt.`)));
   hot(0,144,36,36,'Zurück zur Karte',at(10,()=>go('karte')));tag(16,166,_`← Karte`);
-  tag(34,74,_`Kartenladen`);if(B.barbier)tag(cxm(B.barbier),B.barbier[1]+6,_`Barbier`);tag(cxm(B.zimmerei),B.zimmerei[1]+4,_`Zimmerei`);tag(cxm(B.kirche)-22,B.kirche[1]+B.kirche[3]*.5,_`Kirche`);tag(250,24,_`Taverne`);
+  tag(34,74,_`Kartenladen`);if(B.barbier)tag(cxm(B.barbier),B.barbier[1]+6,_`Barbier`);tag(cxm(B.zimmerei),B.zimmerei[1]+4,_`Zimmerei`);tag(cxm(B.kirche),B.kirche[1]-6,_`Kirche`);tag(250,24,_`Taverne`);
   if(!s.dorf){s.dorf=true;save();say(N,_`Das <b>Dorf</b>! Rund um den Brunnen stehen die Häuser dicht beieinander, enge Gassen führen zwischen ihnen hindurch. <i>Tipp: Klicke auf den Boden, um herumzulaufen, und auf Häuser, um sie anzusehen.</i>`)}
   else say(N,_`Das Dorf. Wohin möchtest du?`);
  },
