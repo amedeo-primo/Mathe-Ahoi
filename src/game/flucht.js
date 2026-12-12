@@ -89,8 +89,7 @@ function startFlucht(keep){keep=keep===true;const s=S(),U=FW_MODE==='uebung',n=U
   const A=()=>Array.from({length:7},()=>Array(7).fill(0)),done=U?[]:(s.fluchtSteine||[]);
   FWS={sel:null,cnt:0,dep:A(),jit:A(),gold:A(),parts:[],shake:0,stairs:0,anim:false,raf:0};for(const [u,v] of done){FWS.dep[u][v]=3;FWS.gold[u][v]=1}
   const w=$('fWall'),L=(x,y,t)=>`<span class="fwL" style="left:${x/3.2}%;top:${y/1.8}%">${t}</span>`,k3=FQ.k===2;
-  let h=`<canvas id="fwC" width="320" height="180"></canvas><div class="fwHead">${U?_`Knochen-Bens Übungsfeld`:_`PLATTE ${n+1} VON ${FLUCHT_ZIEL}`+' · '+_`Knochen-Bens Inschrift`}</div><div class="fwIns">${FQ.t}</div>
-    <div class="fwHint">${k3?_`(<i>x</i>; <i>y</i>) = Reihe; Spalte. <i>z</i> = wie oft treten.`:_`(<i>x</i>; <i>y</i>) = Reihe; Spalte.`}</div>`;
+  let h=`<canvas id="fwC" width="320" height="180"></canvas><div class="fwHead">${U?_`Knochen-Bens Übungsfeld`:_`PLATTE ${n+1} VON ${FLUCHT_ZIEL}`+' · '+_`Knochen-Bens Inschrift`}</div><div class="fwIns">${FQ.t}</div>`;
   for(let i=1;i<=6;i++){const q=tileQ(PC,1,i);h+=L((q[0][0]+q[1][0])/2,q[0][1]-5,i);const r=tileQ(PC,i,1);h+=L(r[0][0]-8+(r[3][0]-r[0][0])/2,(r[0][1]+r[3][1])/2,i)}
   h+=`<svg class="fwSvg" viewBox="0 0 320 180" preserveAspectRatio="none">`;
   for(let r=1;r<=6;r++)for(let c=1;c<=6;c++){const dn=done.some(([u,v])=>u===r&&v===c);h+=`<polygon class="fwP${dn?' dis':''}" tabindex="${dn?-1:0}" role="button" data-r="${r}" data-c="${c}" aria-label="${_`Reihe`} ${r}, ${_`Spalte`} ${c}" points="${tileQ(PC,r,c).map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}"/>`}

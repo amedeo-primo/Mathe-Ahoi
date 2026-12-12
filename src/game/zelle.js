@@ -190,7 +190,15 @@ function gangMalen(){const c=document.createElement('canvas');c.width=320;c.heig
   R(120,148,8,2,'#a89e88');R(119,147,2,2,'#c8bea8');R(127,147,2,2,'#c8bea8');R(132,149,4,3,'#a89e88');
   for(let k=0;k<9;k++)R(186+(k%2),GG.ceil(186)+6+k,1,1,k%2?'#5a5a66':'#8a8a96');R(185,GG.ceil(186)+3,4,3,'#4a4a56');
   R(216,140,12,12,'#4a2e1a');R(216,140,12,1,'#6a4428');R(218,138,3,3,'#4a2e1a');R(225,142,4,2,'#2a1a0e');for(let k=0;k<4;k++)R(213+k*5,151,3,1,'#5a3a22');
-  zKratz('←',182,84,9,'#cfc2a6','#1a1414');zKratz('?',196,84,9,'#cfc2a6','#1a1414');zKratz('↗',272,80,9,'#cfc2a6','#1a1414');
+  zKratz('↗',272,80,9,'#cfc2a6','#1a1414');
+  // Gruseliges: angekettetes Skelett, Schädel am Boden, Kratzspuren, Warnung am Bogen, Käfig an der Decke
+  knochenBen(150,114,false);
+  const schaedel=(x,y)=>{R(x+1,y,5,1,'#c8bea8');R(x,y+1,7,3,'#b8ae98');R(x+1,y+2,2,1,'#1a1414');R(x+4,y+2,2,1,'#1a1414');R(x+1,y+4,5,1,'#a89e88');R(x+2,y+5,1,1,'#1a1414');R(x+4,y+5,1,1,'#1a1414')};
+  schaedel(226,GG.flr(226)-6);schaedel(275,GG.flr(275)-6);schaedel(132,GG.flr(132)-6);R(268,GG.flr(268)-2,9,2,'#a89e88');R(283,GG.flr(283)-3,2,3,'#a89e88');
+  zKratz('KEHR UM!',178,74+12,7,'#d8b8a8','#1a1414');
+  for(let k=0;k<4;k++)for(let i=0;i<6;i++)R(220+k*3+i,96+i*2+k,1,1,'#2a1e1e');// Kratzspuren von Fingernägeln
+  for(let k=0;k<5;k++)R(70+k*2,100,1,6,'#cfc2a6');R(69,102,11,1,'#cfc2a6');for(let k=0;k<3;k++)R(82+k*2,100,1,6,'#cfc2a6');
+  {const cx=128,top=GG.ceil(128);R(cx,top,1,8,'#5a5a66');R(cx-5,top+8,11,1,'#4a4a56');for(let k=-5;k<=5;k+=2)R(cx+k,top+8,1,12,'#4a4a56');R(cx-5,top+20,11,1,'#4a4a56');R(cx-2,top+15,4,4,'#c8bea8');R(cx-1,top+16,1,1,'#1a1414');R(cx+1,top+16,1,1,'#1a1414')}
   // Spinnweben in den Ecken
   for(let k=0;k<8;k++){R(300+k,GG.ceil(300)+k,1,1,'#8a8a90');R(300+k*2,GG.ceil(300+k*2),1,1,'#6a6a70')}
   G=keep;return c}
@@ -207,27 +215,39 @@ SCN.geheimgang=function(t){const first=t===undefined;t=t||0;if(!gangBG)gangBG=ga
   const lan=$('gLat');let lx=70,ly=126;if(lan){const st=$('stage').getBoundingClientRect(),r=lan.getBoundingClientRect();if(st.width){lx=(r.left+r.width/2-st.left)/st.width*320;ly=(r.top+r.height/2-st.top)/st.height*180}}
   let r=0;if(GL.on){const k=Math.min(1,(performance.now()-GL.t0)/2600);r=(k<1?92*(1-Math.pow(1-k,3)):92)+Math.sin(t/2.3)*2.5+Math.sin(t*1.3)*1.5}
   if(GL.on){const gr=g.createRadialGradient(lx,ly,4,lx,ly,r*.9);gr.addColorStop(0,'rgba(255,190,100,.22)');gr.addColorStop(1,'rgba(255,190,100,0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=gr;g.fillRect(0,0,320,180);g.restore()}
+  // Spinne am Faden, die sich herablässt und wieder hochzieht
+  {const ph=(t%140)/140,dl=ph<.5?ph*2:2-ph*2,sx=60,sy=GG.ceil(sx)+2+Math.round(30*dl*dl);R(sx,GG.ceil(sx)+1,1,sy-GG.ceil(sx)-1,'rgba(200,200,210,.35)');R(sx-1,sy,3,2,'#1a1414');R(sx-2,sy,1,1,'#1a1414');R(sx+2,sy,1,1,'#1a1414');R(sx-2,sy+2,1,1,'#1a1414');R(sx+2,sy+2,1,1,'#1a1414')}
+  // Fledermaus huscht ab und zu durch den Gang
+  {const per=220,k=t%per;if(k<40){const bx=330-k*9,by=GG.ceil(160)+10+Math.round(Math.sin(k/2)*5),w=k%4<2;R(bx,by,3,2,'#141012');R(bx-4,by+(w?-2:1),4,1,'#141012');R(bx+3,by+(w?-2:1),4,1,'#141012')}}
   const rr=Math.round(r);if(rr!==GL.mr||t%3===0||Math.abs(lx-(GL.lx||0))>1){GL.mc=gangMaske(rr,Math.round(lx),Math.round(ly));GL.mr=rr;GL.lx=lx}g.drawImage(GL.mc,0,0);
+  // glühende Augen in der Dunkelheit: blinzeln und verschwinden, wenn das Licht näher kommt
+  for(const [ex,ey,ph] of [[193,122,0],[296,46,57],[251,170,113]]){const k=(t+ph)%170,far=!GL.on||Math.hypot(ex-lx,ey-ly)>r*.75;if(far&&k>20&&k<90&&!(k>48&&k<52)){R(ex-3,ey,2,1,'#ff3a2a');R(ex+2,ey,2,1,'#ff3a2a');R(ex-3,ey,1,1,'#ffb0a0');R(ex+2,ey,1,1,'#ffb0a0')}}
   if(first&&!RM){clearInterval(SCN.geheimgang.tm);let k=0;SCN.geheimgang.tm=setInterval(()=>{if(scene!=='geheimgang'){clearInterval(SCN.geheimgang.tm);return}SCN.geheimgang(++k)},90)}};
-function gangHots(){if(document.querySelector('[data-k="Ins Labyrinth"]'))return;
+function gangHots(){if(document.querySelector('[data-k="Leiter nach unten"]'))return;
   hot(94,86,56,44,'Weitere Inschriften',()=>fluchtUeben());tag(122,84,_`Inschriften`);
-  hot(170,80,150,74,'Ins Labyrinth',labyrinthRein);tag(230,78,_`Labyrinth`)}
+  hot(GHOLE.x0-6,GG.flr(250)-30,GHOLE.x1-GHOLE.x0+12,52,'Leiter nach unten',labyrinthRein);tag(251,GG.flr(250)-32,_`Stollen ↓`);
+  hot(GARCH.x0,96,GARCH.x1-GARCH.x0,54,'Dunkler Bogen',()=>say(me_(),_`Über dem Bogen steht «KEHR UM!». Und da drin... starrt mich etwas an? Nein danke.`));
+  hot(GUP.x0,20,40,56,'Schacht nach oben',()=>say(me_(),_`Viel zu steil. Und von oben rieselt Sand. Irgendwo da oben kratzt etwas.`))}
 function gangLaterne(PLx){const l=document.createElement('img');l.id='gLat';l.src=ICON.laterne;l.alt='';l.style.cssText=`position:absolute;width:3.6%;image-rendering:pixelated;z-index:5;pointer-events:none;left:${(PLx+11)/3.2}%;top:${126/1.8}%;transform:translate(-50%,-50%)`;layer.appendChild(l);
   l.animate([{transform:'translate(-50%,-50%) rotate(-6deg)'},{transform:'translate(-50%,-50%) rotate(6deg)'}],{duration:1400,iterations:Infinity,direction:'alternate',easing:'ease-in-out'})}
 ENTER.geheimgang=function(){const s=S();GL.on=!!s.gangLicht;GL.t0=performance.now()-9999;GL.mr=-1;PL=player(64,154);{const sh=document.createElement('i');sh.className='zSch';PL.appendChild(sh)}
   if(GL.on)setTimeout(()=>{if(scene==='geheimgang'){gangLaterne(64);gangHots()}},1600);
-  hot(0,20,58,130,'Zurück in die Zelle',()=>{if(!busy)go('zelle')});tag(26,22,_`↑ Zelle`);
+  hot(0,20,58,130,'Treppe nach oben',()=>{if(!busy)go('zelle')});
   if(typeof splay==='function')setTimeout(()=>splay('tropfen',.35),1200);
-  setTimeout(()=>{if(scene!=='geheimgang')return;if(!S().gangLicht)say(me_(),_`Stockdunkel. Ich sehe nicht einmal meine eigene Hand. Kalte Luft weht mir ins Gesicht.`);else if(S().gangDrin)say(me_(),_`Der Eingang zum Labyrinth. Und an der Wand: noch mehr Inschriften von Knochen-Ben.`)},1700)};
+  setTimeout(()=>{if(scene!=='geheimgang')return;if(!S().gangLicht)say(me_(),_`Stockdunkel. Ich sehe nicht einmal meine eigene Hand. Kalte Luft weht mir ins Gesicht.`);else if(S().gangDrin)say(me_(),_`Die Leiter führt hinab in den Stollen. Und an der Wand: noch mehr Inschriften von Knochen-Ben.`)},1700)};
 function gangLicht(){const s=S();if(GL.on)return;busy=true;s.gangLicht=true;save();quest();gangLaterne(PL?parseFloat(PL.style.left)*3.2:58);GL.on=true;GL.t0=performance.now();
-  setTimeout(()=>{busy=false;gangHots();say(me_(),_`Ein enger Stollen, tief im Fels. Er teilt sich: ein Bogen, ein Loch mit Leiter, ein Schacht nach oben... Ein richtiges <b>Labyrinth</b>. Und an der Wand sind wieder Kritzeleien.`,[[_`Eintreten`,labyrinthRein],[_`Noch nicht`,()=>say(me_(),_`Erst einmal tief durchatmen.`)]])},2700)}
-function labyrinthRein(){if(busy||!PL)return;busy=true;const l=$('gLat');say(me_(),_`Also los. Mal sehen, wohin der Weg führt...`);
-  // nach rechts in die Dunkelheit, die Laterne wandert mit
-  figWalk(PL,300,3400,()=>{});if(l){l.style.transition='left 3.4s linear';requestAnimationFrame(()=>{l.style.left=(311/3.2)+'%'})}
-  setTimeout(()=>{const d=$('dark');d.style.transition='background 1.2s';d.style.background='#000';setTimeout(()=>{d.style.transition='';busy=false;const s=S();s.gangDrin=true;save();quest();go('geheimgang');fluchtEnde()},1300)},2900)}
+  setTimeout(()=>{busy=false;gangHots();say(me_(),_`Ein enger Gang, tief im Fels. Er teilt sich: ein Bogen, ein Schacht nach oben und ein Loch mit einer alten Holzleiter. Von unten weht ein eisiger Luftzug herauf... Dort unten beginnt ein ganzer <b>Stollen</b>. Und an der Wand sind wieder Kritzeleien.`,[[_`Die Leiter hinunter`,labyrinthRein],[_`Noch nicht`,()=>say(me_(),_`Erst einmal tief durchatmen.`)]])},2700)}
+function labyrinthRein(){if(busy||!PL)return;busy=true;const l=$('gLat'),lx=GHOLE.x0+15;say(me_(),_`Also los. Die Leiter knarrt... hoffentlich hält sie.`);
+  if(l){l.style.transition='left 1.8s linear';requestAnimationFrame(()=>{l.style.left=((lx+11)/3.2)+'%'})}
+  figWalk(PL,lx,1800,()=>{PL.style.transform='';PL.dataset.noanim=1;PL.style.transition='none';const fl=GG.flr(lx),T0=performance.now(),D=3000,hpx=parseFloat(getComputedStyle(PL).height)/$('stage').getBoundingClientRect().height*180||68;
+    if(typeof splay==='function')splay('kerkertuer',.18,3.2);
+    // Sprosse für Sprosse hinab: was unter dem Rand ist, verschwindet; der Kopf zuletzt
+    const st=()=>{const u=Math.min(1,(performance.now()-T0)/D),yy=fl+2+(hpx+6)*u+Math.sin(u*28)*.8;PL.style.bottom=((180-yy)/1.8)+'%';const cut=Math.max(0,Math.min(100,(yy-fl-1)/hpx*100));PL.style.clipPath=`inset(0 0 ${cut}% 0)`;PL.style.filter=`brightness(${1-.45*u})`;
+      if(l)l.style.top=((126+(hpx+6)*u)/1.8)+'%',l.style.opacity=u>.55?0:1;
+      if(u<1)requestAnimationFrame(st);else{PL.style.opacity=0;const d=$('dark');d.style.transition='background 1.2s';d.style.background='#000';setTimeout(()=>{d.style.transition='';busy=false;const s=S();s.gangDrin=true;save();quest();go('geheimgang');fluchtEnde()},1300)}};requestAnimationFrame(st)})}
 function fluchtEnde(){['dWho','dTxt','dOpts'].forEach(i=>{const e=$(i);if(e)e.innerHTML=''});let o=$('endOv');if(!o){o=document.createElement('div');o.id='endOv';o.className='ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}
   o.innerHTML=`<div class="dlg" style="max-width:480px;text-align:center"><h2 style="margin-top:0">${_`Fortsetzung folgt!`}</h2>
-   <p>${_`Vor dir liegt ein dunkles <b>Labyrinth</b>. Hier endet das Abenteuer vorläufig. <b>Neue Kapitel kommen bald.</b>`}</p>
+   <p>${_`Unter dir liegt ein dunkler <b>Stollen</b>. Hier endet das Abenteuer vorläufig. <b>Neue Kapitel kommen bald.</b>`}</p>
    <p>${_`Bis dahin kannst du im <b>Logbuch</b> alle gelösten Kapitel wieder öffnen und weiter üben. Im Geheimgang warten weitere Inschriften von Knochen-Ben. Jede richtige Aufgabe bringt eine Dublone.`}</p>
    <div class="row" style="justify-content:center;gap:10px;margin-top:14px"><button class="main" id="endLog">${_`Logbuch öffnen`}</button><button id="endOk">${_`Im Gang bleiben`}</button></div></div>`;
   o.classList.add('show');const close=()=>o.classList.remove('show');$('endOk').onclick=close;$('endLog').onclick=()=>{close();openLog()};$('endOk').focus()}

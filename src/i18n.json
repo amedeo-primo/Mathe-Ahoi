@@ -5642,5 +5642,61 @@
 "Ein enger Stollen, tief im Fels. Er teilt sich: ein Bogen, ein Loch mit Leiter, ein Schacht nach oben... Ein richtiges <b>Labyrinth</b>. Und an der Wand sind wieder Kritzeleien.": [
 "A narrow tunnel deep in the rock. It splits: an archway, a hole with a ladder, a shaft going up... A real <b>labyrinth</b>. And there are more scribbles on the wall.",
 "Un cunicolo stretto, nel profondo della roccia. Si divide: un arco, un buco con una scala a pioli, un pozzo verso l'alto... Un vero <b>labirinto</b>. E sul muro ci sono altri scarabocchi."
+],
+"<b>Fortsetzung folgt...</b> Unter dir liegt ein dunkler Stollen.": [
+"<b>To be continued...</b> A dark gallery lies below you.",
+"<b>Continua...</b> Sotto di te c'è una galleria buia."
+],
+"<b>Auftrag:</b> Steig die Leiter hinab in den Stollen.": [
+"<b>Task:</b> Climb down the ladder into the gallery.",
+"<b>Missione:</b> Scendi la scala a pioli nella galleria."
+],
+"Stollen ↓": [
+"Gallery ↓",
+"Galleria ↓"
+],
+"Über dem Bogen steht «KEHR UM!». Und da drin... starrt mich etwas an? Nein danke.": [
+"Above the arch it says “TURN BACK!”. And in there... is something staring at me? No thanks.",
+"Sopra l'arco c'è scritto «TORNA INDIETRO!». E là dentro... qualcosa mi sta fissando? No, grazie."
+],
+"Viel zu steil. Und von oben rieselt Sand. Irgendwo da oben kratzt etwas.": [
+"Far too steep. Sand is trickling down from above. Something is scratching somewhere up there.",
+"Troppo ripido. Dall'alto cola sabbia. Lassù da qualche parte qualcosa sta grattando."
+],
+"Die Leiter führt hinab in den Stollen. Und an der Wand: noch mehr Inschriften von Knochen-Ben.": [
+"The ladder leads down into the gallery. And on the wall: more inscriptions by Bones Ben.",
+"La scala a pioli scende nella galleria. E sul muro: altre iscrizioni di Ben l'Osso."
+],
+"Ein enger Gang, tief im Fels. Er teilt sich: ein Bogen, ein Schacht nach oben und ein Loch mit einer alten Holzleiter. Von unten weht ein eisiger Luftzug herauf... Dort unten beginnt ein ganzer <b>Stollen</b>. Und an der Wand sind wieder Kritzeleien.": [
+"A narrow passage deep in the rock. It splits: an archway, a shaft going up and a hole with an old wooden ladder. An icy draught blows up from below... Down there a whole <b>gallery</b> begins. And there are more scribbles on the wall.",
+"Un passaggio stretto, nel profondo della roccia. Si divide: un arco, un pozzo verso l'alto e un buco con una vecchia scala di legno. Dal basso sale una corrente gelida... Laggiù comincia una vera <b>galleria</b>. E sul muro ci sono altri scarabocchi."
+],
+"Die Leiter hinunter": [
+"Down the ladder",
+"Scendi la scala"
+],
+"Also los. Die Leiter knarrt... hoffentlich hält sie.": [
+"Here goes. The ladder creaks... hopefully it holds.",
+"Andiamo. La scala scricchiola... speriamo che regga."
+],
+"Unter dir liegt ein dunkler <b>Stollen</b>. Hier endet das Abenteuer vorläufig. <b>Neue Kapitel kommen bald.</b>": [
+"A dark <b>gallery</b> lies below you. The adventure ends here for now. <b>New chapters are coming soon.</b>",
+"Sotto di te c'è una <b>galleria</b> buia. Per ora l'avventura finisce qui. <b>Presto arriveranno nuovi capitoli.</b>"
+],
+"Leiter nach unten": [
+"Ladder down",
+"Scala a pioli verso il basso"
+],
+"Dunkler Bogen": [
+"Dark archway",
+"Arco buio"
+],
+"Schacht nach oben": [
+"Shaft going up",
+"Pozzo verso l'alto"
+],
+"Treppe nach oben": [
+"Stairs up",
+"Scala verso l'alto"
 ]
 }
