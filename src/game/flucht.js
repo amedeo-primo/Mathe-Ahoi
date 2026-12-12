@@ -1,7 +1,7 @@
-// ---- Kapitel 6: Flucht aus dem Kerker (vorerst nur im Testlauf sichtbar) ----
+// ---- Kapitel 6: Flucht aus dem Kerker ----
 // Knochen-Ben hat Gleichungssysteme in die Zellenwand geritzt. Jede Lösung (x; y) nennt einen Stein: Zeile x, Spalte y.
 // Drei Steine in der richtigen Reihenfolge öffnen einen geheimen Gang.
-const FLUCHT_ON=typeof TESTLAUF!=='undefined'&&!!TESTLAUF;
+const FLUCHT_ON=true;// seit 12.12.2026 für alle Spielerinnen und Spieler freigeschaltet
 const FLUCHT_ZIEL=4;window.FLUCHT_N=FLUCHT_ZIEL;
 const FLUCHT_TYP=[0,1,3,2];// Reihenfolge der Platten: ganzzahlig, Bruchkoeffizienten, Substitution, 3×3
 
@@ -215,6 +215,7 @@ if(FLUCHT_ON)USE_ON.kamm=(k,e)=>{const s=S();{const br=$('brutus');if(br&&e){con
 function zelleHot(){if(document.querySelector('[data-k="Zelle genauer ansehen"]'))return;
   hot(0,60,58,92,'Zelle genauer ansehen',()=>{if(!busy)go('zelle')});tag(30,58,_`Zelle ansehen`)}
 if(FLUCHT_ON)USE_ON.laterne=k=>{const s=S();if(scene==='geheimgang'){if(s.gangLicht&&GL.on){say(me_(),_`Die Laterne brennt schon.`);return true}gangLicht();return true}
+  if(scene==='zelle'&&s.gangOffen){if(s.gangLicht){say(me_(),_`Die Laterne brennt schon.`);return true}s.gangLicht=true;save();quest();zLatHand();if(typeof splay==='function')splay('schere',.08,.5);say(me_(),_`Die Laterne brennt. Jetzt traue ich mich die Treppe hinunter.`);return true}
   if(scene==='zelle'||scene==='gefaengnis'){say(me_(),s.gangOffen&&scene==='zelle'?_`Hier sehe ich genug. Aber unten an der Treppe könnte ich Licht gebrauchen.`:_`Hier ist es hell genug. Die Fackeln im Gang brennen ja.`);return true}
   say(me_(),_`Es ist hell genug. Die Laterne brauche ich hier nicht.`);return true};
 // Logbuch: eigenes Kapitel für die Inschriften

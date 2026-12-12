@@ -5790,5 +5790,53 @@
 "Stockdunkel. Ich brauche Licht, bevor ich weitergehe.": [
 "Pitch dark. I need light before I go on.",
 "Buio pesto. Mi serve luce prima di proseguire."
+],
+"Da unten ist es stockdunkel. Ohne Licht steige ich da nicht hinunter.": [
+"It's pitch dark down there. I'm not going down without light.",
+"Laggiù è buio pesto. Senza luce non scendo."
+],
+"Ich brauche Licht. So steige ich nicht hinunter.": [
+"I need light. I'm not going down like this.",
+"Mi serve luce. Così non scendo."
+],
+"Die Laterne brennt. Jetzt traue ich mich die Treppe hinunter.": [
+"The lantern is lit. Now I dare to go down the stairs.",
+"La lanterna è accesa. Ora ho il coraggio di scendere la scala."
+],
+"<b>Auftrag:</b> Steig die Treppe hinunter.": [
+"<b>Task:</b> Go down the stairs.",
+"<b>Missione:</b> Scendi la scala."
+],
+"Pritsche": [
+"Plank bed",
+"Branda"
+],
+"Eine harte Pritsche mit einem Strohsack. Mein Bett für heute Nacht. Es piekst.": [
+"A hard plank bed with a straw sack. My bed for tonight. It's prickly.",
+"Una branda dura con un sacco di paglia. Il mio letto per stanotte. Punge."
+],
+"Teller und Krug": [
+"Plate and jug",
+"Piatto e brocca"
+],
+"Eine Brotkruste, hart wie Stein, und ein Krug mit abgestandenem Wasser. Na, guten Appetit.": [
+"A crust of bread, hard as stone, and a jug of stale water. Well, enjoy your meal.",
+"Una crosta di pane dura come la pietra e una brocca d'acqua stantia. Beh, buon appetito."
+],
+"Fesseln": [
+"Shackles",
+"Catene"
+],
+"Rostige Fussfesseln. Zum Glück hat man mir die erspart.": [
+"Rusty leg irons. Luckily they spared me those.",
+"Catene arrugginite per le caviglie. Per fortuna a me le hanno risparmiate."
+],
+"Strichkalender": [
+"Tally calendar",
+"Calendario a tacche"
+],
+"Jemand hat hier die Tage gezählt. Siebzehn Striche... und dann nicht mehr.": [
+"Someone counted the days here. Seventeen marks... and then no more.",
+"Qualcuno qui ha contato i giorni. Diciassette tacche... e poi più niente."
 ]
 }
