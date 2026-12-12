@@ -201,7 +201,7 @@ function treppeHot(){document.querySelectorAll('[data-k="Steinplatten am Boden"]
 function zLatHand(){if(!PL||!S().gangLicht||PL.querySelector('.zLat'))return;const l=document.createElement('img');l.className='zLat';l.src=ICON.laterne;l.alt='';PL.appendChild(l)}
 function latPos(){const l=PL&&PL.querySelector('.zLat');if(!l||!l.isConnected)return null;const p=headPos(l,.62);return[p[0]*3.2,p[1]*1.8]}
 // Zurück aus dem Stollen: die Figur kommt die Treppe herauf, der Kopf zuerst
-function treppeHoch(f,cb){f.dataset.noanim=1;f.style.transition='none';const T0=performance.now(),D=2400,y0=150,y1=176,w0=17;
+function treppeHoch(f,cb){treppenTon(2400);f.dataset.noanim=1;f.style.transition='none';const T0=performance.now(),D=2400,y0=150,y1=176,w0=17;
   const st=()=>{const u=Math.min(1,(performance.now()-T0)/D),e=u*u*(3-2*u);f.style.bottom=((180-(y0+(y1-y0)*e))/1.8)+'%';f.style.width=(w0*(.75+.25*e))+'%';f.style.clipPath=`inset(${Math.max(0,100-u*115)}% 0 0 0)`;f.style.filter=`brightness(${.4+.6*e})`;
     if(u<1)requestAnimationFrame(st);else{f.style.clipPath='';f.style.filter='';f.style.width='';delete f.dataset.noanim;cb&&cb()}};requestAnimationFrame(st)}
 // Die Platten sinken direkt in der Zelle zur Treppe ab (keine Kamerafahrt)
@@ -211,8 +211,10 @@ function zelleTreppeAuf(){busy=true;const st=$('stage');ZOPEN={t0:performance.no
   st.classList.add('shake');let k=0;const loop=()=>{if(scene!=='zelle'||!ZOPEN)return;SCN.zelle(++k);const u=(performance.now()-ZOPEN.t0)/3200;if(u<1.15)requestAnimationFrame(loop);else{
     st.classList.remove('shake');ZOPEN=null;const s=S();s.gangOffen=true;save();quest();zelleBGk='';SCN.zelle(k);treppeHot();busy=false;
     say(_`Erzähler`,_`Mit einem dumpfen Grollen sinken die Steinplatten Reihe für Reihe in die Tiefe. Eine <b>Treppe</b> führt hinab ins Dunkle. Kalte, feuchte Luft steigt herauf.`)}};requestAnimationFrame(loop)}
+// Schritte auf der Treppe (Ausschnitt, wird nach ms ausgeblendet)
+function treppenTon(ms,vol){if(typeof splay!=='function'||!splay('treppe',vol||.5))return;const {s:src,g:gn}=splay.last,c=MUS.ctx;try{gn.gain.setTargetAtTime(0,c.currentTime+ms/1000,.12);src.stop(c.currentTime+ms/1000+.8)}catch(e){}}
 // Hinabsteigen: die Figur geht nach hinten auf die Treppe und verschwindet von oben her, der Kopf zuerst
-function treppeRunter(f,cb){f.dataset.noanim=1;f.style.transition='none';if(typeof LPC!=='undefined'&&LPC.ok&&LPC.okR&&P()){const e=Object.assign({},DEF,P().eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];f.style.backgroundImage=`url(${stripR(e)})`;f.classList.add('walk')}const T0=performance.now(),D=2600,y0=176,y1=150,w0=parseFloat(getComputedStyle(f).width)/f.parentElement.getBoundingClientRect().width*100||17;
+function treppeRunter(f,cb){treppenTon(2600);f.dataset.noanim=1;f.style.transition='none';if(typeof LPC!=='undefined'&&LPC.ok&&LPC.okR&&P()){const e=Object.assign({},DEF,P().eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];f.style.backgroundImage=`url(${stripR(e)})`;f.classList.add('walk')}const T0=performance.now(),D=2600,y0=176,y1=150,w0=parseFloat(getComputedStyle(f).width)/f.parentElement.getBoundingClientRect().width*100||17;
   const st=()=>{const u=Math.min(1,(performance.now()-T0)/D),e=u*u*(3-2*u),yy=y0+(y1-y0)*Math.min(1,u*1.4);f.style.bottom=((180-yy)/1.8)+'%';f.style.width=(w0*(1-.25*e))+'%';
     f.style.clipPath=`inset(${Math.min(100,Math.max(0,(u-.12)/.88*100))}% 0 0 0)`;f.style.filter=`brightness(${1-.6*e})`;if(u<1)requestAnimationFrame(st);else{f.style.opacity=0;cb()}};requestAnimationFrame(st)}
 ENTER.zelle=function(){const s=S();layer.classList.add('night');
@@ -339,11 +341,11 @@ ENTER.geheimgang=function(){const s=S();GL.on=!!s.gangLicht;GL.t0=performance.no
   // Boden anklicken = dorthin gehen
   {const b=document.createElement('button');b.className='hs gGo';b.dataset.k='Gehen';b.style.cssText='left:0;top:40%;width:100%;height:56%;z-index:1';b.setAttribute('aria-label',_`Gehen`);
    b.onclick=e=>{if(busy)return;if(!S().gangLicht){say(me_(),pick([_`Ohne Licht stolpere ich hier nur herum.`,_`Stockdunkel. Ich brauche Licht, bevor ich weitergehe.`]));return}const st=$('stage').getBoundingClientRect(),wx=(e.clientX-st.left)/st.width*320+GL.cam;gGehe(Math.max(GSX+4,Math.min(GW-30,wx)))};layer.appendChild(b)}
-  gHot(0,0,GSX,150,'Treppe nach oben',()=>{if(busy)return;busy=true;gGehe(2,()=>{busy=false;GL.hoch=true;go('zelle')})}).style.zIndex=4;
+  gHot(0,0,GSX,150,'Treppe nach oben',()=>{if(busy)return;busy=true;const d=Math.abs(GL.px-2)*30;treppenTon(d);gGehe(2,()=>{busy=false;GL.hoch=true;go('zelle')})}).style.zIndex=4;
   if(typeof splay==='function')setTimeout(()=>splay('tropfen',.35),1200);
   const weiter=()=>{if(scene!=='geheimgang')return;if(GL.on)gangHots();
     if(!S().gangLicht)say(me_(),_`Stockdunkel. Ich sehe nicht einmal meine eigene Hand. Kalte Luft weht mir ins Gesicht.`);else if(S().gangDrin)say(me_(),_`Die Leiter führt hinab in den Stollen.`);else if(!S().gangHi){S().gangHi=true;save();quest();say(me_(),_`Ein enger Gang, tief im Fels. Er führt weiter nach rechts ins Dunkle. Von irgendwo weht ein eisiger Luftzug...`)}};
-  if(GL.on)gangLaterne();if(vonOben){busy=true;setTimeout(()=>gGehe(GSX+10,()=>{busy=false;weiter()}),300)}else setTimeout(weiter,300)};
+  if(GL.on)gangLaterne();if(vonOben){busy=true;setTimeout(()=>{treppenTon(5800);gGehe(GSX+10,()=>{busy=false;weiter()})},300)}else setTimeout(weiter,300)};
 function gangLicht(){const s=S();if(GL.on)return;busy=true;s.gangLicht=true;save();quest();GL.on=true;GL.t0=performance.now();gangLaterne();
   setTimeout(()=>{busy=false;gangHots();say(me_(),_`Ein enger Gang, tief im Fels. Er führt weiter nach rechts ins Dunkle. Von irgendwo weht ein eisiger Luftzug...`)},2700)}
 // Rückenansicht: aus dem Frontbild wird das Gesicht mit Haar übermalt (es gibt keine Rückenbilder der Figuren)

@@ -5227,10 +5227,6 @@
 "Sounds",
 "Suoni"
 ],
-"Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Schiffsglocke, Spielautomat, Schere, Ketten, Kerkertür und Steine: freesound_community, Kanonenschuss: Universfield, Tropfen: Dragon Studio (Pixabay).": [
-"Sounds (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Ship's bell, slot machine, scissors, chains, dungeon door and stones: freesound_community, cannon shot: Universfield, drops: Dragon Studio (Pixabay).",
-"Suoni (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Campana di bordo, slot machine, forbici, catene, porta della cella e pietre: freesound_community, colpo di cannone: Universfield, gocce: Dragon Studio (Pixabay)."
-],
 "<b>Fortsetzung folgt...</b> Vor dir liegt ein dunkles Labyrinth.": [
 "<b>To be continued...</b> A dark labyrinth lies ahead of you.",
 "<b>Continua...</b> Davanti a te c'è un labirinto buio."
@@ -5842,5 +5838,9 @@
 "Ein kleines vergittertes Fenster. Draussen scheint der Mond, und das Meer rauscht.": [
 "A small barred window. Outside the moon is shining and the sea is roaring.",
 "Una piccola finestra con le sbarre. Fuori splende la luna e si sente il mare."
+],
+"Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Schiffsglocke, Spielautomat, Schere, Ketten, Kerkertür und Steine: freesound_community, Schritte auf der Treppe: freeeverythingxx, Kanonenschuss: Universfield, Tropfen: Dragon Studio (Pixabay).": [
+"Sounds (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Ship's bell, slot machine, scissors, chains, dungeon door and stones: freesound_community, footsteps on the stairs: freeeverythingxx, cannon shot: Universfield, drops: Dragon Studio (Pixabay).",
+"Suoni (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Campana di bordo, slot machine, forbici, catene, porta della cella e pietre: freesound_community, passi sulla scala: freeeverythingxx, colpo di cannone: Universfield, gocce: Dragon Studio (Pixabay)."
 ]
 }
