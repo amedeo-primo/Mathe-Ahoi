@@ -104,6 +104,9 @@ header .hud .coinbox{flex-basis:180px}header .hud .invbox{flex:2 1 200px}header 
 .inlogo small{display:block;margin-top:10px;font:400 clamp(9px,1.6vw,13px) var(--px);color:#fff3d6;text-shadow:2px 2px 0 #140a04;letter-spacing:1px}
 @keyframes logoIn{from{transform:translateY(-60px) rotate(-8deg);opacity:0}}
 .incred{position:relative;text-align:center;font:400 14px/1.5 var(--ui);color:#ead8b0;text-shadow:1px 1px 0 #000;max-width:700px}.incred details{display:inline}.incred summary{cursor:pointer}
+.credbtn{min-height:0;padding:6px 14px;font-size:13px;background:#140a04c0;color:#ead8b0;border:2px solid #8a6a30;box-shadow:none}
+.credpanel{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:#0008;padding:16px}.credpanel[hidden]{display:none}
+.credpanel .dlg{max-height:90vh;overflow:auto;text-align:left}.credpanel h3{margin:14px 0 4px;font-size:15px}.credpanel .crsmall{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 @keyframes inb{50%{transform:translateY(4px) rotate(2deg)}}
 .inbox{position:relative;max-width:520px;width:100%;margin:12px 0 8px;padding:16px 22px 14px;text-align:center;background:radial-gradient(#e8d4a8 1px,transparent 1.5px) 0 0/9px 9px,linear-gradient(#f6e8c6,#ead6a8);border:3px solid #6b4220;border-radius:4px;box-shadow:0 0 0 3px #2a1a0c,0 12px 40px #000c;transform-origin:50% 0;animation:unroll 1s .5s cubic-bezier(.3,1.2,.4,1) both}
 .inbox:before,.inbox:after{content:'';position:absolute;left:-10px;right:-10px;height:14px;background:linear-gradient(#8a5a2b,#d8b080 45%,#8a5a2b);border:2px solid #2a1a0c;border-radius:8px}.inbox:before{top:-12px}.inbox:after{bottom:-12px}
@@ -217,7 +220,14 @@ header .sign .anc{width:24px;height:24px;flex:none;filter:drop-shadow(2px 2px 0 
     </details>
     <div class="inbtn"><button class="main" id="inGo" data-i="Leinen los!">Leinen los!</button><button id="inMus">♪ aus</button></div>
   </div>
-  <div class="incred"><details><summary data-i="Figuren: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Autorinnen und Autoren">Figuren: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Autorinnen und Autoren</summary><p id="lpcCred2" style="font-size:13px;margin-top:6px"></p></details><p style="margin:4px 0 0" data-i="Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Schiffsglocke, Spielautomat, Schere, Ketten und Kerkertür: freesound_community, Kanonenschuss: Universfield, Tropfen: Dragon Studio (Pixabay).">Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Schiffsglocke, Spielautomat, Schere, Ketten und Kerkertür: freesound_community, Kanonenschuss: Universfield, Tropfen: Dragon Studio (Pixabay).</p><p style="margin:2px 0 0" data-i="Schriften (SIL Open Font License): Press Start 2P von CodeMan38, Pixelify Sans von Stefie Justprince, STIX Two Text vom STIX-Projekt. Musik: im Spiel erzeugt.">Schriften (SIL Open Font License): Press Start 2P von CodeMan38, Pixelify Sans von Stefie Justprince, STIX Two Text vom STIX-Projekt. Musik: im Spiel erzeugt.</p></div>
+  <div class="incred"><button id="inCredBtn" class="credbtn" data-i="Credits">Credits</button></div>
+  <div class="credpanel" id="inCred" hidden role="dialog" aria-modal="true" aria-labelledby="crT"><div class="dlg" style="max-width:640px">
+    <h2 id="crT" data-i="Credits">Credits</h2>
+    <p data-i="Autor: Amedeo Primo, Kantonsschule Wiedikon · erstellt mit Claude (Anthropic)">Autor: Amedeo Primo, Kantonsschule Wiedikon · erstellt mit Claude (Anthropic)</p>
+    <h3 data-i="Figuren">Figuren</h3><p data-i="Figuren: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Autorinnen und Autoren">Figuren: Liberated Pixel Cup (LPC), Universal LPC Spritesheet Character Generator. Autorinnen und Autoren</p><p id="lpcCred2" class="crsmall"></p>
+    <h3 data-i="Geräusche">Geräusche</h3><p class="crsmall" data-i="Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Schiffsglocke, Spielautomat, Schere, Ketten und Kerkertür: freesound_community, Kanonenschuss: Universfield, Tropfen: Dragon Studio (Pixabay).">Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Schiffsglocke, Spielautomat, Schere, Ketten und Kerkertür: freesound_community, Kanonenschuss: Universfield, Tropfen: Dragon Studio (Pixabay).</p>
+    <div class="tools" style="margin-top:12px"><button class="main" id="inCredClose" data-i="Schliessen">Schliessen</button></div>
+  </div></div>
 </div>
 <div class="ov" id="logOv" role="dialog" aria-modal="true" aria-labelledby="logT"><div class="dlg logbook"><h2 id="logT" data-i="Logbuch des Kapitäns">Logbuch des Kapitäns</h2><div id="logBody"></div><div class="tools" style="margin-top:12px"><button class="main" id="logClose" data-i="Schliessen">Schliessen</button></div></div></div>
 <div class="ov" id="bagOv" role="dialog" aria-modal="true" aria-labelledby="bagT"><div class="dlg" style="max-width:520px"><h2 id="bagT" data-i="Dein Beutel">Dein Beutel</h2><div id="bagBody"></div><div class="tools" style="margin-top:12px"><button class="main" id="bagClose" data-i="Schliessen">Schliessen</button></div></div></div>
@@ -2467,6 +2477,8 @@ function openLog(){if(!P()){openWho();return}const ch=logChapters(),cur=ch.find(
    +`<div class="lsum">${_`Dublonen`}: <b>${p.t}</b> · ${_`Rang`}: <b>${rankName(lvlOf(p))}</b> · ${_`Gelöste Aufgaben insgesamt`}: <b>${p.score||0}</b></div>`;
   p.logSeen=chaptersDone();save();$('logBtn').classList.remove('new');$('logOv').classList.add('show');$('logClose').focus()}
 $('logBody').addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(!b)return;$('logOv').classList.remove('show');const to=b.dataset.go;if(S().verhaftet){go(to==='dorf'?'barbier':to);return}if(scene===to||!b.dataset.hk){go(to);return}go('karte');setTimeout(()=>{const h=document.querySelector(`[data-k="${b.dataset.hk}"]`);h&&h.click()},60)});
+$('inCredBtn').onclick=()=>{$('inCred').hidden=false;$('inCredClose').focus()};$('inCredClose').onclick=()=>{$('inCred').hidden=true;$('inCredBtn').focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('inCred').hidden)$('inCredClose').click()});
 $('logBtn').onclick=openLog;$('logClose').onclick=()=>$('logOv').classList.remove('show');
 $('shopBtn').onclick=()=>openShop('laden');$('avHead').onclick=()=>openShop('figur');
 $('inv').addEventListener('click',openBag);$('inv').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBag()}});$('bagClose').onclick=()=>$('bagOv').classList.remove('show');
