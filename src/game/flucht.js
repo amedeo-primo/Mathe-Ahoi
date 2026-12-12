@@ -22,56 +22,40 @@ function genFlucht(k,frei){const used=frei?[]:(S()&&S().fluchtSteine)||[];
       const c=M.map(r=>r[0]*x+r[1]*y+r[2]*z);return{k,x,y,z,t:sys(M.map((r,i)=>`${lt(r,['x','y','z'])} = ${bnum(c[i])}`)),probe:M.map((r,i)=>[...r,c[i]])}}
   }
 }
-// ---- Nahansicht der Mauer: 6×6 Steine, die man wirklich drückt (Pixelgrafik im Stil des Spiels) ----
-const FWL={x0:166,y0:30,w:22,h:20,g:2};
+// ---- Nahansicht: Inschrift an der Wand, 6×6 Bodenplatten in Perspektive, auf die man tritt (Pixelgrafik) ----
 (function(){const st=document.createElement('style');st.textContent=`
 #fWall{position:absolute;inset:0;z-index:8;container-type:size;opacity:0;transition:opacity .3s;background:#120c0c}
 #fWall.on{opacity:1}#fWall canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .fwZ{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
-.fwIns{position:absolute;left:5.5%;top:17%;width:40%;color:#eadfc4;font:400 4.6cqh/1.35 'STIX Two Text',serif;text-shadow:0 1px 0 #0009,0 0 6px #0006;letter-spacing:.02em}
-.fwIns .gls{gap:1.2cqh}.fwHead{position:absolute;left:5.5%;top:5%;font:400 2.6cqh/1.3 var(--px);color:#d8b860;text-shadow:0 1px 0 #000}
-.fwHint{position:absolute;left:5.5%;top:63%;width:40%;font:400 3.2cqh/1.3 'STIX Two Text',serif;color:#c8b898;font-style:italic}
-.fwL{position:absolute;font:400 3.6cqh/1 'STIX Two Text',serif;color:#c8b898;transform:translate(-50%,-50%);pointer-events:none;text-shadow:0 1px 0 #000}
-.fwSt{position:absolute;background:transparent;border:2px solid transparent;border-radius:2px;min-height:0;padding:0;box-shadow:none;cursor:pointer}
-.fwSt:hover,.fwSt:focus-visible{border-color:#ffe9a0aa;background:#ffe9a014}.fwSt.dis{cursor:default;border-color:transparent!important;background:transparent!important}
-.fwCnt{position:absolute;transform:translate(-50%,-50%);font:400 3cqh/1 var(--px);color:#ffe9a0;text-shadow:0 1px 0 #000;pointer-events:none}
+.fwIns{position:absolute;left:4%;top:8%;width:48%;color:#eadfc4;font:400 4.6cqh/1.35 'STIX Two Text',serif;text-shadow:0 1px 0 #000,0 0 6px #000a;letter-spacing:.02em}
+.fwIns .gls{gap:1.2cqh}.fwHead{position:absolute;left:4%;top:1.5%;font:400 2.6cqh/1.3 var(--px);color:#d8b860;text-shadow:0 1px 0 #000}
+.fwHint{position:absolute;left:4%;top:34%;width:50%;font:400 3.2cqh/1.3 'STIX Two Text',serif;color:#d8c8a8;font-style:italic;text-shadow:0 1px 0 #000}
+.fwL{position:absolute;font:400 3.6cqh/1 'STIX Two Text',serif;color:#e0d0b0;transform:translate(-50%,-50%);pointer-events:none;text-shadow:0 1px 0 #000,0 0 4px #000}
+.fwSvg{position:absolute;inset:0;width:100%;height:100%}.fwP{fill:transparent;stroke:transparent;stroke-width:1.2;cursor:pointer;outline:none}
+.fwP:hover,.fwP:focus-visible{stroke:#ffe9a0;fill:#ffe9a020}.fwP.dis{pointer-events:none}
+.fwCnt{position:absolute;transform:translate(-50%,-50%);font:400 3cqh/1 var(--px);color:#ffe9a0;text-shadow:0 1px 0 #000,0 0 3px #000;pointer-events:none}
 .fwBtn,#fWall button.fwBtn{position:absolute;font:400 2.4cqh/1.2 var(--px)!important;width:auto;height:auto;margin:0;min-height:0;padding:1.4cqh 2cqh;color:#fff3d6;background:#140a04e0;border:2px solid var(--gold);border-radius:4px;box-shadow:none;cursor:pointer}
 #fWall button.fwBtn:hover{background:#3a2414}#fWall button.fwBtn.main{background:#d8a840;color:#2a1408}#fWall button.fwBtn.main:hover{background:#e8bc58}
-.fwRes{position:absolute;left:3%;right:52%;bottom:3%;background:#fbf1d8f2;color:#2a1a10;border:2px solid #8a6a30;border-radius:5px;padding:1.6cqh 2cqh;font:400 3cqh/1.35 'STIX Two Text',serif}
+.fwRes{position:absolute;right:2%;top:20%;width:40%;background:#fbf1d8f2;color:#2a1a10;border:2px solid #8a6a30;border-radius:5px;padding:1.6cqh 2cqh;font:400 3cqh/1.35 'STIX Two Text',serif}
 .fwRes .verdict{margin:0 0 .6em;font-size:2.4cqh}.fwRes p{margin:.3em 0}#fWall .fwRes button.fwBtn{position:static;margin:.6em .6em 0 0;height:auto;line-height:1.3;padding:1.2cqh 2.4cqh;display:inline-block}`;document.head.appendChild(st)})();
-const fwRect=(r,c)=>[FWL.x0+(c-1)*(FWL.w+FWL.g),FWL.y0+(r-1)*(FWL.h+FWL.g),FWL.w,FWL.h];
-const FWN={x:FWL.x0-5,y:FWL.y0-5,w:6*(FWL.w+FWL.g)+8,h:6*(FWL.h+FWL.g)+8};
-let FWS=null,FWBG=null,FWST=null,FWDK=null;
-function fwLight(x,y){return Math.min(1.2,.5+.6*Math.exp(-Math.hypot(x-30,y-6)/150))*(.8+.2*Math.min(1,y/90))}
+let FWS=null,FWBG=null;
+const fwCtr=(r,c)=>{const q=tileQ(PC,r,c);return[(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4]};
+const fwRowH=r=>{const [z0,z1]=rowZ(PC,r);return PC.F/z1-PC.F/z0};
+function fwLight(x,y){return Math.min(1.2,.5+.6*Math.exp(-Math.hypot(x-40,y-10)/170))*(.8+.2*Math.min(1,y/100))}
 function fwMalBG(){const c=document.createElement('canvas');c.width=320;c.height=180;const keep=G;G=c.getContext('2d');const im=G.createImageData(320,180),D=im.data;
   const put=(x,y,rgb)=>{const i=(y*320+x)*4;for(let k=0;k<3;k++)D[i+k]=Math.max(0,Math.min(255,Math.floor(rgb[k]/7+zdth(x,y))*7));D[i+3]=255};
-  for(let row=0;row<18;row++){const y0=row*10;let x=-((row*13)%27),k=0;while(x<320){const w=18+Math.floor(hsh(row,k+5)*16),n=hsh(k,row+7),base=n<.3?[90,80,86]:n<.6?[98,86,90]:n<.85?[82,74,82]:[104,94,92];
-    for(let y=y0;y<y0+10;y++)for(let xx=Math.max(0,x);xx<Math.min(320,x+w);xx++){let f=fwLight(xx,y)*(1+(hsh(xx,y)-.5)*.14);if(xx===x||y===y0+9)f*=.35;else if(y===y0)f*=1.2;put(xx,y,base.map(v=>v*f))}x+=w;k++}}
-  // Steinplatte für die Inschrift
-  for(let y=22;y<134;y++)for(let x=10;x<156;x++){let f=fwLight(x,y)*(1+(hsh(x+3,y)-.5)*.12);if(x<12||y<24)f*=x<11||y<23?.5:1.3;if(x>153||y>131)f*=.5;put(x,y,[112*f,100*f,100*f])}
-  // Nische
-  for(let y=FWN.y;y<FWN.y+FWN.h;y++)for(let x=FWN.x;x<FWN.x+FWN.w;x++)put(x,y,[16,12,14].map(v=>v*(1+zdth(x,y)*.6)));
-  G.putImageData(im,0,0);
-  G.fillStyle='#4a3c3e';[[30,24,2,18],[31,41,3,1],[120,110,1,22],[121,118,6,1],[146,40,1,9]].forEach(a=>G.fillRect(...a));
+  for(let row=0;row<9;row++){const y0=row*10-6;let x=-((row*13)%27),k=0;while(x<320){const w=18+Math.floor(hsh(row,k+5)*16),n=hsh(k,row+7),base=n<.3?[90,80,86]:n<.6?[98,86,90]:n<.85?[82,74,82]:[104,94,92];
+    for(let y=Math.max(0,y0);y<Math.min(84,y0+10);y++)for(let xx=Math.max(0,x);xx<Math.min(320,x+w);xx++){let f=fwLight(xx,y)*(1+(hsh(xx,y)-.5)*.14);if(xx===x||y===y0+9)f*=.35;else if(y===y0)f*=1.2;put(xx,y,base.map(v=>v*f))}x+=w;k++}}
+  for(let y=84;y<180;y++)for(let x=0;x<320;x++)put(x,y,bodenPix(PC,x,y,fwLight(x,y)));
+  G.putImageData(im,0,0);G.fillStyle='#120c0e';G.fillRect(0,82,320,2);G.fillStyle='#4a3c3e';[[200,6,1,14],[201,19,4,1],[300,40,1,22]].forEach(a=>G.fillRect(...a));
   G=keep;return c}
-function fwMalSteine(){const all=[];for(let r=1;r<=6;r++){all[r]=[];for(let c=1;c<=6;c++){const cv=document.createElement('canvas');cv.width=FWL.w;cv.height=FWL.h;const q=cv.getContext('2d'),[a,b,w,h]=fwRect(r,c),n=hsh(r*3,c+11);
-    const base=n<.33?[118,106,102]:n<.66?[110,100,100]:[124,112,106];
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){let f=fwLight(a+x,b+y)*(1+(hsh(a+x,b+y)-.5)*.16);if(y===0||x===0)f*=1.3;else if(y===1)f*=1.12;if(y===h-1||x===w-1)f*=.5;else if(y===h-2)f*=.75;
-      if(hsh(a+x*3,b+y*5)>.93)f*=.78;const v=base.map(k=>Math.max(0,Math.min(255,Math.floor(k*f/7+zdth(x,y))*7)));q.fillStyle=`rgb(${v})`;q.fillRect(x,y,1,1)}
-    // feine Risse
-    q.fillStyle='rgba(40,30,32,.55)';const cx=2+Math.floor(hsh(r,c)*(w-6));for(let k=0;k<4;k++)q.fillRect(cx+k,3+Math.floor(hsh(c,r)*6)+(k>>1),1,1);all[r][c]=cv}}return all}
-function fwMalDunkel(){const c=document.createElement('canvas');c.width=FWN.w;c.height=FWN.h;const q=c.getContext('2d');for(let y=0;y<FWN.h;y++)for(let x=0;x<FWN.w;x++){const e=Math.min(x,y,FWN.w-1-x)/14;q.fillStyle=e+zdth(x,y)*.5>1?'#020102':e+zdth(x,y)*.5>.55?'#0a0708':'#181214';q.fillRect(x,y,1,1)}return c}
-function fwRender(){const c=$('fwC');if(!c||!FWS)return;const x=c.getContext('2d');x.imageSmoothingEnabled=false;if(!FWBG){FWBG=fwMalBG();FWST=fwMalSteine();FWDK=fwMalDunkel()}
+function fwRender(){const c=$('fwC');if(!c||!FWS)return;const x=c.getContext('2d');x.imageSmoothingEnabled=false;if(!FWBG)FWBG=fwMalBG();
   const sh=FWS.shake>0?[Math.round((Math.random()-.5)*2*Math.min(2,FWS.shake)),Math.round((Math.random()-.5)*2*Math.min(2,FWS.shake))]:[0,0];
   x.save();x.translate(sh[0],sh[1]);x.drawImage(FWBG,0,0);
-  if(FWS.slide>0){x.save();x.beginPath();x.rect(FWN.x,FWN.y,FWN.w,FWN.h);x.clip();x.drawImage(FWDK,FWN.x,FWN.y);x.translate(Math.round(FWS.slide),0)}
-  for(let r=1;r<=6;r++)for(let cc=1;cc<=6;cc++){const [a,b,w,h]=fwRect(r,cc),d=FWS.dep[r][cc],jt=FWS.jit[r][cc];
-    if(FWS.slide>0)x.fillStyle='#120c0e',x.fillRect(a-1,b-1,w+2,h+2);
-    if(d<=0){x.drawImage(FWST[r][cc],a+jt,b);continue}
-    x.fillStyle='#050303';x.fillRect(a,b,w,h);const k=Math.min(4,d);x.drawImage(FWST[r][cc],a+k,b+k,w-2*k,h-2*k);x.fillStyle=`rgba(0,0,0,${.12*k})`;x.fillRect(a+k,b+k,w-2*k,h-2*k);
-    x.fillStyle='#000';x.fillRect(a+k,b+k,w-2*k,1);x.fillRect(a+k,b+k,1,h-2*k);
-    if(FWS.gold[r][cc]){x.fillStyle='#9a7a2a';x.fillRect(a+k,b+h-k-1,w-2*k,1);x.fillRect(a+w-k-1,b+k,1,h-2*k)}}
-  if(FWS.slide>0)x.restore();
+  if(FWS.stairs>0){const t=FWS.stairs;treppeMalen(x,PC,FWBG,r=>{const k=Math.max(0,Math.min(1,(t-(6-r)*.09)/.55));return k*k*(3-2*k)*(7-r)*5.6},r=>{const k=Math.max(0,Math.min(1,(t-(6-r)*.09)/.55));return k*(.16+(6-r)*.16)})}
+  else for(let r=1;r<=6;r++)for(let cc=1;cc<=6;cc++){const d=FWS.dep[r][cc],jt=FWS.jit[r][cc];if(d<=0&&!jt)continue;const q=tileQ(PC,r,cc),dp=Math.round(d*Math.max(.7,fwRowH(r)/9));
+    x.save();qPath(x,q);x.clip();if(d>0){x.fillStyle='#050303';x.fill()}x.drawImage(FWBG,jt,dp);if(d>0){x.fillStyle=`rgba(0,0,0,${.1*d})`;x.fillRect(0,0,320,180)}
+    if(FWS.gold[r][cc]){x.fillStyle='rgba(220,170,60,.3)';x.fillRect(0,0,320,180)}x.restore()}
   for(const p of FWS.parts){x.fillStyle=p.c;x.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}
   x.restore()}
 function fwTick(){if(!$('fWall')||!FWS){FWS&&(FWS.raf=0);return}let busyAnim=false;
@@ -79,18 +63,19 @@ function fwTick(){if(!$('fWall')||!FWS){FWS&&(FWS.raf=0);return}let busyAnim=fal
   FWS.parts=FWS.parts.filter(p=>p.life>0&&p.y<182);if(FWS.shake>0){FWS.shake-=.06;busyAnim=true}
   fwRender();FWS.raf=(FWS.parts.length||busyAnim||FWS.anim)?requestAnimationFrame(fwTick):0}
 function fwGo(){if(FWS&&!FWS.raf)FWS.raf=requestAnimationFrame(fwTick)}
-function fwStaub(x0,y0,w,n,grob){for(let i=0;i<n;i++)FWS.parts.push({x:x0+Math.random()*w,y:y0+Math.random()*2,vx:(Math.random()-.5)*.8,vy:-Math.random()*.6,c:['#8a7e70','#6a5e56','#a89c88','#4e4440'][i%4],s:grob&&i%4===0?2:1,life:60+Math.random()*50,floor:FWN.y+FWN.h+2+Math.random()*30})}
-// kurzes Steinknirschen (Ausschnitt aus «steine»), die volle Länge beim Öffnen der Mauer
-function steinKnirsch(vol,ms,rate){if(typeof splay!=='function'||!splay('steine',vol,rate||1.1))return;const {s:src,g:gn}=splay.last,c=MUS.ctx;try{gn.gain.setTargetAtTime(0,c.currentTime+ms/1000,.07);src.stop(c.currentTime+ms/1000+.5)}catch(e){}}
-// Bildfolge abspielen: jede Stufe setzt Tiefe/Wackeln eines Steins, dann folgt die nächste nach ms
+function fwStaub(x0,y0,w,n,grob,fl){for(let i=0;i<n;i++)FWS.parts.push({x:x0+Math.random()*w,y:y0+Math.random()*2,vx:(Math.random()-.5)*.9,vy:-.4-Math.random()*.9,c:['#8a7e70','#6a5e56','#a89c88','#4e4440'][i%4],s:grob&&i%4===0?2:1,life:50+Math.random()*40,floor:(fl||y0)+2+Math.random()*4})}
+const fwTileStaub=(r,c,n,grob)=>{const q=tileQ(PC,r,c);fwStaub(q[3][0],q[3][1]-2,q[2][0]-q[3][0],n,grob,q[3][1])};
+// Bildfolge abspielen: jede Stufe setzt Tiefe/Wackeln einer Platte, dann folgt die nächste nach ms
 function fwSeq(r,c,steps,cb){FWS.anim=true;fwGo();let i=0;const f=()=>{if(!FWS||!$('fWall'))return;if(i>=steps.length){FWS.anim=false;FWS.jit[r][c]=0;fwRender();cb&&cb();return}
   const [d,j,ms,fx]=steps[i++];FWS.dep[r][c]=d;FWS.jit[r][c]=j||0;if(fx)fx();setTimeout(f,ms||70)};f()}
-function fwDrueck(r,c,ok,cb){const [a,b,w]=fwRect(r,c),dust=()=>fwStaub(a,b,w,6),klack=(v,rt)=>{if(typeof splay==='function')splay('kerkertuer',v,rt)};
-  // erst rütteln, dann ruckweise hinein; falsch: Stein klemmt und springt zurück
-  if(ok)fwSeq(r,c,[[0,1,60],[0,-1,60,()=>klack(.14,2.9)],[0,1,60],[1,0,110,dust],[2,0,110],[3,0,140,()=>{dust();klack(.3,1.9);steinKnirsch(.55,600,1.2)}],[4,0,120,()=>fwStaub(a,b,w,10,true)]],cb);
-  else fwSeq(r,c,[[0,1,60],[0,-1,60,()=>klack(.14,2.9)],[1,0,110,()=>{dust();steinKnirsch(.35,260,1.35)}],[2,0,160,()=>klack(.2,3.4)],[2,1,60],[2,-1,60],[1,0,90],[0,0,120,()=>fwStaub(a,b,w,3)]],cb)}
-// Kamerafahrt: von der Szene auf die Mauer zoomen (oder zurück)
-const FW_ZIEL={zelle:[54,40,144,81],geheimgang:[16,44,124,70],gefaengnis:[2,50,96,54]};
+// kurzes Steinknirschen (Ausschnitt aus «steine»), die volle Länge beim Öffnen
+function steinKnirsch(vol,ms,rate){if(typeof splay!=='function'||!splay('steine',vol,rate||1.1))return;const {s:src,g:gn}=splay.last,c=MUS.ctx;try{gn.gain.setTargetAtTime(0,c.currentTime+ms/1000,.07);src.stop(c.currentTime+ms/1000+.5)}catch(e){}}
+function fwDrueck(r,c,ok,cb){const dust=n=>fwTileStaub(r,c,n),klack=(v,rt)=>{if(typeof splay==='function')splay('kerkertuer',v,rt)};
+  // erst wackeln, dann ruckweise hinein; falsch: Platte klemmt und kommt wieder hoch
+  if(ok)fwSeq(r,c,[[0,1,60],[0,-1,60,()=>klack(.14,2.9)],[0,1,60],[1,0,110,()=>dust(5)],[2,0,110],[3,0,140,()=>{dust(6);klack(.3,1.9);steinKnirsch(.55,600,1.2)}],[4,0,120,()=>fwTileStaub(r,c,9,true)]],cb);
+  else fwSeq(r,c,[[0,1,60],[0,-1,60,()=>klack(.14,2.9)],[1,0,110,()=>{dust(5);steinKnirsch(.35,260,1.35)}],[2,0,160,()=>klack(.2,3.4)],[2,1,60],[2,-1,60],[1,0,90],[0,0,120,()=>dust(3)]],cb)}
+// Kamerafahrt: von der Szene auf die Inschrift und die Platten zoomen (oder zurück)
+const FW_ZIEL={zelle:[32,34,240,135],geheimgang:[16,44,124,70],gefaengnis:[2,50,96,54]};
 function fwZoom(inv,cb){const st=$('stage'),c=document.createElement('canvas');c.width=320;c.height=180;c.className='fwZ';st.appendChild(c);const x=c.getContext('2d');x.imageSmoothingEnabled=false;const bg=$('bg'),T0=performance.now(),D=750,Z=FW_ZIEL[scene]||FW_ZIEL.zelle;
   const fr=()=>{let t=Math.min(1,(performance.now()-T0)/D),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;if(inv)e=1-e;x.drawImage(bg,Z[0]*e,Z[1]*e,320+(Z[2]-320)*e,180+(Z[3]-180)*e,0,0,320,180);if(t<1)requestAnimationFrame(fr);else cb(c)};
   requestAnimationFrame(()=>{c.style.opacity=1;fr()})}
@@ -102,47 +87,48 @@ function fluchtUeben(){if(busy)return;if(!$('fWall'))fluchtOpen('uebung')}
 function startFlucht(keep){keep=keep===true;const s=S(),U=FW_MODE==='uebung',n=U?ri(0,2):(s.flucht||0);if(!U&&n>=FLUCHT_ZIEL)return;if(!$('fWall')){fluchtOpen(FW_MODE);return}
   const seed=newSeed(keep);if(!(keep&&FQ&&U))FQ=seeded(seed,()=>genFlucht(n,U));else FQ.done=false;CUR={f:startFlucht,seed};
   const A=()=>Array.from({length:7},()=>Array(7).fill(0)),done=U?[]:(s.fluchtSteine||[]);
-  FWS={sel:null,cnt:0,dep:A(),jit:A(),gold:A(),parts:[],shake:0,slide:0,anim:false,raf:0};for(const [u,v] of done){FWS.dep[u][v]=4;FWS.gold[u][v]=1}
+  FWS={sel:null,cnt:0,dep:A(),jit:A(),gold:A(),parts:[],shake:0,stairs:0,anim:false,raf:0};for(const [u,v] of done){FWS.dep[u][v]=3;FWS.gold[u][v]=1}
   const w=$('fWall'),L=(x,y,t)=>`<span class="fwL" style="left:${x/3.2}%;top:${y/1.8}%">${t}</span>`,k3=FQ.k===2;
-  let h=`<canvas id="fwC" width="320" height="180"></canvas><div class="fwHead">${U?_`Knochen-Bens Übungswand`:_`STEIN ${n+1} VON ${FLUCHT_ZIEL}`+' · '+_`Knochen-Bens Inschrift`}</div><div class="fwIns">${FQ.t}</div>
-    <div class="fwHint">${k3?_`(<i>x</i>; <i>y</i>) = Zeile; Spalte. <i>z</i> = wie oft drücken.`:_`(<i>x</i>; <i>y</i>) = Zeile; Spalte.`}</div>`;
-  for(let i=1;i<=6;i++){const [a,,ww]=fwRect(1,i);h+=L(a+ww/2,FWL.y0-11,i);const [,b2,,h2]=fwRect(i,1);h+=L(FWL.x0-12,b2+h2/2,i)}
-  for(let r=1;r<=6;r++)for(let c=1;c<=6;c++){const [a,b,ww,hh]=fwRect(r,c),dn=done.some(([u,v])=>u===r&&v===c);
-    h+=`<button class="fwSt${dn?' dis':''}" data-r="${r}" data-c="${c}" aria-label="${_`Zeile`} ${r}, ${_`Spalte`} ${c}" style="left:${a/3.2}%;top:${b/1.8}%;width:${ww/3.2}%;height:${hh/1.8}%"></button>`}
-  h+=`<span class="fwCnt" id="fwCnt"></span><button class="fwBtn" id="fwBack" style="left:3%;bottom:4%">← ${_`Zurück`}</button>${k3?`<button class="fwBtn main" id="fwOk" style="left:22%;bottom:4%">${_`Fertig gedrückt`}</button>`:''}<div id="fwRes" aria-live="polite"></div>`;
+  let h=`<canvas id="fwC" width="320" height="180"></canvas><div class="fwHead">${U?_`Knochen-Bens Übungsfeld`:_`PLATTE ${n+1} VON ${FLUCHT_ZIEL}`+' · '+_`Knochen-Bens Inschrift`}</div><div class="fwIns">${FQ.t}</div>
+    <div class="fwHint">${k3?_`(<i>x</i>; <i>y</i>) = Reihe; Spalte. <i>z</i> = wie oft treten.`:_`(<i>x</i>; <i>y</i>) = Reihe; Spalte.`}</div>`;
+  for(let i=1;i<=6;i++){const q=tileQ(PC,1,i);h+=L((q[0][0]+q[1][0])/2,q[0][1]-5,i);const r=tileQ(PC,i,1);h+=L(r[0][0]-8+(r[3][0]-r[0][0])/2,(r[0][1]+r[3][1])/2,i)}
+  h+=`<svg class="fwSvg" viewBox="0 0 320 180" preserveAspectRatio="none">`;
+  for(let r=1;r<=6;r++)for(let c=1;c<=6;c++){const dn=done.some(([u,v])=>u===r&&v===c);h+=`<polygon class="fwP${dn?' dis':''}" tabindex="${dn?-1:0}" role="button" data-r="${r}" data-c="${c}" aria-label="${_`Reihe`} ${r}, ${_`Spalte`} ${c}" points="${tileQ(PC,r,c).map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}"/>`}
+  h+=`</svg><span class="fwCnt" id="fwCnt"></span><button class="fwBtn" id="fwBack" style="right:3%;top:3%">← ${_`Zurück`}</button>${k3?`<button class="fwBtn main" id="fwOk" style="right:3%;top:13%">${_`Fertig`}</button>`:''}<div id="fwRes" aria-live="polite"></div>`;
   w.innerHTML=h;fwRender();
-  w.querySelectorAll('.fwSt').forEach(b=>b.onclick=()=>{if(!b.classList.contains('dis'))fwPress(+b.dataset.r,+b.dataset.c)});
+  w.querySelectorAll('.fwP').forEach(b=>{const go_=()=>{if(!b.classList.contains('dis'))fwPress(+b.dataset.r,+b.dataset.c)};b.onclick=go_;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go_()}}});
   $('fwBack').onclick=()=>{if(!busy&&!FWS.anim)fluchtClose()};if($('fwOk'))$('fwOk').onclick=()=>{if(FQ.done||!FWS.sel||FWS.anim)return;fwCheck()};
-  if(!U)say(_`Knochen-Bens Inschrift`,[_`In die Mauer ist eine Gleichung geritzt. Die Lösung (<i>x</i>; <i>y</i>) nennt den Stein, den du drücken musst: <b>Zeile <i>x</i>, Spalte <i>y</i></b>.`,
+  if(!U)say(_`Knochen-Bens Inschrift`,[_`In die Wand ist ein Gleichungssystem geritzt. Die Lösung (<i>x</i>; <i>y</i>) nennt die Bodenplatte, auf die du treten musst: <b>Reihe <i>x</i>, Spalte <i>y</i></b>. Reihe 1 liegt an der Wand.`,
     _`Die zweite Inschrift ist schwerer zu lesen. Tipp: Multipliziere die erste Gleichung zuerst mit dem Hauptnenner.`,
-    _`Die letzte Inschrift hat drei Unbekannte. <i>x</i> und <i>y</i> nennen den Stein, <i>z</i> sagt, <b>wie oft</b> du ihn drücken musst.`][n])}
+    _`Die letzte Inschrift hat drei Unbekannte. <i>x</i> und <i>y</i> nennen die Platte, <i>z</i> sagt, <b>wie oft</b> du darauf treten musst.`][n])}
 function fwPress(r,c){if(!FQ||FQ.done||!FWS||FWS.anim)return;
   if(!FWS.sel||FWS.sel[0]!==r||FWS.sel[1]!==c){FWS.sel=[r,c];FWS.cnt=0}
   if(FQ.k!==2){FQ.done=true;const ok=r===FQ.x&&c===FQ.y;fwDrueck(r,c,ok,()=>fluchtDone(ok));return}
-  // 3×3: Stein z-mal drücken, er federt jedes Mal zurück
-  FWS.cnt++;const [a,b,w,h]=fwRect(r,c),k=$('fwCnt');k.style.left=((a+w/2)/3.2)+'%';k.style.top=((b+h/2)/1.8)+'%';k.textContent=FWS.cnt+'×';
-  if(typeof splay==='function')splay('kerkertuer',.14,2.9);fwSeq(r,c,[[1,0,60],[2,0,70,()=>fwStaub(a,b,w,2)],[1,0,60],[0,0,60]])}
+  // 3×3: z-mal treten, die Platte federt jedes Mal zurück
+  FWS.cnt++;const [cx,cy]=fwCtr(r,c),k=$('fwCnt');k.style.left=(cx/3.2)+'%';k.style.top=(cy/1.8)+'%';k.textContent=FWS.cnt+'×';
+  if(typeof splay==='function')splay('kerkertuer',.14,2.9);fwSeq(r,c,[[1,0,60],[2,0,70,()=>fwTileStaub(r,c,2)],[1,0,60],[0,0,60]])}
 function fwCheck(){FQ.done=true;const [r,c]=FWS.sel,ok=r===FQ.x&&c===FQ.y&&FWS.cnt===FQ.z;$('fwCnt').textContent='';fwDrueck(r,c,ok,()=>fluchtDone(ok))}
-// Testlauf: richtige Lösung drücken
+// Testlauf: richtige Lösung treten
 function fluchtSolve(){if(!$('fWall')||!FQ||FQ.done||FWS.anim)return;if(FQ.k!==2){fwPress(FQ.x,FQ.y);return}let k=0;const f=()=>{if(k<FQ.z){k++;fwPress(FQ.x,FQ.y);setTimeout(f,420)}else fwCheck()};f()}
-function fluchtDone(ok){const s=S(),p=P(),U=FW_MODE==='uebung',n=s.flucht||0;stat('flucht',ok);const R2=$('fwRes');if(!R2)return;R2.className='fwRes';$('fWall').querySelectorAll('.fwSt').forEach(b=>b.classList.add('dis'));if($('fwOk'))$('fwOk').remove();
+function fluchtDone(ok){const s=S(),p=P(),U=FW_MODE==='uebung',n=s.flucht||0;stat('flucht',ok);const R2=$('fwRes');if(!R2)return;R2.className='fwRes';$('fWall').querySelectorAll('.fwP').forEach(b=>b.classList.add('dis'));if($('fwOk'))$('fwOk').remove();
   if(ok){p.t+=1;p.score=(p.score||0)+1;const [r,c]=FWS.sel;
     const pr=FQ.probe.map(rw=>rw.slice(0,-1).map((a,i)=>a*[FQ.x,FQ.y,FQ.z||0][i]).reduce((u,v)=>u+v,0)).map((v,i)=>`${_`Probe`} ${['I','II','III'][i]}: ${bnum(Math.round(v*1e6)/1e6)} = ${bnum(Math.round(FQ.probe[i][FQ.probe[i].length-1]*1e6)/1e6)} ✓`).join('<br>');
     const last=!U&&n+1>=FLUCHT_ZIEL,res=`<p><i>x</i> = ${FQ.x}, <i>y</i> = ${FQ.y}${FQ.z?`, <i>z</i> = ${FQ.z}`:''}<br>${pr}</p>`;
-    if(U){save();hud();setTimeout(()=>{if(FWS)fwSeq(r,c,[[3,0,90],[2,0,90],[1,0,90],[0,0,90,()=>fwStaub(...fwRect(r,c).slice(0,3),4)]])},700);
-      R2.innerHTML=`<p class="verdict ok">${_`Klack! Der Stein springt wieder zurück. +1 Dublone.`}</p>${res}<button class="fwBtn main" id="fNx">${_`Nächste Inschrift`}</button>`;$('fNx').onclick=()=>{if(!FWS.anim)startFlucht()};return}
-    s.fluchtSteine=(s.fluchtSteine||[]).concat([[FQ.x,FQ.y]]);s.flucht=n+1;FWS.gold[r][c]=1;save();hud();quest();fwRender();
-    R2.innerHTML=`<p class="verdict ok">${_`Klack! Der Stein gibt nach. +1 Dublone.`}</p>${res}<button class="fwBtn main" id="fNx">${last?_`Weiter`:_`Nächste Inschrift`}</button>`;
+    if(U){save();hud();setTimeout(()=>{if(FWS)fwSeq(r,c,[[3,0,90],[2,0,90],[1,0,90],[0,0,90,()=>fwTileStaub(r,c,4)]])},700);
+      R2.innerHTML=`<p class="verdict ok">${_`Klack! Die Platte springt wieder hoch. +1 Dublone.`}</p>${res}<button class="fwBtn main" id="fNx">${_`Nächste Inschrift`}</button>`;$('fNx').onclick=()=>{if(!FWS.anim)startFlucht()};return}
+    s.fluchtSteine=(s.fluchtSteine||[]).concat([[FQ.x,FQ.y]]);s.flucht=n+1;FWS.dep[r][c]=3;FWS.gold[r][c]=1;save();hud();quest();fwRender();
+    R2.innerHTML=`<p class="verdict ok">${_`Klack! Die Platte sinkt ein Stück ein. +1 Dublone.`}</p>${res}<button class="fwBtn main" id="fNx">${last?_`Weiter`:_`Nächste Inschrift`}</button>`;
     $('fNx').onclick=()=>last?fluchtOeffnen():startFlucht();
-    say(me_(),last?_`Hörst du das? Da knirscht etwas hinter der Mauer!`:pick([_`Er bewegt sich! Weiter so.`,_`Klack! Knochen-Ben, du alter Fuchs.`,_`Noch ${FLUCHT_ZIEL-s.flucht}, dann weiss ich, was hinter dieser Mauer ist.`]))}
-  else{R2.innerHTML=`<p class="verdict no">${_`Der Stein bewegt sich nicht. Prüfe deine Rechnung und versuche es nochmals.`}</p><button class="fwBtn main" id="fRt">${_`Nochmals versuchen`}</button><button class="fwBtn" id="fNx">${_`Neue Inschrift`}</button>`;
+    say(me_(),last?_`Hörst du das? Da rumpelt etwas unter dem Boden!`:pick([_`Sie bewegt sich! Weiter so.`,_`Klack! Knochen-Ben, du alter Fuchs.`,_`Noch ${FLUCHT_ZIEL-s.flucht}, dann weiss ich, was unter diesem Boden ist.`]))}
+  else{R2.innerHTML=`<p class="verdict no">${_`Die Platte bewegt sich nicht. Prüfe deine Rechnung und versuche es nochmals.`}</p><button class="fwBtn main" id="fRt">${_`Nochmals versuchen`}</button><button class="fwBtn" id="fNx">${_`Neue Inschrift`}</button>`;
     $('fRt').onclick=()=>startFlucht(true);$('fNx').onclick=()=>startFlucht();say(me_(),_`Nichts. Ich rechne lieber nochmals nach.`)}}
-// Drei Steine gedrückt: die Mauer rumpelt, die Steinwand gleitet zur Seite und gibt einen dunklen Gang frei
+// Drei Platten getroffen: der Boden rumpelt, die Reihen sinken nacheinander ab und bilden eine Treppe in die Tiefe
 function fluchtOeffnen(){if(!FWS)return;const R2=$('fwRes');if(R2){R2.className='';R2.innerHTML=''}busy=true;FWS.anim=true;fwGo();
-  if(typeof splay==='function'){splay('kerkertuer',.7,.45);setTimeout(()=>splay('steine',.9,.85),500);setTimeout(()=>splay('steine',.6,1),2100)}
-  FWS.shake=2.2;const dust=setInterval(()=>{if(!FWS){clearInterval(dust);return}fwStaub(FWN.x,FWN.y,FWN.w,5,true)},120);
-  setTimeout(()=>{const T0=performance.now(),D=2300;const st=()=>{if(!FWS)return;const k=Math.min(1,(performance.now()-T0)/D);FWS.slide=Math.floor(k*k*(FWN.w+4)/2)*2;FWS.shake=Math.max(FWS.shake,.8);if(k<1)requestAnimationFrame(st);else{clearInterval(dust);FWS.anim=false;
-    const s=S();s.gangOffen=true;save();quest();setTimeout(()=>{busy=false;fluchtClose(()=>{go('zelle');setTimeout(()=>say(_`Erzähler`,_`Mit einem dumpfen Grollen gleitet die Steinwand zur Seite. Dahinter öffnet sich ein <b>dunkler Gang</b>. Kalte, feuchte Luft weht heraus.`),1700)})},900)}};st()},900)}
+  const w=$('fWall');w.querySelectorAll('.fwL,.fwIns,.fwHint,.fwSvg,#fwBack').forEach(e=>e.style.visibility=e.classList.contains('fwIns')||e.classList.contains('fwHint')?'':'hidden');
+  if(typeof splay==='function'){splay('kerkertuer',.7,.45);setTimeout(()=>splay('steine',.9,.85),700);setTimeout(()=>splay('steine',.6,.7),2300)}
+  FWS.shake=2.2;const q0=tileQ(PC,6,1),q1=tileQ(PC,1,1);const dust=setInterval(()=>{if(!FWS){clearInterval(dust);return}for(let r=1;r<=6;r++)if(Math.random()<.5){const q=tileQ(PC,r,1+Math.floor(Math.random()*6));fwStaub(q[0][0],q[0][1],q[1][0]-q[0][0],2,true,q[0][1]+Math.max(2,FWS.stairs*(7-r)*4))}},90);
+  setTimeout(()=>{const T0=performance.now(),D=2800;const st=()=>{if(!FWS)return;const k=Math.min(1,(performance.now()-T0)/D);FWS.stairs=k*1.0+.001;FWS.shake=Math.max(FWS.shake,.7);if(k<1)requestAnimationFrame(st);else{clearInterval(dust);FWS.anim=false;
+    const s=S();s.gangOffen=true;save();quest();setTimeout(()=>{busy=false;fluchtClose(()=>{go('zelle');setTimeout(()=>say(_`Erzähler`,_`Mit einem dumpfen Grollen sinken die Steinplatten Reihe für Reihe in die Tiefe. Eine <b>Treppe</b> führt hinab ins Dunkle. Kalte, feuchte Luft steigt herauf.`),1700)})},1000)}};st()},900)}
 // Brutus verschwindet: der Spieler kommt selbst darauf, Figaros Läusekamm zu benutzen (Beutel → Benutzen → Brutus)
 function figStop(f){clearTimeout(f._fw);const st=$('stage').getBoundingClientRect(),r=f.getBoundingClientRect();if(st.width){f.style.transition='none';f.style.left=((r.left+r.width/2-st.left)/st.width*100)+'%'}f.classList.remove('walk');delete f.dataset.noanim}
 function headPos(el,fy){const st=$('stage'),L=st.getBoundingClientRect(),cs=getComputedStyle(st),bl=parseFloat(cs.borderLeftWidth)||0,bt=parseFloat(cs.borderTopWidth)||0;L.x0=L.left+bl;L.y0=L.top+bt;L.w=st.clientWidth;L.h=st.clientHeight;const r=el.getBoundingClientRect();return[(r.left+r.width/2-L.x0)/L.w*100,(r.top+r.height*fy-L.y0)/L.h*100]}
@@ -204,7 +190,7 @@ if(FLUCHT_ON)USE_ON.kamm=(k,e)=>{const s=S();{const br=$('brutus');if(br&&e){con
 function zelleHot(){if(document.querySelector('[data-k="Zelle genauer ansehen"]'))return;
   hot(0,60,58,92,'Zelle genauer ansehen',()=>{if(!busy)go('zelle')});tag(30,58,_`Zelle ansehen`)}
 if(FLUCHT_ON)USE_ON.laterne=k=>{const s=S();if(scene==='geheimgang'){if(s.gangLicht&&GL.on){say(me_(),_`Die Laterne brennt schon.`);return true}gangLicht();return true}
-  if(scene==='zelle'||scene==='gefaengnis'){say(me_(),s.gangOffen&&scene==='zelle'?_`Hier sehe ich genug. Aber dort im dunklen Gang könnte ich Licht gebrauchen.`:_`Hier ist es hell genug. Die Fackeln im Gang brennen ja.`);return true}
+  if(scene==='zelle'||scene==='gefaengnis'){say(me_(),s.gangOffen&&scene==='zelle'?_`Hier sehe ich genug. Aber unten an der Treppe könnte ich Licht gebrauchen.`:_`Hier ist es hell genug. Die Fackeln im Gang brennen ja.`);return true}
   say(me_(),_`Es ist hell genug. Die Laterne brauche ich hier nicht.`);return true};
 // Logbuch: eigenes Kapitel für die Inschriften
 const LOG_EXTRA=()=>{const s=S();if(!FLUCHT_ON||!(s.verhaftet||s.flucht))return[];

@@ -5482,5 +5482,93 @@
 "Läusekamm benutzen: {0}": [
 "Use lice comb: {0}",
 "Usa il pettine: {0}"
+],
+"<b>Auftrag:</b> Eine Treppe führt hinab in einen stockdunklen Gang. Was brauchst du, um etwas zu sehen?": [
+"<b>Task:</b> A staircase leads down into a pitch-dark passage. What do you need to see anything?",
+"<b>Missione:</b> Una scala scende in un passaggio buio pesto. Cosa ti serve per vedere qualcosa?"
+],
+"Danke, alter Knochen. Ohne dich hätte ich die Treppe nie gefunden.": [
+"Thanks, old bones. Without you I'd never have found the stairs.",
+"Grazie, vecchio osso. Senza di te non avrei mai trovato la scala."
+],
+"Knochen-Bens Inschriften. Die Treppe führt hinab ins Dunkle. Dort unten hat er noch mehr davon hinterlassen.": [
+"Bones Ben's inscriptions. The stairs lead down into the dark. He left more of them down there.",
+"Le iscrizioni di Ben l'Osso. La scala scende nel buio. Laggiù ne ha lasciate altre."
+],
+"Treppe ↓": [
+"Stairs ↓",
+"Scala ↓"
+],
+"Endlich kann ich mir die Zelle in Ruhe ansehen. Die Knochenhand des Skeletts zeigt genau auf die <b>Kritzeleien</b> an der Wand. Und davor im Boden: ein Feld aus Steinplatten...": [
+"At last I can look around the cell in peace. The skeleton's bony hand points right at the <b>scribbles</b> on the wall. And in the floor in front of it: a field of stone slabs...",
+"Finalmente posso guardare la cella in pace. La mano ossuta dello scheletro indica proprio gli <b>scarabocchi</b> sul muro. E davanti, nel pavimento: un riquadro di lastre di pietra..."
+],
+"Unten an der Treppe ist es stockdunkel.": [
+"It's pitch dark at the bottom of the stairs.",
+"In fondo alla scala è buio pesto."
+],
+"↑ Zelle": [
+"↑ Cell",
+"↑ Cella"
+],
+"Knochen-Bens Übungsfeld": [
+"Bones Ben's practice field",
+"Il campo di prova di Ben l'Osso"
+],
+"PLATTE {0} VON {1}": [
+"SLAB {0} OF {1}",
+"LASTRA {0} DI {1}"
+],
+"(<i>x</i>; <i>y</i>) = Reihe; Spalte. <i>z</i> = wie oft treten.": [
+"(<i>x</i>; <i>y</i>) = row; column. <i>z</i> = how many times to step.",
+"(<i>x</i>; <i>y</i>) = fila; colonna. <i>z</i> = quante volte calpestare."
+],
+"(<i>x</i>; <i>y</i>) = Reihe; Spalte.": [
+"(<i>x</i>; <i>y</i>) = row; column.",
+"(<i>x</i>; <i>y</i>) = fila; colonna."
+],
+"Reihe": [
+"row",
+"fila"
+],
+"In die Wand ist ein Gleichungssystem geritzt. Die Lösung (<i>x</i>; <i>y</i>) nennt die Bodenplatte, auf die du treten musst: <b>Reihe <i>x</i>, Spalte <i>y</i></b>. Reihe 1 liegt an der Wand.": [
+"A system of equations is scratched into the wall. The solution (<i>x</i>; <i>y</i>) names the floor slab you must step on: <b>row <i>x</i>, column <i>y</i></b>. Row 1 is next to the wall.",
+"Sul muro è inciso un sistema di equazioni. La soluzione (<i>x</i>; <i>y</i>) indica la lastra del pavimento su cui devi salire: <b>fila <i>x</i>, colonna <i>y</i></b>. La fila 1 è vicino al muro."
+],
+"Die letzte Inschrift hat drei Unbekannte. <i>x</i> und <i>y</i> nennen die Platte, <i>z</i> sagt, <b>wie oft</b> du darauf treten musst.": [
+"The last inscription has three unknowns. <i>x</i> and <i>y</i> name the slab, <i>z</i> says <b>how many times</b> you have to step on it.",
+"L'ultima iscrizione ha tre incognite. <i>x</i> e <i>y</i> indicano la lastra, <i>z</i> dice <b>quante volte</b> devi calpestarla."
+],
+"Klack! Die Platte springt wieder hoch. +1 Dublone.": [
+"Clack! The slab springs back up. +1 doubloon.",
+"Clac! La lastra torna su. +1 doblone."
+],
+"Klack! Die Platte sinkt ein Stück ein. +1 Dublone.": [
+"Clack! The slab sinks a little. +1 doubloon.",
+"Clac! La lastra si abbassa un po'. +1 doblone."
+],
+"Hörst du das? Da rumpelt etwas unter dem Boden!": [
+"Do you hear that? Something is rumbling under the floor!",
+"Senti? Qualcosa rimbomba sotto il pavimento!"
+],
+"Sie bewegt sich! Weiter so.": [
+"It's moving! Keep going.",
+"Si muove! Continua così."
+],
+"Noch {0}, dann weiss ich, was unter diesem Boden ist.": [
+"{0} more, then I'll know what's under this floor.",
+"Ancora {0}, poi saprò cosa c'è sotto questo pavimento."
+],
+"Die Platte bewegt sich nicht. Prüfe deine Rechnung und versuche es nochmals.": [
+"The slab doesn't move. Check your calculation and try again.",
+"La lastra non si muove. Controlla i calcoli e riprova."
+],
+"Mit einem dumpfen Grollen sinken die Steinplatten Reihe für Reihe in die Tiefe. Eine <b>Treppe</b> führt hinab ins Dunkle. Kalte, feuchte Luft steigt herauf.": [
+"With a dull rumble the stone slabs sink row by row into the depths. A <b>staircase</b> leads down into the dark. Cold, damp air rises up.",
+"Con un rombo sordo le lastre di pietra sprofondano fila dopo fila. Una <b>scala</b> scende nel buio. Sale un'aria fredda e umida."
+],
+"Hier sehe ich genug. Aber unten an der Treppe könnte ich Licht gebrauchen.": [
+"I can see enough here. But at the bottom of the stairs I could use some light.",
+"Qui ci vedo abbastanza. Ma in fondo alla scala mi servirebbe luce."
 ]
 }

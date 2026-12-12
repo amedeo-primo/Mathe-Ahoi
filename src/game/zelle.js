@@ -3,67 +3,79 @@ const ZB4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],zdth=(x,y)=>ZB4[(y&3)*4+(x&3)]
 // Text als harte Pixel-Kratzer in die Wand ritzen (ohne weiche Kanten)
 function zKratz(txt,x,y,px,col,sh){const c=document.createElement('canvas');c.width=200;c.height=24;const q=c.getContext('2d');q.font=`${px}px "STIX Two Text",serif`;q.fillStyle='#fff';q.textBaseline='top';q.fillText(txt,0,2);
   const d=q.getImageData(0,0,200,24).data;for(let j=0;j<24;j++)for(let i=0;i<200;i++)if(d[(j*200+i)*4+3]>120){if(sh)R(x+i,y+j+1,1,1,sh);R(x+i,y+j,1,1,col)}}
-// Licht in der Zelle: Fackelschein durch die Gittertür rechts, Mondlicht vom Fenster, oben dunkler
-const zLicht=(x,y)=>{const dt=Math.hypot(x-300,y-90),dm=Math.hypot(x-150,(y-150)*1.6);return Math.min(1.25,.42+.55*Math.exp(-dt/85)+.22*Math.exp(-dm/60))*(.72+.28*Math.min(1,y/120))};
-const ZNI={x:128,y:50,w:62,h:58};// Nische mit den 6×6 Steinen
+// Licht in der Zelle: Fackelschein durch die Gittertür rechts, Mondlicht vom Fenster auf den Boden, oben dunkler
+const zLicht=(x,y)=>{const dt=Math.hypot(x-300,y-80),dm=Math.hypot(x-170,(y-140)*1.4);return Math.min(1.25,.42+.55*Math.exp(-dt/85)+.25*Math.exp(-dm/55))*(.72+.28*Math.min(1,y/100))};
+// Bodenplatten in Perspektive: Projektion (X von −1 bis 1 über 6 Spalten, Tiefe z; Reihe 1 an der Wand, Reihe 6 vorn)
+const PZ={cx:160,yh:20,F:148,G:70,zB:1.51},PC={cx:160,yh:-60,F:236,G:120,zB:1.639};
+const prj=(P,X,z)=>[P.cx+X*P.G/z,P.yh+P.F/z];
+const rowZ=(P,r)=>{const dz=(P.zB-1)/6;return[P.zB-(r-1)*dz,P.zB-r*dz]};
+const tileQ=(P,r,c)=>{const [z0,z1]=rowZ(P,r),X0=-1+(c-1)/3,X1=-1+c/3;return[prj(P,X0,z0),prj(P,X1,z0),prj(P,X1,z1),prj(P,X0,z1)]};
+const rowQ=(P,r)=>{const [z0,z1]=rowZ(P,r);return[prj(P,-1.02,z0),prj(P,1.02,z0),prj(P,1.02,z1),prj(P,-1.02,z1)]};
+const qPath=(x,q)=>{x.beginPath();q.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath()};
+// ein Bodenpixel (Platten im Raster, eingefasst; aussen grobe Steinplatten)
+function bodenPix(P,x,y,L){const z=P.F/(y-P.yh),X=(x-P.cx)*z/P.G,dz=(P.zB-1)/6,tex=(hsh(x,y)-.5)*.14;
+  if(Math.abs(X)<=1&&z>=1&&z<=P.zB){const c=Math.min(6,Math.floor((X+1)*3)+1),r=Math.min(6,Math.floor((P.zB-z)/dz)+1),u=(X+1)*3-(c-1),v=(P.zB-z)/dz-(r-1);
+    if(u<.05||u>.95||v<.07||v>.93)return[22,17,18].map(k=>k*L*1.4);const n=hsh(r*5,c+17),base=n<.33?[120,108,100]:n<.66?[112,102,98]:[126,114,104];
+    let f=L*(1+tex)*(v<.2?1.16:v>.8?.78:1)*(u<.12?1.06:u>.88?.86:1);if(hsh(Math.floor(u*9)+c*13,Math.floor(v*7)+r*7)>.94)f*=.8;return base.map(k=>k*f)}
+  const g=Math.abs(X)<=1.07&&z>=.96&&z<=P.zB+.04;if(g)return[30,24,22].map(k=>k*L);
+  const sx=X/.42+(Math.floor(z/.2)%2)*.5,sz=z/.2,fu=sx-Math.floor(sx),fv=sz-Math.floor(sz),n=hsh(Math.floor(sx)+50,Math.floor(sz)),base=n<.5?[68,58,52]:[76,64,56];
+  let f=L*(1+tex);if(fu<.04||fv<.07)f*=.45;return base.map(k=>k*f)}
+// Treppe: die Reihen sinken verschieden tief ein (Reihe 1 an der Wand am tiefsten)
+function treppeMalen(x,P,base,drop,dark){for(let r=1;r<=6;r++){const d=drop(r);if(d<=0)continue;x.save();qPath(x,rowQ(P,r));x.clip();x.fillStyle='#030202';x.fill();
+    const dk=Math.min(.94,dark(r));x.drawImage(base,0,Math.round(d));x.fillStyle=`rgba(0,0,0,${dk})`;x.fillRect(0,0,320,180);
+    // Stufenkante: helle Linie an der Vorderkante jeder Stufe
+    const [z0]=rowZ(P,r),a=prj(P,-1,z0),b=prj(P,1,z0),yy=Math.round(a[1]+d);x.fillStyle=`rgba(220,205,180,${.55*(1-dk)})`;x.fillRect(Math.round(a[0]),yy,Math.round(b[0]-a[0]),1);x.restore()}}
 function zelleMalen(open){const c=document.createElement('canvas');c.width=320;c.height=180;const keep=G;G=c.getContext('2d');
   const im=G.createImageData(320,180),D=im.data,put=(x,y,rgb)=>{const i=(y*320+x)*4;for(let k=0;k<3;k++)D[i+k]=Math.max(0,Math.min(255,Math.floor(rgb[k]/7+zdth(x,y))*7));D[i+3]=255};
-  // Rückwand aus Quadern
-  for(let row=0;row<15;row++){const y0=row*10;let x=-((row*11)%23),k=0;
+  // Rückwand aus Quadern bis y=112
+  for(let row=0;row<12;row++){const y0=row*10-8;let x=-((row*11)%23),k=0;
     while(x<320){const w=16+Math.floor(hsh(row,k)*12),n=hsh(k,row+50),base=n<.3?[96,86,92]:n<.6?[104,92,96]:n<.85?[88,80,88]:[110,100,98];
-      for(let y=y0;y<y0+10;y++)for(let xx=Math.max(0,x);xx<Math.min(320,x+w);xx++){const L=zLicht(xx,y);let f=L*(1+(hsh(xx,y)-.5)*.14);
-        if(xx===x||y===y0+9)f*=.38;else if(y===y0)f*=1.18;else if(y===y0+8||xx===x+w-1)f*=.82;
-        put(xx,y,[base[0]*f*(1+.12*Math.exp(-Math.hypot(xx-300,y-90)/80)),base[1]*f,base[2]*f])}
+      for(let y=Math.max(0,y0);y<Math.min(112,y0+10);y++)for(let xx=Math.max(0,x);xx<Math.min(320,x+w);xx++){const L=zLicht(xx,y);let f=L*(1+(hsh(xx,y)-.5)*.14);
+        if(xx===x||y===y0+9)f*=.38;else if(y===y0)f*=1.18;else if(y===y0+8||xx===x+w-1)f*=.82;put(xx,y,[base[0]*f*(1+.12*Math.exp(-Math.hypot(xx-300,y-90)/80)),base[1]*f,base[2]*f])}
       x+=w;k++}}
-  // Boden aus Steinplatten
-  const rows=[150,156,163,171,180];for(let r=0;r<4;r++){const y0=rows[r],y1=rows[r+1],w=26+r*6;let x=-((r*17)%w),k=0;
-    while(x<320){const n=hsh(k,r+90),base=n<.5?[66,54,46]:[74,62,52];for(let y=y0;y<y1;y++)for(let xx=Math.max(0,x);xx<Math.min(320,x+w);xx++){const L=zLicht(xx,y);let f=L*(1+(hsh(xx+3,y)-.5)*.12);if(xx===x||y===y0)f*=.45;put(xx,y,[base[0]*f,base[1]*f,base[2]*f])}x+=w;k++}}
-  G.putImageData(im,0,0);
-  R(0,148,276,2,'#140e10');R(0,150,276,1,'#2a2022');
+  for(let y=112;y<180;y++)for(let x=0;x<320;x++)put(x,y,bodenPix(PZ,x,y,zLicht(x,y)));
+  G.putImageData(im,0,0);R(0,110,276,2,'#140e10');R(0,112,276,1,'#2a2022');
   // Gittertür in der rechten Seitenwand, dahinter Fackelschein im Gang
-  for(let y=26;y<150;y++)for(let x=280;x<318;x++){const d=Math.hypot(x-300,y-88)/70,v=Math.max(0,1-d);R(x,y,1,1,v+zdth(x,y)*.3>.75?'#a85a24':v+zdth(x,y)*.3>.5?'#7a3e1a':v+zdth(x,y)*.3>.28?'#4a2614':'#24140e')}
-  R(276,22,4,128,'#2a2226');R(318,22,2,128,'#2a2226');R(276,22,44,4,'#2a2226');
-  for(let x=282;x<318;x+=6){R(x,26,2,124,'#2e2e38');R(x,26,1,124,'#5a5a68')}for(const y of [44,118]){R(280,y,38,3,'#2e2e38');R(280,y,38,1,'#5a5a68')}R(281,86,7,9,'#4a3a2a');R(282,87,5,7,'#7a6a3a');R(284,89,1,3,'#1a1a1a');
+  for(let y=22;y<150;y++)for(let x=280;x<318;x++){const d=Math.hypot(x-300,y-80)/70,v=Math.max(0,1-d);R(x,y,1,1,v+zdth(x,y)*.3>.75?'#a85a24':v+zdth(x,y)*.3>.5?'#7a3e1a':v+zdth(x,y)*.3>.28?'#4a2614':'#24140e')}
+  R(276,18,4,132,'#2a2226');R(318,18,2,132,'#2a2226');R(276,18,44,4,'#2a2226');
+  for(let x=282;x<318;x+=6){R(x,22,2,128,'#2e2e38');R(x,22,1,128,'#5a5a68')}for(const y of [40,118]){R(280,y,38,3,'#2e2e38');R(280,y,38,1,'#5a5a68')}R(281,82,7,9,'#4a3a2a');R(282,83,5,7,'#7a6a3a');R(284,85,1,3,'#1a1a1a');
   // Fenster hoch oben mit Gitter und Sternen
-  R(192,12,28,22,'#241c20');R(195,15,22,16,'#152040');for(const [a,b] of [[198,18],[209,22],[204,27],[214,17]])R(a,b,1,1,'#c8d4f0');for(let x=199;x<217;x+=5){R(x,15,2,16,'#2e2e38');R(x,15,1,16,'#5a5a68')}R(192,33,28,2,'#4a3e42');
-  // Ring mit Kette und Knochen-Ben, der mit dem Finger auf die Kritzeleien zeigt
-  knochenBen(20,106,true);
-  // Steinplatte mit den Kritzeleien
-  R(56,48,68,56,'#2a2024');for(let y=50;y<102;y++)for(let x=58;x<122;x++){const f=zLicht(x,y)*(1+(hsh(x+7,y)-.5)*.16);const v=Math.round(118*f);R(x,y,1,1,`rgb(${v},${Math.round(v*.9)},${Math.round(v*.9)})`)}
-  R(58,50,64,1,'#9a8c8c');R(58,101,64,1,'#3a2e30');R(84,50,1,9,'#4a3c3e');R(85,58,3,1,'#4a3c3e');
-  zKratz('x + y =',62,54,9,'#d8ccb4','#3a2e30');zKratz('2x − y =',62,66,9,'#d8ccb4','#3a2e30');zKratz('x/2 ... z',62,78,9,'#c8bca4','#3a2e30');zKratz('→ (x; y)',70,90,8,'#e0d0a8','#3a2e30');
-  for(let k=0;k<6;k++)R(106+k*2,55,1,6,'#d8ccb4');R(105,58,13,1,'#d8ccb4');
-  // Nische mit 6×6 Steinen oder, wenn offen, der dunkle Gang
-  const done=(S().fluchtSteine)||[];
-  if(!open){R(ZNI.x,ZNI.y,ZNI.w,ZNI.h,'#140e10');for(let r=1;r<=6;r++)for(let cc=1;cc<=6;cc++){const x=ZNI.x+2+(cc-1)*10,y=ZNI.y+2+(r-1)*9,dn=done.some(([u,v])=>u===r&&v===cc);
-      if(dn){R(x,y,9,8,'#0a0606');R(x+1,y+1,7,6,'#3a302e');R(x+1,y+1,7,1,'#8a6a2a');continue}
-      const n=hsh(r,cc+30),base=n<.5?[110,100,98]:[100,90,92];for(let j=0;j<8;j++)for(let i=0;i<9;i++){const f=zLicht(x+i,y+j)*(j===0?1.25:j===7?.6:i===8?.75:1)*(1+(hsh(x+i,y+j)-.5)*.14);R(x+i,y+j,1,1,`rgb(${Math.round(base[0]*f)},${Math.round(base[1]*f)},${Math.round(base[2]*f)})`)}}}
-  else{for(let y=46;y<150;y++)for(let x=124;x<194;x++){const ax=Math.abs(x-159)/35,top=46+Math.round(14*(1-Math.sqrt(Math.max(0,1-ax*ax))));if(y<top)continue;const e=Math.min(1,(y-top)/10,(35-Math.abs(x-159))/6);R(x,y,1,1,e+zdth(x,y)*.5>.9?'#040304':e+zdth(x,y)*.5>.45?'#0e0a0c':'#1c1618')}
-    for(const [a,b,w,h] of [[118,146,9,5],[196,147,7,4],[128,150,6,3]]){R(a,b,w,h,'#5e5254');R(a,b,w,1,'#7e7274');R(a,b+h-1,w,1,'#2e2426')}}
-  // Strohlager, Eimer
-  for(let k=0;k<70;k++){const x=72+Math.round(hsh(k,7)*54),y=152+Math.round(hsh(7,k)*12);R(x,y,2+Math.round(hsh(k,k)*3),1,['#a89040','#8a7030','#c8b060'][k%3])}
-  R(196,140,12,12,'#4a2e1a');R(196,140,12,1,'#7a5030');R(197,143,10,1,'#2a1a0e');R(197,148,10,1,'#2a1a0e');R(198,141,8,1,'#1a120c');
+  R(192,8,28,20,'#241c20');R(195,11,22,14,'#152040');for(const [a,b] of [[198,14],[209,18],[204,22],[214,13]])R(a,b,1,1,'#c8d4f0');for(let x=199;x<217;x+=5){R(x,11,2,14,'#2e2e38');R(x,11,1,14,'#5a5a68')}R(192,27,28,2,'#4a3e42');
+  // Knochen-Ben sitzt an der Wand und zeigt auf die Kritzeleien
+  knochenBen(18,72,true);
+  // Inschrift direkt in die Quader geritzt
+  zKratz('x + y = …',58,40,10,'#e0d4bc','#2a2024');zKratz('2x − y = …',58,54,10,'#e0d4bc','#2a2024');zKratz('x/2 … z',58,68,10,'#d0c4ac','#2a2024');
+  zKratz('→ (x; y)',122,84,9,'#e8d8b0','#2a2024');for(let k=0;k<6;k++)R(126+k*3,42,1,8,'#d8ccb4');R(124,46,20,1,'#d8ccb4');
+  // kleiner Plan: 6×6 Punkte und ein Pfeil zum Boden
+  for(let r=0;r<6;r++)for(let k=0;k<6;k++)R(160+k*4,46+r*4,2,2,'#c8bca4');R(172,72,1,10,'#d8ccb4');R(170,80,5,1,'#d8ccb4');R(171,81,3,1,'#d8ccb4');
+  // Treppe, wenn offen
+  if(open){const base=document.createElement('canvas');base.width=320;base.height=180;base.getContext('2d').drawImage(c,0,0);treppeMalen(G,PZ,base,r=>(7-r)*2.6,r=>.18+(6-r)*.155)}
+  // Strohlager vorn links, Eimer an der Wand
+  for(let k=0;k<70;k++){const x=12+Math.round(hsh(k,7)*60),y=150+Math.round(hsh(7,k)*16);R(x,y,2+Math.round(hsh(k,k)*3),1,['#a89040','#8a7030','#c8b060'][k%3])}
+  R(244,100,12,12,'#4a2e1a');R(244,100,12,1,'#7a5030');R(245,103,10,1,'#2a1a0e');R(245,108,10,1,'#2a1a0e');R(246,101,8,1,'#1a120c');
   G=keep;return c}
 let zelleBG=null,zelleBGk='';
 SCN.zelle=function(t){const first=t===undefined;t=t||0;const s=S(),key=(s.gangOffen?'o':'z')+JSON.stringify(s.fluchtSteine||[]);if(!zelleBG||zelleBGk!==key){zelleBG=zelleMalen(!!s.gangOffen);zelleBGk=key}
   g.drawImage(zelleBG,0,0);
+  // gelöste Platten: leicht abgesenkt, goldener Schimmer
+  if(!s.gangOffen)for(const [r,c] of (s.fluchtSteine||[])){g.save();qPath(g,tileQ(PZ,r,c));g.fillStyle='rgba(210,160,60,.28)';g.fill();g.restore()}
   // Mondstrahl mit Staub, flackernder Fackelschein an der Tür
-  g.save();g.globalAlpha=.1+.02*Math.sin(t/9);g.fillStyle='#a8c0f0';g.beginPath();g.moveTo(196,32);g.lineTo(216,32);g.lineTo(170,150);g.lineTo(128,150);g.closePath();g.fill();g.restore();
-  for(let k=0;k<6;k++){const u=((t*.6+k*37)%118)/118;R(Math.round(204-60*u+Math.sin(t/7+k)*3),Math.round(34+116*u),1,1,'rgba(220,230,255,.5)')}
-  g.fillStyle=`rgba(255,140,60,${.05+.04*Math.sin(t/3)+.02*Math.sin(t*1.7)})`;g.fillRect(270,22,50,130);
+  g.save();g.globalAlpha=.1+.02*Math.sin(t/9);g.fillStyle='#a8c0f0';g.beginPath();g.moveTo(196,26);g.lineTo(216,26);g.lineTo(196,150);g.lineTo(146,150);g.closePath();g.fill();g.restore();
+  for(let k=0;k<6;k++){const u=((t*.6+k*37)%118)/118;R(Math.round(206-35*u+Math.sin(t/7+k)*3),Math.round(28+120*u),1,1,'rgba(220,230,255,.5)')}
+  g.fillStyle=`rgba(255,140,60,${.05+.04*Math.sin(t/3)+.02*Math.sin(t*1.7)})`;g.fillRect(270,18,50,132);
   if(first&&!RM){clearInterval(SCN.zelle.tm);let k=0;SCN.zelle.tm=setInterval(()=>{if(scene!=='zelle'){clearInterval(SCN.zelle.tm);return}SCN.zelle(++k)},110)}};
-ENTER.zelle=function(){const s=S();layer.classList.add('night');PL=player(244,176);
+ENTER.zelle=function(){const s=S();layer.classList.add('night');PL=player(262,178);
   if(typeof splay==='function'&&Math.random()<.5)setTimeout(()=>splay('tropfen',.3),900);
-  hot(14,96,44,52,'Knochen-Ben',()=>say(me_(),s.gangOffen?_`Danke, alter Knochen. Ohne dich hätte ich den Gang nie gefunden.`:_`Das muss <b>Knochen-Ben</b> sein. Seine Hand zeigt genau auf die Kritzeleien an der Wand. Als ob er mir etwas sagen wollte...`));
-  hot(56,46,68,58,'Kritzeleien an der Wand',()=>{if(S().gangOffen){say(me_(),_`Knochen-Bens Inschriften. Hinter mir wartet der dunkle Gang. Dort drin hat er noch mehr davon hinterlassen.`);return}startFlucht()});tag(90,44,_`Kritzeleien`);
-  if(s.gangOffen){hot(124,46,70,104,'Dunkler Gang',()=>{if(busy)return;figWalk(PL,159,1100,()=>go('geheimgang'))});tag(159,44,_`Dunkler Gang`)}
-  else hot(ZNI.x,ZNI.y,ZNI.w,ZNI.h,'Steine in der Mauer',()=>startFlucht());
-  hot(190,10,32,26,'Fenster',()=>say(me_(),_`Viel zu hoch, und vergittert. Draussen rauscht das Meer.`));
-  hot(192,136,20,18,'Eimer',()=>say(me_(),_`Igitt. Darüber denke ich lieber nicht nach.`));
-  hot(70,150,58,16,'Stroh',()=>say(me_(),_`Mein Bett für heute Nacht. Es piekst.`));
-  hot(276,22,44,128,'Zurück zum Gitter',()=>{if(!busy)go('gefaengnis')});tag(296,20,_`Gitter →`);
-  if(!s.zelleHi){s.zelleHi=true;save();setTimeout(()=>say(me_(),_`Endlich kann ich mir die Zelle in Ruhe ansehen. Die Knochenhand des Skeletts zeigt genau auf die <b>Kritzeleien</b> an der Wand.`),1700)}
-  else if(s.gangOffen&&!s.gangLicht)setTimeout(()=>say(me_(),_`Der Gang hinter der Mauer ist stockdunkel.`),1700)};
+  hot(14,62,44,52,'Knochen-Ben',()=>say(me_(),s.gangOffen?_`Danke, alter Knochen. Ohne dich hätte ich die Treppe nie gefunden.`:_`Das muss <b>Knochen-Ben</b> sein. Seine Hand zeigt genau auf die Kritzeleien an der Wand. Als ob er mir etwas sagen wollte...`));
+  hot(54,34,134,64,'Kritzeleien an der Wand',()=>{if(S().gangOffen){say(me_(),_`Knochen-Bens Inschriften. Die Treppe führt hinab ins Dunkle. Dort unten hat er noch mehr davon hinterlassen.`);return}startFlucht()});tag(110,32,_`Kritzeleien`);
+  if(s.gangOffen){hot(86,114,148,56,'Treppe nach unten',()=>{if(busy)return;busy=true;figWalk(PL,160,1200,()=>{PL.style.transform='';PL.dataset.noanim=1;PL.style.transition='bottom 1.8s linear, width 1.8s linear, opacity 1.8s ease-in, filter 1.8s linear';requestAnimationFrame(()=>{PL.style.bottom=((180-128)/1.8)+'%';PL.style.width='11%';PL.style.opacity=0;PL.style.filter='brightness(.3)'});setTimeout(()=>{busy=false;go('geheimgang')},1800)})});tag(160,170,_`Treppe ↓`)}
+  else hot(86,114,148,56,'Steinplatten am Boden',()=>startFlucht());
+  hot(190,6,32,24,'Fenster',()=>say(me_(),_`Viel zu hoch, und vergittert. Draussen rauscht das Meer.`));
+  hot(240,96,20,18,'Eimer',()=>say(me_(),_`Igitt. Darüber denke ich lieber nicht nach.`));
+  hot(10,148,66,20,'Stroh',()=>say(me_(),_`Mein Bett für heute Nacht. Es piekst.`));
+  hot(276,18,44,132,'Zurück zum Gitter',()=>{if(!busy)go('gefaengnis')});tag(296,16,_`Gitter →`);
+  if(!s.zelleHi){s.zelleHi=true;save();setTimeout(()=>say(me_(),_`Endlich kann ich mir die Zelle in Ruhe ansehen. Die Knochenhand des Skeletts zeigt genau auf die <b>Kritzeleien</b> an der Wand. Und davor im Boden: ein Feld aus Steinplatten...`),1700)}
+  else if(s.gangOffen&&!s.gangLicht)setTimeout(()=>say(me_(),_`Unten an der Treppe ist es stockdunkel.`),1700)};
 // ---- Geheimgang: ohne Licht schwarz, mit der Laterne wird ein Labyrinth sichtbar ----
 const GVP=[160,74];
 function gangMalen(){const c=document.createElement('canvas');c.width=320;c.height=180;const keep=G;G=c.getContext('2d');const im=G.createImageData(320,180),D=im.data;
@@ -111,7 +123,7 @@ function gangLaterne(PLx){const l=document.createElement('img');l.id='gLat';l.sr
   l.animate([{transform:'translate(-50%,-50%) rotate(-6deg)'},{transform:'translate(-50%,-50%) rotate(6deg)'}],{duration:1400,iterations:Infinity,direction:'alternate',easing:'ease-in-out'})}
 ENTER.geheimgang=function(){const s=S();GL.on=!!s.gangLicht;GL.t0=performance.now()-9999;GL.mr=-1;PL=player(80,178);
   if(GL.on)setTimeout(()=>{if(scene==='geheimgang'){gangLaterne(80);gangHots()}},1600);
-  hot(230,150,90,30,'Zurück in die Zelle',()=>{if(!busy)go('zelle')});tag(282,150,_`↓ Zelle`);
+  hot(230,150,90,30,'Zurück in die Zelle',()=>{if(!busy)go('zelle')});tag(282,150,_`↑ Zelle`);
   if(typeof splay==='function')setTimeout(()=>splay('tropfen',.35),1200);
   setTimeout(()=>{if(scene!=='geheimgang')return;if(!S().gangLicht)say(me_(),_`Stockdunkel. Ich sehe nicht einmal meine eigene Hand. Kalte Luft weht mir ins Gesicht.`);else if(S().gangDrin)say(me_(),_`Der Eingang zum Labyrinth. Und an der Wand: noch mehr Inschriften von Knochen-Ben.`)},1700)};
 function gangLicht(){const s=S();if(GL.on)return;busy=true;s.gangLicht=true;save();quest();gangLaterne(PL?parseFloat(PL.style.left)*3.2:80);GL.on=true;GL.t0=performance.now();
