@@ -155,38 +155,48 @@ function laeuseAuf(f,n){for(let k=0;k<n;k++){const l=document.createElement('i')
 function brBlase(br,txt){const [x,y]=headPos(br,.05),b=document.createElement('span');b.className='brAu';b.textContent=txt;b.style.left=(x+(Math.random()-.5)*6)+'%';b.style.top=y+'%';$('layer').appendChild(b);
   b.animate([{opacity:0,transform:'translate(-50%,0) scale(.6)'},{opacity:1,transform:'translate(-50%,-60%) scale(1.1)',offset:.2},{opacity:0,transform:'translate(-50%,-260%) scale(1)'}],{duration:1100,easing:'ease-out',fill:'forwards'}).onfinish=()=>b.remove()}
 function kammWerfen(tx){const s=S(),br=$('brutus'),pl=(PL&&PL.isConnected)?PL:document.querySelector('#layer .spr.big'),W=NPC.brutus.name;if(!br||!pl||s.brutusWeg)return;
-  busy=true;br.dataset.talk='1';figStop(br);tx=Math.max(112,Math.min(210,tx));const ty=170;
-  const face=left=>{br.dataset.noanim=1;br.style.transform=left?'translateX(-50%) scaleX(-1)':''};
-  say(me_(),_`Mal sehen, ob Brutus neugierig ist... Hopp!`);
-  // Wurf in hohem Bogen durch die Gitterstäbe, der Kamm prallt auf und bleibt liegen
-  const k=document.createElement('img');k.src=ICON.kamm;k.alt='';k.id='kammBoden';k.style.cssText='position:absolute;width:3.6%;image-rendering:pixelated;z-index:4;pointer-events:none;transform:translate(-50%,-50%)';$('layer').appendChild(k);
-  const A=headPos(pl,.5),X=tx/3.2,Y=ty/1.8,fr=[];for(let i=0;i<=10;i++){const u=i/10;fr.push({left:(A[0]+(X-A[0])*u)+'%',top:(A[1]+(Y-A[1])*u-28*4*u*(1-u))+'%',transform:`translate(-50%,-50%) rotate(${u*900}deg)`})}
-  k.animate(fr,{duration:750,easing:'linear',fill:'forwards'}).onfinish=()=>{if(typeof splay==='function')splay('ketten',.25,2.2);
-    k.animate([{left:X+'%',top:Y+'%',transform:'translate(-50%,-50%) rotate(900deg)'},{left:(X+1.5)+'%',top:(Y-3)+'%',transform:'translate(-50%,-50%) rotate(990deg)',offset:.45},{left:(X+2.2)+'%',top:Y+'%',transform:'translate(-50%,-50%) rotate(1080deg)'}],{duration:380,fill:'forwards'})};
-  setTimeout(()=>{if(typeof npcGeste==='function')npcGeste('brutus');say(W,_`He! Was treibst du da drin?!`);
-    const x0=parseFloat(br.style.left)*3.2,goal=tx+(x0>tx?14:-14);
-    setTimeout(()=>figWalk(br,goal,Math.max(500,Math.abs(x0-goal)*10),()=>{face(goal>tx);
-      say(W,_`Und was ist das? Ein feiner Kamm aus Stahl... Hehehe, jetzt gehört er mir!`);
-      // bückt sich, hebt den Kamm auf und kämmt sich damit den Bart
-      br.animate([{translate:'0 0'},{translate:'0 6%'},{translate:'0 0'}],{duration:700});setTimeout(()=>k.remove(),350);
-      setTimeout(()=>{const h=document.createElement('img');h.src=ICON.kamm;h.alt='';h.style.cssText='position:absolute;width:3%;image-rendering:pixelated;z-index:7;pointer-events:none';$('layer').appendChild(h);
-        const H=headPos(br,.27),dx=goal>tx?-3.2:3.2,kf=[];for(let i=0;i<9;i++)kf.push({left:(H[0]+dx)+'%',top:(H[1]+(i%2?7:-1))+'%',transform:`translate(-50%,-50%) rotate(${i%2?20:-10}deg)`});
-        h.animate(kf,{duration:2000,fill:'forwards'});
-        setTimeout(()=>laeuseRueber([H[0]+dx,H[1]+3],headPos(br,.27),16,()=>{laeuseAuf(br,16)}),500);
-        setTimeout(()=>{h.remove();s.kammLeer=true;s.kammWeg=true;save();
-          say(W,_`Was... was krabbelt da?! Es juckt! Es JUCKT! LÄUSE!!!`);br.classList.add('zappel','irr');brutusIrr(br,()=>{
-            say(W,_`Ich muss sofort zum Barbier! Und wehe, ihr rührt euch vom Fleck!`);
-            figWalk(br,370,1100,()=>{br.remove();s.brutusWeg=true;save();document.querySelectorAll('[data-k="Rede mit dem Kerkermeister Brutus"]').forEach(h=>h.remove());busy=false;
-              quest();setTimeout(()=>{say(me_(),_`Weg ist er! Jetzt kann ich mir die Kritzeleien beim Skelett endlich genauer ansehen.`);zelleHot()},500)})})},2600)},700)}),900)},1300)}
-// völlig verrückt hin und her rennen, springen, kratzen
-function brutusIrr(br,cb){const W=['AAAH!',_`Es juckt!`,'IIIH!',_`Weg da!`,'ARGH!',_`Läuse!`];let i=0;const N=11;
+  busy=true;br.dataset.talk='1';figStop(br);tx=Math.max(112,Math.min(210,tx));const ty=170,T=(ms,f)=>setTimeout(f,ms);
+  const ST=NPCST.brutus,SP=NPCA.brutus.idx.spell[0],frame=i=>{br.dataset.noanim=1;if(ST&&ST.show){br.style.transform='';ST.show(i)}};
+  say(me_(),_`Mal sehen, ob Brutus neugierig ist...`);
+  // Ausholen und Werfen: Spielfigur lehnt sich zurück, dann schwungvoll nach vorn
+  T(1300,()=>{pl.style.transformOrigin='50% 100%';pl.animate([{rotate:'0deg'},{rotate:'-11deg',translate:'-2% 0'},{rotate:'-11deg',translate:'-2% 0',offset:.55},{rotate:'13deg',translate:'3% 0',offset:.75},{rotate:'0deg'}],{duration:1100,easing:'ease-in-out'});
+    say(me_(),_`Hopp!`)});
+  const k=document.createElement('img');k.src=ICON.kamm;k.alt='';k.id='kammBoden';k.style.cssText='position:absolute;width:3.6%;image-rendering:pixelated;z-index:4;pointer-events:none;transform:translate(-50%,-50%);opacity:0';$('layer').appendChild(k);
+  T(2100,()=>{const A=headPos(pl,.12),X=tx/3.2,Y=ty/1.8,fr=[];for(let i=0;i<=12;i++){const u=i/12;fr.push({opacity:1,left:(A[0]+(X-A[0])*u)+'%',top:(A[1]+(Y-A[1])*u-30*4*u*(1-u))+'%',transform:`translate(-50%,-50%) rotate(${u*1080}deg)`})}
+    k.animate(fr,{duration:950,easing:'linear',fill:'forwards'}).onfinish=()=>{if(typeof splay==='function')splay('ketten',.3,2.2);
+      k.animate([{opacity:1,left:X+'%',top:Y+'%',transform:'translate(-50%,-50%) rotate(1080deg)'},{opacity:1,left:(X+1.5)+'%',top:(Y-3)+'%',transform:'translate(-50%,-50%) rotate(1170deg)',offset:.45},{opacity:1,left:(X+2.2)+'%',top:Y+'%',transform:'translate(-50%,-50%) rotate(1260deg)'}],{duration:420,fill:'forwards'})}});
+  // Brutus hört das Klirren
+  T(4200,()=>{frame(SP+1);say(W,_`He! Was treibst du da drin?!`)});
+  T(6400,()=>{const x0=parseFloat(br.style.left)*3.2,goal=tx+(x0>tx?13:-13);delete br.dataset.noanim;
+    figWalk(br,goal,Math.max(700,Math.abs(x0-goal)*13),()=>{frame(NPCA.brutus.idx.emote[0]+1);say(W,_`Was ist denn das? Ein Kamm? Ein feiner Kamm aus Stahl!`);
+      // bückt sich (Arme nach vorn, Körper gestaucht), hebt ihn auf
+      T(2600,()=>{frame(SP+1);br.style.transformOrigin='50% 100%';br.animate([{scale:'1 1'},{scale:'1.04 .84'},{scale:'1.04 .84',offset:.6},{scale:'1 1'}],{duration:1300,easing:'ease-in-out'});T(650,()=>k.remove());
+        T(1400,()=>{frame(NPCA.brutus.idx.emote[0]+2);say(W,_`Hehehe, jetzt gehört er mir! Mal sehen, wie er sich in meinem Bart macht...`)})});
+      // kämmt sich: Hände am Kopf (echte LPC-Bilder), Kamm fährt durch die Haare, die Läuse springen über
+      T(6000,()=>{const h=document.createElement('img');h.src=ICON.kamm;h.alt='';h.style.cssText='position:absolute;width:3%;image-rendering:pixelated;z-index:7;pointer-events:none';$('layer').appendChild(h);
+        const H=headPos(br,.27),kf=[];for(let i=0;i<9;i++)kf.push({left:(H[0]+(i%2?2:-2))+'%',top:(H[1]+(i%2?7:-1))+'%',transform:`translate(-50%,-50%) rotate(${i%2?25:-15}deg)`});
+        h.animate(kf,{duration:2600,fill:'forwards'});let f=0;const ci=setInterval(()=>frame(SP+2+(f++%2)),320);
+        T(900,()=>laeuseRueber([H[0],H[1]+3],headPos(br,.27),6,()=>laeuseAuf(br,6)));
+        T(2700,()=>{clearInterval(ci);h.remove();frame(NPCA.brutus.idx.idle[0]);s.kammLeer=true;s.kammWeg=true;save()});
+        T(3200,()=>{say(W,_`Hm? Was kribbelt da so?`);let g2=0;const si=setInterval(()=>frame(SP+2+(g2++%2)),200);
+          T(2200,()=>{clearInterval(si);say(W,_`Es juckt! Es JUCKT! LÄUSE!!!`);br.classList.add('zappel','irr');delete br.dataset.noanim;
+            brutusIrr(br,()=>{frame(SP+2);say(W,_`Ich muss sofort zum Barbier! Und wehe, ihr rührt euch vom Fleck!`);
+              T(1500,()=>{delete br.dataset.noanim;figWalk(br,370,1200,()=>{br.remove();s.brutusWeg=true;save();document.querySelectorAll('[data-k="Rede mit dem Kerkermeister Brutus"]').forEach(h=>h.remove());busy=false;
+                quest();T(600,()=>{say(me_(),_`Weg ist er! Jetzt kann ich mir die Kritzeleien beim Skelett endlich genauer ansehen.`);zelleHot()})})})})})})})})})}
+// völlig verrückt hin und her rennen, springen, sich kratzen
+function brutusIrr(br,cb){const W=['AAAH!',_`Es juckt!`,'IIIH!',_`Weg da!`,'ARGH!',_`Läuse!`],SP=NPCA.brutus.idx.spell[0],ST=NPCST.brutus;let i=0;const N=11;
   const step=()=>{if(!br.isConnected)return;if(i>=N){br.classList.remove('irr');cb();return}const x0=parseFloat(br.style.left)*3.2;let x=i%2?ri(100,150):ri(190,280);
     if(i%3===2)br.animate([{translate:'0 0'},{translate:'0 -14%'},{translate:'0 0'},{translate:'0 -6%'},{translate:'0 0'}],{duration:420});
-    if(i%2===0)brBlase(br,W[(i/2)%W.length]);i++;figWalk(br,x,Math.max(220,Math.abs(x-x0)*4.2),step)};step()}
+    if(i%2===0)brBlase(br,W[(i/2)%W.length]);i++;
+    // ab und zu stehen bleiben und wild am Kopf kratzen
+    if(i%4===0&&ST&&ST.show){br.dataset.noanim=1;br.style.transform='';let f=0;const ki=setInterval(()=>ST.show(SP+2+(f++%2)),110);setTimeout(()=>{clearInterval(ki);delete br.dataset.noanim;figWalk(br,x,Math.max(220,Math.abs(x-x0)*4.2),step)},700);return}
+    figWalk(br,x,Math.max(220,Math.abs(x-x0)*4.2),step)};step()}
+if(FLUCHT_ON){USE_HOTS.kamm=()=>{if(scene!=='gefaengnis'||S().brutusWeg)return[];const h=hot(100,150,200,30,'Auf den Boden werfen',()=>{});h.style.zIndex=4;return[h]};
+  USE_LBL.kamm=k=>k==='Rede mit dem Kerkermeister Brutus'?_`Läusekamm zu Brutus werfen`:k==='Auf den Boden werfen'?_`Läusekamm auf den Boden werfen`:k?_`Läusekamm benutzen: ${tr(k)}`:''}
 if(FLUCHT_ON)USE_ON.kamm=(k,e)=>{const s=S();{const br=$('brutus');if(br&&e){const r=br.getBoundingClientRect();if(e.clientX>r.left+r.width*.3&&e.clientX<r.right-r.width*.3&&e.clientY>r.top+r.height*.15&&e.clientY<r.bottom)k='Rede mit dem Kerkermeister Brutus'}}if(scene!=='gefaengnis'||!s.verhaftet||s.fluchtFertig)return false;
   if(s.kammLeer)return false;
   if(k==='Rede mit dem Kerkermeister Brutus'){kammWerfen(parseFloat($('brutus').style.left)*3.2-10);return true}
-  {const st=$('stage').getBoundingClientRect(),sx=(e.clientX-st.left)/st.width*320,sy=(e.clientY-st.top)/st.height*180;if(!k&&sy>145&&sx>100&&sx<300){kammWerfen(sx);return true}}
+  {const st=$('stage').getBoundingClientRect(),sx=(e.clientX-st.left)/st.width*320,sy=(e.clientY-st.top)/st.height*180;if(k==='Auf den Boden werfen'||(!k&&sy>145&&sx>100&&sx<300)){kammWerfen(sx);return true}}
   if(k==='Untersuche das Schloss'){say(me_(),_`Ich stochere mit dem Kamm im Schloss herum... Nichts. Die feinen Zähne sind viel zu kurz für dieses dicke Schloss.`);return true}
   if(k==='Rede mit dem Gefangenen Silas'){say(NPC.silas.name,_`Bleib mir mit dem Ding vom Leib! Ich habe hier drin schon genug Probleme.`);return true}
   if(k==='Ein Skelett mit Piratenhut'){say(me_(),_`Der arme Kerl hat keine Haare mehr. Und auch keine Läuse.`);return true}

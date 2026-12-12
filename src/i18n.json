@@ -5427,21 +5427,9 @@
 "<b>Task:</b> Venture into the labyrinth.",
 "<b>Missione:</b> Avventurati nel labirinto."
 ],
-"Mal sehen, ob Brutus neugierig ist... Hopp!": [
-"Let's see if Brutus is curious... Hup!",
-"Vediamo se Brutus è curioso... Op-là!"
-],
 "He! Was treibst du da drin?!": [
 "Hey! What are you up to in there?!",
 "Ehi! Cosa stai combinando là dentro?!"
-],
-"Und was ist das? Ein feiner Kamm aus Stahl... Hehehe, jetzt gehört er mir!": [
-"And what's this? A fine steel comb... Hehehe, now it's mine!",
-"E questo cos'è? Un bel pettine d'acciaio... Eheheh, adesso è mio!"
-],
-"Was... was krabbelt da?! Es juckt! Es JUCKT! LÄUSE!!!": [
-"What... what's crawling there?! It itches! It ITCHES! LICE!!!",
-"Cosa... cos'è che striscia?! Che prurito! Che PRURITO! PIDOCCHI!!!"
 ],
 "Es juckt!": [
 "It itches!",
@@ -5454,5 +5442,45 @@
 "Läuse!": [
 "Lice!",
 "Pidocchi!"
+],
+"Mal sehen, ob Brutus neugierig ist...": [
+"Let's see if Brutus is curious...",
+"Vediamo se Brutus è curioso..."
+],
+"Hopp!": [
+"Hup!",
+"Op-là!"
+],
+"Was ist denn das? Ein Kamm? Ein feiner Kamm aus Stahl!": [
+"What's this, then? A comb? A fine steel comb!",
+"E questo cos'è? Un pettine? Un bel pettine d'acciaio!"
+],
+"Hehehe, jetzt gehört er mir! Mal sehen, wie er sich in meinem Bart macht...": [
+"Hehehe, now it's mine! Let's see how it works on my beard...",
+"Eheheh, adesso è mio! Vediamo come va nella mia barba..."
+],
+"Hm? Was kribbelt da so?": [
+"Hm? What's tickling there?",
+"Mmh? Cos'è questo formicolio?"
+],
+"Es juckt! Es JUCKT! LÄUSE!!!": [
+"It itches! It ITCHES! LICE!!!",
+"Che prurito! Che PRURITO! PIDOCCHI!!!"
+],
+"Auf den Boden werfen": [
+"Throw on the floor",
+"Lancia sul pavimento"
+],
+"Läusekamm zu Brutus werfen": [
+"Throw the lice comb to Brutus",
+"Lancia il pettine a Brutus"
+],
+"Läusekamm auf den Boden werfen": [
+"Throw the lice comb on the floor",
+"Lancia il pettine sul pavimento"
+],
+"Läusekamm benutzen: {0}": [
+"Use lice comb: {0}",
+"Usa il pettine: {0}"
 ]
 }
