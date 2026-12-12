@@ -103,7 +103,9 @@ const CONFIG={{CONFIG}};
 {{NET}}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CHAP={jo:'K1 Geraden',mara:'K2 Parabeln',turm:'K3 Trigonometrie',gal:'K4 Sinus-/Kosinussatz',barb:'K5 Barbier',flucht:'K6 Kerker',ben:'Schatzhöhle',slot:'Funktionen-Jackpot'};
+const CHAP={jo:'K1 Hafen · Ausguck Jo',mara:'K2 Hafen · Kanonierin Mara',turm:'K3 Leuchtturm · Wärter Jakob',gal:'K4 Galerie · Wärter Jakob',barb:'K5 Dorf · Barbier Figaro',flucht:'K6 Kerker · Inschriften',slot:'Taverne · Spielautomat'};
+const THEMA={jo:'Geraden und Schnittpunkte',mara:'Parabeln',turm:'Trigonometrie im rechtwinkligen Dreieck',gal:'Sinussatz und Kosinussatz',barb:'Quadratische Gleichungen (Textaufgaben)',flucht:'Lineare Gleichungssysteme',slot:'Funktionen-Jackpot'};
+const OHNE=new Set(['ben']);// Schatzhöhle ist im Spiel noch nicht erreichbar
 const RANK_AT=[0,10,25,45,70,100,140,190,250,320],RANKS=['Landratte','Frischling','Deckhand','Teerjacke','Seebär','Seewolf','Sturmvogel','Meeresfuchs','Legende der Meere','Schrecken der sieben Meere'];
 const rank=s=>{let i=0;while(i+1<RANK_AT.length&&(s||0)>=RANK_AT[i+1])i++;return RANKS[i]};
 const fmt=d=>d?new Date(d).toLocaleString('de-CH',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'–';
@@ -186,10 +188,10 @@ $('reqList').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)
   if(a==='approve'&&!await ask('Zulassen?',`<p><b>${esc(name)}</b> bekommt ein Profil in dieser Klasse, auch wenn die Höchstzahl erreicht ist. Er oder sie meldet sich danach mit dem selbst gewählten PIN an.</p>`))return;
   if(a==='reject'&&!await ask('Ablehnen?',`<p>Die Anfrage von <b>${esc(name)}</b> wird gelöscht.</p>`))return;
   try{await trpc('t_request_action',{p_id:id,p_action:a});toast(a==='approve'?'Zugelassen.':'Abgelehnt.');loadRequests();loadStudents()}catch(err){toast('Fehler: '+(err.message==='name_exists'?'Diesen Namen gibt es in der Klasse schon.':err.message))}};
-function chapIds(){const ids=new Set(Object.keys(CHAP));students.forEach(s=>Object.keys(s.chapters||{}).forEach(k=>ids.add(k)));return[...ids]}
+function chapIds(){const ids=new Set(Object.keys(CHAP));students.forEach(s=>Object.keys(s.chapters||{}).forEach(k=>{if(!OHNE.has(k))ids.add(k)}));return[...ids]}
 async function loadStudents(){try{students=await trpc('t_students',{p_class:curClass.id})}catch(e){$('tStudents').innerHTML=`<tr><td>${esc(e.message)}</td></tr>`;return}
   const ids=chapIds();
-  $('hStudents').innerHTML=`<tr><th>Pseudonym</th><th class="noprint">Aktionen</th><th>Letzter Zugriff</th><th class="num">Dublonen</th><th class="num">Rang</th><th class="num">Aufgaben</th><th class="num">Orte</th>${ids.map(k=>`<th>${esc(CHAP[k]||k)}<div class="small muted">Fortschritt · richtig</div></th>`).join('')}</tr>`;
+  $('hStudents').innerHTML=`<tr><th>Pseudonym</th><th class="noprint">Aktionen</th><th>Letzter Zugriff</th><th class="num">Dublonen</th><th class="num">Rang</th><th class="num">Aufgaben</th><th class="num">Orte</th>${ids.map(k=>`<th>${esc(CHAP[k]||k)}<div class="small">${esc(THEMA[k]||'')}</div><div class="small muted">Fortschritt · richtig</div></th>`).join('')}</tr>`;
   $('tStudents').innerHTML=students.length?students.map(s=>{const ch=s.chapters||{},open=Object.values(ch).filter(x=>x.open).length;
     return `<tr data-id="${s.id}"><td>${s.av&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(s.av)?`<img class="sav" src="${s.av}" alt="">`:'<span class="sav"></span>'}<b>${esc(s.name)}</b>${s.locked_until&&new Date(s.locked_until)>new Date()?' <span class="pill lock">gesperrt</span>':''}</td><td class="row noprint" style="max-width:250px;gap:4px"><button data-a="msg">✉</button><button data-a="reset_pin">PIN neu</button>${s.locked_until?'<button data-a="unlock">Entsperren</button>':''}<button data-a="reset_progress">Zurücksetzen</button><button class="danger" data-a="delete">Löschen</button></td><td>${fmt(s.last_seen)}</td>
     <td class="num">${s.dublonen}</td><td>${rank(s.score)}</td><td class="num">${s.score}</td><td class="num">${open}</td>
