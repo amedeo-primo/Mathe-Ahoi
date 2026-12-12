@@ -231,3 +231,10 @@ function fluchtEnde(){['dWho','dTxt','dOpts'].forEach(i=>{const e=$(i);if(e)e.in
    <p>${_`Bis dahin kannst du im <b>Logbuch</b> alle gelösten Kapitel wieder öffnen und weiter üben. Im Geheimgang warten weitere Inschriften von Knochen-Ben. Jede richtige Aufgabe bringt eine Dublone.`}</p>
    <div class="row" style="justify-content:center;gap:10px;margin-top:14px"><button class="main" id="endLog">${_`Logbuch öffnen`}</button><button id="endOk">${_`Im Gang bleiben`}</button></div></div>`;
   o.classList.add('show');const close=()=>o.classList.remove('show');$('endOk').onclick=close;$('endLog').onclick=()=>{close();openLog()};$('endOk').focus()}
+
+// Musik im Geheimgang: tiefer Bordun, Tropfen mit Echo, ab und zu ein paar schiefe Spieldosen-Töne
+if(typeof TRACKS!=='undefined'){TRACKS.geheimgang={bpm:40,spb:2,echo:true,parts:[
+  {inst:'drone',vol:.16,...parse(['38 - - - - - - -','- - - - - - - -','- - - - - - - -','- - - - - - - .','34 - - - - - - -','- - - - - - - .','33 - - - - - - -','- - - - - - - .'])},
+  {inst:'drone',vol:.06,...parse(['. . . . 45 - - -','- - - - - - - -','- - - - - - - -','- - - - - - . .','. . . . 41 - - -','- - - - - - . .','. . . . 40 - - -','- - - - - - . .'])},
+  {inst:'musicbox',vol:.11,drips:true,...parse(['. . . . . . . .','. . 81 . 77 . 76 .','73 - - . . . . .','. . . . . . . .','. . . . . . . .','. . 74 . 77 . 82 .','81 - - . . . . .','. . . . . . . .'])},
+  {kicks:[0],bar:16,vol:.05,len:64}]}}

@@ -1469,8 +1469,11 @@ function voice(inst,midi,t,dur,vol){
   else if(inst==='pizz'){o.type='triangle';o.frequency.value=f;env(.002,.18,.08,.1,vol)}
   else if(inst==='pad'){o.type='sawtooth';o.frequency.value=f;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=420;gn.connect(lp);out=lp;env(.8,.5,.8,1.2,vol)}
   else if(inst==='drip'){o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.6,t+.08);env(.002,.12,.1,.1,vol)}
+  else if(inst==='drone'){o.type='sawtooth';o.frequency.value=f;for(const [dt,ty] of [[1.003,'sawtooth'],[.5,'sine']]){const q=c.createOscillator();q.type=ty;q.frequency.value=f*dt;q.connect(gn);q.start(t);q.stop(t+dur+1.6)}
+    const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=380;lp.Q.value=2;const lf=c.createOscillator(),lg=c.createGain();lf.frequency.value=.07;lg.gain.value=170;lf.connect(lg).connect(lp.frequency);lf.start(t);lf.stop(t+dur+1.6);gn.connect(lp);out=lp;env(2.8,.5,.9,1.4,vol)}
+  else if(inst==='musicbox'){o.type='sine';o.frequency.value=f;const o2=c.createOscillator(),g2=c.createGain();o2.type='sine';o2.frequency.value=f*3.01;g2.gain.setValueAtTime(vol*.3,t);g2.gain.exponentialRampToValueAtTime(.0001,t+.5);o2.connect(g2).connect(MUS.master);if(MUS.echo)g2.connect(MUS.echo);o2.start(t);o2.stop(t+.6);env(.002,1.1,.05,.4,vol)}
   if(out===gn)gn.connect(MUS.master);else out.connect(MUS.master);
-  if(MUS.echo&&(inst==='pluck'||inst==='drip'))out.connect(MUS.echo);
+  if(MUS.echo&&(inst==='pluck'||inst==='drip'||inst==='musicbox'))out.connect(MUS.echo);
   o.connect(gn);o.start(t);o.stop(t+dur+1.6);
 }
 function hat(t,vol){const c=MUS.ctx;if(!MUS.noise){const b=c.createBuffer(1,c.sampleRate*.1,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;MUS.noise=b}
