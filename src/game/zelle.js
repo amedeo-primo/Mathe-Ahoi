@@ -111,12 +111,14 @@ function zylinder(cx,by,rx,ry,h,c,band){// stehender Zylinder in Bildschirmkoord
   for(let x=-rx;x<=rx;x++){const e=Math.round(ry*Math.sqrt(Math.max(0,1-(x/rx)**2)));R(cx+x,by-h-e,1,1,rgbS(c,1.2));R(cx+x,by-h+e,1,1,rgbS(c,.7))}}
 function schatten(cx,cy,rx,ry){for(let y=-ry;y<=ry;y++)for(let x=-rx;x<=rx;x++){const e=(x/rx)**2+(y/ry)**2;if(e<1&&zdth(cx+x,cy+y)<.6*(1-e))R(cx+x,cy+y,1,1,'rgba(0,0,0,.5)')}}
 function zObjekte3D(){
-  // Pritsche an der Rückwand links: Bretter oben, Zarge vorn, Beine, Strohsack und Decke
-  schatten(84,112,22,3);
-  for(const [X,z] of [[-1.92,1.58],[-1.3,1.58],[-1.92,1.44],[-1.3,1.44]])kiste(X,X+.07,z-.02,z,0,.13,[90,58,34]);
-  kiste(-1.95,-1.25,1.42,1.6,.13,.19,[122,80,48],(x,y,f)=>f==='t'?((x%6===0)?.6:1):f==='f'?(y%3===0?.8:1):1);
-  {const t=[wP(-1.9,1.58,.19),wP(-1.32,1.58,.19),wP(-1.32,1.46,.19),wP(-1.9,1.46,.19)];for(let k=0;k<60;k++){const u=hsh(k,17),v=hsh(17,k),x=t[0][0]+(t[1][0]-t[0][0])*u+(t[3][0]-t[0][0])*v,y=t[0][1]+(t[3][1]-t[0][1])*v-1-Math.round(hsh(k,k)*2);R(Math.round(x),Math.round(y),2,1,['#a89040','#8a7030','#c8b060'][k%3])}}
-  kiste(-1.62,-1.3,1.44,1.56,.19,.215,[120,70,70]);
+  // Pritsche an der Rückwand links: Bettkasten aus Brettern steht auf dem Boden, Strohsack, Decke hängt vorn herunter
+  schatten(82,113,26,3);
+  kiste(-1.97,-1.25,1.41,1.6,0,.16,[118,78,46],(x,y,f)=>f==='f'?((x%5===0)?.62:1)*(y%4===0?.92:1):f==='s'?(y%4===0?.85:1):1);
+  {const a=wP(-1.97,1.41,0),b=wP(-1.25,1.41,0);for(let x=Math.round(a[0]);x<=Math.round(b[0]);x++)R(x,Math.round(a[1])-1,1,2,'#1e140c')}// Bodenfuge
+  kiste(-1.92,-1.3,1.43,1.58,.16,.2,[176,148,80],(x,y)=>hsh(x,y)>.7?.82:hsh(x*3,y)>.85?1.15:1);// Strohsack
+  for(let k=0;k<40;k++){const p=wP(-1.92+.62*hsh(k,17),1.43+.15*hsh(17,k),.2);R(Math.round(p[0]),Math.round(p[1])-1,2,1,['#a89040','#8a7030','#c8b060'][k%3])}
+  kiste(-1.66,-1.32,1.43,1.59,.2,.215,[132,64,64]);// Decke oben
+  {const q=[wP(-1.66,1.43,.215),wP(-1.32,1.43,.215),wP(-1.32,1.43,.06),wP(-1.6,1.43,.08)];polyPix(q,(x,y)=>rgbS([132,64,64],.72*(x%4===0?.85:1)*(1+(hsh(x,y)-.5)*.1)))}// Decke hängt vorn herab
   // Mauervorsprung mit Kerzenstummel
   kiste(-.18,.12,1.56,1.61,.4,.43,[110,100,98]);{const [x,y]=wP(-.03,1.585,.43);zylinder(Math.round(x),Math.round(y),2,1,7,[216,208,184]);R(Math.round(x),Math.round(y)-9,1,2,'#2a1a10');for(let k=0;k<3;k++)R(Math.round(x)-3+k*3,Math.round(y)+1+k,1,2,'#d8d0b8')}
   // Eimer mit Deckel vorn links, Krug, Blechteller mit Brotkruste
