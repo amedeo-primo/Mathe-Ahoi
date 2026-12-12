@@ -27,7 +27,7 @@ function treppeMalen(x,P,base,drop,dark){for(let r=1;r<=6;r++){const d=drop(r);i
     const [z0]=rowZ(P,r),a=prj(P,-1,z0),b=prj(P,1,z0),yy=Math.round(a[1]+d);x.fillStyle=`rgba(220,205,180,${.55*(1-dk)})`;x.fillRect(Math.round(a[0]),yy,Math.round(b[0]-a[0]),1);x.restore()}}
 // Zelle als Raum in Zentralperspektive (Fluchtpunkt wie die Bodenplatten): Rückwand, linke Steinwand, rechts das Gitter zum Gang
 const ZR={W:2,ZW:148/92,H:16,FW:3.7};// halbe Raumbreite, Tiefe der Rückwand, Deckenhöhe, Gangwand hinter dem Gitter
-const zTorch=[287,44];// Fackel an der Gangwand, durch das Gitter sichtbar
+const zTorch=[287,44];let ZBARS=null;// Fackel an der Gangwand, durch das Gitter sichtbar
 function zelleMalen(open){const c=document.createElement('canvas');c.width=320;c.height=180;const keep=G;G=c.getContext('2d');
   const im=G.createImageData(320,180),D=im.data,put=(x,y,rgb)=>{const i=(y*320+x)*4;for(let k=0;k<3;k++)D[i+k]=Math.max(0,Math.min(255,Math.floor(rgb[k]/7+zdth(x,y))*7));D[i+3]=255};
   const {cx,yh,F,G:GG}=PZ,{W,ZW,H,FW}=ZR,stone=(a,b)=>{const n=hsh(a,b);return n<.3?[96,86,92]:n<.6?[104,92,96]:n<.85?[88,80,88]:[110,100,98]};
@@ -55,12 +55,14 @@ function zelleMalen(open){const c=document.createElement('canvas');c.width=320;c
   G.putImageData(im,0,0);
   // Kanten der Raumecken
   {const zBl=prj(PZ,-W,ZW),zBr=prj(PZ,W,ZW),top=yh-H/ZW;R(Math.round(zBl[0]),Math.round(top),1,Math.round(zBl[1]-top),'#1a1416');R(Math.round(zBl[0])-1,Math.round(top),1,Math.round(zBl[1]-top),'#2a2226')}
-  // Gitter in Perspektive: senkrechte Stäbe in gleichen Abständen in der Tiefe, zwei Querstreben
+  // Fackel an der Gangwand (Halter), Flamme wird animiert
+  R(zTorch[0]-1,zTorch[1],3,12,'#3a2414');R(zTorch[0]-3,zTorch[1]+10,7,2,'#2a1a0e');
+  // Gitter in Perspektive: senkrechte Stäbe in gleichen Abständen in der Tiefe, zwei Querstreben (auch als eigene Ebene vor der animierten Flamme)
+  {const kp=G,ov=document.createElement('canvas');ov.width=320;ov.height=180;ZBARS=ov;for(const tgt of [kp,ov.getContext('2d')]){G=tgt;
   for(let z=.9;z<ZW;z+=.085){const x=Math.round(cx+W*GG/z),yF=Math.round(yh+F/z),yC=Math.round(yh-H/z),w=Math.max(1,Math.round(2.6/z));if(x>320)continue;R(x,yC,w,yF-yC,'#2e2e38');R(x,yC,1,yF-yC,'#6a6a78');R(x+w,yC,1,yF-yC,'#1a1a20')}
   for(const hh of [.2,.78]){for(let z=.88;z<ZW;z+=.004){const x=Math.round(cx+W*GG/z),yF=yh+F/z,yC=yh-H/z,y=Math.round(yF-(yF-yC)*hh);if(x>319)continue;R(x,y,1,Math.max(2,Math.round(3/z)),'#2e2e38');R(x,y,1,1,'#6a6a78')}}
   {const z=1.12,x=Math.round(cx+W*GG/z),y=Math.round(yh+F/z-(F/z+H/z)*.48);R(x-3,y,7,10,'#4a3a2a');R(x-2,y+1,5,8,'#8a7a4a');R(x,y+3,1,4,'#1a1a1a')}// Schloss
-  // Fackel an der Gangwand (Halter), Flamme wird animiert
-  R(zTorch[0]-1,zTorch[1],3,12,'#3a2414');R(zTorch[0]-3,zTorch[1]+10,7,2,'#2a1a0e');
+  }G=kp}
   // Fenster in der Rückwand
   R(208,16,28,20,'#241c20');R(211,19,22,14,'#152040');for(const [a,b] of [[214,22],[225,26],[220,30],[230,21]])R(a,b,1,1,'#c8d4f0');for(let x=215;x<233;x+=5){R(x,19,2,14,'#2e2e38');R(x,19,1,14,'#5a5a68')}R(208,35,28,2,'#5a4e52');
   // Ring mit Kette an der linken Wand, Moos, Spinnweben
@@ -78,7 +80,7 @@ function zelleMalen(open){const c=document.createElement('canvas');c.width=320;c
   R(66,104,11,11,'#4a2e1a');R(66,104,11,1,'#7a5030');R(67,107,9,1,'#2a1a0e');R(67,111,9,1,'#2a1a0e');R(68,105,7,1,'#1a120c');
   for(let k=-10;k<=10;k++){const w=Math.round(14*Math.sqrt(1-(k/10)**2));R(236-w,174+Math.round(k/3),2*w,1,k%3?'#2a3644':'#3a4a5a')}
   // Knochen-Ben vorn rechts in der Ecke, gespiegelt, zeigt nach links oben auf die Inschrift
-  {const t=document.createElement('canvas');t.width=48;t.height=52;const k=G;G=t.getContext('2d');knochenBen(14,8,true);G=k;G.save();G.imageSmoothingEnabled=false;G.translate(318,0);G.scale(-1,1);G.drawImage(t,0,0,48,52,0,98,72,78);G.restore()}
+  {const t=document.createElement('canvas');t.width=48;t.height=52;const k=G;G=t.getContext('2d');knochenBen(14,8,true);G=k;for(const q of [G,ZBARS.getContext('2d')]){q.save();q.imageSmoothingEnabled=false;q.translate(318,0);q.scale(-1,1);q.drawImage(t,0,0,48,52,0,98,72,78);q.restore()}}
   G=keep;return c}
 let zelleBG=null,zelleBGk='';
 SCN.zelle=function(t){const first=t===undefined;t=t||0;const s=S(),key=(s.gangOffen?'o':'z')+JSON.stringify(s.fluchtSteine||[]);if(!zelleBG||zelleBGk!==key){zelleBG=zelleMalen(!!s.gangOffen);zelleBGk=key}
@@ -89,13 +91,15 @@ SCN.zelle=function(t){const first=t===undefined;t=t||0;const s=S(),key=(s.gangOf
   g.save();g.globalAlpha=.1+.02*Math.sin(t/9);g.fillStyle='#a8c0f0';g.beginPath();g.moveTo(211,34);g.lineTo(233,34);g.lineTo(206,150);g.lineTo(152,150);g.closePath();g.fill();g.restore();
   for(let k=0;k<6;k++){const u=((t*.6+k*37)%116)/116;R(Math.round(222-42*u+Math.sin(t/7+k)*3),Math.round(34+114*u),1,1,'rgba(220,230,255,.5)')}
   {const [fx,fy]=zTorch,fl=Math.sin(t*1.3)+Math.sin(t*2.7)*.5;R(fx-2,fy-6,5,6,'#ff9a2a');R(fx-1,fy-9+Math.round(fl),3,5,'#ffd34d');R(fx,fy-5,1,3,'#fff3b0');
-   g.fillStyle=`rgba(255,150,70,${.07+.03*fl/1.5})`;g.beginPath();g.arc(fx,fy,46,0,7);g.fill()}
+   g.fillStyle=`rgba(255,150,70,${.07+.03*fl/1.5})`;g.beginPath();g.arc(fx,fy,46,0,7);g.fill();if(ZBARS)g.drawImage(ZBARS,0,0)}
   if(first&&!RM){clearInterval(SCN.zelle.tm);let k=0;SCN.zelle.tm=setInterval(()=>{if(scene!=='zelle'){clearInterval(SCN.zelle.tm);return}SCN.zelle(++k)},110)}};
-// Hinabsteigen: die Figur geht nach hinten auf die Treppe und verschwindet von den Füssen her, der Kopf zuletzt
+// Hinabsteigen: die Figur geht nach hinten auf die Treppe und verschwindet von oben her, der Kopf zuerst
 function treppeRunter(f,cb){f.dataset.noanim=1;f.style.transition='none';if(typeof LPC!=='undefined'&&LPC.ok&&LPC.okR&&P()){const e=Object.assign({},DEF,P().eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];f.style.backgroundImage=`url(${stripR(e)})`;f.classList.add('walk')}const T0=performance.now(),D=2600,y0=176,y1=150,w0=parseFloat(getComputedStyle(f).width)/f.parentElement.getBoundingClientRect().width*100||17;
   const st=()=>{const u=Math.min(1,(performance.now()-T0)/D),e=u*u*(3-2*u),yy=y0+(y1-y0)*Math.min(1,u*1.4);f.style.bottom=((180-yy)/1.8)+'%';f.style.width=(w0*(1-.25*e))+'%';
-    f.style.clipPath=`inset(0 0 ${Math.min(100,Math.max(0,(u-.08)/.92*100))}% 0)`;f.style.filter=`brightness(${1-.6*e})`;if(u<1)requestAnimationFrame(st);else{f.style.opacity=0;cb()}};requestAnimationFrame(st)}
-ENTER.zelle=function(){const s=S();layer.classList.add('night');PL=player(46,178);
+    f.style.clipPath=`inset(${Math.min(100,Math.max(0,(u-.12)/.88*100))}% 0 0 0)`;f.style.filter=`brightness(${1-.6*e})`;if(u<1)requestAnimationFrame(st);else{f.style.opacity=0;cb()}};requestAnimationFrame(st)}
+ENTER.zelle=function(){const s=S();layer.classList.add('night');PL=player(206,178);
+  // kommt vom Gitter rechts herein
+  if(LPC.ok&&LPC.okR&&P()){PL.style.left=(334/3.2)+'%';PL.style.transform='translateX(-50%) scaleX(-1)';setTimeout(()=>{if(PL.isConnected&&!PL.dataset.noanim)PL.style.transform=''},1600)}
   if(typeof splay==='function'&&Math.random()<.5)setTimeout(()=>splay('tropfen',.3),900);
   hot(250,100,66,76,'Knochen-Ben',()=>say(me_(),s.gangOffen?_`Danke, alter Knochen. Ohne dich hätte ich die Treppe nie gefunden.`:_`Das muss <b>Knochen-Ben</b> sein. Seine Hand zeigt genau auf die Kritzeleien an der Wand. Als ob er mir etwas sagen wollte...`));
   hot(80,24,128,64,'Kritzeleien an der Wand',()=>{if(S().gangOffen){say(me_(),_`Knochen-Bens Inschriften. Die Treppe führt hinab ins Dunkle. Dort unten hat er noch mehr davon hinterlassen.`);return}startFlucht()});tag(140,22,_`Kritzeleien`);
