@@ -21,9 +21,9 @@ if(TESTLAUF){(function(){
   const draw=()=>{if(!H.cur||!H.cur.f||H.checked)return;const pts=[];for(let k=0;k<=300;k++){const x=-U*.97+U*1.94*k/300,y=H.cur.f(x);if(isFinite(y)&&Math.abs(y)<U*.97)pts.push([(x+U)/(2*U),(U-y)/(2*U)]);else if(pts.length){H.strokes.push({era:false,p:pts.splice(0)})}}if(pts.length)H.strokes.push({era:false,p:pts});redraw()};
   const click=id=>{const b=$(id);if(b&&!b.disabled){b.click();return true}return false},sub=id=>{const f=$(id);if(f){f.requestSubmit();return true}return false};
   p.querySelector('#tlSolve').onclick=()=>{
+    if($('fWall')&&typeof fluchtSolve==='function'){fluchtSolve();return}
     if(!$('task').classList.contains('show')){toast(ICON.auftrag,'Testlauf','Keine Aufgabe offen.');return}
     if($('aIn')&&TPQ){fill('aIn',dec(TPQ.ans));sub('aF');return}
-    if($('fWall')&&typeof fluchtSolve==='function'){fluchtSolve();return}
     if($('bF')&&BQ){if(BQ.two){fill('b1',BQ.two[0]);fill('b2',BQ.two[1])}else fill('b1',dec(BQ.ans));sub('bF');return}
     if(JQ&&H.cur===JQ&&$('jm')){
       if(JQ.kind==='schnitt'){fill('jm',dec(JQ.sx));fill('jq',dec(JQ.sy));sub('jF');return}
