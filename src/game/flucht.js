@@ -4,7 +4,7 @@
 const FLUCHT_ON=typeof TESTLAUF!=='undefined'&&!!TESTLAUF;
 const FLUCHT_ZIEL=4;window.FLUCHT_N=FLUCHT_ZIEL;
 const FLUCHT_TYP=[0,1,3,2];// Reihenfolge der Platten: ganzzahlig, Bruchkoeffizienten, Substitution, 3×3
-NPC.ben={name:'Knochen-Ben',eq:{}};
+
 let FQ=null;
 const fFr=(n,d)=>{if(d<0){n=-n;d=-d}const g=(function gg(a,b){return b?gg(b,a%b):Math.abs(a)})(n,d)||1;n/=g;d/=g;return d===1?bnum(n):`${n<0?'−':''}<span class="fr"><span>${Math.abs(n)}</span><span>${d}</span></span>`};
 // Term mit Bruch-Koeffizienten: [[zähler,nenner],...]
@@ -106,13 +106,14 @@ function fwDrueck(r,c,ok,cb){const dust=n=>fwTileStaub(r,c,n),klack=(v,rt)=>{if(
   if(ok)fwSeq(r,c,[[0,1,60],[0,-1,60,()=>klack(.14,2.9)],[0,1,60],[1,0,110,()=>dust(5)],[2,0,110],[3,0,140,()=>{dust(6);klack(.3,1.9);steinKnirsch(.55,600,1.2)}],[4,0,120,()=>fwTileStaub(r,c,9,true)]],cb);
   else fwSeq(r,c,[[0,1,60],[0,-1,60,()=>klack(.14,2.9)],[1,0,110,()=>{dust(5);steinKnirsch(.35,260,1.35)}],[2,0,160,()=>klack(.2,3.4)],[2,1,60],[2,-1,60],[1,0,90],[0,0,120,()=>dust(3)]],cb)}
 // Kamerafahrt: von der Szene auf die Inschrift und die Platten zoomen (oder zurück)
-const FW_ZIEL={zelle:[40,18,240,135],geheimgang:[72,64,124,70],gefaengnis:[2,50,96,54]};
+const FW_ZIEL={zelle:[40,18,240,135],gefaengnis:[2,50,96,54]};
 function fwZoom(inv,cb){const st=$('stage'),c=document.createElement('canvas');c.width=320;c.height=180;c.className='fwZ';st.appendChild(c);const x=c.getContext('2d');x.imageSmoothingEnabled=false;const bg=$('bg'),T0=performance.now(),D=750,Z=FW_ZIEL[scene]||FW_ZIEL.zelle;
   const fr=()=>{let t=Math.min(1,(performance.now()-T0)/D),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;if(inv)e=1-e;x.drawImage(bg,Z[0]*e,Z[1]*e,320+(Z[2]-320)*e,180+(Z[3]-180)*e,0,0,320,180);if(t<1)requestAnimationFrame(fr);else cb(c)};
   requestAnimationFrame(()=>{c.style.opacity=1;fr()})}
 let FW_MODE='flucht';
 function fluchtOpen(mode){if($('fWall'))return;FW_MODE=mode||'flucht';busy=true;fwZoom(false,z=>{const w=document.createElement('div');w.id='fWall';$('stage').appendChild(w);startFlucht();requestAnimationFrame(()=>w.classList.add('on'));setTimeout(()=>{z.remove();busy=false},350)})}
-function fluchtClose(cb){const w=$('fWall');if(!w){cb&&cb();return}busy=true;w.classList.remove('on');
+function fluchtClose(cb,ohneZoom){const w=$('fWall');if(!w){cb&&cb();return}busy=true;w.classList.remove('on');
+  if(ohneZoom){setTimeout(()=>{w.remove();FWS=null;busy=false;cb&&cb()},320);return}
   setTimeout(()=>{w.remove();FWS=null;fwZoom(true,z=>{z.style.opacity=0;setTimeout(()=>{z.remove();busy=false;cb&&cb()},220)})},300)}
 function fluchtUeben(){if(busy)return;if(!$('fWall'))fluchtOpen('uebung')}
 function startFlucht(keep){keep=keep===true;const s=S(),U=FW_MODE==='uebung',n=U?ri(0,3):(s.flucht||0);if(!U&&n>=FLUCHT_ZIEL)return;if(!$('fWall')){fluchtOpen(FW_MODE);return}
@@ -120,14 +121,14 @@ function startFlucht(keep){keep=keep===true;const s=S(),U=FW_MODE==='uebung',n=U
   const A=()=>Array.from({length:7},()=>Array(7).fill(0)),done=U?[]:(s.fluchtSteine||[]);
   FWS={sel:null,cnt:0,dep:A(),jit:A(),gold:A(),parts:[],shake:0,stairs:0,anim:false,raf:0};for(const [u,v] of done){FWS.dep[u][v]=3;FWS.gold[u][v]=1}
   const w=$('fWall'),L=(x,y,t)=>`<span class="fwL" style="left:${x/3.2}%;top:${y/1.8}%">${t}</span>`,k3=FQ.k===2;
-  let h=`<canvas id="fwC" width="320" height="180"></canvas><div class="fwHead">${U?_`Knochen-Bens Übungsfeld`:_`PLATTE ${n+1} VON ${FLUCHT_ZIEL}`+' · '+_`Knochen-Bens Inschrift`}</div><div class="fwIns">${FQ.t}</div>`;
+  let h=`<canvas id="fwC" width="320" height="180"></canvas><div class="fwHead">${U?_`Übungsfeld`:_`PLATTE ${n+1} VON ${FLUCHT_ZIEL}`+' · '+_`Inschrift an der Wand`}</div><div class="fwIns">${FQ.t}</div>`;
   h+=`<svg class="fwSvg" viewBox="0 0 320 180" preserveAspectRatio="none">`;
   for(let r=1;r<=6;r++)for(let c=1;c<=6;c++){const dn=done.some(([u,v])=>u===r&&v===c);h+=`<polygon class="fwP${dn?' dis':''}" tabindex="${dn?-1:0}" role="button" data-r="${r}" data-c="${c}" aria-label="${_`Reihe`} ${r}, ${_`Spalte`} ${c}" points="${tileQ(PC,r,c).map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}"/>`}
   h+=`</svg><span class="fwCnt" id="fwCnt"></span><button class="fwBtn" id="fwBack" style="right:3%;top:3%">← ${_`Zurück`}</button>${k3?`<button class="fwBtn main" id="fwOk" style="right:3%;top:13%">${_`Fertig`}</button>`:''}<div id="fwRes" aria-live="polite"></div>`;
   w.innerHTML=h;fwRender();
   w.querySelectorAll('.fwP').forEach(b=>{const go_=()=>{if(!b.classList.contains('dis'))fwPress(+b.dataset.r,+b.dataset.c)};b.onclick=go_;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go_()}}});
   $('fwBack').onclick=()=>{if(!busy&&!FWS.anim)fluchtClose()};if($('fwOk'))$('fwOk').onclick=()=>{if(FQ.done||!FWS.sel||FWS.anim)return;fwCheck()};
-  if(!U)say(_`Knochen-Bens Inschrift`,[_`In die Wand ist ein Gleichungssystem geritzt. Die Lösung (<i>x</i>; <i>y</i>) nennt die Bodenplatte, auf die du treten musst: <b>Reihe <i>x</i>, Spalte <i>y</i></b>. Reihe 1 liegt an der Wand.`,
+  if(!U)say(_`Inschrift an der Wand`,[_`In die Wand ist ein Gleichungssystem geritzt. Die Lösung (<i>x</i>; <i>y</i>) nennt die Bodenplatte, auf die du treten musst: <b>Reihe <i>x</i>, Spalte <i>y</i></b>. Reihe 1 liegt an der Wand.`,
     _`Die zweite Inschrift ist schwerer zu lesen. Tipp: Multipliziere die erste Gleichung zuerst mit dem Hauptnenner.`,
     _`Eine verzwickte Inschrift. Tipp: Ersetze die Ausdrücke mit <i>x</i> und <i>y</i> durch neue Unbekannte. Dann wird das System linear.`,
     _`Die letzte Inschrift hat drei Unbekannte.`][n])}
@@ -148,16 +149,11 @@ function fluchtDone(ok){const s=S(),p=P(),U=FW_MODE==='uebung',n=s.flucht||0;sta
     s.fluchtSteine=(s.fluchtSteine||[]).concat([[FQ.x,FQ.y]]);s.flucht=n+1;FWS.dep[r][c]=3;FWS.gold[r][c]=1;save();hud();quest();fwRender();
     R2.innerHTML=`<p class="verdict ok">${_`Klack! Die Platte sinkt ein Stück ein. +1 Dublone.`}</p>${res}<button class="fwBtn main" id="fNx">${last?_`Weiter`:_`Nächste Inschrift`}</button>`;
     $('fNx').onclick=()=>last?fluchtOeffnen():startFlucht();
-    say(me_(),last?_`Hörst du das? Da rumpelt etwas unter dem Boden!`:pick([_`Sie bewegt sich! Weiter so.`,_`Klack! Knochen-Ben, du alter Fuchs.`,_`Noch ${FLUCHT_ZIEL-s.flucht}, dann weiss ich, was unter diesem Boden ist.`]))}
+    say(me_(),last?_`Hörst du das? Da rumpelt etwas unter dem Boden!`:pick([_`Sie bewegt sich! Weiter so.`,_`Klack! Es funktioniert wirklich.`,_`Noch ${FLUCHT_ZIEL-s.flucht}, dann weiss ich, was unter diesem Boden ist.`]))}
   else{R2.innerHTML=`<p class="verdict no">${_`Die Platte bewegt sich nicht. Prüfe deine Rechnung und versuche es nochmals.`}</p><button class="fwBtn main" id="fRt">${_`Nochmals versuchen`}</button><button class="fwBtn" id="fNx">${_`Neue Inschrift`}</button>`;
     $('fRt').onclick=()=>startFlucht(true);$('fNx').onclick=()=>startFlucht();say(me_(),_`Nichts. Ich rechne lieber nochmals nach.`)}}
 // Drei Platten getroffen: der Boden rumpelt, die Reihen sinken nacheinander ab und bilden eine Treppe in die Tiefe
-function fluchtOeffnen(){if(!FWS)return;const R2=$('fwRes');if(R2){R2.className='';R2.innerHTML=''}busy=true;FWS.anim=true;fwGo();
-  const w=$('fWall');w.querySelectorAll('.fwL,.fwIns,.fwHint,.fwSvg,#fwBack').forEach(e=>e.style.visibility=e.classList.contains('fwIns')||e.classList.contains('fwHint')?'':'hidden');
-  if(typeof splay==='function'){splay('kerkertuer',.7,.45);setTimeout(()=>splay('steine',.9,.85),700);setTimeout(()=>splay('steine',.6,.7),2300)}
-  FWS.shake=2.2;const q0=tileQ(PC,6,1),q1=tileQ(PC,1,1);const dust=setInterval(()=>{if(!FWS){clearInterval(dust);return}for(let r=1;r<=6;r++)if(Math.random()<.5){const q=tileQ(PC,r,1+Math.floor(Math.random()*6));fwStaub(q[0][0],q[0][1],q[1][0]-q[0][0],2,true,q[0][1]+Math.max(2,FWS.stairs*(7-r)*4))}},90);
-  setTimeout(()=>{const T0=performance.now(),D=2800;const st=()=>{if(!FWS)return;const k=Math.min(1,(performance.now()-T0)/D);FWS.stairs=k*1.0+.001;FWS.shake=Math.max(FWS.shake,.7);if(k<1)requestAnimationFrame(st);else{clearInterval(dust);FWS.anim=false;
-    const s=S();s.gangOffen=true;save();quest();setTimeout(()=>{busy=false;fluchtClose(()=>{go('zelle');setTimeout(()=>say(_`Erzähler`,_`Mit einem dumpfen Grollen sinken die Steinplatten Reihe für Reihe in die Tiefe. Eine <b>Treppe</b> führt hinab ins Dunkle. Kalte, feuchte Luft steigt herauf.`),1700)})},1000)}};st()},900)}
+function fluchtOeffnen(){if(!FWS)return;busy=true;fluchtClose(()=>{busy=false;zelleTreppeAuf()},true)}
 // Brutus verschwindet: der Spieler kommt selbst darauf, Figaros Läusekamm zu benutzen (Beutel → Benutzen → Brutus)
 function figStop(f){clearTimeout(f._fw);const st=$('stage').getBoundingClientRect(),r=f.getBoundingClientRect();if(st.width){f.style.transition='none';f.style.left=((r.left+r.width/2-st.left)/st.width*100)+'%'}f.classList.remove('walk');delete f.dataset.noanim}
 function headPos(el,fy){const st=$('stage'),L=st.getBoundingClientRect(),cs=getComputedStyle(st),bl=parseFloat(cs.borderLeftWidth)||0,bt=parseFloat(cs.borderTopWidth)||0;L.x0=L.left+bl;L.y0=L.top+bt;L.w=st.clientWidth;L.h=st.clientHeight;const r=el.getBoundingClientRect();return[(r.left+r.width/2-L.x0)/L.w*100,(r.top+r.height*fy-L.y0)/L.h*100]}
@@ -223,7 +219,7 @@ if(FLUCHT_ON)USE_ON.laterne=k=>{const s=S();if(scene==='geheimgang'){if(s.gangLi
   say(me_(),_`Es ist hell genug. Die Laterne brauche ich hier nicht.`);return true};
 // Logbuch: eigenes Kapitel für die Inschriften
 const LOG_EXTRA=()=>{const s=S();if(!FLUCHT_ON||!(s.verhaftet||s.flucht))return[];
-  return[{k:'flucht',t:_`Kapitel 6 · Kerker: Knochen-Bens Inschriften`,topic:_`Lineare Gleichungssysteme`,open:!!s.verhaftet,done:!!s.gangOffen,n:Math.min(s.flucht||0,FLUCHT_ZIEL),z:FLUCHT_ZIEL,rew:_`Geheimgang`,go:s.gangOffen?'geheimgang':s.brutusWeg?'zelle':'gefaengnis',hk:''}]};
+  return[{k:'flucht',t:_`Kapitel 6 · Kerker: Die Inschriften`,topic:_`Lineare Gleichungssysteme`,open:!!s.verhaftet,done:!!s.gangOffen,n:Math.min(s.flucht||0,FLUCHT_ZIEL),z:FLUCHT_ZIEL,rew:_`Geheimgang`,go:s.brutusWeg?'zelle':'gefaengnis',hk:''}]};
 // Kerker erweitern (nur Testlauf): Silas hat keine Rolle, das Skelett zeigt auf die Kritzeleien, nach Brutus' Flucht kann man die Zelle erkunden
 if(FLUCHT_ON){
   const enterK=ENTER.gefaengnis;ENTER.gefaengnis=function(){enterK();const s=S();if(!s)return;

@@ -1843,7 +1843,7 @@ function walkTo(x,fn){const d=PL;if(!d||!d.isConnected){fn&&fn();return}clearTim
 function openBag(){const s=S(),it=[];
   if(s.lotion)it.push([ICON.lotion,_`Lotion`,_`Eine Flasche von Figaros Lotion gegen Läuse, aus Essig und Lavendelöl. Sie riecht scharf.`]);
   if(s.kamm&&!s.kammWeg)it.push([ICON.kamm,_`Läusekamm`,s.kammLeer?_`Figaros stählerner Läusekamm. Die Läuse sitzen jetzt bei Brutus.`:_`Figaros stählerner Läusekamm, noch voller lebender <b>Läuse</b>. Er riecht nach Wundermittel. Ob er noch zu etwas gut ist?`,'kamm']);
-  if(s.zettel)it.push([ICON.zettel,_`Zettel von Knochen-Ben`,_`«Nur das letzte Rätsel habe ich nie lösen können.» Den ganzen Zettel kannst du noch einmal lesen.`,'zettel']);
+  if(s.zettel)it.push([ICON.zettel,_`Zettel von Elias Rook`,_`«Nur das letzte Rätsel habe ich nie lösen können.» Den ganzen Zettel kannst du noch einmal lesen.`,'zettel']);
   if(s.zirkel)it.push([ICON.zirkel,_`Zirkel`,_`Am Strand gefunden. Damit zeichnet man Kreise und misst Abstände auf Seekarten.`]);
   if(s.fernrohr)it.push([ICON.fernrohr,_`Fernrohr`,_`Von Ausguck Jo. Damit sieht man weit hinaus aufs Meer.`]);
   if(s.fackel&&!s.licht)it.push([ICON.fackel,_`Fackel`,_`Von Kanonierin Mara. Feuer für den Leuchtturm.`]);
