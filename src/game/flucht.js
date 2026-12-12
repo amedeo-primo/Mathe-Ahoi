@@ -112,8 +112,7 @@ function fwCheck(){FQ.done=true;const [r,c]=FWS.sel,ok=r===FQ.x&&c===FQ.y&&FWS.c
 function fluchtSolve(){if(!$('fWall')||!FQ||FQ.done||FWS.anim)return;if(FQ.k!==2){fwPress(FQ.x,FQ.y);return}let k=0;const f=()=>{if(k<FQ.z){k++;fwPress(FQ.x,FQ.y);setTimeout(f,420)}else fwCheck()};f()}
 function fluchtDone(ok){const s=S(),p=P(),U=FW_MODE==='uebung',n=s.flucht||0;stat('flucht',ok);const R2=$('fwRes');if(!R2)return;R2.className='fwRes';$('fWall').querySelectorAll('.fwP').forEach(b=>b.classList.add('dis'));if($('fwOk'))$('fwOk').remove();
   if(ok){p.t+=1;p.score=(p.score||0)+1;const [r,c]=FWS.sel;
-    const pr=FQ.probe.map(rw=>rw.slice(0,-1).map((a,i)=>a*[FQ.x,FQ.y,FQ.z||0][i]).reduce((u,v)=>u+v,0)).map((v,i)=>`${_`Probe`} ${['I','II','III'][i]}: ${bnum(Math.round(v*1e6)/1e6)} = ${bnum(Math.round(FQ.probe[i][FQ.probe[i].length-1]*1e6)/1e6)} ✓`).join('<br>');
-    const last=!U&&n+1>=FLUCHT_ZIEL,res=`<p><i>x</i> = ${FQ.x}, <i>y</i> = ${FQ.y}${FQ.z?`, <i>z</i> = ${FQ.z}`:''}<br>${pr}</p>`;
+    const last=!U&&n+1>=FLUCHT_ZIEL,res=`<p><i>x</i> = ${FQ.x}, <i>y</i> = ${FQ.y}${FQ.z?`, <i>z</i> = ${FQ.z}`:''}</p>`;
     if(U){save();hud();setTimeout(()=>{if(FWS)fwSeq(r,c,[[3,0,90],[2,0,90],[1,0,90],[0,0,90,()=>fwTileStaub(r,c,4)]])},700);
       R2.innerHTML=`<p class="verdict ok">${_`Klack! Die Platte springt wieder hoch. +1 Dublone.`}</p>${res}<button class="fwBtn main" id="fNx">${_`Nächste Inschrift`}</button>`;$('fNx').onclick=()=>{if(!FWS.anim)startFlucht()};return}
     s.fluchtSteine=(s.fluchtSteine||[]).concat([[FQ.x,FQ.y]]);s.flucht=n+1;FWS.dep[r][c]=3;FWS.gold[r][c]=1;save();hud();quest();fwRender();
