@@ -109,18 +109,33 @@ SCN.zelle=function(t){const first=t===undefined;t=t||0;const s=S(),key=(s.gangOf
   {const per=56,k=t%per,px=236;if(k<14){const y=Math.round(6+k*k*.85);if(y<172)R(px,y,1,2,'#9ab0c8')}else if(k<22){const r=(k-14)*1.4;g.strokeStyle=`rgba(170,195,220,${.5-(k-14)*.06})`;g.beginPath();g.ellipse(px,174,r*2,r*.5,0,0,7);g.stroke()}
    if(k===14&&scene==='zelle'&&typeof splay==='function'&&!busy)splay('tropfen',.12,1.1)}
   if(first&&!RM){clearInterval(SCN.zelle.tm);let k=0;SCN.zelle.tm=setInterval(()=>{if(scene!=='zelle'){clearInterval(SCN.zelle.tm);return}SCN.zelle(++k)},110)}};
+// altes Papier prozedural: Flecken, Kaffeering, zwei Faltkanten, gerissene und angekohlte Ränder
+let ZPAP=null;
+function zettelPapier(){if(ZPAP)return ZPAP;const W=560,H=400,c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d'),im=q.createImageData(W,H),D=im.data;
+  const vn=(x,y,s,o)=>{const X=x/s,Y=y/s,x0=Math.floor(X),y0=Math.floor(Y),fx=X-x0,fy=Y-y0,h=(a,b)=>hsh(a+o*131,b+o*71),sm=t=>t*t*(3-2*t),a=h(x0,y0),b=h(x0+1,y0),cc=h(x0,y0+1),d=h(x0+1,y0+1);return a+(b-a)*sm(fx)+(cc-a)*sm(fy)+(a-b-cc+d)*sm(fx)*sm(fy)};
+  const edge=(t,o)=>8+vn(t,0,26,o)*16+vn(t,0,6,o+5)*7;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const eL=edge(y,1),eR=edge(y,2),eT=edge(x,3),eB=edge(x,4),d=Math.min(x-eL,W-1-eR-x,y-eT,H-1-eB-y),i=(y*W+x)*4;
+    if(d<0){D[i+3]=0;continue}
+    let v=.86+.1*vn(x,y,90,7)+.06*vn(x,y,24,8)+.04*(hsh(x,y)-.5);
+    const burn=Math.max(0,1-d/18);v*=1-.5*burn*burn;
+    // Faltkanten: hell/dunkel nebeneinander, Felder leicht verschieden hell
+    const fx=W*.52+vn(y,0,40,9)*4,fy=H*.47+vn(x,0,40,10)*4,dx=x-fx,dy=y-fy;if(Math.abs(dx)<1.2)v*=1.08;else if(dx>0&&dx<3)v*=.9;if(Math.abs(dy)<1.2)v*=1.07;else if(dy>0&&dy<3)v*=.9;
+    if(dx>0)v*=.97;if(dy>0)v*=.98;
+    // Kaffeering und Wasserfleck
+    const rr=Math.hypot(x-W*.8,y-H*.76)+vn(x,y,12,12)*4,ring=Math.exp(-((rr-42)**2)/30)*.8,inr=rr<42?.5:0;
+    const ws=vn(x,y,30,11);if(Math.hypot(x-W*.15,y-H*.25)<60+ws*20)v*=.95;
+    if(hsh(Math.floor(x/3),Math.floor(y/3))>.996)v*=.7;
+    const st=ring+inr*.25;const r=232*v*(1-.1*st),g=212*v*(1-.05*burn)*(1-.2*st),b=165*v*(1-.18*burn)*(1-.38*st);D[i]=r;D[i+1]=g;D[i+2]=b;D[i+3]=255}
+  q.putImageData(im,0,0);ZPAP=c.toDataURL();return ZPAP}
 // Zettel von Knochen-Ben: Hinweis zur Lage der Platten, ohne die Rechnung zu verraten
 function zettelZeigen(){let o=$('zZet');if(o)o.remove();o=document.createElement('div');o.id='zZet';o.setAttribute('role','dialog');o.setAttribute('aria-label',_`Zettel`);
-  o.innerHTML=`<div class="zZp"><i class="zZf"></i><i class="zZf2"></i><p style="rotate:-.6deg">${_`Ich habe verstanden, was die Zeichen an der Wand bedeuten, die meine Vorgänger hinterlassen haben...`}</p><p style="rotate:.5deg">${_`Nur die letzte Platte habe ich nie geschafft.`} <s>${_`Nie!`}</s></p><p style="rotate:-.3deg">${_`Ich hoffe, du machst es besser als ich. Wer auch immer du bist.`}</p><p class="zZs">${_`Knochen-Ben`}</p></div><button class="zZb">${_`Zettel einstecken`}</button>`;
+  o.innerHTML=`<div class="zZp" style="background-image:url(${zettelPapier()})"><p style="rotate:-1deg">${_`Ich habe verstanden, was die Zeichen an der Wand bedeuten, die meine Vorgänger hinterlassen haben...`}</p><p style="rotate:.6deg;margin-left:.6em">${_`Nur das letzte Rätsel habe ich nie lösen können.`}</p><p style="rotate:-.4deg">${_`Ich hoffe, du machst es besser als ich. Wer auch immer du bist.`}</p><p class="zZs">${_`Knochen-Ben`}</p></div><button class="zZb">${_`Zettel einstecken`}</button>`;
   (document.getElementById('stage')||document.body).appendChild(o);const b=o.querySelector('.zZb');b.onclick=()=>o.remove();b.focus();
   if(typeof splay==='function')splay('schere',.12,.6)}
 (function(){const st=document.createElement('style');st.textContent=`#zZet{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqh;background:#0009;container-type:size}
-.zZp{position:relative;width:min(58%,500px);background:#e4d3a8;color:#3b2414;padding:3.4cqh 4.4cqh;transform:rotate(-2.5deg);font:italic 400 3.7cqh/1.45 'STIX Two Text',serif;letter-spacing:.01em;text-shadow:0 0 .6px #3b2414aa,.3px .3px 0 #5a3a2055;
- filter:drop-shadow(0 6px 0 #0007);clip-path:polygon(0 4%,5% 1%,13% 3%,22% 0,31% 2%,44% 0,52% 3%,63% 1%,71% 3%,84% 0,93% 2%,100% 1%,98% 18%,100% 35%,97% 52%,100% 66%,98% 84%,100% 99%,88% 97%,77% 100%,66% 96%,54% 99%,41% 97%,30% 100%,19% 96%,9% 99%,0 97%,2% 80%,0 62%,3% 47%,0 30%,2% 15%);
- background-image:radial-gradient(ellipse at 78% 80%,#9a7a4855 0,#9a7a4822 14%,transparent 24%),radial-gradient(circle at 12% 18%,#8a6a3a3a,transparent 22%),radial-gradient(ellipse at 50% 50%,transparent 55%,#7a5a3055 100%),repeating-linear-gradient(0deg,transparent 0 3px,#00000006 3px 4px)}
-.zZf{position:absolute;left:0;right:0;top:48%;height:2px;background:linear-gradient(90deg,#00000018,#ffffff40 40%,#00000022);pointer-events:none}.zZf2{position:absolute;top:0;bottom:0;left:52%;width:2px;background:linear-gradient(180deg,#00000014,#ffffff30 50%,#0000001c);pointer-events:none}
-.zZp s{text-decoration-thickness:2px;opacity:.75}
-.zZp p{margin:.55em 0;position:relative}.zZs{text-align:right;font-weight:700;font-size:1.1em;rotate:-3deg}#zZet .zZb{font:400 2.6cqh/1.2 var(--px);padding:1.4cqh 2.4cqh;min-height:0;background:#d8a840;color:#2a1408;border:2px solid #8a6a30;border-radius:4px;box-shadow:none;cursor:pointer}
+.zZp{position:relative;width:min(60%,540px);aspect-ratio:560/400;box-sizing:border-box;background-size:100% 100%;color:#2a170a;padding:5.5cqh 5.5cqh 4cqh;transform:rotate(-2.5deg);font:400 3.2cqh/1.75 'Homemade Apple',cursive;filter:drop-shadow(0 5px 3px #000a);text-shadow:0 0 .5px #2a170aaa}
+.zZp p:nth-child(2){color:#33200f}
+.zZp p{margin:.35em 0;position:relative}.zZs{text-align:right;font-size:1.15em;rotate:-4deg;margin-top:.6em!important}#zZet .zZb{font:400 2.6cqh/1.2 var(--px);padding:1.4cqh 2.4cqh;min-height:0;background:#d8a840;color:#2a1408;border:2px solid #8a6a30;border-radius:4px;box-shadow:none;cursor:pointer}
 .zSch{position:absolute;left:50%;bottom:-1%;width:62%;height:6%;transform:translateX(-78%) skewX(35deg);background:radial-gradient(ellipse at center,rgba(0,0,0,.5),rgba(0,0,0,0) 70%);pointer-events:none;z-index:-1}
 .zRat{position:absolute;width:3.2%;aspect-ratio:2;background-size:200% 100%;image-rendering:pixelated;z-index:3;transform:translate(-50%,-100%);cursor:pointer;border:0;padding:0;min-height:0;box-shadow:none;background-color:transparent}`;document.head.appendChild(st)})();
 // Ratte huscht ab und zu an der Rückwand entlang ins Mauseloch

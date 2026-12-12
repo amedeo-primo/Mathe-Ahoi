@@ -2,7 +2,8 @@
 // Knochen-Ben hat Gleichungssysteme in die Zellenwand geritzt. Jede Lösung (x; y) nennt einen Stein: Zeile x, Spalte y.
 // Drei Steine in der richtigen Reihenfolge öffnen einen geheimen Gang.
 const FLUCHT_ON=typeof TESTLAUF!=='undefined'&&!!TESTLAUF;
-const FLUCHT_ZIEL=3;
+const FLUCHT_ZIEL=4;window.FLUCHT_N=FLUCHT_ZIEL;
+const FLUCHT_TYP=[0,1,3,2];// Reihenfolge der Platten: ganzzahlig, Bruchkoeffizienten, Substitution, 3×3
 NPC.ben={name:'Knochen-Ben',eq:{}};
 let FQ=null;
 const fFr=(n,d)=>{if(d<0){n=-n;d=-d}const g=(function gg(a,b){return b?gg(b,a%b):Math.abs(a)})(n,d)||1;n/=g;d/=g;return d===1?bnum(n):`${n<0?'−':''}<span class="fr"><span>${Math.abs(n)}</span><span>${d}</span></span>`};
@@ -17,6 +18,26 @@ function genFlucht(k,frei){const used=frei?[]:(S()&&S().fluchtSteine)||[];
       const A=[p1/q1,p2/q2],det=A[0]*b2-A[1]*a2;if(Math.abs(det)<1e-9||(p1%q1===0)||(Math.abs(p2)%q2===0))continue;
       const L=q1*q2/(function g(a,b){return b?g(b,a%b):a})(q1,q2),num=p1*(L/q1)*x+p2*(L/q2)*y,c2=a2*x+b2*y;
       return{k,x,y,frac:true,t:sys([`${fTerm([[p1,q1],[p2,q2]],['x','y'])} = ${fFr(num,L)}`,leq(a2,b2,0,c2)]),L,probe:[[A[0],A[1],num/L],[a2,b2,c2]]}}
+    if(k===3){// Substitution: das System wird erst nach einem Variablenwechsel linear
+      const x=ri(1,6),y=ri(1,6);if(used.some(([a,b])=>a===x&&b===y))continue;const art=pick(['misch','versch','sumdiff','komb']);
+      const sg=(v,first)=>v<0?(first?'−':' − '):(first?'':' + '),bruch=(a,den,first)=>`${sg(a,first)}<span class="fr"><span>${Math.abs(a)}</span><span>${den}</span></span>`;
+      const lin=(m,n)=>{let o='';if(m)o+=(m<0?'−':'')+(Math.abs(m)===1?'':Math.abs(m))+'<i>x</i>';if(n)o+=(n<0?(o?' − ':'−'):(o?' + ':''))+(Math.abs(n)===1?'':Math.abs(n))+'<i>y</i>';return o};
+      const shift=(v,p)=>`<i>${v}</i> ${p<0?'−':'+'} ${Math.abs(p)}`;
+      let D1,D2,den1,den2,cond='';
+      if(art==='misch'){// x² und 1/y (oder umgekehrt)
+        const sw=Math.random()<.5,sq=sw?y:x,fr=sw?x:y,vs=sw?'y':'x',vf=sw?'x':'y';const a1=nz(-3,3),a2=nz(-3,3),b1=nz(-4,4)*(Math.random()<.6?fr:1),b2=nz(-4,4)*(Math.random()<.6?fr:1);if(a1*b2-a2*b1===0)continue;
+        const c1=[a1*sq*sq*fr+b1,fr],c2=[a2*sq*sq*fr+b2,fr];if(Math.abs(c1[0]/c1[1])>80||Math.abs(c2[0]/c2[1])>80)continue;
+        const sqT=a=>`${a<0?'−':''}${Math.abs(a)===1?'':Math.abs(a)}<i>${vs}</i><sup>2</sup>`;
+        const t=sys([`${sqT(a1)}${bruch(b1,`<i>${vf}</i>`,false)} = ${fFr(c1[0],c1[1])}`,`${sqT(a2)}${bruch(b2,`<i>${vf}</i>`,false)} = ${fFr(c2[0],c2[1])}`]);
+        return{k,x,y,art:'misch',t:t+`<div class="fwCond">${_`mit`} <i>x</i>, <i>y</i> > 0</div>`}}
+      if(art==='versch'){const p=pick([-2,-1,1,2,3]),q=pick([-2,-1,1,2,3]);D1=x+p;D2=y+q;if(!D1||!D2)continue;den1=shift('x',p);den2=shift('y',q);cond=`<i>x</i> ≠ ${-p}, <i>y</i> ≠ ${-q}`}
+      if(art==='sumdiff'){D1=x+y;D2=x-y;if(!D2)continue;den1='<i>x</i> + <i>y</i>';den2='<i>x</i> − <i>y</i>';cond='<i>x</i> ≠ <i>y</i>'}
+      if(art==='komb'){const [m1,n1]=pick([[2,-1],[2,1],[1,2],[1,-2],[3,-1]]),[m2,n2]=pick([[1,1],[1,-1],[1,3],[2,3],[3,1]]);if(m1*n2-m2*n1===0)continue;D1=m1*x+n1*y;D2=m2*x+n2*y;if(!D1||!D2)continue;den1=lin(m1,n1);den2=lin(m2,n2);cond=''}
+      // Zähler: oft Vielfache des Nenners, damit die rechten Seiten freundlich bleiben
+      const num=D=>nz(-4,4)*(Math.random()<.65?Math.abs(D):1);const a1=num(D1),b1=num(D2),a2=num(D1),b2=num(D2);if(a1*b2-a2*b1===0)continue;
+      const r1=[a1*D2+b1*D1,D1*D2],r2=[a2*D2+b2*D1,D1*D2];if(Math.abs(r1[0]/r1[1])>40||Math.abs(r2[0]/r2[1])>40)continue;
+      const t=sys([`${bruch(a1,den1,true)}${bruch(b1,den2,false)} = ${fFr(r1[0],r1[1])}`,`${bruch(a2,den1,true)}${bruch(b2,den2,false)} = ${fFr(r2[0],r2[1])}`]);
+      return{k,x,y,art,t:t+(cond?`<div class="fwCond">${_`mit`} ${cond}</div>`:'')}}
     if(k===2){const x=ri(1,6),y=ri(1,6);if(used.some(([a,b])=>a===x&&b===y))continue;const z=ri(2,4),M=[[1,nz(-2,2),nz(-2,2)],[nz(-3,3),nz(-3,3),nz(-3,3)],[nz(-3,3),nz(-3,3),nz(-3,3)]];
       const det=M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);if(!det)continue;
       const c=M.map(r=>r[0]*x+r[1]*y+r[2]*z);return{k,x,y,z,t:sys(M.map((r,i)=>`${lt(r,['x','y','z'])} = ${bnum(c[i])}`)),probe:M.map((r,i)=>[...r,c[i]])}}
@@ -28,7 +49,7 @@ function genFlucht(k,frei){const used=frei?[]:(S()&&S().fluchtSteine)||[];
 #fWall.on{opacity:1}#fWall canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .fwZ{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
 .fwIns{position:absolute;left:5%;top:10%;width:50%;color:#e4d6b8;font:400 4.8cqh/1.4 'STIX Two Text',serif;text-shadow:0 -1px 0 #120a08,0 1px 0 #ffffff26,1px 0 0 #120a0899,0 0 5px #0009;letter-spacing:.03em}.fwIns .gls{border-left-color:#d8ccb0aa!important}
-.fwIns .gls{gap:1.2cqh}.fwHead{position:absolute;left:2%;top:2%;font:400 2.4cqh/1.3 var(--px);color:#e8c870;text-shadow:0 1px 0 #000;background:#140a04c8;border:1px solid #8a6a30;border-radius:3px;padding:.8cqh 1.6cqh}
+.fwIns .gls{gap:1.2cqh}.fwCond{font-size:.62em;font-style:italic;margin-top:.6em;opacity:.9}.fwIns sup{font-size:.6em}.fwHead{position:absolute;left:2%;top:2%;font:400 2.4cqh/1.3 var(--px);color:#e8c870;text-shadow:0 1px 0 #000;background:#140a04c8;border:1px solid #8a6a30;border-radius:3px;padding:.8cqh 1.6cqh}
 .fwHint{position:absolute;left:4%;top:34%;width:50%;font:400 3.2cqh/1.3 'STIX Two Text',serif;color:#d8c8a8;font-style:italic;text-shadow:0 1px 0 #000}
 .fwL{position:absolute;font:400 3.6cqh/1 'STIX Two Text',serif;color:#e0d0b0;transform:translate(-50%,-50%);pointer-events:none;text-shadow:0 1px 0 #000,0 0 4px #000}
 .fwSvg{position:absolute;inset:0;width:100%;height:100%}.fwP{fill:transparent;stroke:transparent;stroke-width:1.2;cursor:pointer;outline:none}
@@ -94,8 +115,8 @@ function fluchtOpen(mode){if($('fWall'))return;FW_MODE=mode||'flucht';busy=true;
 function fluchtClose(cb){const w=$('fWall');if(!w){cb&&cb();return}busy=true;w.classList.remove('on');
   setTimeout(()=>{w.remove();FWS=null;fwZoom(true,z=>{z.style.opacity=0;setTimeout(()=>{z.remove();busy=false;cb&&cb()},220)})},300)}
 function fluchtUeben(){if(busy)return;if(!$('fWall'))fluchtOpen('uebung')}
-function startFlucht(keep){keep=keep===true;const s=S(),U=FW_MODE==='uebung',n=U?ri(0,2):(s.flucht||0);if(!U&&n>=FLUCHT_ZIEL)return;if(!$('fWall')){fluchtOpen(FW_MODE);return}
-  const seed=newSeed(keep);if(!(keep&&FQ&&U))FQ=seeded(seed,()=>genFlucht(n,U));else FQ.done=false;CUR={f:startFlucht,seed};
+function startFlucht(keep){keep=keep===true;const s=S(),U=FW_MODE==='uebung',n=U?ri(0,3):(s.flucht||0);if(!U&&n>=FLUCHT_ZIEL)return;if(!$('fWall')){fluchtOpen(FW_MODE);return}
+  const seed=newSeed(keep);if(!(keep&&FQ&&U))FQ=seeded(seed,()=>genFlucht(FLUCHT_TYP[n],U));else FQ.done=false;CUR={f:startFlucht,seed};
   const A=()=>Array.from({length:7},()=>Array(7).fill(0)),done=U?[]:(s.fluchtSteine||[]);
   FWS={sel:null,cnt:0,dep:A(),jit:A(),gold:A(),parts:[],shake:0,stairs:0,anim:false,raf:0};for(const [u,v] of done){FWS.dep[u][v]=3;FWS.gold[u][v]=1}
   const w=$('fWall'),L=(x,y,t)=>`<span class="fwL" style="left:${x/3.2}%;top:${y/1.8}%">${t}</span>`,k3=FQ.k===2;
@@ -108,6 +129,7 @@ function startFlucht(keep){keep=keep===true;const s=S(),U=FW_MODE==='uebung',n=U
   $('fwBack').onclick=()=>{if(!busy&&!FWS.anim)fluchtClose()};if($('fwOk'))$('fwOk').onclick=()=>{if(FQ.done||!FWS.sel||FWS.anim)return;fwCheck()};
   if(!U)say(_`Knochen-Bens Inschrift`,[_`In die Wand ist ein Gleichungssystem geritzt. Die Lösung (<i>x</i>; <i>y</i>) nennt die Bodenplatte, auf die du treten musst: <b>Reihe <i>x</i>, Spalte <i>y</i></b>. Reihe 1 liegt an der Wand.`,
     _`Die zweite Inschrift ist schwerer zu lesen. Tipp: Multipliziere die erste Gleichung zuerst mit dem Hauptnenner.`,
+    _`Eine verzwickte Inschrift. Tipp: Ersetze die Ausdrücke mit <i>x</i> und <i>y</i> durch neue Unbekannte. Dann wird das System linear.`,
     _`Die letzte Inschrift hat drei Unbekannte.`][n])}
 function fwPress(r,c){if(!FQ||FQ.done||!FWS||FWS.anim)return;
   if(!FWS.sel||FWS.sel[0]!==r||FWS.sel[1]!==c){FWS.sel=[r,c];FWS.cnt=0}

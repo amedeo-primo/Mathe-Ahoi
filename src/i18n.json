@@ -5239,10 +5239,6 @@
 "<b>Task:</b> Behind the wall lies a pitch-dark passage. What do you need to see anything?",
 "<b>Missione:</b> Dietro il muro c'è un passaggio buio pesto. Cosa ti serve per vedere qualcosa?"
 ],
-"<b>Auftrag:</b> Untersuche die Kritzeleien in deiner Zelle ({0}/3).": [
-"<b>Task:</b> Examine the scribbles in your cell ({0}/3).",
-"<b>Missione:</b> Esamina gli scarabocchi nella tua cella ({0}/3)."
-],
 "<b>Auftrag:</b> Flieh aus dem Kerker. Worauf zeigt das Skelett in deiner Zelle?": [
 "<b>Task:</b> Escape from the dungeon. What is the skeleton in your cell pointing at?",
 "<b>Missione:</b> Fuggi dalla prigione. Cosa indica lo scheletro nella tua cella?"
@@ -5703,24 +5699,32 @@
 "I have understood what the marks on the wall mean, the ones my predecessors left behind...",
 "Ho capito cosa vogliono dire i segni sul muro lasciati da chi è stato qui prima di me..."
 ],
-"Nur die letzte Platte habe ich nie geschafft.": [
-"Only the last slab I never managed.",
-"Solo l'ultima lastra non sono mai riuscito a risolverla."
-],
-"Nie!": [
-"Never!",
-"Mai!"
-],
 "Ich hoffe, du machst es besser als ich. Wer auch immer du bist.": [
 "I hope you do better than me. Whoever you are.",
 "Spero che tu faccia meglio di me. Chiunque tu sia."
 ],
-"«Nur die letzte Platte habe ich nie geschafft.» Den ganzen Zettel kannst du noch einmal lesen.": [
-"“Only the last slab I never managed.” You can read the whole note again.",
-"«Solo l'ultima lastra non sono mai riuscito a risolverla.» Puoi rileggere tutto il biglietto."
-],
 "Die letzte Inschrift hat drei Unbekannte.": [
 "The last inscription has three unknowns.",
 "L'ultima iscrizione ha tre incognite."
+],
+"<b>Auftrag:</b> Untersuche die Kritzeleien in deiner Zelle ({0}/{1}).": [
+"<b>Task:</b> Examine the scribbles in your cell ({0}/{1}).",
+"<b>Missione:</b> Esamina gli scarabocchi nella tua cella ({0}/{1})."
+],
+"mit": [
+"with",
+"con"
+],
+"Eine verzwickte Inschrift. Tipp: Ersetze die Ausdrücke mit <i>x</i> und <i>y</i> durch neue Unbekannte. Dann wird das System linear.": [
+"A tricky inscription. Tip: replace the expressions containing <i>x</i> and <i>y</i> with new unknowns. Then the system becomes linear.",
+"Un'iscrizione complicata. Suggerimento: sostituisci le espressioni con <i>x</i> e <i>y</i> con nuove incognite. Così il sistema diventa lineare."
+],
+"Nur das letzte Rätsel habe ich nie lösen können.": [
+"Only the last riddle I could never solve.",
+"Solo l'ultimo enigma non sono mai riuscito a risolverlo."
+],
+"«Nur das letzte Rätsel habe ich nie lösen können.» Den ganzen Zettel kannst du noch einmal lesen.": [
+"“Only the last riddle I could never solve.” You can read the whole note again.",
+"«Solo l'ultimo enigma non sono mai riuscito a risolverlo.» Puoi rileggere tutto il biglietto."
 ]
 }

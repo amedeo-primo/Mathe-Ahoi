@@ -34,6 +34,9 @@ def fonts_css():
             data = base64.b64encode(open(os.path.join(SRC, 'fonts', fn), 'rb').read()).decode()
             css.append(f'@font-face{{font-family:"STIX Two Text";font-style:{st};font-weight:{w};font-display:swap;'
                        f'src:url(data:font/woff2;base64,{data}) format("woff2");unicode-range:{rng}}}')
+    # Handschrift für Knochen-Bens Zettel (Homemade Apple, Apache 2.0)
+    hd = base64.b64encode(open(os.path.join(SRC, 'fonts', 'homemade-apple-latin-400-normal.woff2'), 'rb').read()).decode()
+    css.append(f'@font-face{{font-family:"Homemade Apple";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,{hd}) format("woff2")}}')
     return '<style>' + ''.join(css) + '</style>'
 
 def main():
@@ -76,6 +79,7 @@ def main():
                 f.write(html)
     open(os.path.join(DIST, '.nojekyll'), 'w').close()
     shutil.copy(os.path.join(SRC, 'fonts', 'STIX-OFL-LICENSE.txt'), DIST)
+    shutil.copy(os.path.join(SRC, 'fonts', 'HomemadeApple-Apache-LICENSE.txt'), DIST)
     mode = 'online (' + (rest or url) + ')' if (url or rest) else 'nur lokal'
     print(f'dist/ gebaut: {mode}, index.html {len(game)//1024} KB')
 
