@@ -13,6 +13,30 @@ function verhaftung(){const s=S();if(s.verhaftet||!$('stage'))return;busy=true;
   setTimeout(()=>{busy=false;const W=_`Sergeant der Wache`;
     say(W,_`Erwischt! Hast du das <b>Dekret des Gouverneurs</b> nicht gelesen? Es ist verboten, ohne Erlaubnis eine <b>Crew</b> zusammenzustellen. Du bist verhaftet!`,
       [[_`Aber ich...!`,()=>{s.verhaftet=true;save();quest();const d=$('dark');d.style.transition='background 1s';d.style.background='#000';setTimeout(()=>{d.style.transition='';go('gefaengnis')},1100)}]])},1600+500+205*9+400)}
+// Skelett von Knochen-Ben (auch in der Innenansicht der Zelle, dort mit ausgestrecktem Arm)
+function knochenBen(ox,oy,point){const Bl='#a89e88',Bm='#867c6a',Bs='#5c5448',O='#1a1416',P=(x,y,c)=>R(ox+x,oy+y,1,1,c);
+     const bone=(x0,y0,x1,y1,w)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let k=0;k<=n;k++){const x=Math.round(x0+(x1-x0)*k/n),y=Math.round(y0+(y1-y0)*k/n);for(let q=-1;q<=w;q++)P(x,y+q,q===-1||q===w?O:q===0?Bl:Bm)}P(Math.round(x0)-1,Math.round(y0),O);P(Math.round(x1)+1,Math.round(y1),O)};
+     // Kette zum Wandring
+     for(let k=0;k<8;k++)P(-2+(k%2),14+k,k%2?'#5a5a66':'#8a8a96');R(ox-4,oy+12,4,3,'#4a4a56');R(ox-3,oy+13,2,1,'#1a1a22');
+     // Dreispitz
+     const HAT=['K................K','KK.....KKKK.....KK','.KK..KKKKKKKK..KK.','.KKKKKKKWWKKKKKKK.','..KKKKKKWWKKKKKK..','..GKKKKKKKKKKKKG..','...GGGGGGGGGGGG...'];
+     HAT.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=r[x];if(c==='.')continue;P(x-1,y-4,c==='K'?'#121016':c==='W'?'#9a9486':'#7a6232')}});
+     // Schädel
+     const SK=['...OOOOOO...','..OLLLLLLMO..','.OLLLLLLLMMO.','.OLLLLLLLMMO.','.OLOOLLLOOMO.','.OLOOLLLOOSO.','.OMLLLOLLLSO.','..OMLOOOLSO..','..OMWOWOWSO..','...OOOOOOO...'];
+     SK.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=r[x];if(c==='.')continue;P(x+2,y+3,c==='O'?O:c==='L'?Bl:c==='M'?Bm:c==='S'?Bs:'#968e7c')}});
+     // Wirbelsäule, Rippenbogen, Becken
+     for(let y=13;y<29;y++){P(8,y,y%2?Bm:Bl);P(7,y,O);P(9,y,O)}
+     for(let k=0;k<4;k++){const y=16+k*3,L2=5-Math.floor(k/2);for(let q=1;q<=L2;q++){const yy=y+Math.floor(q*q/9);P(8-q-1,yy,q===L2?Bm:Bl);P(8+q+1,yy,q===L2?Bs:Bm);P(8-q-1,yy+1,O);P(8+q+1,yy+1,O)}}
+     R(ox+3,oy+28,11,2,Bm);R(ox+4,oy+28,9,1,Bl);R(ox+3,oy+30,11,1,O);P(6,29,O);P(10,29,O);
+     // Arme: links hängt an der Kette, rechts liegt auf dem Knie
+     bone(4,15,1,22,1);bone(1,22,-1,28,1);R(ox-2,oy+28,3,2,Bm);
+     if(point){bone(13,15,19,9,1);bone(19,9,25,3,1);R(ox+25,oy+1,3,2,Bm);R(ox+27,oy+1,2,1,Bl)}else{bone(13,15,16,21,1);bone(16,21,20,23,1);R(ox+20,oy+22,3,2,Bm);}
+     // Beine: eines angezogen, eines ausgestreckt
+     bone(12,30,19,24,1);bone(19,24,22,34,1);R(ox+21,oy+35,4,2,Bm);
+     bone(5,31,13,35,1);bone(13,35,24,37,1);R(ox+24,oy+36,4,2,Bm);
+     for(let k=0;k<7;k++){P(-3+k,-3-Math.round(k*.4),'#5a5a5c');P(-3,-3+k,'#4a4a4c')}for(let k=1;k<5;k++)for(let q=0;q<=k;q++)P(-3+q,-3+k-q,(q+k)%2?'#505052':'#3e3e40');
+     R(ox+27,oy+28,4,9,'#1c3426');R(ox+28,oy+25,2,3,'#1c3426');R(ox+28,oy+24,2,1,'#5a4628');R(ox+28,oy+29,1,6,'#3e6448');R(ox+26,oy+37,7,1,'rgba(0,0,0,.4)');
+}
 let kerkerBG=null,kerkerT=null;
 const KERKER_P={VX:292,VY:74,FL:150,CH:170,XR:360,ZE:3.3,CELLS:[[1.0,1.62,92,30],[1.95,2.6,92,30]],TORCH:[[1.8,100],[2.8,100]]};
 SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
@@ -97,29 +121,7 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
     // ---- Tisch des Kerkermeisters vorne rechts: schwere Bohlen, Zarge, Beine mit Querstrebe; Buch, Feder, Tintenfass, Kerze, Krug, Brot, Schlüsselbund ----
     kerkerTisch(R);KP.candle=[283,138];
     // ---- Skelett eines Piraten: an die Zellenwand gelehnt, ein Knie angezogen, Arm am Ring angekettet, Dreispitz mit Totenkopf ----
-    {const ox=10,oy=103,Bl='#a89e88',Bm='#867c6a',Bs='#5c5448',O='#1a1416',P=(x,y,c)=>R(ox+x,oy+y,1,1,c);
-     const bone=(x0,y0,x1,y1,w)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let k=0;k<=n;k++){const x=Math.round(x0+(x1-x0)*k/n),y=Math.round(y0+(y1-y0)*k/n);for(let q=-1;q<=w;q++)P(x,y+q,q===-1||q===w?O:q===0?Bl:Bm)}P(Math.round(x0)-1,Math.round(y0),O);P(Math.round(x1)+1,Math.round(y1),O)};
-     // Kette zum Wandring
-     for(let k=0;k<8;k++)P(-2+(k%2),14+k,k%2?'#5a5a66':'#8a8a96');R(ox-4,oy+12,4,3,'#4a4a56');R(ox-3,oy+13,2,1,'#1a1a22');
-     // Dreispitz
-     const HAT=['K................K','KK.....KKKK.....KK','.KK..KKKKKKKK..KK.','.KKKKKKKWWKKKKKKK.','..KKKKKKWWKKKKKK..','..GKKKKKKKKKKKKG..','...GGGGGGGGGGGG...'];
-     HAT.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=r[x];if(c==='.')continue;P(x-1,y-4,c==='K'?'#121016':c==='W'?'#9a9486':'#7a6232')}});
-     // Schädel
-     const SK=['...OOOOOO...','..OLLLLLLMO..','.OLLLLLLLMMO.','.OLLLLLLLMMO.','.OLOOLLLOOMO.','.OLOOLLLOOSO.','.OMLLLOLLLSO.','..OMLOOOLSO..','..OMWOWOWSO..','...OOOOOOO...'];
-     SK.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=r[x];if(c==='.')continue;P(x+2,y+3,c==='O'?O:c==='L'?Bl:c==='M'?Bm:c==='S'?Bs:'#968e7c')}});
-     // Wirbelsäule, Rippenbogen, Becken
-     for(let y=13;y<29;y++){P(8,y,y%2?Bm:Bl);P(7,y,O);P(9,y,O)}
-     for(let k=0;k<4;k++){const y=16+k*3,L2=5-Math.floor(k/2);for(let q=1;q<=L2;q++){const yy=y+Math.floor(q*q/9);P(8-q-1,yy,q===L2?Bm:Bl);P(8+q+1,yy,q===L2?Bs:Bm);P(8-q-1,yy+1,O);P(8+q+1,yy+1,O)}}
-     R(ox+3,oy+28,11,2,Bm);R(ox+4,oy+28,9,1,Bl);R(ox+3,oy+30,11,1,O);P(6,29,O);P(10,29,O);
-     // Arme: links hängt an der Kette, rechts liegt auf dem Knie
-     bone(4,15,1,22,1);bone(1,22,-1,28,1);R(ox-2,oy+28,3,2,Bm);
-     bone(13,15,16,21,1);bone(16,21,20,23,1);R(ox+20,oy+22,3,2,Bm);
-     // Beine: eines angezogen, eines ausgestreckt
-     bone(12,30,19,24,1);bone(19,24,22,34,1);R(ox+21,oy+35,4,2,Bm);
-     bone(5,31,13,35,1);bone(13,35,24,37,1);R(ox+24,oy+36,4,2,Bm);
-     for(let k=0;k<7;k++){P(-3+k,-3-Math.round(k*.4),'#5a5a5c');P(-3,-3+k,'#4a4a4c')}for(let k=1;k<5;k++)for(let q=0;q<=k;q++)P(-3+q,-3+k-q,(q+k)%2?'#505052':'#3e3e40');
-     R(ox+27,oy+28,4,9,'#1c3426');R(ox+28,oy+25,2,3,'#1c3426');R(ox+28,oy+24,2,1,'#5a4628');R(ox+28,oy+29,1,6,'#3e6448');R(ox+26,oy+37,7,1,'rgba(0,0,0,.4)');
-}
+    knochenBen(10,103,false);
     // Eimer in der eigenen Zelle
     R(50,130,8,7,'#5a3a22');R(50,130,8,1,'#7a5030');R(51,132,6,1,'#3a2414');
     for(const [tz,th] of KP.TORCH){const s=1/tz,x=Math.round(VX-VX/tz),y=Math.round(VY+(FL-VY-th)/tz);R(x-Math.round(1*s*1.3),y,Math.max(1,Math.round(3*s)),Math.round(14*s),'#3a2414');R(x-Math.round(3*s),y+Math.round(12*s),Math.round(7*s),Math.max(1,Math.round(2*s)),'#3a3a44')}

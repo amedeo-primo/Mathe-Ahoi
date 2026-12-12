@@ -18,3 +18,4 @@ kerkertuer.mp3  «Closing Metal Door», freesound_community, https://pixabay.com
 
 
 ketten.mp3, ketten2.mp3  «Metal Chain», freesound_community, https://pixabay.com/sound-effects/metal-chain-7056/ (Pixabay Content License; zwei Ausschnitte)
+steine.mp3  «Stones Falling», freesound_community, https://pixabay.com/sound-effects/stones-falling-6375/ (Pixabay Content License; mono, ausgeblendet)

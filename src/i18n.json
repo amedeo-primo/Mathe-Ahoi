@@ -4991,10 +4991,6 @@
 "Here you can bet your doubloons at the slot machine.",
 "Qui puoi puntare i tuoi dobloni alla slot machine."
 ],
-"Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Schiffsglocke, Spielautomat, Schere, Ketten und Kerkertür: freesound_community, Kanonenschuss: Universfield, Tropfen: Dragon Studio (Pixabay).": [
-"Sounds (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Ship's bell, slot machine, scissors, chains and dungeon door: freesound_community, cannon shot: Universfield, drops: Dragon Studio (Pixabay).",
-"Suoni (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Campana di bordo, slot machine, forbici, catene e porta della cella: freesound_community, colpo di cannone: Universfield, gocce: Dragon Studio (Pixabay)."
-],
 "Mauer mit Steinen in 6 Zeilen und 6 Spalten": [
 "Wall with stones in 6 rows and 6 columns",
 "Muro con pietre in 6 righe e 6 colonne"
@@ -5230,5 +5226,205 @@
 "Geräusche": [
 "Sounds",
 "Suoni"
+],
+"Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Schiffsglocke, Spielautomat, Schere, Ketten, Kerkertür und Steine: freesound_community, Kanonenschuss: Universfield, Tropfen: Dragon Studio (Pixabay).": [
+"Sounds (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Ship's bell, slot machine, scissors, chains, dungeon door and stones: freesound_community, cannon shot: Universfield, drops: Dragon Studio (Pixabay).",
+"Suoni (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Campana di bordo, slot machine, forbici, catene, porta della cella e pietre: freesound_community, colpo di cannone: Universfield, gocce: Dragon Studio (Pixabay)."
+],
+"<b>Fortsetzung folgt...</b> Vor dir liegt ein dunkles Labyrinth.": [
+"<b>To be continued...</b> A dark labyrinth lies ahead of you.",
+"<b>Continua...</b> Davanti a te c'è un labirinto buio."
+],
+"<b>Auftrag:</b> Hinter der Mauer liegt ein stockdunkler Gang. Was brauchst du, um etwas zu sehen?": [
+"<b>Task:</b> Behind the wall lies a pitch-dark passage. What do you need to see anything?",
+"<b>Missione:</b> Dietro il muro c'è un passaggio buio pesto. Cosa ti serve per vedere qualcosa?"
+],
+"<b>Auftrag:</b> Untersuche die Kritzeleien in deiner Zelle ({0}/3).": [
+"<b>Task:</b> Examine the scribbles in your cell ({0}/3).",
+"<b>Missione:</b> Esamina gli scarabocchi nella tua cella ({0}/3)."
+],
+"<b>Auftrag:</b> Flieh aus dem Kerker. Worauf zeigt das Skelett in deiner Zelle?": [
+"<b>Task:</b> Escape from the dungeon. What is the skeleton in your cell pointing at?",
+"<b>Missione:</b> Fuggi dalla prigione. Cosa indica lo scheletro nella tua cella?"
+],
+"Danke, alter Knochen. Ohne dich hätte ich den Gang nie gefunden.": [
+"Thanks, old bones. Without you I'd never have found the passage.",
+"Grazie, vecchio osso. Senza di te non avrei mai trovato il passaggio."
+],
+"Das muss <b>Knochen-Ben</b> sein. Seine Hand zeigt genau auf die Kritzeleien an der Wand. Als ob er mir etwas sagen wollte...": [
+"That must be <b>Bones Ben</b>. His hand points right at the scribbles on the wall. As if he wanted to tell me something...",
+"Dev'essere <b>Ben l'Osso</b>. La sua mano indica proprio gli scarabocchi sul muro. Come se volesse dirmi qualcosa..."
+],
+"Knochen-Bens Inschriften. Hinter mir wartet der dunkle Gang. Dort drin hat er noch mehr davon hinterlassen.": [
+"Bones Ben's inscriptions. The dark passage is waiting. He left more of them in there.",
+"Le iscrizioni di Ben l'Osso. Il passaggio buio mi aspetta. Là dentro ne ha lasciate altre."
+],
+"Kritzeleien": [
+"Scribbles",
+"Scarabocchi"
+],
+"Dunkler Gang": [
+"Dark passage",
+"Passaggio buio"
+],
+"Viel zu hoch, und vergittert. Draussen rauscht das Meer.": [
+"Far too high, and barred. Outside the sea is roaring.",
+"Troppo in alto, e con le sbarre. Fuori si sente il mare."
+],
+"Igitt. Darüber denke ich lieber nicht nach.": [
+"Yuck. I'd rather not think about that.",
+"Che schifo. Meglio non pensarci."
+],
+"Mein Bett für heute Nacht. Es piekst.": [
+"My bed for tonight. It's prickly.",
+"Il mio letto per stanotte. Punge."
+],
+"Gitter →": [
+"Bars →",
+"Sbarre →"
+],
+"Endlich kann ich mir die Zelle in Ruhe ansehen. Die Knochenhand des Skeletts zeigt genau auf die <b>Kritzeleien</b> an der Wand.": [
+"At last I can look around the cell in peace. The skeleton's bony hand points right at the <b>scribbles</b> on the wall.",
+"Finalmente posso guardare la cella in pace. La mano ossuta dello scheletro indica proprio gli <b>scarabocchi</b> sul muro."
+],
+"Der Gang hinter der Mauer ist stockdunkel.": [
+"The passage behind the wall is pitch dark.",
+"Il passaggio dietro il muro è buio pesto."
+],
+"Inschriften": [
+"Inscriptions",
+"Iscrizioni"
+],
+"Labyrinth": [
+"Labyrinth",
+"Labirinto"
+],
+"↓ Zelle": [
+"↓ Cell",
+"↓ Cella"
+],
+"Stockdunkel. Ich sehe nicht einmal meine eigene Hand. Kalte Luft weht mir ins Gesicht.": [
+"Pitch dark. I can't even see my own hand. Cold air blows in my face.",
+"Buio pesto. Non vedo nemmeno la mia mano. Un'aria fredda mi soffia in faccia."
+],
+"Der Eingang zum Labyrinth. Und an der Wand: noch mehr Inschriften von Knochen-Ben.": [
+"The entrance to the labyrinth. And on the wall: more inscriptions by Bones Ben.",
+"L'ingresso del labirinto. E sul muro: altre iscrizioni di Ben l'Osso."
+],
+"Ein Gang... nein, viele Gänge! Sie verzweigen sich in alle Richtungen. Ein richtiges <b>Labyrinth</b>. Und links an der Wand sind wieder Kritzeleien.": [
+"A passage... no, many passages! They branch off in every direction. A real <b>labyrinth</b>. And on the left wall there are more scribbles.",
+"Un passaggio... no, tanti passaggi! Si diramano in tutte le direzioni. Un vero <b>labirinto</b>. E sul muro a sinistra ci sono altri scarabocchi."
+],
+"Eintreten": [
+"Go in",
+"Entra"
+],
+"Noch nicht": [
+"Not yet",
+"Non ancora"
+],
+"Erst einmal tief durchatmen.": [
+"First, take a deep breath.",
+"Prima un bel respiro profondo."
+],
+"Also los. Mal sehen, wohin der Weg führt...": [
+"Here goes. Let's see where this leads...",
+"Andiamo. Vediamo dove porta..."
+],
+"Vor dir liegt ein dunkles <b>Labyrinth</b>. Hier endet das Abenteuer vorläufig. <b>Neue Kapitel kommen bald.</b>": [
+"A dark <b>labyrinth</b> lies ahead of you. The adventure ends here for now. <b>New chapters are coming soon.</b>",
+"Davanti a te c'è un <b>labirinto</b> buio. Per ora l'avventura finisce qui. <b>Presto arriveranno nuovi capitoli.</b>"
+],
+"Bis dahin kannst du im <b>Logbuch</b> alle gelösten Kapitel wieder öffnen und weiter üben. Im Geheimgang warten weitere Inschriften von Knochen-Ben. Jede richtige Aufgabe bringt eine Dublone.": [
+"Until then you can reopen all solved chapters in the <b>logbook</b> and keep practising. More of Bones Ben's inscriptions are waiting in the secret passage. Every correct task earns a doubloon.",
+"Fino ad allora puoi riaprire nel <b>diario di bordo</b> tutti i capitoli risolti e continuare a esercitarti. Nel passaggio segreto ti aspettano altre iscrizioni di Ben l'Osso. Ogni esercizio giusto vale un doblone."
+],
+"Im Gang bleiben": [
+"Stay in the passage",
+"Resta nel passaggio"
+],
+"Knochen-Bens Übungswand": [
+"Bones Ben's practice wall",
+"Il muro di prova di Ben l'Osso"
+],
+"Klack! Der Stein springt wieder zurück. +1 Dublone.": [
+"Clack! The stone springs back again. +1 doubloon.",
+"Clac! La pietra torna indietro. +1 doblone."
+],
+"Hörst du das? Da knirscht etwas hinter der Mauer!": [
+"Do you hear that? Something is grinding behind the wall!",
+"Senti? Qualcosa scricchiola dietro il muro!"
+],
+"Klack! Knochen-Ben, du alter Fuchs.": [
+"Clack! Bones Ben, you old fox.",
+"Clac! Ben l'Osso, vecchia volpe."
+],
+"Noch {0}, dann weiss ich, was hinter dieser Mauer ist.": [
+"{0} more, then I'll know what's behind this wall.",
+"Ancora {0}, poi saprò cosa c'è dietro questo muro."
+],
+"Nichts. Ich rechne lieber nochmals nach.": [
+"Nothing. I'd better check my calculation again.",
+"Niente. Meglio rifare i conti."
+],
+"Mit einem dumpfen Grollen gleitet die Steinwand zur Seite. Dahinter öffnet sich ein <b>dunkler Gang</b>. Kalte, feuchte Luft weht heraus.": [
+"With a dull rumble the stone wall slides aside. Behind it a <b>dark passage</b> opens up. Cold, damp air blows out.",
+"Con un rombo sordo la parete di pietra scivola di lato. Dietro si apre un <b>passaggio buio</b>. Ne esce un'aria fredda e umida."
+],
+"Weg ist er! Jetzt kann ich mir die Kritzeleien beim Skelett endlich genauer ansehen.": [
+"He's gone! Now I can finally take a closer look at the scribbles by the skeleton.",
+"Se n'è andato! Ora posso finalmente esaminare da vicino gli scarabocchi accanto allo scheletro."
+],
+"Zelle ansehen": [
+"Examine cell",
+"Esamina la cella"
+],
+"Die Laterne brennt schon.": [
+"The lantern is already lit.",
+"La lanterna è già accesa."
+],
+"Hier sehe ich genug. Aber dort im dunklen Gang könnte ich Licht gebrauchen.": [
+"I can see enough here. But in that dark passage I could use some light.",
+"Qui ci vedo abbastanza. Ma in quel passaggio buio mi servirebbe luce."
+],
+"Hier ist es hell genug. Die Fackeln im Gang brennen ja.": [
+"It's bright enough here. The torches in the corridor are burning.",
+"Qui c'è abbastanza luce. Le torce nel corridoio sono accese."
+],
+"Es ist hell genug. Die Laterne brauche ich hier nicht.": [
+"It's bright enough. I don't need the lantern here.",
+"C'è abbastanza luce. Qui la lanterna non mi serve."
+],
+"Kapitel 6 · Kerker: Knochen-Bens Inschriften": [
+"Chapter 6 · Dungeon: Bones Ben's inscriptions",
+"Capitolo 6 · Prigione: le iscrizioni di Ben l'Osso"
+],
+"Lineare Gleichungssysteme": [
+"Systems of linear equations",
+"Sistemi di equazioni lineari"
+],
+"Geheimgang": [
+"Secret passage",
+"Passaggio segreto"
+],
+"Lass mich in Ruhe. Ich denke nach.": [
+"Leave me alone. I'm thinking.",
+"Lasciami in pace. Sto pensando."
+],
+"Pssst! Ich zähle die Schritte von Brutus.": [
+"Shhh! I'm counting Brutus' steps.",
+"Ssst! Sto contando i passi di Brutus."
+],
+"Ein Skelett mit einem alten <b>Piratenhut</b>. Seine Knochenhand zeigt auf seltsame <b>Kritzeleien</b> an der Wand... Ich würde sie mir gern genauer ansehen, aber Brutus lässt mich nicht aus den Augen.": [
+"A skeleton with an old <b>pirate hat</b>. Its bony hand points at strange <b>scribbles</b> on the wall... I'd like to take a closer look, but Brutus won't take his eyes off me.",
+"Uno scheletro con un vecchio <b>cappello da pirata</b>. La sua mano ossuta indica strani <b>scarabocchi</b> sul muro... Vorrei esaminarli meglio, ma Brutus non mi perde d'occhio."
+],
+"Hmm. Und dieses Skelett da in der Ecke... zeigt seine Hand nicht auf irgendetwas?": [
+"Hmm. And that skeleton in the corner... isn't its hand pointing at something?",
+"Mmh. E quello scheletro nell'angolo... la sua mano non sta indicando qualcosa?"
+],
+"<b>Auftrag:</b> Wage dich ins Labyrinth.": [
+"<b>Task:</b> Venture into the labyrinth.",
+"<b>Missione:</b> Avventurati nel labirinto."
 ]
 }
