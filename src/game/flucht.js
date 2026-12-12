@@ -52,7 +52,7 @@ function fwMalBG(){const c=document.createElement('canvas');c.width=320;c.height
 function fwRender(){const c=$('fwC');if(!c||!FWS)return;const x=c.getContext('2d');x.imageSmoothingEnabled=false;if(!FWBG)FWBG=fwMalBG();
   const sh=FWS.shake>0?[Math.round((Math.random()-.5)*2*Math.min(2,FWS.shake)),Math.round((Math.random()-.5)*2*Math.min(2,FWS.shake))]:[0,0];
   x.save();x.translate(sh[0],sh[1]);x.drawImage(FWBG,0,0);
-  if(FWS.stairs>0){const t=FWS.stairs;treppeMalen(x,PC,FWBG,r=>{const k=Math.max(0,Math.min(1,(t-(6-r)*.09)/.55));return k*k*(3-2*k)*(7-r)*5.6},r=>{const k=Math.max(0,Math.min(1,(t-(6-r)*.09)/.55));return k*(.16+(6-r)*.16)})}
+  if(FWS.stairs>0){const t=FWS.stairs;treppeMalen(x,PC,FWBG,r=>{const k=Math.max(0,Math.min(1,(t-(6-r)*.09)/.55));return k*k*(3-2*k)*(7-r)*9.5},r=>{const k=Math.max(0,Math.min(1,(t-(6-r)*.09)/.55));return k*(.2+(6-r)*.155)})}
   else for(let r=1;r<=6;r++)for(let cc=1;cc<=6;cc++){const d=FWS.dep[r][cc],jt=FWS.jit[r][cc];if(d<=0&&!jt)continue;const q=tileQ(PC,r,cc),dp=Math.round(d*Math.max(.7,fwRowH(r)/9));
     x.save();qPath(x,q);x.clip();if(d>0){x.fillStyle='#050303';x.fill()}x.drawImage(FWBG,jt,dp);if(d>0){x.fillStyle=`rgba(0,0,0,${.1*d})`;x.fillRect(0,0,320,180)}
     if(FWS.gold[r][cc]){x.fillStyle='rgba(220,170,60,.3)';x.fillRect(0,0,320,180)}x.restore()}
@@ -75,7 +75,7 @@ function fwDrueck(r,c,ok,cb){const dust=n=>fwTileStaub(r,c,n),klack=(v,rt)=>{if(
   if(ok)fwSeq(r,c,[[0,1,60],[0,-1,60,()=>klack(.14,2.9)],[0,1,60],[1,0,110,()=>dust(5)],[2,0,110],[3,0,140,()=>{dust(6);klack(.3,1.9);steinKnirsch(.55,600,1.2)}],[4,0,120,()=>fwTileStaub(r,c,9,true)]],cb);
   else fwSeq(r,c,[[0,1,60],[0,-1,60,()=>klack(.14,2.9)],[1,0,110,()=>{dust(5);steinKnirsch(.35,260,1.35)}],[2,0,160,()=>klack(.2,3.4)],[2,1,60],[2,-1,60],[1,0,90],[0,0,120,()=>dust(3)]],cb)}
 // Kamerafahrt: von der Szene auf die Inschrift und die Platten zoomen (oder zurück)
-const FW_ZIEL={zelle:[32,34,240,135],geheimgang:[16,44,124,70],gefaengnis:[2,50,96,54]};
+const FW_ZIEL={zelle:[40,18,240,135],geheimgang:[16,44,124,70],gefaengnis:[2,50,96,54]};
 function fwZoom(inv,cb){const st=$('stage'),c=document.createElement('canvas');c.width=320;c.height=180;c.className='fwZ';st.appendChild(c);const x=c.getContext('2d');x.imageSmoothingEnabled=false;const bg=$('bg'),T0=performance.now(),D=750,Z=FW_ZIEL[scene]||FW_ZIEL.zelle;
   const fr=()=>{let t=Math.min(1,(performance.now()-T0)/D),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;if(inv)e=1-e;x.drawImage(bg,Z[0]*e,Z[1]*e,320+(Z[2]-320)*e,180+(Z[3]-180)*e,0,0,320,180);if(t<1)requestAnimationFrame(fr);else cb(c)};
   requestAnimationFrame(()=>{c.style.opacity=1;fr()})}
