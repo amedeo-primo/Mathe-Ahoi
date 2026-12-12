@@ -5570,5 +5570,73 @@
 "Hier sehe ich genug. Aber unten an der Treppe könnte ich Licht gebrauchen.": [
 "I can see enough here. But at the bottom of the stairs I could use some light.",
 "Qui ci vedo abbastanza. Ma in fondo alla scala mi servirebbe luce."
+],
+"Zettel": [
+"Note",
+"Biglietto"
+],
+"Zettel von Knochen-Ben": [
+"Bones Ben's note",
+"Il biglietto di Ben l'Osso"
+],
+"«Reihe 1 liegt an der Wand, Spalte 1 links. Drei Platten öffnen den Weg nach unten.» Den ganzen Zettel kannst du noch einmal lesen.": [
+"“Row 1 is next to the wall, column 1 on the left. Three slabs open the way down.” You can read the whole note again.",
+"«La fila 1 è vicino al muro, la colonna 1 a sinistra. Tre lastre aprono la via verso il basso.» Puoi rileggere tutto il biglietto."
+],
+"Lesen": [
+"Read",
+"Leggi"
+],
+"Wer das liest, sitzt in meiner Zelle.": [
+"Whoever reads this is sitting in my cell.",
+"Chi legge questo è seduto nella mia cella."
+],
+"Die Zeichen an der Wand verraten, auf welche Platten man treten muss. Die erste Zahl ist die <b>Reihe</b>, die zweite die <b>Spalte</b>. Reihe 1 liegt an der Wand, Spalte 1 links.": [
+"The marks on the wall reveal which slabs you must step on. The first number is the <b>row</b>, the second the <b>column</b>. Row 1 is next to the wall, column 1 on the left.",
+"I segni sul muro rivelano su quali lastre bisogna salire. Il primo numero è la <b>fila</b>, il secondo la <b>colonna</b>. La fila 1 è vicino al muro, la colonna 1 a sinistra."
+],
+"Drei Platten öffnen den Weg nach unten. Ich habe mich jedes Mal verrechnet. Rechne du besser!": [
+"Three slabs open the way down. I got my sums wrong every single time. You'd better calculate well!",
+"Tre lastre aprono la via verso il basso. Io ho sbagliato i conti ogni volta. Tu fai meglio i calcoli!"
+],
+"Zettel einstecken": [
+"Put the note away",
+"Metti via il biglietto"
+],
+"Ratte": [
+"Rat",
+"Topo"
+],
+"Eine Ratte! Die wohnt hier wohl schon länger als ich.": [
+"A rat! It's probably been living here longer than me.",
+"Un topo! Probabilmente abita qui da più tempo di me."
+],
+"Hau ab, du Biest! Na gut, du warst zuerst hier.": [
+"Shoo, you beast! Oh well, you were here first.",
+"Sparisci, bestiaccia! Va bene, c'eri prima tu."
+],
+"Wenn die Ratte einen Weg nach draussen kennt... leider passt sie durch Löcher, ich nicht.": [
+"If the rat knows a way out... sadly it fits through holes and I don't.",
+"Se il topo conosce una via d'uscita... peccato che lui passi dai buchi e io no."
+],
+"Das muss <b>Knochen-Ben</b> sein. Seine Hand zeigt genau auf die Kritzeleien an der Wand. Und in der anderen Hand steckt ein zerknitterter <b>Zettel</b>...": [
+"That must be <b>Bones Ben</b>. His hand points right at the scribbles on the wall. And in his other hand there's a crumpled <b>note</b>...",
+"Dev'essere <b>Ben l'Osso</b>. La sua mano indica proprio gli scarabocchi sul muro. E nell'altra mano c'è un <b>biglietto</b> stropicciato..."
+],
+"Zettel nehmen": [
+"Take the note",
+"Prendi il biglietto"
+],
+"Brrr. Vielleicht später.": [
+"Brrr. Maybe later.",
+"Brrr. Magari più tardi."
+],
+"Knochen-Ben zeigt immer noch auf die Kritzeleien. Seinen Zettel habe ich im Beutel.": [
+"Bones Ben is still pointing at the scribbles. I have his note in my pouch.",
+"Ben l'Osso indica ancora gli scarabocchi. Il suo biglietto ce l'ho nella borsa."
+],
+"Ein Loch in der Mauer. Viel zu klein für mich, aber genau richtig für eine Ratte.": [
+"A hole in the wall. Far too small for me, but just right for a rat.",
+"Un buco nel muro. Troppo piccolo per me, ma perfetto per un topo."
 ]
 }
