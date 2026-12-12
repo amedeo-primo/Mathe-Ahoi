@@ -27,8 +27,8 @@ function genFlucht(k,frei){const used=frei?[]:(S()&&S().fluchtSteine)||[];
 #fWall{position:absolute;inset:0;z-index:8;container-type:size;opacity:0;transition:opacity .3s;background:#120c0c}
 #fWall.on{opacity:1}#fWall canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .fwZ{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
-.fwIns{position:absolute;left:4%;top:8%;width:48%;color:#eadfc4;font:400 4.6cqh/1.35 'STIX Two Text',serif;text-shadow:0 1px 0 #000,0 0 6px #000a;letter-spacing:.02em}
-.fwIns .gls{gap:1.2cqh}.fwHead{position:absolute;left:4%;top:1.5%;font:400 2.6cqh/1.3 var(--px);color:#d8b860;text-shadow:0 1px 0 #000}
+.fwIns{position:absolute;left:5%;top:10%;width:50%;color:#e4d6b8;font:400 4.8cqh/1.4 'STIX Two Text',serif;text-shadow:0 -1px 0 #120a08,0 1px 0 #ffffff26,1px 0 0 #120a0899,0 0 5px #0009;letter-spacing:.03em}.fwIns .gls{border-left-color:#d8ccb0aa!important}
+.fwIns .gls{gap:1.2cqh}.fwHead{position:absolute;left:2%;top:2%;font:400 2.4cqh/1.3 var(--px);color:#e8c870;text-shadow:0 1px 0 #000;background:#140a04c8;border:1px solid #8a6a30;border-radius:3px;padding:.8cqh 1.6cqh}
 .fwHint{position:absolute;left:4%;top:34%;width:50%;font:400 3.2cqh/1.3 'STIX Two Text',serif;color:#d8c8a8;font-style:italic;text-shadow:0 1px 0 #000}
 .fwL{position:absolute;font:400 3.6cqh/1 'STIX Two Text',serif;color:#e0d0b0;transform:translate(-50%,-50%);pointer-events:none;text-shadow:0 1px 0 #000,0 0 4px #000}
 .fwSvg{position:absolute;inset:0;width:100%;height:100%}.fwP{fill:transparent;stroke:transparent;stroke-width:1.2;cursor:pointer;outline:none}
@@ -41,13 +41,23 @@ function genFlucht(k,frei){const used=frei?[]:(S()&&S().fluchtSteine)||[];
 let FWS=null,FWBG=null;
 const fwCtr=(r,c)=>{const q=tileQ(PC,r,c);return[(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4]};
 const fwRowH=r=>{const [z0,z1]=rowZ(PC,r);return PC.F/z1-PC.F/z0};
-function fwLight(x,y){return Math.min(1.2,.5+.6*Math.exp(-Math.hypot(x-40,y-10)/170))*(.8+.2*Math.min(1,y/100))}
+function fwLight(x,y){return Math.min(1.25,.44+.62*Math.exp(-Math.hypot(x-340,y-30)/200)+.16*Math.exp(-Math.hypot(x-190,(y-120)*1.3)/70))*(.78+.22*Math.min(1,y/100))}
+const fwWarm=(x,y)=>Math.exp(-Math.hypot(x-340,y-30)/170);
 function fwMalBG(){const c=document.createElement('canvas');c.width=320;c.height=180;const keep=G;G=c.getContext('2d');const im=G.createImageData(320,180),D=im.data;
   const put=(x,y,rgb)=>{const i=(y*320+x)*4;for(let k=0;k<3;k++)D[i+k]=Math.max(0,Math.min(255,Math.floor(rgb[k]/7+zdth(x,y))*7));D[i+3]=255};
   for(let row=0;row<9;row++){const y0=row*10-6;let x=-((row*13)%27),k=0;while(x<320){const w=18+Math.floor(hsh(row,k+5)*16),n=hsh(k,row+7),base=n<.3?[90,80,86]:n<.6?[98,86,90]:n<.85?[82,74,82]:[104,94,92];
-    for(let y=Math.max(0,y0);y<Math.min(84,y0+10);y++)for(let xx=Math.max(0,x);xx<Math.min(320,x+w);xx++){let f=fwLight(xx,y)*(1+(hsh(xx,y)-.5)*.14);if(xx===x||y===y0+9)f*=.35;else if(y===y0)f*=1.2;put(xx,y,base.map(v=>v*f))}x+=w;k++}}
+    for(let y=Math.max(0,y0);y<Math.min(84,y0+10);y++)for(let xx=Math.max(0,x);xx<Math.min(320,x+w);xx++){let f=fwLight(xx,y)*(1+(hsh(xx,y)-.5)*.14);if(xx===x||y===y0+9)f*=.35;else if(y===y0)f*=1.2;else if(y===y0+8||xx===x+w-1)f*=.8;if(hsh(Math.floor(xx/2)+k*7,Math.floor(y/2))>.93)f*=.82;if(y>74&&hsh(Math.floor(xx/3),9)>.55)f*=.84;const wm=fwWarm(xx,y);put(xx,y,[base[0]*f*(1+.14*wm),base[1]*f*(1+.03*wm),base[2]*f*(1-.06*wm)])}x+=w;k++}}
   for(let y=84;y<180;y++)for(let x=0;x<320;x++)put(x,y,bodenPix(PC,x,y,fwLight(x,y)));
-  G.putImageData(im,0,0);G.fillStyle='#120c0e';G.fillRect(0,82,320,2);G.fillStyle='#4a3c3e';[[200,6,1,14],[201,19,4,1],[300,40,1,22]].forEach(a=>G.fillRect(...a));
+  G.putImageData(im,0,0);
+  // Fuge zwischen Wand und Boden mit Schatten, Moos und Wasserflecken am Sockel
+  G.fillStyle='#120c0e';G.fillRect(0,82,320,2);G.fillStyle='rgba(0,0,0,.25)';G.fillRect(0,84,320,3);
+  for(let k=0;k<60;k++){const x=Math.floor(hsh(k,21)*320),w=2+Math.floor(hsh(21,k)*5);R(x,80-Math.floor(hsh(k,k)*3),w,1,k%2?'#3e5a34':'#2e4626')}
+  for(const [x,y,l] of [[34,52,18],[230,30,26],[288,8,20],[140,60,14]]){for(let k=0;k<l;k++)R(x+Math.round(Math.sin(k/3)*2+k*.25),y+k,1,1,'#2a2024');R(x+1,y+2,1,1,'#7a6e6c')}// Risse
+  // Kritzeleien um die Inschrift: Strichlisten, Kratzer früherer Gefangener
+  for(let k=0;k<7;k++)R(200+k*3,16,1,9,'#b8ac98');R(198,20,22,1,'#b8ac98');for(let k=0;k<4;k++)R(228+k*3,18,1,8,'#a89c88');
+  for(let k=0;k<40;k++){const x=8+Math.floor(hsh(k,31)*150),y=14+Math.floor(hsh(31,k)*56),l=2+Math.floor(hsh(k,3)*4);for(let i=0;i<l;i++)R(x+i,y+(k%2?i:-i)*.5|0,1,1,'rgba(200,188,168,.28)')}
+  // Reihen- und Spaltennummern in Wandsockel und Plattenrahmen geritzt
+  for(let i=1;i<=6;i++){const q=tileQ(PC,1,i);zKratz(String(i),Math.round((q[0][0]+q[1][0])/2-3),73,10,'#d8ccb0','#1a1012');const r=tileQ(PC,i,1),yy=(r[0][1]+r[3][1])/2,xx=(r[0][0]+r[3][0])/2-10;zKratz(String(i),Math.round(xx-3),Math.round(yy-6),10,'#d8ccb0','#1a1012')}
   G=keep;return c}
 function fwRender(){const c=$('fwC');if(!c||!FWS)return;const x=c.getContext('2d');x.imageSmoothingEnabled=false;if(!FWBG)FWBG=fwMalBG();
   const sh=FWS.shake>0?[Math.round((Math.random()-.5)*2*Math.min(2,FWS.shake)),Math.round((Math.random()-.5)*2*Math.min(2,FWS.shake))]:[0,0];
@@ -90,7 +100,6 @@ function startFlucht(keep){keep=keep===true;const s=S(),U=FW_MODE==='uebung',n=U
   FWS={sel:null,cnt:0,dep:A(),jit:A(),gold:A(),parts:[],shake:0,stairs:0,anim:false,raf:0};for(const [u,v] of done){FWS.dep[u][v]=3;FWS.gold[u][v]=1}
   const w=$('fWall'),L=(x,y,t)=>`<span class="fwL" style="left:${x/3.2}%;top:${y/1.8}%">${t}</span>`,k3=FQ.k===2;
   let h=`<canvas id="fwC" width="320" height="180"></canvas><div class="fwHead">${U?_`Knochen-Bens Übungsfeld`:_`PLATTE ${n+1} VON ${FLUCHT_ZIEL}`+' · '+_`Knochen-Bens Inschrift`}</div><div class="fwIns">${FQ.t}</div>`;
-  for(let i=1;i<=6;i++){const q=tileQ(PC,1,i);h+=L((q[0][0]+q[1][0])/2,q[0][1]-5,i);const r=tileQ(PC,i,1);h+=L(r[0][0]-8+(r[3][0]-r[0][0])/2,(r[0][1]+r[3][1])/2,i)}
   h+=`<svg class="fwSvg" viewBox="0 0 320 180" preserveAspectRatio="none">`;
   for(let r=1;r<=6;r++)for(let c=1;c<=6;c++){const dn=done.some(([u,v])=>u===r&&v===c);h+=`<polygon class="fwP${dn?' dis':''}" tabindex="${dn?-1:0}" role="button" data-r="${r}" data-c="${c}" aria-label="${_`Reihe`} ${r}, ${_`Spalte`} ${c}" points="${tileQ(PC,r,c).map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}"/>`}
   h+=`</svg><span class="fwCnt" id="fwCnt"></span><button class="fwBtn" id="fwBack" style="right:3%;top:3%">← ${_`Zurück`}</button>${k3?`<button class="fwBtn main" id="fwOk" style="right:3%;top:13%">${_`Fertig`}</button>`:''}<div id="fwRes" aria-live="polite"></div>`;
@@ -99,7 +108,7 @@ function startFlucht(keep){keep=keep===true;const s=S(),U=FW_MODE==='uebung',n=U
   $('fwBack').onclick=()=>{if(!busy&&!FWS.anim)fluchtClose()};if($('fwOk'))$('fwOk').onclick=()=>{if(FQ.done||!FWS.sel||FWS.anim)return;fwCheck()};
   if(!U)say(_`Knochen-Bens Inschrift`,[_`In die Wand ist ein Gleichungssystem geritzt. Die Lösung (<i>x</i>; <i>y</i>) nennt die Bodenplatte, auf die du treten musst: <b>Reihe <i>x</i>, Spalte <i>y</i></b>. Reihe 1 liegt an der Wand.`,
     _`Die zweite Inschrift ist schwerer zu lesen. Tipp: Multipliziere die erste Gleichung zuerst mit dem Hauptnenner.`,
-    _`Die letzte Inschrift hat drei Unbekannte. <i>x</i> und <i>y</i> nennen die Platte, <i>z</i> sagt, <b>wie oft</b> du darauf treten musst.`][n])}
+    _`Die letzte Inschrift hat drei Unbekannte.`][n])}
 function fwPress(r,c){if(!FQ||FQ.done||!FWS||FWS.anim)return;
   if(!FWS.sel||FWS.sel[0]!==r||FWS.sel[1]!==c){FWS.sel=[r,c];FWS.cnt=0}
   if(FQ.k!==2){FQ.done=true;const ok=r===FQ.x&&c===FQ.y;fwDrueck(r,c,ok,()=>fluchtDone(ok));return}
