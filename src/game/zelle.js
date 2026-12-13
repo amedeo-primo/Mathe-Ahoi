@@ -256,7 +256,7 @@ function gangMalen(){const c=document.createElement('canvas');c.width=GW;c.heigh
   const stone=(a,b)=>{const n=hsh(a,b);return n<.3?[92,84,90]:n<.6?[100,90,94]:n<.85?[84,78,86]:[106,98,96]};
   for(let y=0;y<180;y++)for(let x=0;x<GW;x++){const cy=GG.ceil(x),fy=GG.flr(x);let rgb;
     const sy=x<GSX?gStufeY(x):999,inSchacht=x<GSX+6&&y<Math.min(176,x<GSX?sy:152)&&y>=Math.max(0,(x<GSX?sy:152)-70-Math.max(0,(x-GSX+6))),inUp=x>=GUP.x0+((cy-y)*.45)&&x<GUP.x1+((cy-y)*.45)&&y<cy&&y>14,inHole=x>=GHOLE.x0&&x<GHOLE.x1&&y>=GG.flr(x)&&y<178;
-    const hohl=(x>=GSX&&y>=cy&&y<Math.min(fy,176))||inSchacht||inUp;
+    const endX=GSTURZ+Math.round(5*Math.sin(y/9)+4*hsh(Math.floor(y/6),17)),hohl=(x>=GSX&&x<endX&&y>=cy&&y<Math.min(fy,176))||inSchacht||inUp;
     if(hohl){const arch=x>=GARCH.x0&&x<GARCH.x1&&y>cy+8+Math.round(10*(1-Math.sqrt(Math.max(0,1-((x-(GARCH.x0+15))/15)**2))));
       if(arch){const e=Math.min(1,(x-GARCH.x0)/6,(GARCH.x1-1-x)/6,(y-cy-10)/8);rgb=[14,10,12].map(v=>v*(1-.6*e))}
       else{const r=Math.floor(y/8),fv=y/8-r,u=x/17+(r%2)*.5,k=Math.floor(u),fu=u-k,st=stone(k,r);let f=.78*(1+(hsh(x,y)-.5)*.16)*(fv<.13||fu<.06?.42:fv<.3?1.12:fv>.85?.8:1);
@@ -278,9 +278,7 @@ function gangMalen(){const c=document.createElement('canvas');c.width=GW;c.heigh
   for(let k=0;k<GSTN;k++){const [x0,y0]=GST(k);if(hsh(k,77)>.55)R(x0+2+Math.floor(hsh(k,3)*6),y0-1,3,1,'#3e5a34');if(hsh(k,78)>.7){R(x0+8,y0-2,2,2,'#6a5e5c');R(x0+10,y0-1,1,1,'#7a6e6a')}}
   {const [x0,y0]=GST(6);R(x0+4,y0-48,2,8,'#4a3a2a');R(x0+2,y0-42,6,2,'#3a2a1a');R(x0+3,y0-50,4,2,'#2a1a10')}
   for(let k=0;k<10;k++){R(2+k,2+k,1,1,'#8a8a90');R(2+k*2,2,1,1,'#6a6a70')}
-  // Stollen: Holzstempel mit Kappe, Schienen mit Schwellen, Lore, Spitzhacke, Kisten, Geröll
-  for(const px of [228,312,420]){const cy=GG.ceil(px),fy=GG.flr(px);for(const ox of [0,20]){R(px+ox,cy+2,4,fy-cy-2,'#5a3a22');R(px+ox,cy+2,1,fy-cy-2,'#7a5030');R(px+ox+3,cy+2,1,fy-cy-2,'#3a2414');for(let y=cy+6;y<fy-2;y+=9)R(px+ox+1,y,2,1,'#4a2e1a')}
-    R(px-3,cy,30,4,'#6a4428');R(px-3,cy,30,1,'#8a5a34');R(px-3,cy+3,30,1,'#3a2414');R(px+6,cy+4,1,3,'#2a1a0e');R(px+18,cy+4,1,3,'#2a1a0e')}
+  // Stollen: Schienen mit Schwellen, Lore, Spitzhacke, Kisten, Geröll
   for(let x=GSX+8;x<GHOLE.x0-4;x++){const fy=GG.flr(x);if(x%7===0)R(x,fy-1,3,2,'#4a2e1a');R(x,fy-3,1,1,'#6a6a72');R(x,fy-2,1,1,'#3a3a40')}
   {const lx=408,fy=GG.flr(lx);R(lx,fy-16,26,11,'#4a4a52');R(lx,fy-16,26,1,'#7a7a84');R(lx+1,fy-15,24,2,'#2a2a30');for(let k=0;k<5;k++)R(lx+3+k*5,fy-13,1,7,'#3a3a42');R(lx+2,fy-17,22,2,'#6a5e5c');R(lx+5,fy-18,6,2,'#7a6e6a');
    for(const wx of [lx+5,lx+19]){R(wx-2,fy-5,5,5,'#2a2a30');R(wx-1,fy-4,3,3,'#5a5a62');R(wx,fy-3,1,1,'#1a1a1e')}}
@@ -288,11 +286,8 @@ function gangMalen(){const c=document.createElement('canvas');c.width=GW;c.heigh
   for(const [cx,w,h] of [[500,12,10],[352,10,8]]){const fy=GG.flr(cx);R(cx,fy-h,w,h,'#6a4428');R(cx,fy-h,w,1,'#8a5a34');R(cx,fy-h+Math.floor(h/2),w,1,'#4a2e1a');R(cx+2,fy-h,1,h,'#4a2e1a');R(cx+w-3,fy-h,1,h,'#4a2e1a')}
   for(const gx of [330,446]){const fy=GG.flr(gx);for(let k=0;k<14;k++){const w=2+Math.floor(hsh(k,gx)*3);R(gx+Math.floor(hsh(gx,k)*18),fy-1-Math.floor(hsh(k*3,gx)*5),w,2,hsh(k,k+gx)>.5?'#6a5e5c':'#4e4448')}}
   for(let x=0;x<GW;x++){const cy=GG.ceil(x),fy=GG.flr(x);if(x>GSX+4&&!(x>=GUP.x0&&x<GUP.x1+8)){R(x,cy,1,1,'#1a1416');R(x,cy+1,1,1,'#2a2226')}if(fy<180)R(x,fy-1,1,1,'#5e5254')}
-  // eingestürzter Gang am Ende: Felsbrocken bis zur Decke, davor Geröll
-  {const bl=[];for(let i=0;i<80;i++){const x=GSTURZ+2+hsh(i,91)*(GW-GSTURZ),cy=GG.ceil(Math.min(GW-1,x)),fy=GG.flr(Math.min(GW-1,x)),v=Math.sqrt(hsh(91,i));bl.push([x,fy-(fy-cy)*v*(.9+.15*Math.min(1,(x-GSTURZ)/30)),5+hsh(i,i)*8])}
-   for(let i=0;i<14;i++)bl.push([GSTURZ-4+i*3+hsh(i,7)*4,GG.flr(GSTURZ)-2-hsh(7,i)*3,1.5+hsh(i,8)*2.5]);bl.sort((a,b)=>a[1]-b[1]);
-   for(let x=GSTURZ+8;x<GW;x++)for(let y=GG.ceil(x);y<GG.flr(x);y++)R(x,y,1,1,rgbS([52,46,48],.55+.2*hsh(x>>2,y>>2)));
-   for(const [bx,by,r] of bl){const n=hsh(Math.round(bx),Math.round(by)),base=n<.5?[96,88,90]:[84,78,82];for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const d=(x*x)/(r*r)+(y*y)/(r*r*.8);if(d>1)continue;const l=(-x-y*.7)/(r*1.5),f=(.6+.45*l)*(d>.8?.7:1)*(1+(hsh(Math.round(bx+x),Math.round(by+y))-.5)*.15);R(Math.round(bx+x),Math.round(by+y),1,1,rgbS(base,f))}}}
+  // Ende des Stollens: Kante zum nackten Fels abdunkeln
+  for(let y=60;y<170;y++){const ex=GSTURZ+Math.round(5*Math.sin(y/9)+4*hsh(Math.floor(y/6),17));R(ex-3,y,3,1,'rgba(10,8,8,.45)');R(ex,y,1,1,'#6a5e5c')}
   // Leiter im Loch
   {const fl=GG.flr(GHOLE.x0+15);for(let y=fl;y<178;y+=4)R(GHOLE.x0+8,y,14,1,'#5a3a22');R(GHOLE.x0+7,fl-8,2,62,'#6a4a2a');R(GHOLE.x0+21,fl-8,2,62,'#6a4a2a');R(GHOLE.x0+7,fl-8,2,1,'#8a6a3a');R(GHOLE.x0+21,fl-8,2,1,'#8a6a3a')}
   // Wurzeln, Tropfsteine
@@ -317,15 +312,30 @@ function gangMaske(r,lx,ly,lichtTreppe){const c=GL.mask||(GL.mask=document.creat
   q.putImageData(im,0,0);return c}
 const gScreenX=wx=>wx-GL.cam;
 // Vordergrund mit Parallaxe: dunkle Felsnasen, Stempel und Tropfsteine ziehen schneller vorbei als der Hintergrund
-const GFG=(()=>{const a=[];for(let i=0;i<9;i++)a.push({x:120+i*96+hsh(i,61)*40,t:i%3});return a})();
-function gVorne(t){const c=$('gFG');if(!c)return;const q=c.getContext('2d');q.clearRect(0,0,320,180);const k=1.45,lp=latPos(),lx=lp?lp[0]:-999,ly=lp?lp[1]:-999,cy=GL.camY||0;
-  for(const o of GFG){const sx=Math.round(o.x-GL.cam*k);if(sx<-40||sx>360)continue;const lit=x=>{const d=Math.hypot(x-lx,(o.t===1?120:160)-ly);return Math.max(0,1-d/110)};
-    if(o.t===0){// Felsnase unten
-      for(let x=-22;x<=22;x++){const h=Math.round(16*Math.sqrt(1-(x/22)**2)+hsh(x+o.x,3)*4),f=.18+.55*lit(sx+x);for(let y=180-h-cy*0;y<180;y++){if(y<0)continue;q.fillStyle=rgbS([60,52,56],f*(y===180-h?1.5:1)*(1+(hsh(sx+x,y)-.5)*.2));q.fillRect(sx+x,y,1,1)}}}
-    else if(o.t===1){// Grubenstempel ganz vorn
-      const f=.16+.5*lit(sx);for(let y=0;y<180;y++){q.fillStyle=rgbS([92,60,34],f*(1+(hsh(sx,y)-.5)*.25));q.fillRect(sx,y,7,1);q.fillStyle=rgbS([120,80,48],f);q.fillRect(sx,y,1,1);q.fillStyle=rgbS([40,26,14],f);q.fillRect(sx+6,y,1,1)}}
-    else{// Tropfstein-Silhouette oben
-      for(let x=-14;x<=14;x++){const h=Math.round(20*(1-Math.abs(x)/14)+hsh(x+o.x,5)*5),f=.16+.5*lit(sx+x);for(let y=0;y<h;y++){q.fillStyle=rgbS([56,48,52],f*(1+(hsh(sx+x,y)-.5)*.2));q.fillRect(sx+x,y,1,1)}}}}}
+const GBOG=[228,290,344,430],GBAND={x0:GSX+6,x1:GHOLE.x0-10,gap0:362,gap1:404};let GFGI=null;
+function gVorne(t){const c=$('gFG');if(!c)return;const q=c.getContext('2d'),im=GFGI||(GFGI=q.createImageData(320,180)),D=im.data;D.fill(0);
+  const lp=latPos(),lx=lp?lp[0]:-999,ly=lp?lp[1]:-999,cy=Math.round(GL.camY||0),cam=GL.cam,on=GL.on;
+  const lit=(x,y)=>on?Math.max(0,1-Math.hypot(x-lx,(y-ly)*1.1)/105):0;
+  const px=(x,y,rgb,f,a)=>{if(x<0||x>=320||y<0||y>=180)return;const i=(y*320+x)*4,d=zdth(x,y)*.06;for(let k=0;k<3;k++)D[i+k]=Math.max(0,Math.min(255,rgb[k]*(f+d)));D[i+3]=a==null?255:a};
+  // niedrige Decke und dunkler Boden bis zur Leiter
+  const TOP=84-cy,BOT=161-cy;
+  for(let x=0;x<320;x++){const wx=x+cam;if(wx<GBAND.x0-8||wx>GBAND.x1+8)continue;const fade=Math.min(1,(wx-GBAND.x0+8)/12,(GBAND.x1+8-wx)/12);if(fade<=0)continue;
+    const gap=wx>GBAND.gap0&&wx<GBAND.gap1,tb=Math.round(TOP+3*Math.sin(wx/13)+2*hsh(wx>>3,41));
+    if(!gap)for(let y=0;y<tb;y++){const n=hsh((wx>>2)+(y>>2)*7,y>>2),f=(.12+.45*lit(x,y))*(n<.5?.85:1.05)*(y>=tb-1?1.5:1);px(x,y,[70,60,62],f,Math.round(255*fade))}
+    const bb=Math.round(BOT+2*Math.sin(wx/17)+2*hsh(wx>>3,43));for(let y=bb;y<180;y++){const n=hsh((wx>>2)+(y>>2)*5,(y>>2)+9),f=(.1+.4*lit(x,y))*(n<.5?.85:1.05)*(y===bb?1.6:1);px(x,y,[66,58,56],f,Math.round(255*fade))}}
+  // Steinbögen ganz vorn, mit leichter Parallaxe
+  const R0=19,RING=7,PW=8,SPR=108-cy;
+  for(const wb of GBOG){const bx=wb-cam,cx=Math.round(bx+.14*(bx-160));if(cx<-40||cx>360)continue;
+    for(let dx=-(R0+PW);dx<=R0+PW;dx++){const x=cx+dx,ad=Math.abs(dx);
+      if(ad>R0){// Pfeiler aus Quadern
+        for(let y=Math.max(0,SPR-RING-R0);y<180;y++){const row=Math.floor((y+cy)/9),off=row%2?3:0,inner=ad===R0+1,outer=ad===R0+PW;const mort=(y+cy)%9===0||((dx+off+40)%8===0&&ad>R0+1);
+          let f=(.2+.75*lit(x,y))*(mort?.5:1)*(inner?1.25:outer?.7:1)*(1+(hsh(x+cam,y)-.5)*.14);if(dx<0&&inner)f*=.8;px(x,y,[104,94,90],f)}}
+      else{// Bogenring aus Keilsteinen, darüber Mauerwerk bis zur Decke
+        const yi=Math.round(SPR-Math.sqrt(R0*R0-dx*dx));
+        for(let y=0;y<yi;y++){const rr=Math.hypot(dx,(SPR-y));if(rr<=R0+RING){const ang=Math.atan2(SPR-y,dx),seg=Math.floor(ang/(Math.PI/9)),fr=ang/(Math.PI/9)-seg;
+            let f=(.22+.8*lit(x,y))*(fr<.1?.5:1)*(rr>R0+RING-1?.6:rr<R0+1?1.3:1)*(seg===4?1.1:1)*(1+(hsh(x+cam,y)-.5)*.14);px(x,y,[112,102,96],f)}
+          else{const row=Math.floor((y+cy)/7),u=(x+cam+(row%2)*5)%10,f=(.14+.5*lit(x,y))*((y+cy)%7===0||u===0?.55:1);px(x,y,[84,76,76],f)}}}}}
+  q.putImageData(im,0,0)}
 function gKamera(){GL.cam=Math.max(0,Math.min(GW-320,Math.round(GL.px-130)));if(PL)PL.style.left=(gScreenX(GL.px)/3.2)+'%';for(const h of GL.hs)h.el.style.left=(gScreenX(h.x)/3.2)+'%';const l=$('gLat');if(l){l.style.left=((gScreenX(GL.px)+(GL.dir<0?-11:11))/3.2)+'%';l.style.top=((GL.py-26)/1.8)+'%'}}
 SCN.geheimgang=function(t){const first=t===undefined;t=t||0;if(!gangBG)gangBG=gangMalen();const cam=GL.cam,cy=Math.round(GL.camY||0);g.drawImage(gangBG,cam,cy,320,180-cy,0,0,320,180-cy);
   if(cy>0){// Schacht unter dem Loch: Fels, enger Schacht mit Leiter, nach unten immer dunkler
@@ -335,12 +345,12 @@ SCN.geheimgang=function(t){const first=t===undefined;t=t||0;if(!gangBG)gangBG=ga
   const W=x=>x-cam;
   {const per=48,k=t%per,px=W(286);if(k<12){const y=Math.round(GG.ceil(286)+14+k*k*.6);if(y<GG.flr(286))R(px,y,1,2,'#9ab0c8')}else if(k<18){const r=(k-12)*1.3;g.strokeStyle=`rgba(170,195,220,${.45-(k-12)*.07})`;g.beginPath();g.ellipse(px,GG.flr(286)+1,r*2,r*.45,0,0,7);g.stroke()}}
   {const ph=(t%140)/140,dl=ph<.5?ph*2:2-ph*2,sx=W(238),sy=GG.ceil(238)+2+Math.round(30*dl*dl);R(sx,GG.ceil(238)+1,1,sy-GG.ceil(238)-1,'rgba(200,200,210,.35)');R(sx-1,sy,3,2,'#1a1414');R(sx-2,sy,1,1,'#1a1414');R(sx+2,sy,1,1,'#1a1414');R(sx-2,sy+2,1,1,'#1a1414');R(sx+2,sy+2,1,1,'#1a1414')}
-  {const per=220,k=t%per;if(k<50){const bx=W(GW+10-k*13),by=GG.ceil(330)+10+Math.round(Math.sin(k/2)*5),w=k%4<2;R(bx,by,3,2,'#141012');R(bx-4,by+(w?-2:1),4,1,'#141012');R(bx+3,by+(w?-2:1),4,1,'#141012')}}
+  {const per=220,k=t%per;if(k<50){const bx=W(GSTURZ-6-k*13),by=GG.ceil(330)+10+Math.round(Math.sin(k/2)*5),w=k%4<2;R(bx,by,3,2,'#141012');R(bx-4,by+(w?-2:1),4,1,'#141012');R(bx+3,by+(w?-2:1),4,1,'#141012')}}
   const lp=latPos()||[gScreenX(GL.px)+(GL.dir<0?-11:11),GL.py-26-(GL.camY||0)],lx=lp[0],ly=lp[1];let r=0;if(GL.on){const k=Math.min(1,(performance.now()-GL.t0)/2600);r=(k<1?92*(1-Math.pow(1-k,3)):92)+Math.sin(t/2.3)*2.5+Math.sin(t*1.3)*1.5}
   if(GL.on){const gr=g.createRadialGradient(lx,ly,4,lx,ly,r*.9);gr.addColorStop(0,'rgba(255,190,100,.22)');gr.addColorStop(1,'rgba(255,190,100,0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=gr;g.fillRect(0,0,320,180);g.restore()}
   const rr=Math.round(r),key=rr+'|'+Math.round(lx)+'|'+Math.round(ly)+'|'+cam+'|'+cy;if(key!==GL.mk||t%3===0){GL.mc=gangMaske(rr,Math.round(lx),Math.round(ly),W(10));GL.mk=key}g.drawImage(GL.mc,0,0);
   // glühende Augen in der Dunkelheit: blinzeln und verschwinden, wenn das Licht näher kommt
-  for(const [ex,ey,ph] of [[GUP.x0+14,40,57],[GHOLE.x0+15,170,113],[GW-20,108,30]]){const sx=W(ex),k=(t+ph)%170,far=!GL.on||Math.hypot(sx-lx,ey-ly)>r*.75;if(sx>-5&&sx<325&&far&&k>20&&k<90&&!(k>48&&k<52)){R(sx-3,ey,2,1,'#ff3a2a');R(sx+2,ey,2,1,'#ff3a2a');R(sx-3,ey,1,1,'#ffb0a0');R(sx+2,ey,1,1,'#ffb0a0')}}
+  for(const [ex,ey,ph] of [[GUP.x0+14,40,57],[GHOLE.x0+15,170,113],[GSTURZ-10,106,30]]){const sx=W(ex),k=(t+ph)%170,far=!GL.on||Math.hypot(sx-lx,ey-ly)>r*.75;if(sx>-5&&sx<325&&far&&k>20&&k<90&&!(k>48&&k<52)){R(sx-3,ey,2,1,'#ff3a2a');R(sx+2,ey,2,1,'#ff3a2a');R(sx-3,ey,1,1,'#ffb0a0');R(sx+2,ey,1,1,'#ffb0a0')}}
   gVorne(t);
   if(first&&!RM){clearInterval(SCN.geheimgang.tm);let k=0;SCN.geheimgang.tm=setInterval(()=>{if(scene!=='geheimgang'){clearInterval(SCN.geheimgang.tm);return}SCN.geheimgang(++k)},90)}};
 // Figur im Stollen bewegen (Klick auf den Boden), Kamera folgt
@@ -352,7 +362,7 @@ function gGehe(tx,cb,y1){if(!PL)return;cancelAnimationFrame(GL.raf);PL.dataset.n
 function gHot(x,y,w,h,k,fn){const el=hot(x-GL.cam,y,w,h,k,fn);GL.hs.push({x,el});return el}
 function gangHots(){if(document.querySelector('[data-k="Leiter nach unten"]'))return;
   gHot(GHOLE.x0-6,GG.flr(GHOLE.x0+15)-30,GHOLE.x1-GHOLE.x0+12,52,'Leiter nach unten',labyrinthRein).style.zIndex=4;
-  gHot(GSTURZ,74,GW-GSTURZ,80,'Eingestürzter Gang',()=>gGehe(GSTURZ-8,()=>say(me_(),_`Hier ist der Gang eingestürzt. Lauter Felsbrocken bis zur Decke. Da komme ich nicht weiter. Bleibt nur die Leiter.`))).style.zIndex=4;
+  gHot(GSTURZ-6,74,GW-GSTURZ+6,80,'Ende des Stollens',()=>gGehe(GSTURZ-14,()=>say(me_(),_`Hier endet der Stollen. Nur nackter Fels. Bleibt nur die Leiter.`))).style.zIndex=4;
   gHot(GUP.x0,20,40,56,'Schacht nach oben',()=>gGehe(GUP.x0-6,()=>say(me_(),_`Viel zu steil. Und von oben rieselt Sand. Irgendwo da oben kratzt etwas.`))).style.zIndex=4}
 function gangLaterne(){zLatHand();return;const l=document.createElement('img');l.id='gLat';l.src=ICON.laterne;l.alt='';l.style.cssText=`position:absolute;width:3.6%;image-rendering:pixelated;z-index:5;pointer-events:none;top:${(GL.py-26)/1.8}%;transform:translate(-50%,-50%)`;layer.appendChild(l);gKamera();
   l.animate([{transform:'translate(-50%,-50%) rotate(-6deg)'},{transform:'translate(-50%,-50%) rotate(6deg)'}],{duration:1400,iterations:Infinity,direction:'alternate',easing:'ease-in-out'})}
