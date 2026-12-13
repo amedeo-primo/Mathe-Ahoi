@@ -312,29 +312,25 @@ function gangMaske(r,lx,ly,lichtTreppe){const c=GL.mask||(GL.mask=document.creat
   q.putImageData(im,0,0);return c}
 const gScreenX=wx=>wx-GL.cam;
 // Vordergrund mit Parallaxe: dunkle Felsnasen, Stempel und Tropfsteine ziehen schneller vorbei als der Hintergrund
-const GBOG=[228,290,344,430],GBAND={x0:GSX+6,x1:GHOLE.x0-10,gap0:362,gap1:404};let GFGI=null;
+const GARK={x0:GSX+6,x1:GHOLE.x0-10,P:64,R:21,RING:7};let GFGI=null;
+// Arkade im Vordergrund: gleichmässige Steinbögen auf vollen Pfeilern, darüber und darunter schwarz
 function gVorne(t){const c=$('gFG');if(!c)return;const q=c.getContext('2d'),im=GFGI||(GFGI=q.createImageData(320,180)),D=im.data;D.fill(0);
-  const lp=latPos(),lx=lp?lp[0]:-999,ly=lp?lp[1]:-999,cy=Math.round(GL.camY||0),cam=GL.cam,on=GL.on;
+  const lp=latPos(),lx=lp?lp[0]:-999,ly=lp?lp[1]:-999,cy=Math.round(GL.camY||0),cam=GL.cam,on=GL.on,K=1.14;
   const lit=(x,y)=>on?Math.max(0,1-Math.hypot(x-lx,(y-ly)*1.1)/105):0;
-  const px=(x,y,rgb,f,a)=>{if(x<0||x>=320||y<0||y>=180)return;const i=(y*320+x)*4,d=zdth(x,y)*.06;for(let k=0;k<3;k++)D[i+k]=Math.max(0,Math.min(255,rgb[k]*(f+d)));D[i+3]=a==null?255:a};
-  // niedrige Decke und dunkler Boden bis zur Leiter
-  const TOP=84-cy,BOT=161-cy;
-  for(let x=0;x<320;x++){const wx=x+cam;if(wx<GBAND.x0-8||wx>GBAND.x1+8)continue;const fade=Math.min(1,(wx-GBAND.x0+8)/12,(GBAND.x1+8-wx)/12);if(fade<=0)continue;
-    const gap=wx>GBAND.gap0&&wx<GBAND.gap1,tb=Math.round(TOP+3*Math.sin(wx/13)+2*hsh(wx>>3,41));
-    if(!gap)for(let y=0;y<tb;y++){const n=hsh((wx>>2)+(y>>2)*7,y>>2),f=(.12+.45*lit(x,y))*(n<.5?.85:1.05)*(y>=tb-1?1.5:1);px(x,y,[70,60,62],f,Math.round(255*fade))}
-    const bb=Math.round(BOT+2*Math.sin(wx/17)+2*hsh(wx>>3,43));for(let y=bb;y<180;y++){const n=hsh((wx>>2)+(y>>2)*5,(y>>2)+9),f=(.1+.4*lit(x,y))*(n<.5?.85:1.05)*(y===bb?1.6:1);px(x,y,[66,58,56],f,Math.round(255*fade))}}
-  // Steinbögen ganz vorn, mit leichter Parallaxe
-  const R0=19,RING=7,PW=8,SPR=108-cy;
-  for(const wb of GBOG){const bx=wb-cam,cx=Math.round(bx+.14*(bx-160));if(cx<-40||cx>360)continue;
-    for(let dx=-(R0+PW);dx<=R0+PW;dx++){const x=cx+dx,ad=Math.abs(dx);
-      if(ad>R0){// Pfeiler aus Quadern
-        for(let y=Math.max(0,SPR-RING-R0);y<180;y++){const row=Math.floor((y+cy)/9),off=row%2?3:0,inner=ad===R0+1,outer=ad===R0+PW;const mort=(y+cy)%9===0||((dx+off+40)%8===0&&ad>R0+1);
-          let f=(.2+.75*lit(x,y))*(mort?.5:1)*(inner?1.25:outer?.7:1)*(1+(hsh(x+cam,y)-.5)*.14);if(dx<0&&inner)f*=.8;px(x,y,[104,94,90],f)}}
-      else{// Bogenring aus Keilsteinen, darüber Mauerwerk bis zur Decke
-        const yi=Math.round(SPR-Math.sqrt(R0*R0-dx*dx));
-        for(let y=0;y<yi;y++){const rr=Math.hypot(dx,(SPR-y));if(rr<=R0+RING){const ang=Math.atan2(SPR-y,dx),seg=Math.floor(ang/(Math.PI/9)),fr=ang/(Math.PI/9)-seg;
-            let f=(.22+.8*lit(x,y))*(fr<.1?.5:1)*(rr>R0+RING-1?.6:rr<R0+1?1.3:1)*(seg===4?1.1:1)*(1+(hsh(x+cam,y)-.5)*.14);px(x,y,[112,102,96],f)}
-          else{const row=Math.floor((y+cy)/7),u=(x+cam+(row%2)*5)%10,f=(.14+.5*lit(x,y))*((y+cy)%7===0||u===0?.55:1);px(x,y,[84,76,76],f)}}}}}
+  const px=(x,y,rgb,f)=>{if(y<0||y>=180)return;const i=(y*320+x)*4,d=zdth(x,y)*.06;for(let k=0;k<3;k++)D[i+k]=Math.max(0,Math.min(255,rgb[k]*(f+d)));D[i+3]=255};
+  const blk=(x,y0,y1)=>{for(let y=Math.max(0,y0);y<Math.min(180,y1);y++){const i=(y*320+x)*4;D[i]=D[i+1]=D[i+2]=0;D[i+3]=255}};
+  const {x0,x1,P,R:R0,RING}=GARK,SPR=106-cy,FLOOR=160-cy,TOPB=SPR-R0-RING;
+  for(let x=0;x<320;x++){const u=(x-160)/K+160+cam;if(u<x0||u>x1)continue;
+    const m=((u-x0)%P+P)%P,dx=(m-P/2)*K,ad=Math.abs(dx),RK=R0*K,PW=(P/2)*K;
+    blk(x,0,TOPB);blk(x,FLOOR,180);
+    if(ad>RK){// Pfeiler aus Quadern bis zum Boden
+      const e=PW-ad;for(let y=TOPB;y<FLOOR;y++){const row=Math.floor((y+cy)/9),off=row%2?5:0,mort=(y+cy)%9===0||(Math.floor(u+off)%11===0);
+        let f=(.16+.75*lit(x,y))*(mort?.5:1)*(ad<RK+1.5?1.25:1)*(1+(hsh(Math.floor(u),y)-.5)*.14);if(dx<0&&ad<RK+1.5)f*=.75;
+        if(y<SPR-R0){const yi=SPR-Math.sqrt(Math.max(0,(RK+RING)**2-(PW-e)**2));if(y<yi)f*=.75}px(x,y,[104,94,90],f)}}
+    else{// Öffnung: Bogenring aus Keilsteinen, darüber schwarz
+      const yi=Math.round(SPR-Math.sqrt(RK*RK-dx*dx)*(R0/RK));
+      for(let y=TOPB;y<yi;y++){const rr=Math.hypot(dx/K,SPR-y);if(rr>R0+RING)continue;const ang=Math.atan2(SPR-y,dx/K),seg=Math.floor(ang/(Math.PI/9)),fr=ang/(Math.PI/9)-seg;
+        const f=(.2+.8*lit(x,y))*(fr<.1?.5:1)*(rr>R0+RING-1?.6:rr<R0+1?1.3:1)*(1+(hsh(Math.floor(u),y)-.5)*.14);px(x,y,[112,102,96],f)}}}
   q.putImageData(im,0,0)}
 function gKamera(){GL.cam=Math.max(0,Math.min(GW-320,Math.round(GL.px-130)));if(PL)PL.style.left=(gScreenX(GL.px)/3.2)+'%';for(const h of GL.hs)h.el.style.left=(gScreenX(h.x)/3.2)+'%';const l=$('gLat');if(l){l.style.left=((gScreenX(GL.px)+(GL.dir<0?-11:11))/3.2)+'%';l.style.top=((GL.py-26)/1.8)+'%'}}
 SCN.geheimgang=function(t){const first=t===undefined;t=t||0;if(!gangBG)gangBG=gangMalen();const cam=GL.cam,cy=Math.round(GL.camY||0);g.drawImage(gangBG,cam,cy,320,180-cy,0,0,320,180-cy);
@@ -350,7 +346,7 @@ SCN.geheimgang=function(t){const first=t===undefined;t=t||0;if(!gangBG)gangBG=ga
   if(GL.on){const gr=g.createRadialGradient(lx,ly,4,lx,ly,r*.9);gr.addColorStop(0,'rgba(255,190,100,.22)');gr.addColorStop(1,'rgba(255,190,100,0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=gr;g.fillRect(0,0,320,180);g.restore()}
   const rr=Math.round(r),key=rr+'|'+Math.round(lx)+'|'+Math.round(ly)+'|'+cam+'|'+cy;if(key!==GL.mk||t%3===0){GL.mc=gangMaske(rr,Math.round(lx),Math.round(ly),W(10));GL.mk=key}g.drawImage(GL.mc,0,0);
   // glühende Augen in der Dunkelheit: blinzeln und verschwinden, wenn das Licht näher kommt
-  for(const [ex,ey,ph] of [[GUP.x0+14,40,57],[GHOLE.x0+15,170,113],[GSTURZ-10,106,30]]){const sx=W(ex),k=(t+ph)%170,far=!GL.on||Math.hypot(sx-lx,ey-ly)>r*.75;if(sx>-5&&sx<325&&far&&k>20&&k<90&&!(k>48&&k<52)){R(sx-3,ey,2,1,'#ff3a2a');R(sx+2,ey,2,1,'#ff3a2a');R(sx-3,ey,1,1,'#ffb0a0');R(sx+2,ey,1,1,'#ffb0a0')}}
+  for(const [ex,ey,ph] of [[GHOLE.x0+15,170,113],[GSTURZ-10,106,30]]){const sx=W(ex),k=(t+ph)%170,far=!GL.on||Math.hypot(sx-lx,ey-ly)>r*.75;if(sx>-5&&sx<325&&far&&k>20&&k<90&&!(k>48&&k<52)){R(sx-3,ey,2,1,'#ff3a2a');R(sx+2,ey,2,1,'#ff3a2a');R(sx-3,ey,1,1,'#ffb0a0');R(sx+2,ey,1,1,'#ffb0a0')}}
   gVorne(t);
   if(first&&!RM){clearInterval(SCN.geheimgang.tm);let k=0;SCN.geheimgang.tm=setInterval(()=>{if(scene!=='geheimgang'){clearInterval(SCN.geheimgang.tm);return}SCN.geheimgang(++k)},90)}};
 // Figur im Stollen bewegen (Klick auf den Boden), Kamera folgt
@@ -362,8 +358,7 @@ function gGehe(tx,cb,y1){if(!PL)return;cancelAnimationFrame(GL.raf);PL.dataset.n
 function gHot(x,y,w,h,k,fn){const el=hot(x-GL.cam,y,w,h,k,fn);GL.hs.push({x,el});return el}
 function gangHots(){if(document.querySelector('[data-k="Leiter nach unten"]'))return;
   gHot(GHOLE.x0-6,GG.flr(GHOLE.x0+15)-30,GHOLE.x1-GHOLE.x0+12,52,'Leiter nach unten',labyrinthRein).style.zIndex=4;
-  gHot(GSTURZ-6,74,GW-GSTURZ+6,80,'Ende des Stollens',()=>gGehe(GSTURZ-14,()=>say(me_(),_`Hier endet der Stollen. Nur nackter Fels. Bleibt nur die Leiter.`))).style.zIndex=4;
-  gHot(GUP.x0,20,40,56,'Schacht nach oben',()=>gGehe(GUP.x0-6,()=>say(me_(),_`Viel zu steil. Und von oben rieselt Sand. Irgendwo da oben kratzt etwas.`))).style.zIndex=4}
+  gHot(GSTURZ-6,74,GW-GSTURZ+6,80,'Ende des Stollens',()=>gGehe(GSTURZ-14,()=>say(me_(),_`Hier endet der Stollen. Nur nackter Fels. Bleibt nur die Leiter.`))).style.zIndex=4}
 function gangLaterne(){zLatHand();return;const l=document.createElement('img');l.id='gLat';l.src=ICON.laterne;l.alt='';l.style.cssText=`position:absolute;width:3.6%;image-rendering:pixelated;z-index:5;pointer-events:none;top:${(GL.py-26)/1.8}%;transform:translate(-50%,-50%)`;layer.appendChild(l);gKamera();
   l.animate([{transform:'translate(-50%,-50%) rotate(-6deg)'},{transform:'translate(-50%,-50%) rotate(6deg)'}],{duration:1400,iterations:Infinity,direction:'alternate',easing:'ease-in-out'})}
 ENTER.geheimgang=function(){const s=S();GL.on=!!s.gangLicht;GL.t0=performance.now()-9999;GL.mk='';GL.hs=[];GL.dir=1;layer.classList.add('night');
@@ -391,11 +386,11 @@ function rueckBild(cb){const p=P();if(!p||!LPC.ok){cb(null);return}const e=Objec
   const e2=Object.assign({},DEF,p.eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e2[cat]))e2[cat]=DEF[cat];im.src=strip(e2)}
 function labyrinthRein(){if(busy||!PL)return;busy=true;const lx=GHOLE.x0+15;
   gGehe(lx,()=>rueckBild(rb=>{say(me_(),_`Also los. Die Leiter knarrt... hoffentlich hält sie.`);PL.style.transform='translateX(-50%)';PL.dataset.noanim=1;PL.classList.remove('walk');if(rb){PL.style.backgroundImage=`url(${rb})`;PL.style.backgroundSize='100% 100%';PL.style.backgroundPosition='0 0'}const l=$('gLat'),y0=GL.py,T0=performance.now(),D=4200;
-    if(typeof splay==='function')splay('kerkertuer',.18,3.2);
+    if(typeof splay==='function')splay('leiter',.7);
     // Sprosse für Sprosse hinab, die Kamera schwenkt mit nach unten in den Schacht
     const st=()=>{const u=Math.min(1,(performance.now()-T0)/D),step=Math.floor(u*14),yy=y0+step*7+Math.min(7,(u*14-step)*12);GL.py=yy;GL.camY=Math.min(110,Math.max(0,(yy-y0)*.85));
       PL.style.bottom=((180-(yy-GL.camY))/1.8)+'%';PL.style.left=((gScreenX(GL.px)+(step%2?-1:1))/3.2)+'%';PL.style.transform=`translateX(-50%)${step%2?' scaleX(-1)':''}`;PL.style.filter=`brightness(${1-.35*u})`;if(l){l.style.top=((yy-GL.camY-26)/1.8)+'%'}
-      if(step%2!==GL.ls){GL.ls=step%2;if(typeof splay==='function'&&step<13)splay('kerkertuer',.05,4.2)}
+      
       if(u<1)requestAnimationFrame(st);else{const d=$('dark');d.style.transition='background 1.4s';d.style.background='#000';setTimeout(()=>{d.style.transition='';busy=false;GL.camY=0;const s=S();s.gangDrin=true;save();quest();GL.unten=true;go('geheimgang');fluchtEnde()},1500)}};requestAnimationFrame(st)}))}
 function fluchtEnde(){['dWho','dTxt','dOpts'].forEach(i=>{const e=$(i);if(e)e.innerHTML=''});let o=$('endOv');if(!o){o=document.createElement('div');o.id='endOv';o.className='ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}
   o.innerHTML=`<div class="dlg" style="max-width:480px;text-align:center"><h2 style="margin-top:0">${_`Fortsetzung folgt!`}</h2>

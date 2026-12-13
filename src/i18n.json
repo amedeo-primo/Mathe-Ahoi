@@ -5839,10 +5839,6 @@
 "A small barred window. Outside the moon is shining and the sea is roaring.",
 "Una piccola finestra con le sbarre. Fuori splende la luna e si sente il mare."
 ],
-"Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Schiffsglocke, Spielautomat, Schere, Ketten, Kerkertür und Steine: freesound_community, Schritte auf der Treppe: freeeverythingxx, Kanonenschuss: Universfield, Tropfen: Dragon Studio (Pixabay).": [
-"Sounds (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Ship's bell, slot machine, scissors, chains, dungeon door and stones: freesound_community, footsteps on the stairs: freeeverythingxx, cannon shot: Universfield, drops: Dragon Studio (Pixabay).",
-"Suoni (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Campana di bordo, slot machine, forbici, catene, porta della cella e pietre: freesound_community, passi sulla scala: freeeverythingxx, colpo di cannone: Universfield, gocce: Dragon Studio (Pixabay)."
-],
 "Eingestürzter Gang": [
 "Collapsed passage",
 "Galleria crollata"
@@ -5862,5 +5858,9 @@
 "Hier endet der Stollen. Nur nackter Fels. Bleibt nur die Leiter.": [
 "The tunnel ends here. Nothing but bare rock. Only the ladder is left.",
 "Qui finisce la galleria. Solo roccia nuda. Resta solo la scala."
+],
+"Geräusche (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Schiffsglocke, Spielautomat, Schere, Ketten, Kerkertür und Steine: freesound_community, Schritte auf der Treppe: freeeverythingxx, Holzleiter: freesound_community, Kanonenschuss: Universfield, Tropfen: Dragon Studio (Pixabay).": [
+"Sounds (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Ship's bell, slot machine, scissors, chains, dungeon door and stones: freesound_community, footsteps on the stairs: freeeverythingxx, wooden ladder: freesound_community, cannon shot: Universfield, drops: Dragon Studio (Pixabay).",
+"Suoni (CC0): IgnasD, Kerzoven (OpenGameArt), Kenney, boynet, cabled_mess, BonnyOrbit, chris_dagorne, squashy555, Soojay (Freesound). Campana di bordo, slot machine, forbici, catene, porta della cella e pietre: freesound_community, passi sulla scala: freeeverythingxx, scala di legno: freesound_community, colpo di cannone: Universfield, gocce: Dragon Studio (Pixabay)."
 ]
 }
