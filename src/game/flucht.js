@@ -168,7 +168,7 @@ function brBlase(br,txt){const [x,y]=headPos(br,.05),b=document.createElement('s
 function kammWerfen(tx){const s=S(),br=$('brutus'),pl=(PL&&PL.isConnected)?PL:document.querySelector('#layer .spr.big'),W=NPC.brutus.name;if(!br||!pl||s.brutusWeg)return;
   busy=true;br.dataset.talk='1';figStop(br);tx=Math.max(112,Math.min(210,tx));const ty=170,T=(ms,f)=>setTimeout(f,ms);
   const ST=NPCST.brutus,SP=NPCA.brutus.idx.spell[0],frame=i=>{br.dataset.noanim=1;if(ST&&ST.show){br.style.transform='';ST.show(i)}};
-  say(me_(),_`Mal sehen, ob Brutus neugierig ist...`);
+  s.kammWeg=true;save();hud();say(me_(),_`Mal sehen, ob Brutus neugierig ist...`);
   // Ausholen und Werfen: Spielfigur lehnt sich zurück, dann schwungvoll nach vorn
   T(1300,()=>{pl.style.transformOrigin='50% 100%';pl.animate([{rotate:'0deg'},{rotate:'-11deg',translate:'-2% 0'},{rotate:'-11deg',translate:'-2% 0',offset:.55},{rotate:'13deg',translate:'3% 0',offset:.75},{rotate:'0deg'}],{duration:1100,easing:'ease-in-out'});
     say(me_(),_`Hopp!`)});
