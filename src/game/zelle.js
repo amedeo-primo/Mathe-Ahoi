@@ -194,7 +194,7 @@ function zettelZeigen(){let o=$('zZet');if(o)o.remove();o=document.createElement
 .zZp p:nth-child(2){color:#33200f}
 .zZp p{margin:.35em 0;position:relative}.zZs{text-align:right;font-size:1.15em;rotate:-4deg;margin-top:.6em!important}#zZet .zZb{font:400 2.6cqh/1.2 var(--px);padding:1.4cqh 2.4cqh;min-height:0;background:#d8a840;color:#2a1408;border:2px solid #8a6a30;border-radius:4px;box-shadow:none;cursor:pointer}
 .zSch{position:absolute;left:50%;bottom:-1%;width:62%;height:6%;transform:translateX(-78%) skewX(35deg);background:radial-gradient(ellipse at center,rgba(0,0,0,.5),rgba(0,0,0,0) 70%);pointer-events:none;z-index:-1}
-#stage.shake{animation:shk .22s infinite}
+#stage.zshake{animation:shk .22s infinite}
 #stage .quest{z-index:9}#stage .tag{z-index:8}
 .zLat{position:absolute;left:66%;top:56%;width:22%;image-rendering:pixelated;pointer-events:none;transform-origin:50% 4%;animation:zLs 1.6s ease-in-out infinite alternate;filter:drop-shadow(0 0 3px #ffb84499)}@keyframes zLs{from{rotate:-9deg}to{rotate:7deg}}
 .hs.gGo,.hs.gGo:hover,.hs.gGo:focus{border-color:transparent!important;background:transparent!important;cursor:pointer}
@@ -220,8 +220,8 @@ function treppeHoch(f,cb){treppenTon(2400);f.dataset.noanim=1;f.style.transition
 let ZOPEN=null;
 function zelleTreppeAuf(){busy=true;const st=$('stage');ZOPEN={t0:performance.now()+500,parts:[]};
   if(typeof splay==='function'){splay('kerkertuer',.7,.45);setTimeout(()=>splay('steine',.9,.85),600);setTimeout(()=>splay('steine',.6,.7),2200)}
-  st.classList.add('shake');let k=0;const loop=()=>{if(scene!=='zelle'||!ZOPEN)return;SCN.zelle(++k);const u=(performance.now()-ZOPEN.t0)/3200;if(u<1.15)requestAnimationFrame(loop);else{
-    st.classList.remove('shake');ZOPEN=null;const s=S();s.gangOffen=true;save();quest();zelleBGk='';SCN.zelle(k);treppeHot();busy=false;
+  st.classList.add('zshake');let k=0;const loop=()=>{if(scene!=='zelle'||!ZOPEN){st.classList.remove('zshake');return}SCN.zelle(++k);const u=(performance.now()-ZOPEN.t0)/3200;if(u<1.15)requestAnimationFrame(loop);else{
+    st.classList.remove('zshake');ZOPEN=null;const s=S();s.gangOffen=true;save();quest();zelleBGk='';SCN.zelle(k);treppeHot();busy=false;
     say(_`Erzähler`,_`Mit einem dumpfen Grollen sinken die Steinplatten Reihe für Reihe in die Tiefe. Eine <b>Treppe</b> führt hinab ins Dunkle. Kalte, feuchte Luft steigt herauf.`)}};requestAnimationFrame(loop)}
 // Schritte auf der Treppe (Ausschnitt, wird nach ms ausgeblendet)
 function treppenTon(ms,vol){if(typeof splay!=='function'||!splay('treppe',vol||.5))return;const {s:src,g:gn}=splay.last,c=MUS.ctx;try{gn.gain.setTargetAtTime(0,c.currentTime+ms/1000,.12);src.stop(c.currentTime+ms/1000+.8)}catch(e){}}
