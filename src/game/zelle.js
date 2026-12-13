@@ -317,12 +317,12 @@ const GARK={x0:GSX+6,x1:GHOLE.x0-10,P:64,R:21,RING:7};let GFGI=null;
 function gVorne(t){const c=$('gFG');if(!c)return;const q=c.getContext('2d'),im=GFGI||(GFGI=q.createImageData(320,180)),D=im.data;D.fill(0);
   const lp=latPos(),lx=lp?lp[0]:-999,ly=lp?lp[1]:-999,cy=Math.round(GL.camY||0),cam=GL.cam,on=GL.on,K=1.14;
   const lit=(x,y)=>on?Math.max(0,1-Math.hypot(x-lx,(y-ly)*1.1)/105):0;
-  const px=(x,y,rgb,f)=>{if(y<0||y>=180)return;const i=(y*320+x)*4,d=zdth(x,y)*.06;for(let k=0;k<3;k++)D[i+k]=Math.max(0,Math.min(255,rgb[k]*(f+d)));D[i+3]=255};
-  const blk=(x,y0,y1)=>{for(let y=Math.max(0,y0);y<Math.min(180,y1);y++){const i=(y*320+x)*4;D[i]=D[i+1]=D[i+2]=0;D[i+3]=255}};
+  let FA=255;const px=(x,y,rgb,f)=>{if(y<0||y>=180)return;const i=(y*320+x)*4,d=zdth(x,y)*.06;for(let k=0;k<3;k++)D[i+k]=Math.max(0,Math.min(255,rgb[k]*(f+d)));D[i+3]=FA};
+  const blk=(x,y0,y1)=>{for(let y=Math.max(0,y0);y<Math.min(180,y1);y++){const i=(y*320+x)*4;D[i]=D[i+1]=D[i+2]=0;D[i+3]=FA}};
   const {x0,x1,P,R:R0,RING}=GARK,SPR=106-cy,FLOOR=160-cy,TOPB=SPR-R0-RING;
-  for(let x=0;x<320;x++){const u=(x-160)/K+160+cam;if(u<x0||u>x1)continue;
+  for(let x=0;x<320;x++){const u=(x-160)/K+160+cam;if(u<x0-26||u>x1+10)continue;{const e=Math.min(1,(u-x0+26)/34,(x1+10-u)/18);FA=Math.round(255*e*e*(3-2*e));if(FA<=0)continue}
     const m=((u-x0)%P+P)%P,dx=(m-P/2)*K,ad=Math.abs(dx),RK=R0*K,PW=(P/2)*K;
-    blk(x,0,TOPB);blk(x,FLOOR,180);
+    blk(x,0,TOPB);blk(x,FLOOR,180);FA=255;if(u<x0||u>x1)continue;// ausserhalb der Arkade nur weich auslaufendes Schwarz
     if(ad>RK){// Pfeiler aus Quadern bis zum Boden
       const e=PW-ad;for(let y=TOPB;y<FLOOR;y++){const row=Math.floor((y+cy)/9),off=row%2?5:0,mort=(y+cy)%9===0||(Math.floor(u+off)%11===0);
         let f=(.16+.75*lit(x,y))*(mort?.5:1)*(ad<RK+1.5?1.25:1)*(1+(hsh(Math.floor(u),y)-.5)*.14);if(dx<0&&ad<RK+1.5)f*=.75;
@@ -386,7 +386,7 @@ function rueckBild(cb){const p=P();if(!p||!LPC.ok){cb(null);return}const e=Objec
   const e2=Object.assign({},DEF,p.eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e2[cat]))e2[cat]=DEF[cat];im.src=strip(e2)}
 function labyrinthRein(){if(busy||!PL)return;busy=true;const lx=GHOLE.x0+15;
   gGehe(lx,()=>rueckBild(rb=>{say(me_(),_`Also los. Die Leiter knarrt... hoffentlich hält sie.`);PL.style.transform='translateX(-50%)';PL.dataset.noanim=1;PL.classList.remove('walk');if(rb){PL.style.backgroundImage=`url(${rb})`;PL.style.backgroundSize='100% 100%';PL.style.backgroundPosition='0 0'}const l=$('gLat'),y0=GL.py,T0=performance.now(),D=4200;
-    if(typeof splay==='function')splay('leiter',.7);
+    if(typeof splay==='function')splay('leiter',.38);
     // Sprosse für Sprosse hinab, die Kamera schwenkt mit nach unten in den Schacht
     const st=()=>{const u=Math.min(1,(performance.now()-T0)/D),step=Math.floor(u*14),yy=y0+step*7+Math.min(7,(u*14-step)*12);GL.py=yy;GL.camY=Math.min(110,Math.max(0,(yy-y0)*.85));
       PL.style.bottom=((180-(yy-GL.camY))/1.8)+'%';PL.style.left=((gScreenX(GL.px)+(step%2?-1:1))/3.2)+'%';PL.style.transform=`translateX(-50%)${step%2?' scaleX(-1)':''}`;PL.style.filter=`brightness(${1-.35*u})`;if(l){l.style.top=((yy-GL.camY-26)/1.8)+'%'}
