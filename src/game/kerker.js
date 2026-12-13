@@ -30,7 +30,7 @@ function knochenBen(ox,oy,point){const Bl='#a89e88',Bm='#867c6a',Bs='#5c5448',O=
      R(ox+3,oy+28,11,2,Bm);R(ox+4,oy+28,9,1,Bl);R(ox+3,oy+30,11,1,O);P(6,29,O);P(10,29,O);
      // Arme: links hängt an der Kette, rechts liegt auf dem Knie
      bone(4,15,1,22,1);bone(1,22,-1,28,1);R(ox-2,oy+28,3,2,Bm);
-     if(point){bone(13,15,19,9,1);bone(19,9,25,3,1);R(ox+25,oy+1,3,2,Bm);R(ox+27,oy+1,2,1,Bl)}else{bone(13,15,16,21,1);bone(16,21,20,23,1);R(ox+20,oy+22,3,2,Bm);}
+     if(point){bone(13,15,21,13,1);R(ox+21,oy+12,2,2,Bm);bone(21,13,25,5,1);R(ox+24,oy+3,3,3,Bm);R(ox+26,oy+2,2,1,Bl)}else{bone(13,15,16,21,1);bone(16,21,20,23,1);R(ox+20,oy+22,3,2,Bm);}
      // Beine: eines angezogen, eines ausgestreckt
      bone(12,30,19,24,1);bone(19,24,22,34,1);R(ox+21,oy+35,4,2,Bm);
      bone(5,31,13,35,1);bone(13,35,24,37,1);R(ox+24,oy+36,4,2,Bm);
