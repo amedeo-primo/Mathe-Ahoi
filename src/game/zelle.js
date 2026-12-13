@@ -299,10 +299,7 @@ function gangMalen(){const c=document.createElement('canvas');c.width=GW;c.heigh
   for(let k=0;k<10;k++){R(2+k,2+k,1,1,'#8a8a90');R(2+k*2,2,1,1,'#6a6a70')}
   // Stollen: Schienen mit Schwellen, Lore, Spitzhacke, Kisten, Geröll
   for(let x=GSX+8;x<GHOLE.x0-4;x++){const fy=GG.flr(x);if(x%7===0)R(x,fy-1,3,2,'#4a2e1a');R(x,fy-3,1,1,'#6a6a72');R(x,fy-2,1,1,'#3a3a40')}
-  {const lx=408,fy=GG.flr(lx);R(lx,fy-16,26,11,'#4a4a52');R(lx,fy-16,26,1,'#7a7a84');R(lx+1,fy-15,24,2,'#2a2a30');for(let k=0;k<5;k++)R(lx+3+k*5,fy-13,1,7,'#3a3a42');R(lx+2,fy-17,22,2,'#6a5e5c');R(lx+5,fy-18,6,2,'#7a6e6a');
-   for(const wx of [lx+5,lx+19]){R(wx-2,fy-5,5,5,'#2a2a30');R(wx-1,fy-4,3,3,'#5a5a62');R(wx,fy-3,1,1,'#1a1a1e')}}
   {const hx=252,fy=GG.flr(hx);for(let k=0;k<20;k++)R(hx+Math.round(k*.3),fy-20+k,1,1,'#6a4428');R(hx-4,fy-21,9,2,'#7a7a84');R(hx-5,fy-20,2,2,'#5a5a62')}
-  for(const [cx,w,h] of [[500,12,10],[352,10,8]]){const fy=GG.flr(cx);R(cx,fy-h,w,h,'#6a4428');R(cx,fy-h,w,1,'#8a5a34');R(cx,fy-h+Math.floor(h/2),w,1,'#4a2e1a');R(cx+2,fy-h,1,h,'#4a2e1a');R(cx+w-3,fy-h,1,h,'#4a2e1a')}
   for(const gx of [330,446]){const fy=GG.flr(gx);for(let k=0;k<14;k++){const w=2+Math.floor(hsh(k,gx)*3);R(gx+Math.floor(hsh(gx,k)*18),fy-1-Math.floor(hsh(k*3,gx)*5),w,2,hsh(k,k+gx)>.5?'#6a5e5c':'#4e4448')}}
   for(let x=0;x<GW;x++){const cy=GG.ceil(x),fy=GG.flr(x);if(x>GSX+4&&!(x>=GUP.x0&&x<GUP.x1+8)){R(x,cy,1,1,'#1a1416');R(x,cy+1,1,1,'#2a2226')}if(fy<180)R(x,fy-1,1,1,'#5e5254')}
   // Ende des Stollens: Kante zum nackten Fels abdunkeln
@@ -318,9 +315,16 @@ function gangMalen(){const c=document.createElement('canvas');c.width=GW;c.heigh
   for(const x of [240,322,440,506])schaedel(x,GG.flr(x)-6);R(312,GG.flr(312)-2,9,2,'#a89e88');R(436,GG.flr(436)-3,2,3,'#a89e88');R(454,GG.flr(454)-2,8,2,'#a89e88');
     for(let k=0;k<4;k++)for(let i=0;i<6;i++)R(346+k*3+i,96+i*2+k,1,1,'#2a1e1e');for(let k=0;k<4;k++)for(let i=0;i<7;i++)R(206+k*3+i,104+i*2+k,1,1,'#2a1e1e');
   {const cx=296,top=GG.ceil(cx);R(cx,top,1,8,'#5a5a66');R(cx-5,top+8,11,1,'#4a4a56');for(let k=-5;k<=5;k+=2)R(cx+k,top+8,1,12,'#4a4a56');R(cx-5,top+20,11,1,'#4a4a56');R(cx-2,top+15,4,4,'#c8bea8');R(cx-1,top+16,1,1,'#1a1414');R(cx+1,top+16,1,1,'#1a1414')}
-  R(438,140,12,12,'#4a2e1a');R(438,140,12,1,'#6a4428');R(440,138,3,3,'#4a2e1a');R(447,142,4,2,'#2a1a0e');for(let k=0;k<4;k++)R(435+k*5,151,3,1,'#5a3a22');
   for(let k=0;k<9;k++)R(358+(k%2),GG.ceil(358)+6+k,1,1,k%2?'#5a5a66':'#8a8a96');R(357,GG.ceil(358)+3,4,3,'#4a4a56');
   for(let k=0;k<8;k++)R(202+k,GG.ceil(202)+k,1,1,'#8a8a90');
+  G=keep;return c}
+// Gegenstände im Stollen, hinter denen die Figur vorbeigeht (eigene Ebene vor ihr)
+let gangOB=null;
+function gangObjMalen(){const c=document.createElement('canvas');c.width=GW;c.height=180;const keep=G;G=c.getContext('2d');
+  {const lx=408,fy=GG.flr(lx);R(lx,fy-16,26,11,'#4a4a52');R(lx,fy-16,26,1,'#7a7a84');R(lx+1,fy-15,24,2,'#2a2a30');for(let k=0;k<5;k++)R(lx+3+k*5,fy-13,1,7,'#3a3a42');R(lx+2,fy-17,22,2,'#6a5e5c');R(lx+5,fy-18,6,2,'#7a6e6a');
+   for(const wx of [lx+5,lx+19]){R(wx-2,fy-5,5,5,'#2a2a30');R(wx-1,fy-4,3,3,'#5a5a62');R(wx,fy-3,1,1,'#1a1a1e')}}
+  for(const [cx,w,h] of [[500,12,10],[352,10,8]]){const fy=GG.flr(cx);R(cx,fy-h,w,h,'#6a4428');R(cx,fy-h,w,1,'#8a5a34');R(cx,fy-h+Math.floor(h/2),w,1,'#4a2e1a');R(cx+2,fy-h,1,h,'#4a2e1a');R(cx+w-3,fy-h,1,h,'#4a2e1a')}
+  R(438,140,12,12,'#4a2e1a');R(438,140,12,1,'#6a4428');R(440,138,3,3,'#4a2e1a');R(447,142,4,2,'#2a1a0e');for(let k=0;k<4;k++)R(435+k*5,151,3,1,'#5a3a22');
   G=keep;return c}
 let gangBG=null;
 const GL={r:0,t0:0,on:false,mask:null,mr:-1,px:40,py:152,cam:0,camY:0,hs:[]};
@@ -354,7 +358,11 @@ function gVorne(t){const c=$('gFG');if(!c)return;const q=c.getContext('2d'),im=G
       for(let y=TOPB;y<yi;y++){const rr=Math.hypot(dx/K,SPR-y);if(rr>R0+RING)continue;const ang=Math.atan2(SPR-y,dx/K),seg=Math.floor(ang/(Math.PI/9)),fr=ang/(Math.PI/9)-seg;
         const ai=Math.floor((u-x0)/P),gone=hsh(seg,ai*11)>.88&&rr>R0+1.5,worn=hsh(seg,ai*13)>.7;if(gone&&rr>R0+RING-3)continue;// ausgebrochener Keilstein
         const f=(.2+.8*lit(x,y))*(fr<.1?.5:1)*(gone?.45:1)*(rr>R0+RING-1?.6:rr<R0+1?(worn?1.05:1.3):1)*(.9+hsh(seg,ai)*.2)*(1+(hsh(Math.floor(u),y)-.5)*.16);px(x,y,[112,102,96],f)}}}
-  q.putImageData(im,0,0)}
+  q.putImageData(im,0,0);
+  // Gegenstände hinter der Arkade, aber vor der Figur, im selben Laternenlicht
+  if(!gangOB)gangOB=gangObjMalen();const O=GL.oc||(GL.oc=document.createElement('canvas'));O.width=320;O.height=180;const o=O.getContext('2d');o.drawImage(gangOB,cam,cy,320,180-cy,0,0,320,180-cy);
+  if(GL.mc){o.globalCompositeOperation='source-atop';o.drawImage(GL.mc,0,0);o.globalCompositeOperation='source-over'}
+  q.globalCompositeOperation='destination-over';q.drawImage(O,0,0);q.globalCompositeOperation='source-over'}
 function gKamera(){GL.cam=Math.max(0,Math.min(GW-320,Math.round(GL.px-130)));if(PL)PL.style.left=(gScreenX(GL.px)/3.2)+'%';for(const h of GL.hs)h.el.style.left=(gScreenX(h.x)/3.2)+'%';const l=$('gLat');if(l){l.style.left=((gScreenX(GL.px)+(GL.dir<0?-11:11))/3.2)+'%';l.style.top=((GL.py-26)/1.8)+'%'}}
 SCN.geheimgang=function(t){const first=t===undefined;t=t||0;if(!gangBG)gangBG=gangMalen();const cam=GL.cam,cy=Math.round(GL.camY||0);g.drawImage(gangBG,cam,cy,320,180-cy,0,0,320,180-cy);
   if(cy>0){// Schacht unter dem Loch: Fels, enger Schacht mit Leiter, nach unten immer dunkler
