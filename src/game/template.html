@@ -2301,7 +2301,7 @@ function startTurm(keep){keep=keep===true;const s=S(),n=s.turm||0,seed=newSeed(k
       :`<p class="verdict no">${_`Leider falsch. Schau dir die Skizze nochmals an und versuche es noch einmal.`}</p><p style="margin-top:12px"><button class="main" id="rt">${_`Nochmals versuchen`}</button> <button id="nx">${_`Neue Aufgabe`}</button></p>`;
     $('nx').onclick=startTurm;if($('tm'))$('tm').onclick=()=>go('karte');if($('rt'))$('rt').onclick=()=>{TQ.done=false;$('gRes').innerHTML='';const i=$('aIn');i.value='';i.focus()}});
 }
-// ---------- Galerie: Sinussatz und Kosinussatz (Navigatorin Ada) ----------
+// ---------- Galerie: Sinussatz und Cosinussatz (Navigatorin Ada) ----------
 var GAL_ZIEL=5,GAL_ORDER=['sws','wsw','sss','ssa','swsx'],GQ=null;
 function jakobCrew(pre){const A=_`Der alte Wärter Jakob`,gal=[_`Zur Galerie hinauf`,()=>go('galerie')];
   say(A,pre,[[_`Kommst du mit in meine Crew?`,()=>say(A,_`Ich? Auf Schatzsuche? Hoho, nein, mein Kind. Dafür bin ich zu alt, meine Knochen gehören zu diesem Leuchtturm. Aber wenn ihr eines Nachts ausläuft, leuchte ich euch sicher an den Felsen vorbei. Und hilfst du mir noch einmal, dann habe ich <b>etwas für dich</b>. Komm mit hinauf auf die <b>Galerie</b>, dort oben gibt es noch einiges zu berechnen.`,[gal,[_`Weiter üben`,startTurm]])],[_`Weiter üben`,startTurm]])}
@@ -2310,7 +2310,7 @@ const toDorf=()=>{go('karte');setTimeout(()=>{const b=document.querySelector('[d
 function talkAda(){
   const s=S(),n=s.gal||0,A_=_`Der alte Wärter Jakob`;if(!P()){say(A_,_`Ahoi, wer bist du?`,[[_`Name wählen`,openWho]]);return}
   if(!s.laterne){say(A_,_`Hilf mir zuerst unten im Leuchtturm.`,[[_`Hinunter zum Leuchtturm`,()=>go('turm')]]);return}
-  if(!s.sextant)say(A_,n===0?_`Da bist du ja! Siehst du die Schiffe und Felsen da draussen? Hilf mir, ihre Abstände und Winkel zu berechnen. Kaum ein Dreieck hat einen rechten Winkel: Dafür brauchen wir den <b>Sinussatz</b> und den <b>Kosinussatz</b>. Löse <b>${GAL_ZIEL} Aufgaben</b>, dann bekommst du ein altes <b>Kartenstück</b>.`:_`Schon ${n} von ${GAL_ZIEL} Aufgaben gelöst. Mit deiner Hilfe behalte ich die See im Blick!`,[[_`Aufgabe lösen`,startGal],[_`Später`,()=>say(A_,_`Ich bleibe hier oben auf Wache.`)]]);
+  if(!s.sextant)say(A_,n===0?_`Da bist du ja! Siehst du die Schiffe und Felsen da draussen? Hilf mir, ihre Abstände und Winkel zu berechnen. Kaum ein Dreieck hat einen rechten Winkel: Dafür brauchen wir den <b>Sinussatz</b> und den <b>Cosinussatz</b>. Löse <b>${GAL_ZIEL} Aufgaben</b>, dann bekommst du ein altes <b>Kartenstück</b>.`:_`Schon ${n} von ${GAL_ZIEL} Aufgaben gelöst. Mit deiner Hilfe behalte ich die See im Blick!`,[[_`Aufgabe lösen`,startGal],[_`Später`,()=>say(A_,_`Ich bleibe hier oben auf Wache.`)]]);
   else if(!s.taverne){s.taverne=true;save();quest();say(A_,tavTip(),[[_`Zum Dorf gehen`,toDorf],[_`Weiter üben`,startGal]])}
   else say(A_,s.tavBesucht?_`Danke! Jede weitere Aufgabe bringt eine Dublone.`:_`Danke! Jede weitere Aufgabe bringt eine Dublone. Und vergiss nicht die <b>Taverne</b> im Dorf!`,[[_`Weiter üben`,startGal],[_`Zum Dorf gehen`,toDorf]]);
 }
@@ -2387,7 +2387,7 @@ function startGal(keep){keep=keep===true;const s=S(),n=s.gal||0,seed=newSeed(kee
       if(extra){setTimeout(()=>toast(ICON.karte,_`Neuer Gegenstand`,_`Kartenteil`),600);
         S().taverne=true;save();quest();say(A_,_`Hervorragend gerechnet! Hier, dieses <b>Kartenstück</b> lag seit Jahren in der Lampe. Viel erkennt man darauf noch nicht, aber vielleicht passt es zu deinem.`,[[_`Weiter`,()=>say(A_,tavTip(),[[_`Zum Dorf gehen`,toDorf],[_`Weiter üben`,startGal]])]])}
       else say(A_,pick([_`Genau! So rechnet man auf hoher See.`,_`Richtig, das Schiff ist sicher.`,_`Stimmt! Kein rechter Winkel hält dich auf.`])+(s.sextant?'':_` Noch ${GAL_ZIEL-s.gal} bis zum Sextanten.`));
-    }else say(A_,pick([_`Nicht ganz. Kennst du zwei Seiten und den Winkel dazwischen? Dann hilft der Kosinussatz.`,_`Noch nicht. Welche Seite liegt welchem Winkel gegenüber?`]));
+    }else say(A_,pick([_`Nicht ganz. Kennst du zwei Seiten und den Winkel dazwischen? Dann hilft der Cosinussatz.`,_`Noch nicht. Welche Seite liegt welchem Winkel gegenüber?`]));
     $('gRes').innerHTML=ok?`<p class="verdict ok">${_`Richtig! +1 Dublone.`+extra}</p><div class="sol">${GQ.sol}</div><p style="margin-top:12px"><button class="main" id="nx">${_`Nächste Aufgabe`}</button> <button id="tm">${_`Zur Karte`}</button></p>`
       :`<p class="verdict no">${_`Leider falsch. Schau dir die Skizze nochmals an und versuche es noch einmal.`}</p><p style="margin-top:12px"><button class="main" id="rt">${_`Nochmals versuchen`}</button> <button id="nx">${_`Neue Aufgabe`}</button></p>`;
     $('nx').onclick=startGal;if($('tm'))$('tm').onclick=()=>go('karte');if($('rt'))$('rt').onclick=()=>{GQ.done=false;$('gRes').innerHTML='';const i=$('aIn');i.value='';i.focus()}});
@@ -2468,7 +2468,7 @@ function logChapters(){const s=S(),st=s.st||{},rf=k=>st[k]||[0,0];
    {k:'jo',t:_`Kapitel 1 · Hafen: Ausguck Jo`,topic:_`Geraden und Schnittpunkte`,open:true,done:!!s.fernrohr,n:Math.min(s.jo||0,JO_ZIEL),z:JO_ZIEL,rew:_`Fernrohr`,go:'hafen',hk:'Zum Hafen'},
    {k:'mara',t:_`Kapitel 2 · Hafen: Kanonierin Mara`,topic:_`Parabeln`,open:!!s.fernrohr,done:!!s.fackel,n:Math.min(s.hafen||0,HAFEN_ZIEL),z:HAFEN_ZIEL,rew:_`Mara in der Crew, Fackel`,go:'hafen',hk:'Zum Hafen'},
    {k:'turm',t:_`Kapitel 3 · Leuchtturm: Wärter Jakob`,topic:_`Trigonometrie im rechtwinkligen Dreieck`,open:!!s.fackel,done:!!s.laterne,n:Math.min(s.turm||0,TURM_ZIEL),z:TURM_ZIEL,rew:_`Laterne`,go:'turm',hk:'Zum Leuchtturm',pre:s.fackel&&!s.licht?_`Zuerst die Lampe mit der Fackel anzünden.`:''},
-   {k:'gal',t:_`Kapitel 4 · Galerie: Wärter Jakob`,topic:_`Sinussatz und Kosinussatz`,open:!!s.laterne,done:!!s.sextant,n:Math.min(s.gal||0,GAL_ZIEL),z:GAL_ZIEL,rew:_`Kartenteil`,go:'galerie',hk:''},
+   {k:'gal',t:_`Kapitel 4 · Galerie: Wärter Jakob`,topic:_`Sinussatz und Cosinussatz`,open:!!s.laterne,done:!!s.sextant,n:Math.min(s.gal||0,GAL_ZIEL),z:GAL_ZIEL,rew:_`Kartenteil`,go:'galerie',hk:''},
    {k:'barb',t:_`Kapitel 5 · Dorf: Barbier Figaro`,topic:_`Quadratische Gleichungen (Textaufgaben)`,open:!!S().laeuse||!!S().barb,done:!!S().barbFertig,n:Math.min(S().barb||0,BARB_ZIEL),z:BARB_ZIEL,rew:_`Keine Läuse mehr, Dublonen`,go:'dorf',hk:'Zum Dorf'},
    {k:'ben',t:found()?_`Kapitel 6 · Schatzhöhle: Knochen-Ben`:_`Kapitel 6 · ???`,topic:found()?_`Schlussprüfung: Gerade, Parabel, Dreieck`:_`Noch nicht entdeckt. Vervollständige die Schatzkarte.`,open:found(),done:!!s.truhe,n:Math.min(s.final||0,3),z:3,rew:_`Goldkompass und 20 Dublonen`,go:'grotte',hk:'Zur Schatzhöhle'}
   ].concat(typeof LOG_EXTRA==='function'?LOG_EXTRA():[]).filter(c=>c.k!=='ben'||SHOW_CAVE).map(c=>Object.assign(c,{rf:rf(c.k)}))}

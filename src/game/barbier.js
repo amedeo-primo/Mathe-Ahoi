@@ -1,4 +1,4 @@
-// ---------- Kapitel 5: Barbier Figaro (Faktorisieren, Bruchterme kürzen, Bogenmass, Sinus/Kosinus, Bruchgleichungen) ----------
+// ---------- Kapitel 5: Barbier Figaro (Faktorisieren, Bruchterme kürzen, Bogenmass, Sinus/Cosinus, Bruchgleichungen) ----------
 // Phase 1 Läuse (Rezept): ein, gleich · Phase 2 Preisliste/Barbierstange: add, gbr, sond · Phase 3 Wachen des Gouverneurs: t3 (Textaufgabe 3×3)
 // Danach geht Figaro in den Keller, und der stählerne Läusekamm liegt auf der Theke.
 NPC.fidelio={name:_`Barbier Figaro`,eq:{figur:'A',haut:'olive',frisur:'curly_long',haar:'blonde',bart:'none',kopf:'feder',hals:'tuch',shirt:'weste',farbe:'maroon',guertel:'leder',hose:'streifen',schuhe:'stiefel'}};
@@ -138,7 +138,7 @@ function genBarb(kind){
       return{kind,ctx:_`Das Wundermittel enthält ${g} g Kräuter in ${V} ml Rum. Damit es die Haut der Wachen nicht verbrennt, darf der Anteil der Kräuter nur noch ${c} % betragen. Wie viel Rum <i>x</i> (in ml) muss Figaro dazugiessen?`,ans:x,u:'ml',sol:`${fr(g,`${g} + ${V} + <i>x</i>`)} = ${c/100}<br><i>x</i> = ${x}`}}
   }}
 
-const BI={qreg:_`Das Regal`,qspi:_`Der Spiegelrahmen`,qfass:_`Das Fass`,qlot:_`Verdünnte Lotion`,ein:_`Einsetzungsverfahren`,gleich:_`Gleichsetzungsverfahren`,add:_`Additionsverfahren`,gbr:_`Gleichungssystem mit Brüchen`,sond:_`Sonderfall`,g3:_`Drei Unbekannte`,t3:_`Textaufgabe mit drei Unbekannten`,fak:_`Faktorisieren`,kuerz:_`Bruchterm kürzen`,bog:_`Bogenmass`,sin:_`Sinus- und Kosinusfunktion`,bgl:_`Bruchgleichung`,text:_`Textaufgabe`};
+const BI={qreg:_`Das Regal`,qspi:_`Der Spiegelrahmen`,qfass:_`Das Fass`,qlot:_`Verdünnte Lotion`,ein:_`Einsetzungsverfahren`,gleich:_`Gleichsetzungsverfahren`,add:_`Additionsverfahren`,gbr:_`Gleichungssystem mit Brüchen`,sond:_`Sonderfall`,g3:_`Drei Unbekannte`,t3:_`Textaufgabe mit drei Unbekannten`,fak:_`Faktorisieren`,kuerz:_`Bruchterm kürzen`,bog:_`Bogenmass`,sin:_`Sinus- und Cosinusfunktion`,bgl:_`Bruchgleichung`,text:_`Textaufgabe`};
 function talkFigaro(){const s=S(),F=NPC.fidelio.name;
   if(!P()){openWho();return}
   if(!s.barbFertig&&(s.barb||0)>=BARB_ZIEL)s.barb=BARB_ZIEL-1;const n=s.barb||0;
