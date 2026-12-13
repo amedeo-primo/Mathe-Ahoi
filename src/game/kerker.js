@@ -68,6 +68,8 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
       // Licht: Fackeln (Bildschirmraum, mit Tiefe kleiner), Nebel in der Tiefe
       let L=.42;for(const [tz,th] of KP.TORCH){const tx=VX-VX/tz,ty=VY+(FL-VY-th)/tz,rr=70/tz,d=Math.hypot(x-tx,(y-ty)*1.1);if(d<rr)L+=.75*(1-d/rr)**2}
       {const tx=300,ty=150,d=Math.hypot(x-tx,y-ty);if(d<30)L+=.25*(1-d/30)**2}
+      // warme Lichtkegel der Fackeln auf dem Boden davor
+      if(y>VY+4)for(const [tz,th] of KP.TORCH){const tx=VX-VX/tz+26/tz,ty=VY+(FL-VY)/tz+14/tz,d=Math.hypot((x-tx)/(1.9/Math.sqrt(tz)),(y-ty)*2.2);const rr=58/tz*1.4;if(d<rr)L+=.6*(1-d/rr)**1.6}
       L*=1/(1+.16*(z-1));const q=.06,lv=Math.floor(Math.min(1.15,L)/q+B4[(y&3)*4+(x&3)]/16)*q;
       put(x,y,Math.min(255,col[0]*lv*1.1),Math.min(255,col[1]*lv*.95),Math.min(255,col[2]*lv*.82))}
     G.putImageData(im,0,0);
@@ -128,6 +130,11 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
     // Pfütze, Strohhalme, Tisch des Kerkermeisters vorne rechts
     ell(212,168,24,4,'#2a3644');ell(212,168,20,3,'#3a4a5a');R(198,167,10,1,'#9aaabb');R(214,169,6,1,'#6a7a8a');
     for(let k2=0;k2<10;k2++){const x=Math.round(hsh(k2,91)*200)+110,y=150+Math.round(hsh(91,k2)*26);R(x,y,3,1,'#a89040')}
+    // Strohbüschel vor den Zellen, Eimer, Kette am Boden
+    for(const [cx,cy2,n] of [[84,158,26],[150,140,14],[236,132,10]])for(let k2=0;k2<n;k2++){const a=hsh(k2,cx)*Math.PI,l=2+Math.round(hsh(cx,k2)*4),x=cx+Math.round((hsh(k2*3,cy2)-.5)*n*1.1),y=cy2+Math.round((hsh(cy2,k2*3)-.5)*5);for(let i=0;i<l;i++)R(Math.round(x+Math.cos(a)*i),Math.round(y-Math.sin(a)*i*.4),1,1,k2%3?'#a89040':'#c8b058')}
+    {const bx=104,by=168;ell(bx+6,by+11,9,2,'rgba(10,6,6,.5)');R(bx,by,13,11,'#5a4028');R(bx-1,by,15,2,'#7a5a38');R(bx,by+4,13,1,'#3a3a44');R(bx,by+8,13,1,'#3a3a44');R(bx+1,by+2,1,8,'#7a5a38');R(bx+11,by+2,2,8,'#3a2414');R(bx+1,by+1,11,1,'#2a1a10');
+     for(let k2=0;k2<6;k2++)R(bx+1+k2*2,by-3+Math.abs(k2-2.5)|0,1,1,'#6a6a74')}
+    for(let k2=0;k2<15;k2++){const x=150+k2*3,y=174+Math.round(Math.sin(k2/2.2)*1.6);R(x,y,3,2,k2%2?'#4a4a56':'#6a6a78');R(x+(k2%2),y,1,1,'#8a8a96')}R(195,171,4,5,'#3a3a44');R(196,172,2,3,'#1a1a20')
     G=g}
   g.drawImage(kerkerBG,0,0);
   // Fackeln mit flackernder Flamme
@@ -143,6 +150,8 @@ SCN.gefaengnis=function(t){const first=t===undefined;t=t||0;sd=71;
      const HL=hull(pts),gr=g.createLinearGradient(0,q[0][1],0,f[0][1]);gr.addColorStop(0,'rgba(160,190,250,.20)');gr.addColorStop(1,'rgba(160,190,250,.06)');g.fillStyle=gr;g.beginPath();HL.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.closePath();g.fill();
      for(let i=0;i<14;i++){const u=((i*.137+t*.003*(1+i%3*.3))%1),k=hsh(i,3),xa=q[0][0]+(q[1][0]-q[0][0])*k,xb=f[0][0]+(f[1][0]-f[0][0])*k,x=Math.round(xa+(xb-xa)*u+Math.sin(t/14+i)*2),y=Math.round(q[0][1]+(f[0][1]-q[0][1])*u);if(((t>>1)+i)%4)R(x,y,1,1,i%2?'#b8c8f0':'#dce4ff')}}
    if(KP.candle){const [x,y]=KP.candle,f=(t>>1)%3;glow(x,y-2,12,.3);R(x,y-3-(f>1?1:0),2,3,'#ffb040');R(x,y-4-f%2,1,2,'#fff0b0')}}
+  // Fackelschein spiegelt sich zitternd in der Pfütze
+  {const f=t%4;R(203+(f>>1),167,2,1,'rgba(255,170,80,.55)');R(206-(f&1),168,3,1,'rgba(255,200,110,.4)');R(220+(f&1),168,2,1,'rgba(255,170,80,.3)')}
   // Tropfen fällt von der Decke in die Pfütze, Ringe breiten sich aus
   {const per=34,ph=t%per;if(ph<10){const y=12+Math.round(ph*ph*1.55);if(y<166)R(212,y,1,2,'#9ab0c8')}else if(ph<22){const r=(ph-10)*1.6,a=1-(ph-10)/12;g.strokeStyle=`rgba(170,190,210,${a.toFixed(2)})`;g.lineWidth=1;g.beginPath();g.ellipse(212.5,167.5,r,r*.25,0,0,7);g.stroke()}if(ph===10&&scene==='gefaengnis'&&typeof splay==='function')splay('tropfen',.35,.9+Math.random()*.2)}
   // ab und zu rasseln irgendwo Ketten

@@ -2,7 +2,11 @@
 const ZB4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],zdth=(x,y)=>ZB4[(y&3)*4+(x&3)]/16;
 // Text als harte Pixel-Kratzer in die Wand ritzen (ohne weiche Kanten)
 function zKratz(txt,x,y,px,col,sh){const c=document.createElement('canvas');c.width=200;c.height=24;const q=c.getContext('2d');q.font=`${px}px "STIX Two Text",serif`;q.fillStyle='#fff';q.textBaseline='top';q.fillText(txt,0,2);
-  const d=q.getImageData(0,0,200,24).data;for(let j=0;j<24;j++)for(let i=0;i<200;i++)if(d[(j*200+i)*4+3]>120){if(sh)R(x+i,y+j+1,1,1,sh);R(x+i,y+j,1,1,col)}}
+  // eingeritzt: hell abgeschabte Rille, dunkler Schattenrand oben und links, ungleichmässig tief
+  const d=q.getImageData(0,0,200,24).data,A=(i,j)=>i>=0&&i<200&&j>=0&&j<24&&d[(j*200+i)*4+3]>110;
+  for(let j=0;j<24;j++)for(let i=0;i<200;i++){const n=hsh(x*7+i,y*3+j);
+    if(A(i,j)){R(x+i,y+j,1,1,col);if(n<.22)R(x+i,y+j,1,1,'rgba(40,28,24,.35)');if(!A(i,j-1))R(x+i,y+j,1,1,'rgba(30,20,18,.45)')}
+    else if(sh&&(A(i,j+1)||A(i+1,j))&&!A(i,j-1))R(x+i,y+j,1,1,sh)}}
 // Licht in der Zelle: Fackelschein durch die Gittertür rechts, Mondlicht vom Fenster auf den Boden, oben dunkler
 const zLicht=(x,y)=>{const dt=Math.hypot(x-300,y-80),dm=Math.hypot(x-170,(y-140)*1.4);return Math.min(1.25,.42+.55*Math.exp(-dt/85)+.25*Math.exp(-dm/55))*(.72+.28*Math.min(1,y/100))};
 // Bodenplatten in Perspektive: Projektion (X von −1 bis 1 über 6 Spalten, Tiefe z; Reihe 1 an der Wand, Reihe 6 vorn)
@@ -39,8 +43,8 @@ function zelleMalen(open){const c=document.createElement('canvas');c.width=320;c
     const fog=z=>1/(1+.05*z*z);
     if(dx>0&&zs===zMin&&zs<Math.min(zf,zc,zBack)){// hinter dem Gitter: der Gang mit Fackelschein
       const zw2=FW*GG/dx,z2=Math.min(zf,zc,zw2),warm=torch(x,y,70);
-      if(z2===zw2){const yF=yh+F/zw2,yC=yh-H/zw2,v=(yF-y)/(yF-yC),b2=brick(zw2*3.4,v,9,1,7);let f=(.32+.95*warm)*(1+(hsh(x,y)-.5)*.14)*(b2.edge?.4:b2.top?1.15:b2.bot?.82:1);rgb=[b2.base[0]*f*1.1,b2.base[1]*f*.97,b2.base[2]*f*.9]}
-      else if(z2===zf){const u=zf*2.6,f=(.22+.8*warm)*(1+(hsh(x,y)-.5)*.12)*(u%1<.08?.5:1);rgb=[70*f*1.08,62*f,58*f*.92];if(hsh(Math.floor(zf*7),Math.floor(dx/9))>.85)rgb=rgb.map((v,i)=>v*1.25+[10,6,0][i])}
+      if(z2===zw2){const yF=yh+F/zw2,yC=yh-H/zw2,v=(yF-y)/(yF-yC),b2=brick(zw2*3.4,v,9,1,7);let f=Math.min(1.15,.36+.7*warm)*.62*(1+(hsh(x,y)-.5)*.12)*(b2.edge?.38:b2.top?1.2:b2.bot?.75:1);rgb=[b2.base[0]*f*1.1,b2.base[1]*f*.95,b2.base[2]*f*.82]}
+      else if(z2===zf){const u=zf*2.6,f=Math.min(1.15,.36+.7*warm)*.62*(1+(hsh(x,y)-.5)*.12)*(u%1<.08?.5:1);rgb=[96*f*1.1,86*f*.95,90*f*.82];if(hsh(Math.floor(zf*7),Math.floor(dx/9))>.85)rgb=rgb.map((v,i)=>v*1.25+[10,6,0][i])}
       else rgb=[24,18,18].map(v=>v*(.5+warm));}
     else if(zMin===zBack){// Rückwand
       const X=dx*ZW/GG,yF=yh+F/ZW,yC=yh-H/ZW,v=(yF-y)/(yF-yC),b2=brick(X+2,v,10,.36,3),L=zLicht(x,y);let f=L*(1+(hsh(x,y)-.5)*.14)*(b2.edge?.38:b2.top?1.16:b2.bot?.82:1);
@@ -56,8 +60,7 @@ function zelleMalen(open){const c=document.createElement('canvas');c.width=320;c
   // Kanten der Raumecken
   {const zBl=prj(PZ,-W,ZW),zBr=prj(PZ,W,ZW),top=yh-H/ZW;R(Math.round(zBl[0]),Math.round(top),1,Math.round(zBl[1]-top),'#1a1416');R(Math.round(zBl[0])-1,Math.round(top),1,Math.round(zBl[1]-top),'#2a2226')}
   // Fackel an der Gangwand (Halter), Flamme wird animiert
-  R(zTorch[0]-1,zTorch[1],3,12,'#3a2414');R(zTorch[0]-3,zTorch[1]+10,7,2,'#2a1a0e');
-  R(zTorch2[0],zTorch2[1],2,8,'#3a2414');R(zTorch2[0]-1,zTorch2[1]+7,4,1,'#2a1a0e');
+  for(const [[x,y],k] of [[zTorch,1],[zTorch2,.62]]){R(x-Math.round(1.3*k),y,Math.max(1,Math.round(3*k)),Math.round(14*k),'#3a2414');R(x-Math.round(3*k),y+Math.round(12*k),Math.round(7*k),Math.max(1,Math.round(2*k)),'#3a3a44')}
   // Schlüsselbund am Haken an der Gangwand: so nah und doch so fern
   {const kx=306,ky=74;R(kx,ky,1,3,'#4a4a52');for(const [a,b] of [[-3,4],[0,5],[3,4],[-1,7]]){R(kx+a,ky+b,2,5,'#8a7a4a');R(kx+a,ky+b,1,1,'#c8b070')}R(kx-3,ky+3,8,2,'#6a6a72')}
   // Gitter in Perspektive: senkrechte Stäbe in gleichen Abständen in der Tiefe, zwei Querstreben (auch als eigene Ebene vor der animierten Flamme)
@@ -69,14 +72,15 @@ function zelleMalen(open){const c=document.createElement('canvas');c.width=320;c
   // Fenster in der linken Seitenwand (in Perspektive), Gitterstäbe, Nachthimmel
   zSeitenfenster();
   // Mauseloch unten in der Rückwand
-  for(let k=0;k<5;k++)R(234-k+(k>2?2*(k-2):0),104+k,2*k+3-(k>2?4*(k-2):0),1,'#0c0808');R(233,108,9,2,'#0c0808');
+  for(let y=105;y<=111;y++){const w=Math.round(5*Math.sqrt(Math.max(0,1-((111.5-y)/7)**2)));R(237-w,y,2*w,1,'#0c0808');if(w>1){R(237-w-1,y,1,1,'rgba(10,6,6,.5)');R(237+w,y,1,1,'rgba(150,130,110,.35)')}}
   // Ring mit Kette an der linken Wand, Moos, Spinnweben
   {const [x,y]=prj(PZ,-W,1.25);const X=Math.round(x)+3,Y=Math.round(y-46);R(X,Y,5,5,'#3a3a44');R(X+1,Y+1,3,3,'#1a1414');for(let k=0;k<14;k++)R(X+2+(k%2),Y+5+k,1,1,k%2?'#5a5a66':'#8a8a96')}
-  for(let k=0;k<26;k++){const x=78+Math.floor(hsh(k,3)*170),y=106+Math.floor(hsh(3,k)*6);R(x,y,2+Math.floor(hsh(k,9)*3),1,k%2?'#3e5a34':'#2e4626')}
+  // Moos in der Ecke zwischen Rückwand und Boden: Polster, die auf dem Boden aufliegen und an der Mauer hochwachsen
+  for(let k=0;k<16;k++){const x=78+Math.floor(hsh(k,3)*165),w=3+Math.floor(hsh(k,9)*5),h=1+Math.floor(hsh(9,k)*3);for(let i=0;i<w;i++){const hh=Math.round(h*Math.sin(Math.PI*(i+.5)/w));R(x+i,112-hh,1,hh+1,(i+k)%3?'#2e4626':'#3e5a34');if(hh>0)R(x+i,112-hh,1,1,'#4e6e40')}R(x,113,w,1,'rgba(10,14,8,.35)')}
   for(let k=0;k<7;k++){R(1+k,1+k,1,1,'#8a8a90');R(1+k*2,1,1,1,'#6a6a70');R(1,1+k*2,1,1,'#6a6a70')}
   // Inschrift direkt in die Quader geritzt
   zKratz('x + y = …',84,30,10,'#e0d4bc','#2a2024');zKratz('2x − y = …',84,44,10,'#e0d4bc','#2a2024');zKratz('x/2 … z',84,58,10,'#d0c4ac','#2a2024');
-  zKratz('→ (x; y)',120,76,9,'#e8d8b0','#2a2024');for(let k=0;k<6;k++)R(148+k*3,32,1,8,'#d8ccb4');R(146,36,20,1,'#d8ccb4');
+  zKratz('→ (x; y)',120,76,9,'#e8d8b0','#2a2024');for(let k=0;k<6;k++){R(148+k*3,32,1,8,'rgba(10,6,6,.72)');R(149+k*3,33,1,8,'rgba(232,216,188,.5)')}R(146,36,20,1,'rgba(10,6,6,.72)');R(146,37,20,1,'rgba(232,216,188,.5)');
   for(let r=0;r<6;r++)for(let k=0;k<6;k++)R(178+k*4,34+r*4,2,2,'#c8bca4');R(190,60,1,14,'#d8ccb4');R(188,72,5,1,'#d8ccb4');R(189,73,3,1,'#d8ccb4');
   // Reihen- und Spaltennummern in den Rahmen des Plattenfelds geritzt
   for(let i=1;i<=6;i++){const q=tileQ(PZ,i,1),yy=(q[0][1]+q[3][1])/2,xx=(q[0][0]+q[3][0])/2-7;zKratz(String(i),Math.round(xx-2),Math.round(yy-4),7,'#cfc2a6','#1a1414');
@@ -87,11 +91,12 @@ function zelleMalen(open){const c=document.createElement('canvas');c.width=320;c
   // Fussfesseln an Ketten an der Rückwand
   for(const cx of [232,242]){for(let k=0;k<12;k++)R(cx+(k%2),60+k*2,1,2,k%2?'#5a5a66':'#8a8a96');R(cx-2,84,5,4,'#4a4a56');R(cx-1,85,3,2,'#1a1414')}R(230,58,15,3,'#4a4a56');
   // Strichkalender neben dem Fenster, Kerzenstummel auf einem Mauervorsprung
-  for(let w=0;w<3;w++){for(let k=0;k<4;k++)R(240+w*10+k*2,40,1,7,'#d0c4ac');R(239+w*10,43,9,1,'#d0c4ac')}for(let k=0;k<2;k++)R(270+k*2,40,1,7,'#d0c4ac');
+  {const kv=(x,y,h)=>{R(x,y,1,h,'rgba(10,6,6,.72)');R(x+1,y+1,1,h,'rgba(232,216,188,.5)')},kh=(x,y,w)=>{R(x,y,w,1,'rgba(10,6,6,.72)');R(x,y+1,w,1,'rgba(232,216,188,.5)')};
+   for(let w=0;w<3;w++){for(let k=0;k<4;k++)kv(203+w*11+k*2,40+(k&1),7);kh(202+w*11,43,9)}for(let k=0;k<2;k++)kv(236+k*2,40,7)}
   
   // Wasserspuren von der Decke, Rattennest aus Stroh am Mauseloch
   for(const x of [120,186,262]){for(let y=10;y<106;y++)if(hsh(x,y>>2)>.35)R(x+((y>>4)%2),y,1,1,'rgba(20,24,30,.25)')}
-  for(let k=0;k<20;k++)R(226+Math.round(hsh(k,23)*14),108+Math.round(hsh(23,k)*3),2,1,k%2?'#8a7030':'#6a5420');
+  for(let k=0;k<22;k++)R(225+Math.round(hsh(k,23)*18),110+Math.round(hsh(23,k)*3),2,1,k%2?'#8a7030':'#6a5420');R(226,113,18,1,'rgba(10,6,6,.3)');
   for(let k=-10;k<=10;k++){const w=Math.round(14*Math.sqrt(1-(k/10)**2));R(236-w,174+Math.round(k/3),2*w,1,k%3?'#2a3644':'#3a4a5a')}
   // Knochen-Ben vorn rechts in der Ecke, gespiegelt, zeigt nach links oben auf die Inschrift
   for(let y=160;y<178;y++)for(let x=232;x<306;x++){const e=((x-262)/40)**2+((y-170)/8)**2;if(e<1&&zdth(x,y)<.55*(1-e))R(x,y,1,1,'rgba(0,0,0,.45)')}// Schatten nach links
@@ -148,8 +153,11 @@ SCN.zelle=function(t){const first=t===undefined;t=t||0;const s=S(),key=(s.gangOf
    for(let k=0;k<12;k++){const u=((t*.45+k*29)%120)/120,ox=(a[0]+c[0])/2,oy=(a[1]+c[1])/2,x=ox+(148-ox)*u+Math.sin(t/6+k*1.7)*4,y=oy+(156-oy)*u+Math.cos(t/8+k)*3;R(Math.round(x),Math.round(y),1,1,`rgba(220,230,255,${.35+.3*Math.sin(t/5+k)})`)}}
   // Laternenschein, wenn die Laterne brennt
   if(S().gangLicht&&PL){const p=latPos();if(p){const gr=g.createRadialGradient(p[0],p[1],3,p[0],p[1],70);gr.addColorStop(0,`rgba(255,190,100,${.32+.04*Math.sin(t*1.7)})`);gr.addColorStop(1,'rgba(255,190,100,0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=gr;g.fillRect(0,0,320,180);g.restore()}}
-  {const [fx,fy]=zTorch,fl=Math.sin(t*1.3)+Math.sin(t*2.7)*.5;R(fx-2,fy-6,5,6,'#ff9a2a');R(fx-1,fy-9+Math.round(fl),3,5,'#ffd34d');R(fx,fy-5,1,3,'#fff3b0');
-   const f2=Math.sin(t*1.7+1)+Math.sin(t*3.1)*.5;R(zTorch2[0]-1,zTorch2[1]-4,3,4,'#ff9a2a');R(zTorch2[0],zTorch2[1]-6+Math.round(f2*.6),2,3,'#ffd34d');
+  {const [fx,fy]=zTorch,fl=Math.sin(t*1.3)+Math.sin(t*2.7)*.5;
+   const flame=(fx,fy,s,ph)=>{const f=ph%6,H=[7,9,8,10,7,9][f]*s*1.4,W=Math.max(2,Math.round(4.5*s*1.3)),sway=[0,1,0,-1,0,1][f];
+     for(let k=0;k<H;k++){const u=k/H,w=Math.max(1,Math.round(W*(1-u*u)*(u<.25?.8+u:1))),x=Math.round(fx-w/2+sway*u*u*2),y=Math.round(fy-k);R(x,y,w,1,u<.35?'#ffe8a0':u<.7?'#ff9a30':'#d84a20');if(u<.5&&w>2)R(x+1,y,w-2,1,'#fff6d0')}
+     for(let q=0;q<2;q++){const a=((ph*3+q*7)%14)/14,sx2=Math.round(fx+Math.sin(ph*.7+q*2)*3*s),sy2=Math.round(fy-H-a*14*s);if(a<.8)R(sx2,sy2,1,1,a<.4?'#ffd060':'#ff7a30')}};
+   flame(fx+.5,fy,1,t);flame(zTorch2[0]+.5,zTorch2[1],.62,t+3);
    g.fillStyle=`rgba(255,150,70,${.07+.03*fl/1.5})`;g.beginPath();g.arc(fx,fy,46,0,7);g.fill();
    // flackernder Fackelschein, der durch das Gitter in die Zelle fällt
    const gr=g.createRadialGradient(fx,fy,10,fx-40,fy+40,230);gr.addColorStop(0,`rgba(255,150,70,${.13+.05*fl/1.5})`);gr.addColorStop(1,'rgba(255,150,70,0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=gr;g.fillRect(0,0,320,180);g.restore();
@@ -159,7 +167,7 @@ SCN.zelle=function(t){const first=t===undefined;t=t||0;const s=S(),key=(s.gangOf
    if(k===14&&scene==='zelle'&&typeof splay==='function'&&!busy)splay('tropfen',.12,1.1)}
   if(first&&!RM){clearInterval(SCN.zelle.tm);let k=0;SCN.zelle.tm=setInterval(()=>{if(scene!=='zelle'){clearInterval(SCN.zelle.tm);return}SCN.zelle(++k)},110)}};
 // altes Papier prozedural: Flecken, Kaffeering, zwei Faltkanten, gerissene und angekohlte Ränder
-let ZPAP=null;
+let ZPAP=null,ZFEN=null;
 function zettelPapier(){if(ZPAP)return ZPAP;const W=560,H=400,c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d'),im=q.createImageData(W,H),D=im.data;
   const vn=(x,y,s,o)=>{const X=x/s,Y=y/s,x0=Math.floor(X),y0=Math.floor(Y),fx=X-x0,fy=Y-y0,h=(a,b)=>hsh(a+o*131,b+o*71),sm=t=>t*t*(3-2*t),a=h(x0,y0),b=h(x0+1,y0),cc=h(x0,y0+1),d=h(x0+1,y0+1);return a+(b-a)*sm(fx)+(cc-a)*sm(fy)+(a-b-cc+d)*sm(fx)*sm(fy)};
   const edge=(t,o)=>8+vn(t,0,26,o)*16+vn(t,0,6,o+5)*7;
@@ -231,17 +239,18 @@ ENTER.zelle=function(){const s=S();layer.classList.add('night');
   {const sh=document.createElement('i');sh.className='zSch';PL.appendChild(sh)}
   hot(250,100,66,76,'Skelett',()=>{const s=S();if(!s.zettel){say(me_(),_`Ein Skelett. Wer das wohl einmal war? Seine Hand zeigt genau auf die Kritzeleien an der Wand. Und in der anderen Hand steckt ein zerknitterter <b>Zettel</b>...`,[[_`Zettel nehmen`,()=>{s.zettel=true;save();hud();zelleBGk='';zettelZeigen()}],[_`Lieber nicht`,()=>say(me_(),_`Brrr. Vielleicht später.`)]]);return}
     say(me_(),s.gangOffen?_`Danke, Elias. Ohne dich hätte ich die Treppe nie gefunden.`:_`<b>Elias Rook</b> zeigt immer noch auf die Kritzeleien. Seinen Zettel habe ich im Beutel.`)});
-  hot(232,100,10,10,'Mauseloch',()=>say(me_(),_`Ein Loch in der Mauer. Viel zu klein für mich, aber genau richtig für eine Ratte.`));
+  hot(230,103,14,10,'Mauseloch',()=>say(me_(),_`Ein Loch in der Mauer. Viel zu klein für mich, aber genau richtig für eine Ratte.`));
   zRatte();
   hot(80,24,128,64,'Kritzeleien an der Wand',()=>{if(S().gangOffen){say(me_(),_`Die Inschriften an der Wand. Hier kann ich weiter üben, wenn ich will.`);fluchtUeben();return}startFlucht()});tag(140,22,_`Kritzeleien`);
   if(s.gangOffen)treppeHot();
   else hot(86,114,148,56,'Steinplatten am Boden',()=>startFlucht());
-  hot(6,32,40,40,'Fenster',()=>say(me_(),_`Ein kleines vergittertes Fenster. Draussen scheint der Mond, und das Meer rauscht.`));
+  {const P4=[wP(-ZR.W,1.16,.84),wP(-ZR.W,1.36,.84),wP(-ZR.W,1.36,.62),wP(-ZR.W,1.16,.62)],xs=P4.map(p=>p[0]),ys=P4.map(p=>p[1]);ZFEN=[Math.floor(Math.min(...xs))-2,Math.floor(Math.min(...ys))-2,Math.ceil(Math.max(...xs)-Math.min(...xs))+4,Math.ceil(Math.max(...ys)-Math.min(...ys))+4]}
+  hot(ZFEN[0],ZFEN[1],ZFEN[2],ZFEN[3],'Fenster',()=>say(me_(),_`Ein kleines vergittertes Fenster. Draussen scheint der Mond, und das Meer rauscht.`));
   hot(14,144,24,26,'Eimer',()=>say(me_(),_`Igitt. Darüber denke ich lieber nicht nach.`));
   hot(36,86,52,64,'Pritsche',()=>say(me_(),_`Eine harte Pritsche mit einem Strohsack. Mein Bett für heute Nacht. Es piekst.`));
   hot(42,150,34,22,'Teller und Krug',()=>say(me_(),_`Eine Brotkruste, hart wie Stein, und ein Krug mit abgestandenem Wasser. Na, guten Appetit.`));
   hot(226,56,24,34,'Fesseln',()=>say(me_(),_`Rostige Fussfesseln. Zum Glück hat man mir die erspart.`));
-  hot(236,36,44,14,'Strichkalender',()=>say(me_(),_`Jemand hat hier die Tage gezählt. Siebzehn Striche... und dann nicht mehr.`));
+  hot(198,34,46,16,'Strichkalender',()=>say(me_(),_`Jemand hat hier die Tage gezählt. Siebzehn Striche... und dann nicht mehr.`));
   hot(252,0,68,98,'Zurück zum Gitter',()=>{if(!busy)go('gefaengnis')});tag(292,6,_`Gitter →`);
   if(!s.zelleHi){s.zelleHi=true;save();setTimeout(()=>say(me_(),_`Endlich kann ich mir die Zelle in Ruhe ansehen. Die Knochenhand des Skeletts zeigt genau auf die <b>Kritzeleien</b> an der Wand. Und davor im Boden: ein Feld aus Steinplatten...`),1700)}
   else if(s.gangOffen&&!s.gangLicht)setTimeout(()=>say(me_(),_`Unten an der Treppe ist es stockdunkel.`),1700)};
@@ -254,13 +263,23 @@ const GSTW=14,GSTN=14,GST=k=>[k*GSTW,30+k*9],gStufeY=x=>x>=GSTN*GSTW?152:GST(Mat
 function gangMalen(){const c=document.createElement('canvas');c.width=GW;c.height=180;const keep=G;G=c.getContext('2d');const im=G.createImageData(GW,180),D=im.data;
   const put=(x,y,rgb)=>{const i=(y*GW+x)*4;for(let k=0;k<3;k++)D[i+k]=Math.max(0,Math.min(255,Math.floor(rgb[k]/6+zdth(x,y))*6));D[i+3]=255};
   const stone=(a,b)=>{const n=hsh(a,b);return n<.3?[92,84,90]:n<.6?[100,90,94]:n<.85?[84,78,86]:[106,98,96]};
+  // unregelmässiges Mauerwerk: Lagen verschiedener Höhe, Steine verschiedener Länge
+  const RY=[0];while(RY[RY.length-1]<190)RY.push(RY[RY.length-1]+6+Math.floor(hsh(RY.length,71)*5));const RW=new Int16Array(190);for(let r=0;r<RY.length-1;r++)for(let y=RY[r];y<Math.min(190,RY[r+1]);y++)RW[y]=r;
+  const BI=[],BS=[],BW=[];for(let r=0;r<RY.length-1;r++){const bi=new Int16Array(GW),bs=[],bw=[];let x=-Math.floor(hsh(r,72)*14),k=0;while(x<GW){const w=11+Math.floor(hsh(k,r*13+5)*15);bs.push(x);bw.push(w);for(let i=Math.max(0,x);i<Math.min(GW,x+w);i++)bi[i]=k;x+=w;k++}BI.push(bi);BS.push(bs);BW.push(bw)}
+  const CRK=[[214,80,30,.15],[262,96,22,-.2],[338,78,40,.1],[402,90,26,-.12],[452,84,34,.18],[498,100,24,-.1]],WET=[[244,4],[336,5],[450,4],[300,3]];
   for(let y=0;y<180;y++)for(let x=0;x<GW;x++){const cy=GG.ceil(x),fy=GG.flr(x);let rgb;
     const sy=x<GSX?gStufeY(x):999,inSchacht=x<GSX+6&&y<Math.min(176,x<GSX?sy:152)&&y>=Math.max(0,(x<GSX?sy:152)-70-Math.max(0,(x-GSX+6))),inUp=x>=GUP.x0+((cy-y)*.45)&&x<GUP.x1+((cy-y)*.45)&&y<cy&&y>14,inHole=x>=GHOLE.x0&&x<GHOLE.x1&&y>=GG.flr(x)&&y<178;
     const endX=GSTURZ+Math.round(5*Math.sin(y/9)+4*hsh(Math.floor(y/6),17)),hohl=(x>=GSX&&x<endX&&y>=cy&&y<Math.min(fy,176))||inSchacht||inUp;
     if(hohl){const arch=x>=GARCH.x0&&x<GARCH.x1&&y>cy+8+Math.round(10*(1-Math.sqrt(Math.max(0,1-((x-(GARCH.x0+15))/15)**2))));
       if(arch){const e=Math.min(1,(x-GARCH.x0)/6,(GARCH.x1-1-x)/6,(y-cy-10)/8);rgb=[14,10,12].map(v=>v*(1-.6*e))}
-      else{const r=Math.floor(y/8),fv=y/8-r,u=x/17+(r%2)*.5,k=Math.floor(u),fu=u-k,st=stone(k,r);let f=.78*(1+(hsh(x,y)-.5)*.16)*(fv<.13||fu<.06?.42:fv<.3?1.12:fv>.85?.8:1);
-        if(y>fy-10&&hsh(Math.floor(x/4),Math.floor(y/3))>.5)f*=.86;if(inUp)f*=.7;if(inSchacht&&x<80)f*=.85;rgb=[st[0]*f,st[1]*f*(y>fy-8?1.05:1),st[2]*f]}}
+      else{const r=RW[y],fv=(y-RY[r])/(RY[r+1]-RY[r]),bi=BI[r][x],bw=BW[r][bi],fu=(x-BS[r][bi])/bw,st=stone(bi,r),hv=RY[r+1]-RY[r];
+        let f=.78*(1+(hsh(x,y)-.5)*.16)*(1+(hsh(bi,r*3)-.5)*.22)*(fv*hv<1||fu*bw<1?.42:fv*hv<2?1.14:fv*hv>hv-2?.8:fu*bw<2?1.06:fu*bw>bw-2?.86:1);
+        // ausgebrochene Ecken, Risse, Feuchtigkeit und Moos
+        if(hsh(bi,r)>.9&&fu<.3&&fv<.4)f*=.55;
+        {const cr=CRK.find(c=>Math.abs(x-c[0]-Math.round(Math.sin((y-c[1])/3)*1.5+(y-c[1])*c[3]))<1&&y>=c[1]&&y<c[1]+c[2]);if(cr)f*=.45}
+        {const wt=WET.find(w=>Math.abs(x-w[0])<w[1]*(1-(y-cy)/90)&&y>cy);if(wt)f*=.78}
+        let mo=0;if(y>fy-12)mo=hsh(x>>2,y>>1)*(1-(fy-y)/12)*(hsh(x>>4,9)>.45?1:0);if(y<cy+9)mo=Math.max(mo,hsh(x>>2,y>>1)*(1-(y-cy)/9)*(hsh(x>>4,10)>.6?1:0));
+        if(y>fy-10&&hsh(Math.floor(x/4),Math.floor(y/3))>.5)f*=.86;if(inUp)f*=.7;if(inSchacht&&x<80)f*=.85;rgb=[st[0]*f,st[1]*f*(y>fy-8?1.05:1),st[2]*f];if(mo>.45)rgb=[rgb[0]*.7,rgb[1]*.95+10,rgb[2]*.6]}}
     else if(x<GSX&&y>=sy&&y<sy+16){// Treppenkörper aus behauenen Blöcken
       const k=Math.floor(x/GSTW),fx=x-k*GSTW,d=y-sy,st=stone(k+40,Math.floor(d/8)).map(v=>v*1.15);let f=1.05*(1+(hsh(x,y)-.5)*.14);
       if(d===0)f*=1.35;else if(d===1)f*=1.15;else if(d===2)f*=.7;if(fx===GSTW-1)f*=.55;if(fx===0&&d<9)f*=1.1;if(d===8||d===15)f*=.5;if((fx+(Math.floor(d/8)%2)*7)%14===13)f*=.55;
@@ -312,7 +331,7 @@ function gangMaske(r,lx,ly,lichtTreppe){const c=GL.mask||(GL.mask=document.creat
   q.putImageData(im,0,0);return c}
 const gScreenX=wx=>wx-GL.cam;
 // Vordergrund mit Parallaxe: dunkle Felsnasen, Stempel und Tropfsteine ziehen schneller vorbei als der Hintergrund
-const GARK={x0:GSX+6,x1:GHOLE.x0-10,P:64,R:21,RING:7};let GFGI=null;
+const GARK={x0:GSX+6,x1:GHOLE.x0-10,P:64,R:21,RING:7};const GPR=new Int16Array(400),GPRS=new Uint8Array(400);{let y=0,r=0;while(y<400){const h=7+Math.floor(hsh(r,88)*4);GPRS[y]=1;for(let k=0;k<h&&y<400;k++,y++)GPR[y]=r;r++}}let GFGI=null;
 // Arkade im Vordergrund: gleichmässige Steinbögen auf vollen Pfeilern, darüber und darunter schwarz
 function gVorne(t){const c=$('gFG');if(!c)return;const q=c.getContext('2d'),im=GFGI||(GFGI=q.createImageData(320,180)),D=im.data;D.fill(0);
   const lp=latPos(),lx=lp?lp[0]:-999,ly=lp?lp[1]:-999,cy=Math.round(GL.camY||0),cam=GL.cam,on=GL.on,K=1.14;
@@ -324,13 +343,17 @@ function gVorne(t){const c=$('gFG');if(!c)return;const q=c.getContext('2d'),im=G
     const m=((u-x0)%P+P)%P,dx=(m-P/2)*K,ad=Math.abs(dx),RK=R0*K,PW=(P/2)*K;
     blk(x,0,TOPB);blk(x,FLOOR,180);FA=255;if(u<x0||u>x1)continue;// ausserhalb der Arkade nur weich auslaufendes Schwarz
     if(ad>RK){// Pfeiler aus Quadern bis zum Boden
-      const e=PW-ad;for(let y=TOPB;y<FLOOR;y++){const row=Math.floor((y+cy)/9),off=row%2?5:0,mort=(y+cy)%9===0||(Math.floor(u+off)%11===0);
-        let f=(.16+.75*lit(x,y))*(mort?.5:1)*(ad<RK+1.5?1.25:1)*(1+(hsh(Math.floor(u),y)-.5)*.14);if(dx<0&&ad<RK+1.5)f*=.75;
-        if(y<SPR-R0){const yi=SPR-Math.sqrt(Math.max(0,(RK+RING)**2-(PW-e)**2));if(y<yi)f*=.75}px(x,y,[104,94,90],f)}}
+      const e=PW-ad,pi=Math.floor((u-x0+P/2)/P);for(let y=TOPB;y<FLOOR;y++){const wy=y+cy,row=GPR[wy]|0,off=Math.floor(hsh(row,pi*7)*9),bx=Math.floor((u+off)/(9+Math.floor(hsh(row,pi)*5))),mort=GPRS[wy]||(Math.floor(u+off)%(9+Math.floor(hsh(row,pi)*5))===0),st=hsh(bx,row+pi*31);
+        let f=(.16+.75*lit(x,y))*(mort?.5:1)*(ad<RK+1.5?1.25:1)*(.88+st*.24)*(1+(hsh(Math.floor(u),y)-.5)*.16);if(dx<0&&ad<RK+1.5)f*=.75;
+        if(ad<RK+3&&hsh(pi*5+(dx<0?1:0),wy>>2)>.86)f*=.5;// abgeschlagene Kante
+        if(hsh(pi,3)>.5&&Math.abs(u-(x0+pi*P+P/2+(hsh(pi,4)-.5)*10)-Math.round(Math.sin(wy/4)*1.4+(wy-110)*.12))<.7&&wy>100&&wy<140)f*=.4;// Riss
+        let rgb=[104,94,90];if(wy>FLOOR+cy-9&&hsh(Math.floor(u)>>1,wy>>1)*(1-(FLOOR+cy-wy)/9)>.35)rgb=[74,92,60];// Moos am Fuss
+        if(y<SPR-R0){const yi=SPR-Math.sqrt(Math.max(0,(RK+RING)**2-(PW-e)**2));if(y<yi)f*=.75}px(x,y,rgb,f)}}
     else{// Öffnung: Bogenring aus Keilsteinen, darüber schwarz
       const yi=Math.round(SPR-Math.sqrt(RK*RK-dx*dx)*(R0/RK));
       for(let y=TOPB;y<yi;y++){const rr=Math.hypot(dx/K,SPR-y);if(rr>R0+RING)continue;const ang=Math.atan2(SPR-y,dx/K),seg=Math.floor(ang/(Math.PI/9)),fr=ang/(Math.PI/9)-seg;
-        const f=(.2+.8*lit(x,y))*(fr<.1?.5:1)*(rr>R0+RING-1?.6:rr<R0+1?1.3:1)*(1+(hsh(Math.floor(u),y)-.5)*.14);px(x,y,[112,102,96],f)}}}
+        const ai=Math.floor((u-x0)/P),gone=hsh(seg,ai*11)>.88&&rr>R0+1.5,worn=hsh(seg,ai*13)>.7;if(gone&&rr>R0+RING-3)continue;// ausgebrochener Keilstein
+        const f=(.2+.8*lit(x,y))*(fr<.1?.5:1)*(gone?.45:1)*(rr>R0+RING-1?.6:rr<R0+1?(worn?1.05:1.3):1)*(.9+hsh(seg,ai)*.2)*(1+(hsh(Math.floor(u),y)-.5)*.16);px(x,y,[112,102,96],f)}}}
   q.putImageData(im,0,0)}
 function gKamera(){GL.cam=Math.max(0,Math.min(GW-320,Math.round(GL.px-130)));if(PL)PL.style.left=(gScreenX(GL.px)/3.2)+'%';for(const h of GL.hs)h.el.style.left=(gScreenX(h.x)/3.2)+'%';const l=$('gLat');if(l){l.style.left=((gScreenX(GL.px)+(GL.dir<0?-11:11))/3.2)+'%';l.style.top=((GL.py-26)/1.8)+'%'}}
 SCN.geheimgang=function(t){const first=t===undefined;t=t||0;if(!gangBG)gangBG=gangMalen();const cam=GL.cam,cy=Math.round(GL.camY||0);g.drawImage(gangBG,cam,cy,320,180-cy,0,0,320,180-cy);
@@ -347,6 +370,8 @@ SCN.geheimgang=function(t){const first=t===undefined;t=t||0;if(!gangBG)gangBG=ga
   const rr=Math.round(r),key=rr+'|'+Math.round(lx)+'|'+Math.round(ly)+'|'+cam+'|'+cy;if(key!==GL.mk||t%3===0){GL.mc=gangMaske(rr,Math.round(lx),Math.round(ly),W(10));GL.mk=key}g.drawImage(GL.mc,0,0);
   // glühende Augen in der Dunkelheit: blinzeln und verschwinden, wenn das Licht näher kommt
   for(const [ex,ey,ph] of [[GHOLE.x0+15,170,113],[GSTURZ-10,106,30]]){const sx=W(ex),k=(t+ph)%170,far=!GL.on||Math.hypot(sx-lx,ey-ly)>r*.75;if(sx>-5&&sx<325&&far&&k>20&&k<90&&!(k>48&&k<52)){R(sx-3,ey,2,1,'#ff3a2a');R(sx+2,ey,2,1,'#ff3a2a');R(sx-3,ey,1,1,'#ffb0a0');R(sx+2,ey,1,1,'#ffb0a0')}}
+  // nasse Stellen glitzern im Laternenlicht
+  if(GL.on)for(let i=0;i<34;i++){const wx=GSX+10+hsh(i,201)*(GSTURZ-GSX-20),wy=GG.ceil(wx)+8+hsh(201,i)*60,sx=Math.round(W(wx)),sy=Math.round(wy-cy);if(sx<0||sx>319)continue;const d=Math.hypot(sx-lx,sy-ly);if(d<r*.8&&(t+i*7)%23<5)R(sx,sy,1,1,(t+i)%2?'#e8f0ff':'#a8c0e0')}
   gVorne(t);
   if(first&&!RM){clearInterval(SCN.geheimgang.tm);let k=0;SCN.geheimgang.tm=setInterval(()=>{if(scene!=='geheimgang'){clearInterval(SCN.geheimgang.tm);return}SCN.geheimgang(++k)},90)}};
 // Figur im Stollen bewegen (Klick auf den Boden), Kamera folgt
