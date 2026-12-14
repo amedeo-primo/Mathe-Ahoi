@@ -692,7 +692,8 @@ const SCN={
     for(let k=0;k<30;k++){const u=k/30*Math.PI*2;R(110+Math.round(Math.cos(u)*6),156+Math.round(Math.sin(u)*2),1,1,'#c8a870')}
         // Flaschenpost im Flutsaum
     if(!strandFG.fl){const bx=86,by=141;R(bx-1,by+3,14,1,'#00000026');R(bx,by,10,3,'#3f8a6a');R(bx+1,by-1,8,1,'#5aa888');R(bx+10,by+1,3,1,'#3f8a6a');R(bx+13,by,2,3,'#a8703a');R(bx+2,by+1,5,1,'#f0e2b8');R(bx+2,by,2,1,'#9fd8c0')}
-    if(!strandFG.zk){const zx=204,zy=166;R(zx+2,zy-9,3,2,'#d9a441');R(zx+3,zy-10,1,1,'#f2c94c');for(let k=0;k<8;k++){R(zx+2-Math.round(k*.5),zy-7+k,1,1,'#9aa4b0');R(zx+4+Math.round(k*.5),zy-7+k,1,1,'#d8e0e8')}R(zx-3,zy+1,12,1,'#00000022')}
+    if(!strandFG.zk){const zx=204,zy=166;R(zx+2,zy-9,3,2,'#d9a441');R(zx+3,zy-10,1,1,'#f2c94c');for(let k=0;k<8;k++){R(zx+2-Math.round(k*.5),zy-7+k,1,1,'#9aa4b0');R(zx+4+Math.round(k*.5),zy-7+k,1,1,'#d8e0e8')}R(zx-3,zy+1,12,1,'#00000022');
+     if(TESTLAUF){for(let k=0;k<18;k++){const x=zx-20+k,y=zy+1-Math.round(k*.35);R(x,y-2,1,3,'#f2d488');R(x,y-2,1,1,'#fff0c0');R(x,y+1,1,1,'#7a5a30');if(k%3===0)R(x,y-1,1,1,'#5a3a1a')}R(zx-20,zy+2,18,1,'#00000033')}}
     rimLit(c,'#ffd890',.5,.78);G=g}g.drawImage(strandFG.c,0,0);
    if(!strandFG.zk){const ph=t%16;if(ph<6){const r=ph<3?ph:6-ph;R(207,154-r,1,2*r+1,'#ffffff');R(207-r,154,2*r+1,1,'#ffffff')}}
    if(!strandFG.fl){const ph=(t+7)%22;if(ph<6){const r=ph<3?ph:6-ph;R(90,140-r,1,2*r+1,'#ffffff');R(90-r,140,2*r+1,1,'#ffffff')}}
@@ -1727,14 +1728,14 @@ const ENTER={
   const me=()=>P()?esc(db.cur):_`Du`;
   const think=()=>say(me(),_`Ein altes Wrack! Der Rumpf hat Löcher, der Mast ist gebrochen, das Segel zerrissen. Aber das Holz ist gut... Wenn man es <b>reparieren</b> könnte, wäre das mein eigenes <b>Schiff</b>! Damit könnte ich zum Schatz segeln. Allein schaffe ich das aber nicht.`,[[_`Zum Leuchtturm gehen`,toTurm],[_`Weiter umsehen`,()=>say(me(),_`Dort hinten steht ein <b>Leuchtturm</b>. Vielleicht wohnt dort jemand, der mir helfen kann.`,[[_`Zum Leuchtturm gehen`,toTurm]])]]);
   const toTurm=()=>{if(!P()){openWho();return}S().strand=true;save();quest();go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zum Leuchtturm"]');b&&b.click()},200)};
-  const pick=()=>{if(!P()){openWho();return}const st=S();if(st.zirkel)return;st.zirkel=true;if(TESTLAUF)st.lineal=true;save();hud();zh.remove();toast(ICON.zirkel,_`Neuer Gegenstand`,_`Zirkel`);if(TESTLAUF)setTimeout(()=>toast(ICON.lineal,_`Neuer Gegenstand`,_`Lineal`),900);
+  const pick=()=>{if(!P()){openWho();return}const st=S();if(st.zirkel)return;st.zirkel=true;if(TESTLAUF)st.lineal=true;save();hud();zh.remove();toast(ICON.zirkel,_`Neuer Gegenstand`,TESTLAUF?_`Zirkel und Lineal`:_`Zirkel`);
     say(me(),(TESTLAUF?_`Ein <b>Zirkel</b> und ein <b>Lineal</b>! Mit dem Lineal kann ich in Zukunft gerade Linien ziehen.`:_`Ein <b>Zirkel</b>! Damit kann man Kreise zeichnen und Abstände auf Seekarten abmessen.`)+(S().strand?'':_` Und was ist das Grosse dort im Sand?`),[[_`Wrack ansehen`,think]])};
   const bottle=()=>{if(!P()){openWho();return}const st=S();if(st.flasche)return;st.flasche=true;save();hud();fh.remove();toast(ICON.karte,_`Neuer Gegenstand`,_`Kartenteil`);
     say(me(),_`Eine Flaschenpost! Der Korken sitzt fest... geschafft. Drin steckt ein vergilbtes Stück Papier: ein <b>Teil einer Schatzkarte</b>! Das nehme ich mit.`+(S().strand?'':_` Und was ist das Grosse dort im Sand?`),[[_`Wrack ansehen`,think]])};
   const fass=()=>{if(!P()){openWho();return}const st=S();if(st.fassD){say(me(),_`Das Fass ist leer.`);return}st.fassD=true;P().t+=2;save();hud();sfx('win');toast(ICON.dublone,_`Gefunden`,_`2 Dublonen`);
     say(me(),_`Im angespülten Fass klimpert es: <b>2 Dublonen</b>! Wer die wohl verloren hat?`+(S().strand?'':_` Und was ist das Grosse dort im Sand?`),[[_`Wrack ansehen`,think]])};
   hot(106,40,146,108,'Untersuche das Wrack',think);
-  const zh=s.zirkel?{remove(){}}:hot(194,146,26,26,'Etwas glitzert im Sand',pick);
+  const zh=s.zirkel?{remove(){}}:(TESTLAUF?hot(182,146,38,26,'Etwas glitzert im Sand',pick):hot(194,146,26,26,'Etwas glitzert im Sand',pick));
   const fh=s.flasche?{remove(){}}:hot(80,131,28,20,'Eine Flasche am Wasser',bottle);
   hot(256,130,22,22,'Ein angespültes Fass',fass);
   hot(244,0,60,70,'Zum Leuchtturm',toTurm);tag(272,72,_`Leuchtturm →`);
