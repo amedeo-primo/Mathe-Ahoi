@@ -248,7 +248,7 @@ header .sign .anc{width:24px;height:24px;flex:none;filter:drop-shadow(2px 2px 0 
 
 <script>
 const CONFIG={{CONFIG}};
-const TESTLAUF=new URLSearchParams(location.search).has('testlauf'),DBKEY=TESTLAUF?'pinsel_test':'pinsel';
+const INTRO_NEU=true,TESTLAUF=new URLSearchParams(location.search).has('testlauf'),DBKEY=TESTLAUF?'pinsel_test':'pinsel';
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const START=5;
@@ -258,7 +258,7 @@ const I18N={{I18N}};
 function _(str,...v){let k=str[0];for(let i=0;i<v.length;i++)k+='{'+i+'}'+str[i+1];const t=(LANG!=='de'&&I18N[k])?I18N[k][LANG==='en'?0:1]:k;return t.replace(/\{(\d+)\}/g,(m,i)=>v[+i])}
 function tr(k){return(LANG!=='de'&&I18N[k])?I18N[k][LANG==='en'?0:1]:k}
 function musLbl(){const t=MUS.on?_`♪ an`:_`♪ aus`;$('mus').setAttribute('aria-pressed',MUS.on);
-  if(TESTLAUF){const ic=`<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5h3.5L12 5v14l-5.5-4.5H3z" fill="currentColor"/>${MUS.on?'<path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`,lab=MUS.on?_`Musik ausschalten`:_`Musik einschalten`;
+  if(INTRO_NEU){const ic=`<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5h3.5L12 5v14l-5.5-4.5H3z" fill="currentColor"/>${MUS.on?'<path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`,lab=MUS.on?_`Musik ausschalten`:_`Musik einschalten`;
     for(const id of ['mus','inMus']){const b=$(id);b.innerHTML=ic;b.setAttribute('aria-label',lab);b.title=lab}return}
   $('mus').textContent=t;$('inMus').textContent=t}
 function applyStatic(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i]').forEach(el=>{el.innerHTML=tr(el.dataset.i)});document.querySelectorAll('[data-ia]').forEach(el=>{const [a,k]=el.dataset.ia.split('|');el.setAttribute(a,tr(k))});
@@ -2562,7 +2562,7 @@ function drawIntro(t){t=t||0;const c=$('inCv'),x=c.getContext('2d'),P=(a,b,w,h,c
     const kap=15*sm(246,258,X)*(1-sm(292,301,X));
     const rau=Math.sin(X*.73)*.7+Math.sin(X*1.91+1)*.5+Math.sin(X*.31+2)*.6;
     const h=Math.max(vul-krater,hug,kap)+(X>146&&X<300?rau:0);return Math.max(0,Math.round(h*sm(138,150,X)))};
-  const islAlt=X=>{let h=0;if(X>146&&X<300){h=Math.max(10*Math.sin((X-146)/154*Math.PI)+Math.sin(X/5)*1.2,0);const v=30*Math.max(0,1-Math.abs(X-176)/26);h=Math.max(h,v-(Math.abs(X-176)<3?3:0));if(X>250&&X<290)h=Math.max(h,14+Math.sin(X/3))}return Math.round(h)},isl=TESTLAUF?islNeu:islAlt;
+  const islAlt=X=>{let h=0;if(X>146&&X<300){h=Math.max(10*Math.sin((X-146)/154*Math.PI)+Math.sin(X/5)*1.2,0);const v=30*Math.max(0,1-Math.abs(X-176)/26);h=Math.max(h,v-(Math.abs(X-176)<3?3:0));if(X>250&&X<290)h=Math.max(h,14+Math.sin(X/3))}return Math.round(h)},isl=INTRO_NEU?islNeu:islAlt;
   if(!introBG){const cv=document.createElement('canvas');cv.width=320;cv.height=180;introBG=cv;const G2=cv.getContext('2d'),Q=(a,b,w,h,col)=>{G2.fillStyle=col;G2.fillRect(a|0,b|0,w|0,h|0)};
    const vg=(y0,y1,cols)=>{for(let y=y0;y<y1;y++){const u=(y-y0)/Math.max(1,y1-y0-1)*(cols.length-1),k=Math.min(cols.length-2,Math.floor(u)),f=u-k;for(let X=0;X<320;X++)Q(X,y,1,1,f>dth(X,y)?cols[k+1]:cols[k])}};
    vg(0,93,['#1a1438','#24184a','#3a205e','#5c2a6c','#86386e','#b44c68','#dc6858','#f28e52','#fcb85a']);
@@ -2571,32 +2571,32 @@ function drawIntro(t){t=t||0;const c=$('inCv'),x=c.getContext('2d'),P=(a,b,w,h,c
    for(const [cx,cy,w] of [[60,40,90],[170,28,70],[270,50,60],[110,62,60]])for(let y=-3;y<=3;y++){const ww=Math.round(w/2*Math.sqrt(1-(y/3.6)**2));for(let X=cx-ww;X<cx+ww;X++)if(dth(X,cy+y)<(y<0?.55:.85))Q(X,cy+y,1,1,y<0?'#6a3a78':y<2?'#c8607a':'#f0906a')}
    vg(93,180,['#f6ac6a','#d08672','#a06a82','#725688','#4e4884','#383c76','#2a3068','#1e2650']);Q(0,92,320,1,'#ffe0a0');
    // Insel im Gegenlicht: Vulkan, Hügel, Klippe mit Leuchtturm
-   if(TESTLAUF){// ferner Höhenzug in Dunst hinter der Insel
+   if(INTRO_NEU){// ferner Höhenzug in Dunst hinter der Insel
      for(let X=150;X<300;X++){const h=Math.round(13*Math.exp(-(((X-232)/30)**2))+3*Math.sin(X*.4)*Math.exp(-(((X-232)/30)**2)));for(let y=93-h;y<93;y++)Q(X,y,1,1,dth(X,y)<.5?'#5a3466':'#62386a')}}
-   for(let X=140;X<306;X++){const h=isl(X);for(let y=93-h;y<93;y++)Q(X,y,1,1,dth(X,y)<.5?'#22163a':'#281a42');if(h>1){const nah=Math.abs(X-SUN[0])<60;Q(X,93-h,1,1,X>176&&X<250?'#c85a6a':'#5a2e5e');if(TESTLAUF&&nah&&isl(X-1)<h)Q(X,94-h,1,1,'#7a3a5e')}}
-   if(TESTLAUF){// Felsen und Brandung am Fuss der Klippe, Häuser am Hang
+   for(let X=140;X<306;X++){const h=isl(X);for(let y=93-h;y<93;y++)Q(X,y,1,1,dth(X,y)<.5?'#22163a':'#281a42');if(h>1){const nah=Math.abs(X-SUN[0])<60;Q(X,93-h,1,1,X>176&&X<250?'#c85a6a':'#5a2e5e');if(INTRO_NEU&&nah&&isl(X-1)<h)Q(X,94-h,1,1,'#7a3a5e')}}
+   if(INTRO_NEU){// Felsen und Brandung am Fuss der Klippe, Häuser am Hang
      for(const [rx,rw,rh] of [[296,4,3],[301,3,2],[304,2,1],[142,3,2]]){for(let y=0;y<rh;y++)Q(rx+y,92-y,rw-y,1,'#22163a');Q(rx,92-rh+1,1,1,'#5a2e5e')}
      for(const [hx,hw,hh] of [[190,4,3],[196,5,4],[203,4,3],[184,3,3]]){const g=93-isl(hx+hw/2);Q(hx,g-hh,hw,hh+1,'#1c1230');Q(hx-1,g-hh,hw+2,1,'#1c1230');Q(hx+Math.floor(hw/2),g-hh-1,1,1,'#1c1230')}}
-   {const ky=TESTLAUF?93-isl(176):60;Q(174,ky,5,2,'#3a1a24');Q(175,ky,3,1,'#c8401a')}
+   {const ky=INTRO_NEU?93-isl(176):60;Q(174,ky,5,2,'#3a1a24');Q(175,ky,3,1,'#c8401a')}
    const tx=270;for(let y=58;y<80;y++){const w=Math.round(2+(y-58)*.08);Q(tx-w,y,2*w,1,'#2a1a40');Q(tx-w,y,1,1,'#c86a6a')}Q(tx-4,56,8,2,'#2a1a40');Q(tx-2,52,4,4,'#3a2a50');Q(tx-1,50,2,2,'#2a1a40');
-   const palm=(px,py)=>{for(let k=0;k<12;k++)Q(px+Math.round(Math.sin(k/6)*1.5),py-k,2,1,'#1c1230');[[-7,0],[-5,-2],[2,-2],[4,0],[-3,1],[1,1]].forEach(([dx,dy])=>Q(px+dx,py-12+dy,5,2,'#1c1230'))};if(TESTLAUF){palm(214,94-isl(214));palm(226,94-isl(226));palm(156,94-isl(156));palm(243,94-isl(243))}else{palm(214,88);palm(226,86);palm(156,90);}
+   const palm=(px,py)=>{for(let k=0;k<12;k++)Q(px+Math.round(Math.sin(k/6)*1.5),py-k,2,1,'#1c1230');[[-7,0],[-5,-2],[2,-2],[4,0],[-3,1],[1,1]].forEach(([dx,dy])=>Q(px+dx,py-12+dy,5,2,'#1c1230'))};if(INTRO_NEU){palm(214,94-isl(214));palm(226,94-isl(226));palm(156,94-isl(156));palm(243,94-isl(243))}else{palm(214,88);palm(226,86);palm(156,90);}
    G2.fillStyle='#1c1230';G2.fillRect(0,0,0,0)}
   x.drawImage(introBG,0,0);sd=77+(t%997);
   for(let i=0;i<46;i++){const sx=(i*67)%320,sy=(i*29)%34;if((i*7+(t>>2))%9)P(sx,sy,1,1,sy<18?'#ffffff':'#ffffff88')}
   // Lichter im Dorf am Fuss des Vulkans
-  for(const [lx,ly,k] of TESTLAUF?[[185,92-isl(185),0],[191,92-isl(192),1],[198,92-isl(198),2],[204,92-isl(205),3],[198,90-isl(198),4]]:[[188,90,0],[194,89,1],[200,90,2],[206,91,3],[198,87,4]])if(((t>>4)+k)%7)P(lx,ly,1,1,'#ffe066');
+  for(const [lx,ly,k] of INTRO_NEU?[[185,92-isl(185),0],[191,92-isl(192),1],[198,92-isl(198),2],[204,92-isl(205),3],[198,90-isl(198),4]]:[[188,90,0],[194,89,1],[200,90,2],[206,91,3],[198,87,4]])if(((t>>4)+k)%7)P(lx,ly,1,1,'#ffe066');
   // Wellen und Sonnenpfad
   for(let i=0;i<120;i++){const y=95+((i*53)%84),x0=(i*97)%330,L=3+(y-92)/7,X=Math.round((x0+t*(.05+(y-92)/300))%336)-8;if((i*5+(t>>2))%10===0||(y<96&&X>140&&X<304))continue;P(X,y+((t+i)%18<9?0:1),L,1,y<120?'#ffd8a0':'#7a6aa4')}
   for(let k=0;k<30;k++){const spr=3+k*1.6,X=Math.round(SUN[0]+Math.sin(k*2.7+t*.05)*spr);if((k+(t>>1))%4===0)continue;P(X,94+k*2.8,4+k%3*2,1,k<10?'#fff0c0':'#ffd090')}
   // Vulkanrauch, Leuchtfeuer und Lichtkegel
-  for(let i=0;i<7;i++){const a=(t*.3+i*9)%60,al=Math.max(0,1-a/60),sz=2+(a/12|0);x.fillStyle=`rgba(${70+a},${50+a},${80+a},${(al*.8).toFixed(2)})`;x.fillRect(Math.round(176+Math.sin(a/8+i)*2+a*.35),Math.round((TESTLAUF?91-isl(176):58)-a*.7),sz,sz)}
-  if((t>>2)%5===0)P(176,TESTLAUF?92-isl(176):59,2,1,'#ff9040');
+  for(let i=0;i<7;i++){const a=(t*.3+i*9)%60,al=Math.max(0,1-a/60),sz=2+(a/12|0);x.fillStyle=`rgba(${70+a},${50+a},${80+a},${(al*.8).toFixed(2)})`;x.fillRect(Math.round(176+Math.sin(a/8+i)*2+a*.35),Math.round((INTRO_NEU?91-isl(176):58)-a*.7),sz,sz)}
+  if((t>>2)%5===0)P(176,INTRO_NEU?92-isl(176):59,2,1,'#ff9040');
   {const on=(t>>2)%6!==5;P(269,53,2,2,on?'#fff6c0':'#6a5a40');const a=(t*.06)%(Math.PI*2),cs=Math.cos(a);if(cs>0){const ang=Math.PI+.15+Math.sin(a)*.5,Lb=220,w=.06,gr=x.createLinearGradient(270,54,270+Math.cos(ang)*Lb,54+Math.sin(ang)*Lb*.3);gr.addColorStop(0,`rgba(255,240,170,${(.5*cs).toFixed(3)})`);gr.addColorStop(1,'rgba(255,240,170,0)');x.fillStyle=gr;x.beginPath();x.moveTo(270,54);x.lineTo(270+Math.cos(ang-w)*Lb,54+Math.sin(ang-w)*Lb*.3);x.lineTo(270+Math.cos(ang+w)*Lb,54+Math.sin(ang+w)*Lb*.3);x.closePath();x.fill()}}
   // Möwen
   [[40,30,1],[70,22,1.3],[120,40,.8]].forEach(([x0,y0,sp],i)=>{const bx=Math.round((x0+t*sp*.7)%360)-20,by=Math.round(y0+Math.sin(t/7+i*2)*2),up=((t+i*2)>>2)%2,cl='#1a1030';
     P(bx+3,by,1,1,cl);if(up){P(bx,by-2,1,1,cl);P(bx+1,by-1,2,1,cl);P(bx+4,by-1,2,1,cl);P(bx+6,by-2,1,1,cl)}else{P(bx,by,3,1,cl);P(bx+4,by,3,1,cl);P(bx,by+1,1,1,cl);P(bx+6,by+1,1,1,cl)}});
   // Galeone im Vordergrund, schaukelt, Abendlicht von rechts
-  {const b=Math.round(Math.sin(t/9)*1.5),rl=Math.sin(t/11)*.04,sx=innerWidth>innerHeight*1.1?30:(TESTLAUF?122:104),sy=(TESTLAUF&&innerWidth<=innerHeight*1.1?160:140)+b,hull=X=>Math.round(sy+Math.pow(Math.abs(X-sx-34)/34,2)*-6+(X-sx)*rl);
+  {const b=Math.round(Math.sin(t/9)*1.5),rl=Math.sin(t/11)*.04,sx=innerWidth>innerHeight*1.1?30:(INTRO_NEU?122:104),sy=(INTRO_NEU&&innerWidth<=innerHeight*1.1?160:140)+b,hull=X=>Math.round(sy+Math.pow(Math.abs(X-sx-34)/34,2)*-6+(X-sx)*rl);
    for(let X=sx;X<sx+70;X++){const top=hull(X)-(X<sx+16?8:0)-(X>sx+60?4:0),bot=sy+12+b-Math.round(Math.pow(Math.abs(X-sx-36)/36,1.6)*8);for(let y=top;y<bot;y++){const o=y-top;let col=o%4===0?'#2a160a':(X>sx+46?'#8a5228':'#5e3a1a');if(o<2)col='#c88a4a';if(o===5&&X>sx+18&&X<sx+58&&(X-sx)%7<3)col='#140a04';P(X,y,1,1,col)}}
    for(let X=sx+4;X<sx+68;X+=3)P(X,hull(X)-3-(X<sx+16?8:0),1,3,'#3a2414');P(sx,hull(sx)-10,16,1,'#c88a4a');
    for(let X=sx+2;X<sx+68;X++){const bot=sy+12+b-Math.round(Math.pow(Math.abs(X-sx-36)/36,1.6)*8);if(hsh(X,t>>1)<.65)P(X,bot,1,1,'#ffe8d0');for(let k=2;k<12;k+=2){if(hsh(X,k*7+(t>>2))<.5-k*.03)P(X+Math.round(Math.sin(k+t/4)),bot+k,2,1,k<6?'#3a2030':'#4a3050')}}
@@ -2610,7 +2610,7 @@ function closeIntro(){$('intro').classList.add('hide');if(!P())openWho()}
 $('inShip').src=boatImg;if(innerWidth>600)$('inStory').open=true;drawIntro();
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);if(window.introWeiter)introWeiter()});applyStatic();musLbl();
 $('inGo').onclick=closeIntro;$('inMus').onclick=()=>musicToggle();
-if(TESTLAUF){$('intro').classList.add('tlI');
+if(INTRO_NEU){$('intro').classList.add('tlI');
   window.introWeiter=()=>{const old=$('inWeiter');if(old)old.remove();if(!P())return;const d=document.createElement('div');d.id='inWeiter';
     d.innerHTML=_`<p class="inwer">Weiter als <b>${esc(db.cur)}</b></p><button id="inNeu">Andere Person oder neues Spiel</button>`;$('inGo').textContent=_`Weiterspielen`;$('inGo').closest('.inbtn').after(d);
     $('inNeu').onclick=()=>{$('intro').classList.add('hide');openWho()}};
