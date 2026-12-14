@@ -5982,5 +5982,97 @@
 "Eine Leiter führt durch einen schrägen Schacht hinauf zur Kammer <b>E({0})</b>. Du stehst in <b>C({1})</b>. Welcher Vektor {2} führt von C nach E?": [
 "A ladder leads up through a sloping shaft to chamber <b>E({0})</b>. You are standing in <b>C({1})</b>. Which vector {2} leads from C to E?",
 "Una scala sale attraverso un pozzo inclinato fino alla camera <b>E({0})</b>. Ti trovi in <b>C({1})</b>. Quale vettore {2} porta da C a E?"
+],
+"<b>Prototyp:</b> Stelle mit Vektoren die Weichen der Grubenbahn.": [
+"<b>Prototype:</b> Set the switches of the mine railway with vectors.",
+"<b>Prototipo:</b> Regola gli scambi della ferrovia della miniera con i vettori."
+],
+"<b>Prototyp:</b> Steuere das Floss mit Vektoren über den Fluss.": [
+"<b>Prototype:</b> Steer the raft across the river with vectors.",
+"<b>Prototipo:</b> Guida la zattera attraverso il fiume con i vettori."
+],
+"<p class=\"verdict no\">Gib beide Werte ein.</p>": [
+"<p class=\"verdict no\">Enter both values.</p>",
+"<p class=\"verdict no\">Inserisci entrambi i valori.</p>"
+],
+"Hinter einer Tür: eine alte Grubenbahn mit einer Lore. An jeder Station steht eine Kurbel für die Weiche. Man stellt sie, indem man den Fahrvektor einstellt.": [
+"Behind a door: an old mine railway with a cart. At every station there is a crank for the switch. You set it by entering the travel vector.",
+"Dietro una porta: una vecchia ferrovia della miniera con un carrello. A ogni stazione c'è una manovella per lo scambio. Si regola impostando il vettore di marcia."
+],
+"Einsteigen": [
+"Get in",
+"Sali"
+],
+"PROTOTYP · GRUBENBAHN": [
+"PROTOTYPE · MINE RAILWAY",
+"PROTOTIPO · FERROVIA DELLA MINIERA"
+],
+"<p class=\"verdict no\">Die Lore ruckelt und bleibt stehen. Das stimmt noch nicht.</p>": [
+"<p class=\"verdict no\">The cart jolts and stops. That is not right yet.</p>",
+"<p class=\"verdict no\">Il carrello sobbalza e si ferma. Non è ancora giusto.</p>"
+],
+"Die Lore ist wieder am Start. Alle Fahrvektoren zusammen ergeben den Nullvektor: Der Weg ist geschlossen.": [
+"The cart is back at the start. All travel vectors together add up to the zero vector: the route is closed.",
+"Il carrello è di nuovo alla partenza. Tutti i vettori di marcia insieme danno il vettore nullo: il percorso è chiuso."
+],
+"Nochmals mit neuen Zahlen": [
+"Again with new numbers",
+"Di nuovo con numeri nuovi"
+],
+"Die Lore steht in {0}. Die nächste Station ist {1}. Welchen Fahrvektor {2} stellst du ein?": [
+"The cart is at {0}. The next station is {1}. Which travel vector {2} do you set?",
+"Il carrello è in {0}. La prossima stazione è {1}. Quale vettore di marcia {2} imposti?"
+],
+"Das Schild der nächsten Station B ist verrostet. Die Schienen führen aber sichtbar hin. Lies den Fahrvektor {0} am Gitter ab.": [
+"The sign of the next station B is rusted. But you can see the rails leading there. Read off the travel vector {0} on the grid.",
+"Il cartello della prossima stazione B è arrugginito. Ma si vedono i binari che portano lì. Leggi il vettore di marcia {0} sulla griglia."
+],
+"Zwischen {0} und {1} muss die Lore genau in der Mitte M an der Wasserstation halten. Wo liegt M?": [
+"Between {0} and {1} the cart must stop exactly at the midpoint M at the water station. Where is M?",
+"Tra {0} e {1} il carrello deve fermarsi esattamente nel punto medio M alla stazione dell'acqua. Dove si trova M?"
+],
+"Auf der Strecke von {0} nach {1} steht ein Signal T, nach einem Drittel des Weges. Wo steht T?": [
+"On the track from {0} to {1} there is a signal T, one third of the way along. Where is T?",
+"Sul tratto da {0} a {1} c'è un segnale T, a un terzo del percorso. Dove si trova T?"
+],
+"Für die Rückfahrt von {0} zum Start {1} fehlt die Einstellung. Welcher Vektor {2} schliesst den Kreis?": [
+"The setting for the way back from {0} to the start {1} is missing. Which vector {2} closes the loop?",
+"Manca l'impostazione per il ritorno da {0} alla partenza {1}. Quale vettore {2} chiude il giro?"
+],
+"Ein unterirdischer Fluss! Am Steg liegt ein Floss. Die Strömung treibt alles nach rechts: Jede Zeiteinheit verschiebt sie das Floss um den Vektor s. Dazu kommt, was ihr rudert.": [
+"An underground river! A raft lies at the jetty. The current pushes everything to the right: each time unit it moves the raft by the vector s. On top of that comes your rowing.",
+"Un fiume sotterraneo! Al pontile c'è una zattera. La corrente spinge tutto verso destra: a ogni unità di tempo sposta la zattera del vettore s. In più c'è quello che remate voi."
+],
+"Ablegen": [
+"Cast off",
+"Salpa"
+],
+"PROTOTYP · UNTERIRDISCHER FLUSS": [
+"PROTOTYPE · UNDERGROUND RIVER",
+"PROTOTIPO · FIUME SOTTERRANEO"
+],
+"<p class=\"verdict no\">Das Floss würde gegen die Felsen treiben. Rechne nochmals.</p>": [
+"<p class=\"verdict no\">The raft would drift into the rocks. Calculate again.</p>",
+"<p class=\"verdict no\">La zattera finirebbe contro le rocce. Ricalcola.</p>"
+],
+"Ihr legt am Ausgang an. Tageslicht fällt durch eine Felsspalte.": [
+"You land at the exit. Daylight falls through a crack in the rock.",
+"Attraccate all'uscita. La luce del giorno entra da una fessura nella roccia."
+],
+"Strömung: {0}. Ihr rudert vom Steg {1} eine Zeiteinheit lang mit {2}. Wo kommt das Floss an?": [
+"Current: {0}. You row from the jetty {1} for one time unit with {2}. Where does the raft arrive?",
+"Corrente: {0}. Remate dal pontile {1} per un'unità di tempo con {2}. Dove arriva la zattera?"
+],
+"Ihr seid bei {0}. Der Steg {1} soll in einer Zeiteinheit erreicht werden. Strömung: {2}. Mit welchem Ruder-Vektor {3}?": [
+"You are at {0}. The jetty {1} must be reached in one time unit. Current: {2}. With which rowing vector {3}?",
+"Siete in {0}. Il pontile {1} va raggiunto in un'unità di tempo. Corrente: {2}. Con quale vettore di remata {3}?"
+],
+"Ihr legt bei Q ab und rudert zwei Zeiteinheiten lang mit {0}. Strömung: {1}. Wo seid ihr danach?": [
+"You cast off at Q and row for two time units with {0}. Current: {1}. Where are you afterwards?",
+"Partite da Q e remate per due unità di tempo con {0}. Corrente: {1}. Dove siete dopo?"
+],
+"In der Grotte bläst zusätzlich Wind: {0}. Strömung: {1}. Der Ausgang {2} soll in einer Zeiteinheit erreicht werden. Mit welchem {3}?": [
+"In the cave there is also wind: {0}. Current: {1}. The exit {2} must be reached in one time unit. With which {3}?",
+"Nella grotta soffia anche il vento: {0}. Corrente: {1}. L'uscita {2} va raggiunta in un'unità di tempo. Con quale {3}?"
 ]
 }
