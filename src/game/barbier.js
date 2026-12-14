@@ -273,6 +273,17 @@ function wachenZeigen(){if(!$('stage')||document.getElementById('wache0'))return
     layer.appendChild(f)})}
 function wachenGehen(cb){const ws=[0,1,2].map(i=>document.getElementById('wache'+i)).filter(Boolean);if(!ws.length){cb&&cb();return}
   ws.forEach((f,i)=>{f.classList.remove('kratz','stampf');setTimeout(()=>figWalk(f,-30,1400,()=>f.remove()),i*150)});setTimeout(()=>cb&&cb(),1700)}
+// Der Läusekamm auf der Theke glitzert, und eine Laus hüpft darauf herum, solange man ihn einstecken kann
+function kammFX(t){const st=$('stage'),s=S(),on=st&&scene==='barbier'&&s.barbFertig&&!s.kamm;let c=$('kammFX');
+  if(!on){if(c)c.getContext('2d').clearRect(0,0,320,180);return}
+  if(!c){c=document.createElement('canvas');c.id='kammFX';c.width=320;c.height=180;c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;z-index:5';st.appendChild(c)}
+  const x=c.getContext('2d');x.clearRect(0,0,320,180);const P=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h)};
+  // Glanzlicht wandert über den Rücken des Kamms, dazu ein Funkeln
+  const g0=(t*1.6)%60;if(g0<20){const gx=144+Math.round(g0);P(gx,151,2,1,'#ffffff');P(gx-1,151,1,1,'rgba(255,255,255,.5)');P(gx+2,151,1,1,'rgba(255,255,255,.5)')}
+  const sp=t%16;if(sp<6){const sx=160,sy=150,r=sp<3?sp:6-sp;P(sx,sy-r-1,1,2*r+3,'rgba(255,255,240,.9)');P(sx-r-1,sy,2*r+3,1,'rgba(255,255,240,.9)');P(sx,sy,1,1,'#fff')}
+  // hüpfende Laus: kleine Bögen von Zahn zu Zahn
+  const per=10,k=Math.floor(t/per),u=(t%per)/per,a=146+(k*5)%14,b=146+((k+1)*5)%14,hx=Math.round(a+(b-a)*u),hy=Math.round(150-Math.sin(Math.PI*u)*7);
+  P(hx,hy-1,2,1,'#2a1a0e');P(hx-1,hy,4,2,'#3a2414');P(hx,hy,1,1,'#8a6a4a');if(u>.15&&u<.85){P(hx-1,hy+2,1,1,'#3a2414');P(hx+2,hy+2,1,1,'#3a2414')}else{P(hx-1,hy+1,1,1,'#3a2414');P(hx+2,hy+1,1,1,'#3a2414')}}
 // Vordergrund: Theke vor den Stühlen, wir stehen dahinter. Eigene Leinwand über den Figuren.
 function barbFG(){const st=$('stage');if(!st)return;let c=$('barbFG');if(!c){c=document.createElement('canvas');c.id='barbFG';c.width=320;c.height=180;c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;z-index:4';layer.appendChild(c)}
   const x=c.getContext('2d');x.clearRect(0,0,320,180);const keep=G;G=x;const s=S(),weg=!!s.kamm;const ell=(cx,cy,rx,ry,col)=>{for(let y=-ry;y<=ry;y++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(y*y)/(ry*ry))));R(cx-w,cy+y,2*w,1,col)}};
@@ -445,6 +456,7 @@ SCN.barbier=function(t,force){const first=t===undefined;t=t||0;sd=61;const kamm=
   for(let i=0;i<5;i++){const a=((t*.5+i*7)%35),al=Math.max(0,1-a/35)*.5,x=Math.round(160+Math.sin(a/5+i)*2+a*.15),y=Math.round(92-a*.9);if(al>.05){g.fillStyle=`rgba(255,255,255,${al.toFixed(2)})`;g.fillRect(x,y,2+(a/12|0),2)}}
   // Staub im Sonnenstrahl
   for(let k=0;k<16;k++){const ph=t*.04+k*1.9,y=Math.round(40+((k*37+t*.25)%130)),hw=y>120?24+(y-120)*.5:20,x=Math.round(188-(y>120?(y-120)*.2:0)+(((k*29)%40)/40*2-1)*hw*.8+Math.sin(ph)*3);R(x,y,1,1,k%3?'#fff6d866':'#ffffffaa')}
+  kammFX(t);
   if(first&&!RM){clearInterval(barbTimer);let k=0;barbTimer=setInterval(()=>{if(scene!=='barbier'){clearInterval(barbTimer);return}SCN.barbier(++k)},120)}
 };
 ENTER.barbier=function(){layer.classList.add('warm');const s=S();boatAt='dorf';PL=player(90,170);PL._x=90;
