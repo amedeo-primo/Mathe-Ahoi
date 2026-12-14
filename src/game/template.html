@@ -1936,7 +1936,8 @@ function setupFig(){
   const set=()=>{if(!$('cg'))return;const d=devicePixelRatio||1;W=fig.clientWidth;for(const c of cs){c.width=W*d;c.height=W*d;c.getContext('2d').setTransform(d,0,0,d,0,0)}grid();redraw();sol()};
   new ResizeObserver(set).observe(fig);set();
   const ci=$('ci');const pos=e=>{const r=ci.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
-  ci.addEventListener('pointerdown',e=>{if(e.pointerType==='pen')H.pen=true;if(H.palm&&H.pen&&e.pointerType==='touch')return;if(H.checked)return;e.preventDefault();ci.setPointerCapture(e.pointerId);const p0=pos(e),sn=H.tool==='pen'?linealSnap(p0):null;H.live={era:H.tool==='era',p:sn?[sn.a,sn.a]:[p0],id:e.pointerId,snap:sn};redraw()});
+  ci.addEventListener('pointerdown',e=>{if(e.pointerType==='pen')H.pen=true;if(H.palm&&H.pen&&e.pointerType==='touch')return;if(H.checked)return;e.preventDefault();figStart(e,pos(e),false)});
+  window.figStart=(e,p0,force)=>{try{ci.setPointerCapture(e.pointerId)}catch(_e){}const sn=H.tool==='pen'?linealSnap(p0,force):null;H.live={era:H.tool==='era',p:sn?[sn.a,sn.a]:[p0],id:e.pointerId,snap:sn};redraw()};
   ci.addEventListener('pointermove',e=>{if(!H.live||e.pointerId!==H.live.id)return;if(H.live.snap){const q=pos(e),{a,d}=H.live.snap,t=(q[0]-a[0])*d[0]+(q[1]-a[1])*d[1];H.live.p=[a,[a[0]+t*d[0],a[1]+t*d[1]]];redraw();return}for(const q of (e.getCoalescedEvents?e.getCoalescedEvents():[e]))H.live.p.push(pos(q));redraw()});
   const end=e=>{if(H.live&&e.pointerId===H.live.id){H.strokes.push(H.live);H.live=null;redraw()}};ci.addEventListener('pointerup',end);ci.addEventListener('pointercancel',end);
   const st=t=>{H.tool=t;$('tPen').classList.toggle('on',t==='pen');$('tEra').classList.toggle('on',t==='era')};
@@ -1948,8 +1949,8 @@ function setupFig(){
 function hatLineal(){const s=P()&&S();return !!(TESTLAUF&&s&&(s.lineal||s.zirkel))}
 const LIN={on:false,cx:.5,cy:.42,ang:0,len:.9,wid:.12};
 function linealKanten(){const a=LIN.ang*Math.PI/180,d=[Math.cos(a),Math.sin(a)],n=[-d[1],d[0]],h=LIN.wid/2;return[{a:[LIN.cx+n[0]*-h,LIN.cy+n[1]*-h],d,n:[-n[0],-n[1]]},{a:[LIN.cx+n[0]*h,LIN.cy+n[1]*h],d,n}]}
-function linealSnap(p){if(!LIN.on||!$('lin'))return null;const px=16/W;for(const k of linealKanten()){const v=[p[0]-k.a[0],p[1]-k.a[1]],t=v[0]*k.d[0]+v[1]*k.d[1],o=v[0]*k.n[0]+v[1]*k.n[1];
-    if(Math.abs(t)<=LIN.len/2+.02&&o>-.004&&o<px)return{a:[k.a[0]+t*k.d[0],k.a[1]+t*k.d[1]],d:k.d}}return null}
+function linealSnap(p,force){if(!LIN.on||!$('lin'))return null;const px=16/W;let best=null;for(const k of linealKanten()){const v=[p[0]-k.a[0],p[1]-k.a[1]],t=v[0]*k.d[0]+v[1]*k.d[1],o=v[0]*k.n[0]+v[1]*k.n[1];
+    if(Math.abs(t)>LIN.len/2+.02)continue;if(force?(!best||o>best.o):(o>-.004&&o<px))best={o,a:[k.a[0]+t*k.d[0],k.a[1]+t*k.d[1]],d:k.d}}return best}
 function linealSetup(fig){const tools=$('tPen')&&$('tPen').parentNode;if(!tools||!hatLineal())return;
   const b=document.createElement('button');b.id='tLin';b.textContent=_`Lineal`;tools.insertBefore(b,$('tUndo'));
   const el=document.createElement('div');el.id='lin';el.innerHTML='<canvas></canvas><span class="linW"></span><i class="linDreh" title="'+_`Drehen`+'"></i>';fig.appendChild(el);
@@ -1961,11 +1962,16 @@ function linealSetup(fig){const tools=$('tPen')&&$('tPen').parentNode;if(!tools|
     const g=((-LIN.ang%180)+180)%180;lab.textContent=(Math.round(g*10)/10)+'°';ticks()};
   b.onclick=()=>{LIN.on=!LIN.on;show()};
   const fp=e=>{const r=fig.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
-  const snapA=a=>{for(const z of [0,45,90,135,180,-45,-90,-135,-180])if(Math.abs(a-z)<2.5)return z;return Math.round(a)};
-  let mv=null;
-  el.addEventListener('pointerdown',e=>{if(e.target===dreh)return;e.preventDefault();e.stopPropagation();el.setPointerCapture(e.pointerId);const p=fp(e);mv={id:e.pointerId,dx:p[0]-LIN.cx,dy:p[1]-LIN.cy}});
-  el.addEventListener('pointermove',e=>{if(!mv||e.pointerId!==mv.id)return;const p=fp(e);LIN.cx=Math.max(0,Math.min(1,p[0]-mv.dx));LIN.cy=Math.max(0,Math.min(1,p[1]-mv.dy));show()});
-  const up=e=>{if(mv&&e.pointerId===mv.id)mv=null};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  const snapA=a=>{a=((a+180)%360+360)%360-180;for(const z of [0,45,90,135,180,-45,-90,-135,-180])if(Math.abs(a-z)<2.5)return z;return Math.round(a)};
+  const tp=new Map();let g0=null;
+  const start=()=>{const v=[...tp.values()];if(v.length===1)g0={one:true,dx:v[0][0]-LIN.cx,dy:v[0][1]-LIN.cy};else if(v.length>=2){const [a,b]=v;g0={one:false,ang:LIN.ang,w:Math.atan2(b[1]-a[1],b[0]-a[0]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2],c:[LIN.cx,LIN.cy]}}else g0=null};
+  el.addEventListener('pointerdown',e=>{if(e.target===dreh)return;e.preventDefault();e.stopPropagation();
+    if(e.pointerType==='pen'){H.pen=true;if(!H.checked&&window.figStart){H.tool==='era'||(H.tool='pen');figStart(e,fp(e),true)}return}
+    el.setPointerCapture(e.pointerId);tp.set(e.pointerId,fp(e));start()});
+  el.addEventListener('pointermove',e=>{if(!tp.has(e.pointerId)||!g0)return;tp.set(e.pointerId,fp(e));const v=[...tp.values()];
+    if(g0.one&&v.length===1){LIN.cx=Math.max(0,Math.min(1,v[0][0]-g0.dx));LIN.cy=Math.max(0,Math.min(1,v[0][1]-g0.dy))}
+    else if(!g0.one&&v.length>=2){const [a,b]=v,w=Math.atan2(b[1]-a[1],b[0]-a[0]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];LIN.ang=snapA(g0.ang+(w-g0.w)*180/Math.PI);LIN.cx=Math.max(0,Math.min(1,g0.c[0]+m[0]-g0.m[0]));LIN.cy=Math.max(0,Math.min(1,g0.c[1]+m[1]-g0.m[1]))}show()});
+  const up=e=>{if(tp.delete(e.pointerId))start()};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
   let rt=null;
   dreh.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();dreh.setPointerCapture(e.pointerId);rt=e.pointerId});
   dreh.addEventListener('pointermove',e=>{if(rt!==e.pointerId)return;const p=fp(e);LIN.ang=snapA(Math.atan2(p[1]-LIN.cy,p[0]-LIN.cx)*180/Math.PI);show()});
