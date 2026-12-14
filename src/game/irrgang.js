@@ -2,8 +2,7 @@
 // Isometrisches Stollennetz auf zwei Ebenen, der Weg hinaus führt über Vektoren (grafisch und in Komponenten).
 const IG={W:22,H:11,Z:44,ox:160,oy:46};
 const igP=(x,y,z)=>[IG.ox+(x-y)*IG.W,IG.oy+(x+y)*IG.H-z*IG.Z];
-const IG_N={S:[0,0,0],A:[3,1,0],B:[2,4,0],X1:[5,2,0],X2:[6,0,0],C:[5,5,0],E:[5,3,1],F:[2,2,1],G:[1,0,1]};
-const IG_SEG=[['S','A'],['A','B'],['A','X1'],['A','X2'],['B','C'],['C','E'],['E','F'],['F','G']];
+let IG_N={},IG_SEG=[];
 const igV=(a,b)=>IG_N[b].map((v,i)=>v-IG_N[a][i]);
 const igFmt=v=>'('+v.map(x=>String(x).replace('-','−')).join('; ')+')';
 // Vektoren immer als Spalte mit Pfeil, Punkte in einer Zeile mit Grossbuchstaben
@@ -12,13 +11,30 @@ const igCol=v=>`<span class="vcol">${v.map(x=>`<span>${igN(x)}</span>`).join('')
 const igVn=n=>`<span class="vpf">${n}</span>`;
 const igVec=(n,v)=>`${igVn(n)} = ${igCol(v)}`;
 // Schritte: wo man steht, was sichtbar ist, welche Art Aufgabe
-const IG_STEPS=[
- {at:'S',to:'A',art:'lesen',show:[[0,'voll']],dim:2},
- {at:'A',to:'B',art:'zeichnen',show:[[1,'stumpf'],[2,'stumpf'],[3,'stumpf']],dim:2,v:[-1,3]},
- {at:'B',to:'C',art:'kombi',show:[[4,'stumpf']],dim:2},
- {at:'C',to:'E',art:'schacht',show:[[5,'voll']],dim:3},
- {at:'E',to:'F',art:'lesen',show:[[6,'voll']],dim:3},
- {at:'F',to:'G',art:'gegen',show:[[7,'stumpf']],dim:3}];
+let IG_STEPS=[];
+// Zufälliges Stollennetz aus einem Startwert: gleiche Schrittfolge, andere Zahlen.
+function igRng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function igGen(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pick=a=>a[Math.floor(R()*a.length)];
+  const inB=p=>p[0]>=0&&p[0]<=7&&p[1]>=0&&p[1]<=6,add=(p,v)=>[p[0]+v[0],p[1]+v[1],p[2]+(v[2]||0)],vecR=(lo,hi)=>{let v;do v=[ri(lo,hi),ri(lo,hi)];while(!v[0]&&!v[1]);return v};
+  const segD=(p,q,r,t)=>{let m=1e9;for(let k=0;k<=20;k++){const u=k/20,x=p[0]+(q[0]-p[0])*u,y=p[1]+(q[1]-p[1])*u;for(let j=0;j<=20;j++){const w=j/20,dx=r[0]+(t[0]-r[0])*w-x,dy=r[1]+(t[1]-r[1])*w-y;m=Math.min(m,Math.hypot(dx,dy))}}return m};
+  for(let tries=0;tries<4000;tries++){
+    const N={S:[0,0,0]};const v1=[ri(2,4),ri(0,2)];N.A=add(N.S,v1);if(!inB(N.A))continue;
+    const v2=vecR(-3,3);if(Math.abs(v2[0])+Math.abs(v2[1])<3)continue;N.B=add(N.A,v2);if(!inB(N.B))continue;
+    const d1=vecR(-3,3),d2=vecR(-3,3);N.X1=add(N.A,d1);N.X2=add(N.A,d2);if(!inB(N.X1)||!inB(N.X2))continue;
+    const a=vecR(-2,2),b=vecR(-2,2);if(a[0]*b[1]-a[1]*b[0]===0)continue;const k=pick([2,3]),m=pick([1,-1]),w=[k*a[0]+m*b[0],k*a[1]+m*b[1]];if(Math.abs(w[0])+Math.abs(w[1])<2)continue;N.C=add(N.B,w);if(!inB(N.C))continue;
+    const v4=vecR(-2,2);N.E=add(N.C,[...v4,1]);if(!inB(N.E))continue;
+    const v5=vecR(-3,3);if(Math.abs(v5[0])+Math.abs(v5[1])<3)continue;N.F=add(N.E,v5);if(!inB(N.F))continue;
+    const g=vecR(-3,3);if(Math.abs(g[0])+Math.abs(g[1])<2)continue;N.G=add(N.F,[-g[0],-g[1],0]);if(!inB(N.G))continue;
+    // Kammern dürfen sich nicht zu nahe kommen (je Ebene), Gänge sich nicht kreuzen
+    const keys=Object.keys(N);let ok=true;for(let i=0;i<keys.length&&ok;i++)for(let j=i+1;j<keys.length;j++){const P=N[keys[i]],Q=N[keys[j]];if(P[2]===Q[2]&&Math.hypot(P[0]-Q[0],P[1]-Q[1])<1.9){ok=false;break}}if(!ok)continue;
+    const SEG=[['S','A'],['A','B'],['A','X1'],['A','X2'],['B','C'],['C','E'],['E','F'],['F','G']];
+    for(let i=0;i<SEG.length&&ok;i++)for(let j=i+1;j<SEG.length;j++){const [p,q]=SEG[i].map(n=>N[n]),[r,t]=SEG[j].map(n=>N[n]);if(p[2]!==q[2]||r[2]!==t[2]||p[2]!==r[2])continue;if(SEG[i].some(n=>SEG[j].includes(n)))continue;if(segD(p,q,r,t)<1.1){ok=false;break}}if(!ok)continue;
+    IG_N=N;IG_SEG=SEG;
+    IG_STEPS=[{at:'S',to:'A',art:'lesen',show:[[0,'voll']],dim:2},{at:'A',to:'B',art:'zeichnen',show:[[1,'stumpf'],[2,'stumpf'],[3,'stumpf']].sort(()=>R()-.5),dim:2,v:v2},
+      {at:'B',to:'C',art:'kombi',show:[[4,'stumpf']],dim:2,a,b,k,m},{at:'C',to:'E',art:'schacht',show:[[5,'voll']],dim:3},{at:'E',to:'F',art:'lesen',show:[[6,'voll']],dim:3},{at:'F',to:'G',art:'gegen',show:[[7,'stumpf']],dim:3,a:[...g,0]}];
+    return true}
+  return false}
+function igBereit(){const s=igS();if(!s.irrSeed){s.irrSeed=1+Math.floor(Math.random()*1e9);save()}if(igBereit.k!==s.irrSeed){while(!igGen(s.irrSeed))s.irrSeed++;save();igBereit.k=s.irrSeed}}
 const IG_OEL=6;
 const GI={pos:[0,0,0],known:new Set(),anim:null,hover:null,arrow:null,wackel:0};
 function igS(){const s=S();if(s.irr==null)s.irr=0;if(s.irrOel==null)s.irrOel=IG_OEL;return s}
@@ -27,7 +43,7 @@ function igS(){const s=S();if(s.irr==null)s.irr=0;if(s.irrOel==null)s.irrOel=IG_
 const igCam={x:0,y:0,z:0};
 const igQ=(x,y,z)=>[160+((x-igCam.x)-(y-igCam.y))*IG.W,104+((x-igCam.x)+(y-igCam.y))*IG.H-(z-igCam.z)*IG.Z];
 let IGI=null;
-SCN.irrgang=function(t){const first=t===undefined;t=t||0;const s=igS(),st=IG_STEPS[Math.min(s.irr,IG_STEPS.length-1)];
+SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(),st=IG_STEPS[Math.min(s.irr,IG_STEPS.length-1)];
   const P=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(a|0,b|0,w|0,h|0)};
   // Figur (während der Bewegung interpoliert)
   let pos=GI.pos;if(GI.anim){const u=Math.max(0,Math.min(1,(performance.now()-GI.anim.t0)/GI.anim.d));const e=u<.5?2*u*u:1-2*(1-u)*(1-u);pos=GI.anim.a.map((v,i)=>v+(GI.anim.b[i]-v)*e);if(u>=1){const cb=GI.anim.cb;GI.anim=null;cb&&cb()}}
@@ -90,7 +106,7 @@ SCN.irrgang=function(t){const first=t===undefined;t=t||0;const s=igS(),st=IG_STE
   if(GI.wackel>0)GI.wackel--;
   if(first&&!RM){clearInterval(SCN.irrgang.tm);let k=0;SCN.irrgang.tm=setInterval(()=>{if(scene!=='irrgang'){clearInterval(SCN.irrgang.tm);return}SCN.irrgang(++k)},70)}};
 
-ENTER.irrgang=function(){const s=igS();if(!document.getElementById('igCss')){const c=document.createElement('style');c.id='igCss';c.textContent='.vcol{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;padding:0 .35em;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:.7em;line-height:1.15;font-weight:600}.vcol>span{min-width:1.2em;text-align:center}.vpf{position:relative;display:inline-block;font-style:italic;font-weight:600;padding-top:.25em}.vpf:after{content:"→";position:absolute;left:50%;top:-.45em;transform:translateX(-50%);font-size:.75em;font-style:normal}.igAns{align-items:center}.vin{padding:.2em .4em;gap:4px}.vin input{width:3.2em;text-align:center}#igHov .vcol{line-height:1.05}.igLb{position:absolute;font:400 clamp(10px,1.5vw,14px)/1 var(--px);color:#fff3d6;background:#140a04d9;border:1px solid #8a6a3a;border-radius:3px;padding:3px 5px;white-space:nowrap}';document.head.appendChild(c)}layer.classList.add('night');try{quest()}catch(e){}GI.known=new Set();for(let i=0;i<Math.min(s.irr,IG_STEPS.length);i++){const st=IG_STEPS[i],k=IG_SEG.findIndex(([a,b])=>a===st.at&&b===st.to);GI.known.add(k)}
+ENTER.irrgang=function(){igBereit();const s=igS();igCss();layer.classList.add('night');try{quest()}catch(e){}GI.known=new Set();for(let i=0;i<Math.min(s.irr,IG_STEPS.length);i++){const st=IG_STEPS[i],k=IG_SEG.findIndex(([a,b])=>a===st.at&&b===st.to);GI.known.add(k)}
   const cur=IG_STEPS[Math.min(s.irr,IG_STEPS.length-1)];GI.pos=s.irr>=IG_STEPS.length?IG_N.G.slice():IG_N[cur.at].slice();GI.anim=null;GI.arrow=null;GI.hover=null;
   // Klickfläche fürs Zeigen eines Vektors
   const hz=document.createElement('div');hz.className='igKlick';hz.style.cssText='position:absolute;inset:0;z-index:2';layer.appendChild(hz);
@@ -106,9 +122,9 @@ function igAufgabe(){const s=igS(),st=IG_STEPS[s.irr];if(!st)return;['dWho','dTx
   const at=st.at,von=IG_N[at],t=$('task');t.classList.add('show');let txt='';
   if(st.art==='lesen')txt=st.dim===3?_`Du bist jetzt auf der oberen Ebene (z = 1). Ein Gang führt von <b>${at}</b> zur nächsten Kammer. Lies den Vektor mit drei Komponenten ab.`:_`Ein Gang führt von <b>${at}</b> zur nächsten Kammer. Lies den Vektor ab, der dorthin führt. Zähle die Kreidepunkte in x- und y-Richtung.`;
   if(st.art==='zeichnen')txt=_`Drei Gänge verschwinden im Dunkeln. An der Wand steht mit Kreide: ${igVec('v',st.v)}. Klicke auf den Punkt, zu dem dich ${igVn('v')} von <b>${at}</b> aus führt.`;
-  if(st.art==='kombi')txt=_`In den Fels geritzt: ${igVec('a',[1,1])} und ${igVec('b',[1,-1])}. Darunter: «Weiter mit ${'2·'+igVn('a')+' + '+igVn('b')}». Welcher Vektor ist das?`;
-  if(st.art==='schacht')txt=_`Eine Leiter führt durch einen schrägen Schacht hinauf zur Kammer <b>E(5; 3; 1)</b>. Du stehst in <b>C(5; 5; 0)</b>. Welcher Vektor ${igVn('CE')} führt von C nach E?`;
-  if(st.art==='gegen')txt=_`Auf dem Boden steht: «Von hier aus führt der Vektor ${'−'+igVn('a')} zum Ausgang, mit ${igVec('a',[1,2,0])}.» Welcher Vektor ist das?`;
+  if(st.art==='kombi')txt=_`In den Fels geritzt: ${igVec('a',st.a)} und ${igVec('b',st.b)}. Darunter: «Weiter mit ${st.k+'·'+igVn('a')+(st.m>0?' + ':' − ')+igVn('b')}». Welcher Vektor ist das?`;
+  if(st.art==='schacht')txt=_`Eine Leiter führt durch einen schrägen Schacht hinauf zur Kammer <b>E(${IG_N.E.join('; ')})</b>. Du stehst in <b>C(${IG_N.C.join('; ')})</b>. Welcher Vektor ${igVn('CE')} führt von C nach E?`;
+  if(st.art==='gegen')txt=_`Auf dem Boden steht: «Von hier aus führt der Vektor ${'−'+igVn('a')} zum Ausgang, mit ${igVec('a',st.a)}.» Welcher Vektor ist das?`;
   const inp=st.art==='zeichnen'?'':`<form class="ans igAns" id="igF"><span class="unit">${igVn('v')} =</span><span class="vcol vin">${['x','y','z'].slice(0,st.dim).map(c=>`<input id="ig${c}" inputmode="numeric" autocomplete="off" aria-label="${c}">`).join('')}</span><button class="main">${_`Gehen`}</button></form>`;
   t.innerHTML=`<div class="panel order"><p class="goal">${_`KAPITEL 7 · IRRGANG`} · ${_`Schritt ${s.irr+1} von ${IG_STEPS.length}`}</p><p>${txt}</p>${inp}<div id="igRes"></div></div>`;
   const f=$('igF');if(f){f.onsubmit=e=>{e.preventDefault();const v=['x','y','z'].slice(0,st.dim).map(c=>parseNum($('ig'+c).value));if(v.some(x=>!isFinite(x))){$('igRes').innerHTML=_`<p class="verdict no">Gib alle Komponenten ein.</p>`;return}igPruefen(st.dim===2?[...v,0]:v)};$('igx').focus({preventScroll:true})}
@@ -123,7 +139,8 @@ function igPruefen(v){const s=igS(),st=IG_STEPS[s.irr];if(!st||GI.anim)return;co
   else{s.irrOel=Math.max(0,s.irrOel-1);save();GI.wackel=8;GI.arrow=[GI.pos.slice(),ziel];GI.arrow.t0=performance.now();setTimeout(()=>{GI.arrow=null},1200);
     const t=v.slice(0,st.dim||2);
     if(s.irrOel>0)$('igRes')&&($('igRes').innerHTML=_`<p class="verdict no">${igCol(t)} führt in den Fels. Die Laterne flackert, das Öl wird knapp. Versuch es nochmals.</p>`);
-    else{$('task').classList.remove('show');say(_`Erzähler`,_`Die Laterne geht aus. Im Dunkeln tastest du dich zurück zur Leiter und füllst Öl nach. Noch einmal von vorn.`,[[_`Neu beginnen`,()=>{s.irr=0;s.irrOel=IG_OEL;save();go('irrgang')}]])}}}
+    else{$('task').classList.remove('show');say(_`Erzähler`,_`Die Laterne geht aus. Im Dunkeln tastest du dich zurück zur Leiter und füllst Öl nach. Noch einmal von vorn.`,[[_`Neu beginnen`,()=>{s.irr=0;s.irrOel=IG_OEL;s.irrSeed=0;save();go('irrgang')}]])}}}
 
+function igCss(){if(!document.getElementById('igCss')){const c=document.createElement('style');c.id='igCss';c.textContent='.vcol{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;padding:0 .35em;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:.7em;line-height:1.15;font-weight:600}.vcol>span{min-width:1.2em;text-align:center}.vpf{position:relative;display:inline-block;font-style:italic;font-weight:600;padding-top:.25em}.vpf:after{content:"→";position:absolute;left:50%;top:-.45em;transform:translateX(-50%);font-size:.75em;font-style:normal}.igAns{align-items:center}.vin{padding:.2em .4em;gap:4px}.vin input{width:3.2em;text-align:center}#igHov .vcol{line-height:1.05}.igLb{position:absolute;font:400 clamp(10px,1.5vw,14px)/1 var(--px);color:#fff3d6;background:#140a04d9;border:1px solid #8a6a3a;border-radius:3px;padding:3px 5px;white-space:nowrap}';document.head.appendChild(c)}}
 function igEnde(){if(typeof fluchtEnde==='function')fluchtEnde()}
 if(typeof TRACKS!=='undefined'&&TRACKS.geheimgang)TRACKS.irrgang=TRACKS.geheimgang;

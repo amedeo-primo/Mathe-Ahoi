@@ -5975,12 +5975,12 @@
 "Written on the floor: «From here the vector {0} leads to the exit, with {1}.» Which vector is that?",
 "Sul pavimento c'è scritto: «Da qui il vettore {0} porta all'uscita, con {1}.» Quale vettore è?"
 ],
-"Eine Leiter führt durch einen schrägen Schacht hinauf zur Kammer <b>E(5; 3; 1)</b>. Du stehst in <b>C(5; 5; 0)</b>. Welcher Vektor {0} führt von C nach E?": [
-"A ladder leads up through a sloping shaft to chamber <b>E(5; 3; 1)</b>. You are standing in <b>C(5; 5; 0)</b>. Which vector {0} leads from C to E?",
-"Una scala sale attraverso un pozzo inclinato fino alla camera <b>E(5; 3; 1)</b>. Ti trovi in <b>C(5; 5; 0)</b>. Quale vettore {0} porta da C a E?"
-],
 "<p class=\"verdict no\">{0} führt in den Fels. Die Laterne flackert, das Öl wird knapp. Versuch es nochmals.</p>": [
 "<p class=\"verdict no\">{0} leads into solid rock. The lantern flickers, the oil is running low. Try again.</p>",
 "<p class=\"verdict no\">{0} porta dentro la roccia. La lanterna tremola, l'olio sta finendo. Riprova.</p>"
+],
+"Eine Leiter führt durch einen schrägen Schacht hinauf zur Kammer <b>E({0})</b>. Du stehst in <b>C({1})</b>. Welcher Vektor {2} führt von C nach E?": [
+"A ladder leads up through a sloping shaft to chamber <b>E({0})</b>. You are standing in <b>C({1})</b>. Which vector {2} leads from C to E?",
+"Una scala sale attraverso un pozzo inclinato fino alla camera <b>E({0})</b>. Ti trovi in <b>C({1})</b>. Quale vettore {2} porta da C a E?"
 ]
 }
