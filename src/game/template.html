@@ -1282,10 +1282,19 @@ function drawMap(){
     const img=x.createImageData(320,180),A=img.data;const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
     const C={deep:hex('#2a5a80'),deep2:hex('#2e6086'),mid:hex('#356e94'),shal:hex('#4e94aa'),shal2:hex('#6aaeb8'),foam:hex('#e4f0f0'),sand:hex('#f0d49a'),sand2:hex('#e2c080'),sandW:hex('#d4ac6a'),gr:hex('#5fae4a'),gr2:hex('#4f9c3c'),gr3:hex('#76c25a'),grE:hex('#3f8a35')};
     for(let y=0;y<180;y++)for(let X=0;X<320;X++){const d=islD(X*3/32,y*3/32),n=hsh(X,y),ch=(X+y)%2;let col;
-      if(d>1.22)col=(n<.04?C.deep2:C.deep);else if(d>1.1)col=ch?C.mid:C.deep;else if(d>1.04)col=n<.5?C.shal:C.mid;else if(d>1.0)col=d>1.02?C.shal2:C.foam;
+      if(TESTLAUF&&d>1.0&&d<1.24){const u=Math.pow((d-1.0)/.24,.8),B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],dd=B4[(y&3)*4+(X&3)]/16,S=[[120,222,206],[88,200,200],[64,170,190],[52,130,166],[44,98,134]],k=Math.min(S.length-2,Math.floor(u*(S.length-1))),f=u*(S.length-1)-k;col=f>dd?S[k+1]:S[k];
+        if(d<1.012)col=C.foam;else if(Math.abs(d-1.045-Math.sin(X/7+y/5)*.006)<.004&&((X+y)>>2)%3)col=[214,240,236]}
+      else if(d>1.22)col=(n<.04?C.deep2:C.deep);else if(d>1.1)col=ch?C.mid:C.deep;else if(d>1.04)col=n<.5?C.shal:C.mid;else if(d>1.0)col=d>1.02?C.shal2:C.foam;
       else if(d>.96)col=C.sandW;else if(d>.76)col=n<.12?C.sand2:C.sand;else if(d>.74)col=C.grE;else{const lf=Math.sin(X/19+Math.sin(y/13)*1.7)*Math.cos(y/11-X/37);col=lf>.5?(n<.3?C.gr:C.gr3):lf<-.55?(n<.35?C.grE:C.gr2):(n<.18?C.gr2:(n>.93?C.gr3:C.gr));if(d>.7&&y>ISL.cy*32/3&&n<.5)col=C.gr2}
       const i=(y*320+X)*4;A[i]=col[0];A[i+1]=col[1];A[i+2]=col[2];A[i+3]=255}
     x.putImageData(img,0,0);
+    if(TESTLAUF){sd=77;// Wiese: Grasbüschel, Blumen, kleine Flecken; Schattierung nach rechts unten
+      for(let i=0;i<1400;i++){const px=rnd()*320|0,py=rnd()*180|0,d=islD(px*3/32,py*3/32);if(d>.72)continue;const r=rnd();
+        if(r<.55){P(px,py,1,1,'#8ad06a');P(px-1,py+1,1,1,'#4f9c3c');P(px+1,py+1,1,1,'#4f9c3c')}
+        else if(r<.8)P(px,py,2,1,rnd()<.5?'#6cbc52':'#469036');
+        else if(r<.86)P(px,py,1,1,['#fff4c0','#f8d040','#e88ab8','#ffffff'][rnd()*4|0]);
+        else P(px,py,3,2,'rgba(30,70,20,.12)')}
+      const ID=x.getImageData(0,0,320,180),D=ID.data;for(let y=0;y<180;y++)for(let X=0;X<320;X++){const d=islD(X*3/32,y*3/32);if(d>.74)continue;const dx=X*3/32-ISL.cx,dy=y*3/32-ISL.cy,sh=(dx/ISL.rx+dy/ISL.ry)*.07;const i=(y*320+X)*4;for(let k=0;k<3;k++)D[i+k]=Math.max(0,Math.min(255,D[i+k]*(1-sh)))}x.putImageData(ID,0,0)}
     // Grasflecken und Wellenlinien im tiefen Wasser
     sd=31;for(let i=0;i<40;i++){const px=60+rnd()*200,py=30+rnd()*120;if(islD(px*3/32,py*3/32)<.66){P(px,py,6+rnd()*8,3,'#4f9c3c');P(px+2,py-1,4,1,'#4f9c3c')}}
     for(let i=0;i<120;i++){const px=rnd()*316,py=rnd()*178;if(islD(px*3/32,py*3/32)>1.25)P(px,py,3+rnd()*4,1,rnd()<.5?'#3a6c90':'#4a7c9e')}
@@ -1315,7 +1324,16 @@ function drawMap(){
     P(55,108,2,5,'#6a5a5a');P(54,107,4,1,'#3a3a44');
     // Palmen und Bäume
     const palm=(px,py)=>{for(let k=0;k<12;k++)P(px+Math.round(Math.sin(k/6)*1.5),py-k,2,1,k%3?'#8a5a2b':'#6b4220');const t=py-12;[[-7,0],[-5,-2],[2,-2],[4,0],[-4,1],[1,1]].forEach(([dx,dy])=>{P(px+dx,t+dy,5,2,'#2f8f3a');P(px+dx+1,t+dy+2,3,1,'#1f6b2a')});P(px,t,3,2,'#6b4220');P(px-2,py,6,1,'#00000022')};
-    const tree=(px,py,c1,c2)=>{P(px-1,py-3,2,4,'#6b4220');P(px-5,py-10,10,7,c1);P(px-4,py-12,8,2,c1);P(px-3,py-10,3,2,c2);P(px-5,py-3,10,1,'#00000033')};
+    const treeAlt=(px,py,c1,c2)=>{P(px-1,py-3,2,4,'#6b4220');P(px-5,py-10,10,7,c1);P(px-4,py-12,8,2,c1);P(px-3,py-10,3,2,c2);P(px-5,py-3,10,1,'#00000033')};
+    const tree=TESTLAUF?(px,py,c1,c2)=>{px=Math.round(px);py=Math.round(py);const kind=hsh(px,py*3);
+      // Schlagschatten nach rechts unten
+      for(let k=0;k<4;k++)P(px-3+k,py+k*.5,9-k,1,'rgba(20,40,10,.28)');
+      if(kind<.28){// Nadelbaum
+        P(px,py-2,1,3,'#5e3a1a');for(let r=0;r<4;r++){const w=7-r*2,yy=py-3-r*3;P(px-(w>>1),yy,w,2,r%2?'#1f5a2a':'#24683a');P(px-(w>>1),yy,1,1,'#3a8a4a');P(px+(w>>1),yy+1,1,1,'#123e1c')}P(px,py-15,1,2,'#24683a')}
+      else{// Laubbaum: runde Krone, Licht von links oben
+        P(px-1,py-3,2,4,'#6b4220');P(px,py-3,1,4,'#4a2c14');const R0=kind<.6?5:4,cy=py-4-R0;
+        for(let yy=-R0;yy<=R0;yy++){const w=Math.round(Math.sqrt(R0*R0-yy*yy)+.3);for(let xx=-w;xx<=w;xx++){const l=(-xx-yy)/(R0*1.4),n2=hsh(px+xx,cy+yy);let c=l>.45?c2:l<-.35?'#174d22':c1;if(n2<.12)c=l>0?c1:'#174d22';if(n2>.94&&l>.2)c='#7ac25a';P(px+xx,cy+yy,1,1,c)}}
+        if(kind>.85)P(px+1,cy-1,1,1,'#e0343c')}}:treeAlt;
     const busy=[[44,124,26],[240,64,30],[280,112,16],[115,130,30],[254,136,30],...FOG.map(f=>[f[0]*32/3,f[1]*32/3,16])];const free=(px,py)=>!busy.some(([bx,by,r])=>Math.hypot(px-bx,py-by)<r);
     for(let k=0;k<64;k++){const t=k/64*Math.PI*2;let px=0,py=0;for(let rr=1.3;rr>0;rr-=.01){px=(ISL.cx+Math.cos(t)*ISL.rx*rr)*32/3;py=(ISL.cy+Math.sin(t)*ISL.ry*rr)*32/3;if(islD(px*3/32,py*3/32)<.86)break}
       if(k%4===0&&py>18&&free(px,py)&&!nearWay(px,py))palm(px,py+4);else if(k%9===2&&free(px,py)){P(px,py+2,3,2,'#e0343c');P(px+1,py+1,1,1,'#e0343c')}}
@@ -1378,7 +1396,7 @@ function drawMap(){
      for(let y=0;y<180;y++)for(let X=0;X<320;X++){const i=(y*320+X)*4,d=islD(X*3/32,y*3/32),n=hsh(X,y);let r=D[i],gg=D[i+1],b=D[i+2];
        const pr=241-n*14,pg=225-n*14,pb=186-n*12;
        const water=b>r+25&&b>=gg-6;
-       if(d>1.0&&water){const w=Math.max(.5,.8-(d-1)*1.2);r=pr*(1-w)+58*w;gg=pg*(1-w)+132*w;b=pb*(1-w)+196*w;
+       if(d>1.0&&water){const w=TESTLAUF?Math.max(.62,.88-(d-1)*1.0):Math.max(.5,.8-(d-1)*1.2),u=TESTLAUF?Math.min(1,(d-1)/.2):1,tr=104+(52-104)*u,tg=200+(122-200)*u,tb=188+(184-188)*u;r=pr*(1-w)+(TESTLAUF?tr:58)*w;gg=pg*(1-w)+(TESTLAUF?tg:132)*w;b=pb*(1-w)+(TESTLAUF?tb:196)*w;
          if((d>1.045&&d<1.053)||(d>1.1&&d<1.106&&(X+y)%3)||(d>1.17&&d<1.175&&(X+y)%2)){r=r*.62;gg=gg*.6;b=b*.58}}
        else{const L=(r+gg+b)/3;r=(r*.68+L*.32)*pr/228;gg=(gg*.68+L*.32)*pg/220;b=(b*.68+L*.32)*pb/200}
        if(d>.996&&d<1.009&&water){r=70;gg=52;b=34}
