@@ -258,7 +258,7 @@ const I18N={{I18N}};
 function _(str,...v){let k=str[0];for(let i=0;i<v.length;i++)k+='{'+i+'}'+str[i+1];const t=(LANG!=='de'&&I18N[k])?I18N[k][LANG==='en'?0:1]:k;return t.replace(/\{(\d+)\}/g,(m,i)=>v[+i])}
 function tr(k){return(LANG!=='de'&&I18N[k])?I18N[k][LANG==='en'?0:1]:k}
 function musLbl(){const t=MUS.on?_`♪ an`:_`♪ aus`;$('mus').setAttribute('aria-pressed',MUS.on);
-  if(TESTLAUF){const ic=`<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><rect x="1" y="6" width="3" height="4"/><rect x="4" y="5" width="2" height="6"/><rect x="6" y="3" width="2" height="10"/>${MUS.on?'<rect x="10" y="6" width="1" height="4"/><rect x="12" y="4" width="1" height="8"/><rect x="11" y="5" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/>':'<rect x="10" y="5" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="12" y="7" width="2" height="2"/><rect x="11" y="9" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/>'}</svg>`,lab=MUS.on?_`Musik ausschalten`:_`Musik einschalten`;
+  if(TESTLAUF){const ic=`<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5h3.5L12 5v14l-5.5-4.5H3z" fill="currentColor"/>${MUS.on?'<path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`,lab=MUS.on?_`Musik ausschalten`:_`Musik einschalten`;
     for(const id of ['mus','inMus']){const b=$(id);b.innerHTML=ic;b.setAttribute('aria-label',lab);b.title=lab}return}
   $('mus').textContent=t;$('inMus').textContent=t}
 function applyStatic(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i]').forEach(el=>{el.innerHTML=tr(el.dataset.i)});document.querySelectorAll('[data-ia]').forEach(el=>{const [a,k]=el.dataset.ia.split('|');el.setAttribute(a,tr(k))});
@@ -2600,8 +2600,8 @@ $('inShip').src=boatImg;if(innerWidth>600)$('inStory').open=true;drawIntro();
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);if(window.introWeiter)introWeiter()});applyStatic();musLbl();
 $('inGo').onclick=closeIntro;$('inMus').onclick=()=>musicToggle();
 if(TESTLAUF){$('intro').classList.add('tlI');
-  window.introWeiter=()=>{const old=$('inWeiter');if(old)old.remove();if(!P())return;const ch=logChapters(),c=ch.filter(c=>c.open&&!c.done).pop()||ch[ch.length-1],d=document.createElement('div');d.id='inWeiter';
-    d.innerHTML=_`<p class="inwer">Weiter als <b>${esc(db.cur)}</b> · ${c?c.t:''}</p><button id="inNeu">Andere Person oder neues Spiel</button>`;$('inGo').textContent=_`Weiterspielen`;$('inGo').closest('.inbtn').after(d);
+  window.introWeiter=()=>{const old=$('inWeiter');if(old)old.remove();if(!P())return;const d=document.createElement('div');d.id='inWeiter';
+    d.innerHTML=_`<p class="inwer">Weiter als <b>${esc(db.cur)}</b></p><button id="inNeu">Andere Person oder neues Spiel</button>`;$('inGo').textContent=_`Weiterspielen`;$('inGo').closest('.inbtn').after(d);
     $('inNeu').onclick=()=>{$('intro').classList.add('hide');openWho()}};
   setTimeout(()=>{try{introWeiter()}catch(e){}},0)}
 {{SLOT}}
