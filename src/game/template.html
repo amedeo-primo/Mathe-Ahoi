@@ -167,6 +167,37 @@ header .sign .anc{width:24px;height:24px;flex:none;filter:drop-shadow(2px 2px 0 
 #ov .plist{display:grid;gap:8px;margin:10px 0}
 #ov .plist button{display:flex;justify-content:space-between}
 #ov input{font:18px var(--ui);min-height:44px;padding:0 10px;border:2px solid var(--edge);border-radius:4px;flex:1}
+
+/* Testlauf: kompakte Leiste */
+body.tlUI header .byline{display:none}
+body.tlUI header{grid-template-columns:1fr;align-items:center;gap:4px;margin-bottom:10px}body.tlUI header .sign{margin:-4px 0}
+body.tlUI header .sign{transform:scale(.8);transform-origin:left center}
+body.tlUI .hud{grid-column:auto;padding:6px 8px;gap:8px;flex-wrap:nowrap;align-items:center;position:relative}
+body.tlUI .avbtns{display:none!important}
+body.tlUI .avhead{flex-direction:row;padding:2px 8px 2px 2px;gap:6px;box-shadow:0 0 0 2px var(--edge);border-width:2px}
+body.tlUI .avhead #avHeadImg,body.tlUI .avhead svg{width:38px;height:38px}
+body.tlUI .avhead small{text-align:left}
+body.tlUI .avhead{display:grid;grid-template-columns:38px auto;grid-template-rows:auto auto;column-gap:6px}
+body.tlUI .avhead #avHeadImg{grid-row:1/3}
+body.tlUI header .hud .hudr{flex:1 1 auto;display:flex;flex-wrap:nowrap;gap:8px;align-items:center}
+body.tlUI header .hud .hcol{display:contents}
+body.tlUI header .hud .hudr .chip{flex:1 1 auto;min-width:max-content;min-height:40px;padding:4px 12px;overflow:visible}
+body.tlUI #setBtn{margin-left:auto}
+body.tlUI .musbox{display:none}
+body.tlUI #setBtn{flex:0 0 auto;min-width:44px;min-height:40px;padding:4px 10px}
+body.tlUI #setBtn svg{display:block}
+body.tlUI #setMenu{position:absolute;right:6px;top:calc(100% + 8px);z-index:30;display:none;flex-direction:column;gap:8px;padding:12px;min-width:220px;background:linear-gradient(#3e2412,#2a1608);border:3px solid var(--gold);border-radius:8px;box-shadow:0 0 0 3px var(--edge),4px 4px 0 3px #0006}
+body.tlUI #setMenu.show{display:flex}
+body.tlUI #setMenu .lang{display:flex;gap:6px}body.tlUI #setMenu .lang button{flex:1}
+body.tlUI #setMenu>button{width:100%;min-height:40px}
+body.tlUI #setMenu #mus{display:flex;align-items:center;justify-content:center;gap:8px}
+@media(max-width:700px){body.tlUI header{grid-template-columns:1fr}body.tlUI header .sign{transform:scale(.7)}body.tlUI .hud{flex-wrap:wrap}body.tlUI header .hud .hudr{display:grid;grid-template-columns:1fr 1fr 44px;flex:1 1 100%}body.tlUI header .hud .hudr .chip{min-width:0}body.tlUI .coinbox .chip:first-child{order:1}body.tlUI #inv{order:2}body.tlUI #setBtn{order:3;margin:0}body.tlUI #shopBtn{order:4}body.tlUI #logBtn{order:5}body.tlUI .avbox{flex:1 1 100%}
+ body.tlUI .coinbox .chip>span[data-i],body.tlUI .inv>span{display:none}body.tlUI .hcol .chip{padding:4px 6px}body.tlUI .inv img{width:24px;height:24px}
+ body.tlUI .quest{left:auto;right:1.2%}}
+/* Karte: Ortsnamen auf Holzschildern */
+body.tlUI #stage[data-sc=karte] .tag{font-size:11px;padding:4px 8px 5px;color:#fff3d6;background:repeating-linear-gradient(0deg,#6b4220 0 3px,#5a3618 3px 4px);border:2px solid #2a1608;border-radius:3px;box-shadow:0 2px 0 #140a04,inset 0 1px 0 #a8743c;text-shadow:1px 1px 0 #140a04;transition:transform .15s}
+body.tlUI #stage[data-sc=karte] .tag.hov{transform:translate(-50%,-100%) scale(1.15);background:repeating-linear-gradient(0deg,#8a5a2c 0 3px,#6b4220 3px 4px);color:#ffd34d}
+@media(max-width:700px){body.tlUI #stage[data-sc=karte] .tag{font-size:8px;padding:2px 4px 3px}}
 </style>
 </head>
 <body>
@@ -1622,7 +1653,7 @@ const orb=a=>[ORB.cx+ORB.rx*Math.cos(a*Math.PI/180),ORB.cy-ORB.ry*Math.sin(a*Mat
 const POS={hafen:orb(ANG.hafen),grotte:orb(ANG.grotte),turm:orb(ANG.turm)};
 let boatAt='hafen';
 const boatImg=pix(24,24,R=>{R(3,15,18,4,'#7a4a24');R(5,19,14,2,'#5e3a1a');R(11,3,2,12,'#3a2414');R(5,5,6,8,'#f4ecd6');R(13,4,7,9,'#f4ecd6');R(11,1,5,3,'#140a04');R(13,2,1,1,'#fff')});
-function go(sc){try{useEnd()}catch(e){}scene=sc;if(bg.width!==320){bg.width=320;bg.height=180}layer.innerHTML='';layer.classList.remove('night','warm');status.textContent='';$('task').classList.remove('show');$('task').innerHTML='';CUR=null;$('dark').style.background='none';SCN[sc]();(ENTER[sc]||(()=>{}))();if(P()&&S().verhaftet&&!['gefaengnis','zelle','geheimgang'].includes(sc)){const EX=['Zurück zur Karte','Zur Karte','Zurück ins Dorf','Zum Dorf','Zum Hafen','Zum Leuchtturm','Zur Schatzhöhle'];layer.querySelectorAll('.hs').forEach(h=>{if(EX.includes(h.dataset.k))h.remove()});layer.querySelectorAll('.tag').forEach(e=>{if(/^←|→$/.test(e.textContent.trim()))e.remove()});const kb=document.createElement('button');kb.className='kerkerBtn';const stol=S().gangOffen;kb.dataset.k=stol?'Zurück in den Stollen':'Zurück in den Kerker';kb.textContent=stol?_`⛏ Zurück in den Stollen`:_`⛓ Zurück in den Kerker`;kb.onclick=()=>{if(busy)return;if(stol){if(typeof GL!=='undefined')GL.unten=true;go('geheimgang')}else go('gefaengnis')};layer.appendChild(kb)}musicPlay(sc)}
+function go(sc){try{useEnd()}catch(e){}scene=sc;$('stage').dataset.sc=sc;if(bg.width!==320){bg.width=320;bg.height=180}layer.innerHTML='';layer.classList.remove('night','warm');status.textContent='';$('task').classList.remove('show');$('task').innerHTML='';CUR=null;$('dark').style.background='none';SCN[sc]();(ENTER[sc]||(()=>{}))();if(P()&&S().verhaftet&&!['gefaengnis','zelle','geheimgang'].includes(sc)){const EX=['Zurück zur Karte','Zur Karte','Zurück ins Dorf','Zum Dorf','Zum Hafen','Zum Leuchtturm','Zur Schatzhöhle'];layer.querySelectorAll('.hs').forEach(h=>{if(EX.includes(h.dataset.k))h.remove()});layer.querySelectorAll('.tag').forEach(e=>{if(/^←|→$/.test(e.textContent.trim()))e.remove()});const kb=document.createElement('button');kb.className='kerkerBtn';const stol=S().gangOffen;kb.dataset.k=stol?'Zurück in den Stollen':'Zurück in den Kerker';kb.textContent=stol?_`⛏ Zurück in den Stollen`:_`⛓ Zurück in den Kerker`;kb.onclick=()=>{if(busy)return;if(stol){if(typeof GL!=='undefined')GL.unten=true;go('geheimgang')}else go('gefaengnis')};layer.appendChild(kb)}musicPlay(sc)}
 const ENTER={
  karte(){
   if(P()&&!S().strand){go('strand');return}
@@ -2617,6 +2648,13 @@ if(INTRO_NEU){$('intro').classList.add('tlI');
   setTimeout(()=>{try{introWeiter()}catch(e){}},0)}
 {{SLOT}}
 {{ONLINE}}
+if(TESTLAUF){document.body.classList.add('tlUI');const hr=document.querySelector('.hudr'),b=document.createElement('button');b.id='setBtn';b.className='chip';b.setAttribute('aria-label',_`Einstellungen`);b.title=_`Einstellungen`;
+  b.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>';hr.appendChild(b);
+  const m=document.createElement('div');m.id='setMenu';m.setAttribute('role','menu');document.querySelector('.hud').appendChild(m);
+  m.appendChild(document.querySelector('.hudlang'));m.appendChild($('mus'));m.appendChild($('who'));m.appendChild($('restart'));
+  b.onclick=e=>{e.stopPropagation();m.classList.toggle('show')};document.addEventListener('click',e=>{if(!m.contains(e.target)&&e.target!==b)m.classList.remove('show')});
+  // Karte: Schild unter dem Mauszeiger hervorheben
+  $('stage').addEventListener('mousemove',e=>{if(scene!=='karte')return;const h=e.target.closest('.hs');document.querySelectorAll('#stage .tag.hov').forEach(t=>t.classList.remove('hov'));if(!h)return;const r=h.getBoundingClientRect();let best=null,bd=1e9;document.querySelectorAll('#stage .tag').forEach(t=>{const q=t.getBoundingClientRect(),d=Math.hypot((q.left+q.right)/2-(r.left+r.right)/2,q.bottom-r.top);if(d<bd){bd=d;best=t}});if(best&&bd<r.height*1.2+40)best.classList.add('hov')})}
 hud();go(startScene());
 </script>
 </body>
