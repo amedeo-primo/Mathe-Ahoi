@@ -102,6 +102,7 @@ header .hud .coinbox{flex-basis:180px}header .hud .invbox{flex:2 1 200px}header 
 .inlogo{position:relative;margin:0;padding:14px 30px 18px;font:400 clamp(24px,5.2vw,54px)/1 var(--px);max-width:92vw;color:#ffd34d;letter-spacing:2px;text-shadow:0 4px 0 #b8862a,4px 8px 0 #140a04,-3px 0 0 #140a04,3px 0 0 #140a04,0 -3px 0 #140a04;background:repeating-linear-gradient(0deg,#6b4220 0 10px,#5a3618 10px 12px);border:4px solid #2a1a0c;border-radius:6px;box-shadow:0 0 0 3px #b8862a,6px 8px 0 #0008;transform:rotate(-2deg);animation:logoIn .9s cubic-bezier(.2,1.4,.4,1) both}
 .inlogo:before,.inlogo:after{content:'';position:absolute;top:50%;width:10px;height:10px;background:#c8c8d0;border:2px solid #2a2a34;border-radius:50%;transform:translateY(-50%)}.inlogo:before{left:8px}.inlogo:after{right:8px}
 .inby{position:relative;margin:16px 0 0;padding:6px 14px;font:400 clamp(14px,2.1vw,19px)/1.3 var(--ui);color:#fff3d6;background:#140a04b8;border-radius:4px;text-shadow:1px 1px 0 #140a04;text-align:center;max-width:92vw}
+#intro.tlI .inlogo small{line-height:1.5;margin-top:6px}@media(max-width:600px){#intro.tlI .inlogo small{font-size:clamp(8px,2.4vw,11px);letter-spacing:0}}@media(max-aspect-ratio:11/10){#intro.tlI{justify-content:flex-start}#intro.tlI .inlogo{margin-bottom:3vh}#intro.tlI .inby{margin-top:4px}#intro.tlI .incred{margin-top:auto}}#inWeiter .inwer{margin:10px 0 6px;font:400 14px/1.35 var(--ui);color:#3a200c}#inWeiter button{font-size:13px;padding:6px 12px}#intro.tlI #inMus{display:inline-flex;align-items:center;justify-content:center;min-width:44px}
 .inlogo small{display:block;margin-top:10px;font:400 clamp(9px,1.6vw,13px) var(--px);color:#fff3d6;text-shadow:2px 2px 0 #140a04;letter-spacing:1px}
 @keyframes logoIn{from{transform:translateY(-60px) rotate(-8deg);opacity:0}}
 .incred{position:relative;text-align:center;font:400 14px/1.5 var(--ui);color:#ead8b0;text-shadow:1px 1px 0 #000;max-width:700px}.incred details{display:inline}.incred summary{cursor:pointer}
@@ -256,7 +257,10 @@ let LANG='de';try{LANG=localStorage.getItem('pinsel_lang')||(/^it/.test(navigato
 const I18N={{I18N}};
 function _(str,...v){let k=str[0];for(let i=0;i<v.length;i++)k+='{'+i+'}'+str[i+1];const t=(LANG!=='de'&&I18N[k])?I18N[k][LANG==='en'?0:1]:k;return t.replace(/\{(\d+)\}/g,(m,i)=>v[+i])}
 function tr(k){return(LANG!=='de'&&I18N[k])?I18N[k][LANG==='en'?0:1]:k}
-function musLbl(){const t=MUS.on?_`♪ an`:_`♪ aus`;$('mus').textContent=t;$('mus').setAttribute('aria-pressed',MUS.on);$('inMus').textContent=t}
+function musLbl(){const t=MUS.on?_`♪ an`:_`♪ aus`;$('mus').setAttribute('aria-pressed',MUS.on);
+  if(TESTLAUF){const ic=`<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><rect x="1" y="6" width="3" height="4"/><rect x="4" y="5" width="2" height="6"/><rect x="6" y="3" width="2" height="10"/>${MUS.on?'<rect x="10" y="6" width="1" height="4"/><rect x="12" y="4" width="1" height="8"/><rect x="11" y="5" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/>':'<rect x="10" y="5" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="12" y="7" width="2" height="2"/><rect x="11" y="9" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/>'}</svg>`,lab=MUS.on?_`Musik ausschalten`:_`Musik einschalten`;
+    for(const id of ['mus','inMus']){const b=$(id);b.innerHTML=ic;b.setAttribute('aria-label',lab);b.title=lab}return}
+  $('mus').textContent=t;$('inMus').textContent=t}
 function applyStatic(){document.documentElement.lang=LANG;document.querySelectorAll('[data-i]').forEach(el=>{el.innerHTML=tr(el.dataset.i)});document.querySelectorAll('[data-ia]').forEach(el=>{const [a,k]=el.dataset.ia.split('|');el.setAttribute(a,tr(k))});
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG))}
 function setLang(l){LANG=l;if(window.onLang)setTimeout(window.onLang,0);try{localStorage.setItem('pinsel_lang',l)}catch(e){}applyStatic();musLbl();hud();if($('shopOv').classList.contains('show'))renderShop();
@@ -2581,7 +2585,7 @@ function drawIntro(t){t=t||0;const c=$('inCv'),x=c.getContext('2d'),P=(a,b,w,h,c
   [[40,30,1],[70,22,1.3],[120,40,.8]].forEach(([x0,y0,sp],i)=>{const bx=Math.round((x0+t*sp*.7)%360)-20,by=Math.round(y0+Math.sin(t/7+i*2)*2),up=((t+i*2)>>2)%2,cl='#1a1030';
     P(bx+3,by,1,1,cl);if(up){P(bx,by-2,1,1,cl);P(bx+1,by-1,2,1,cl);P(bx+4,by-1,2,1,cl);P(bx+6,by-2,1,1,cl)}else{P(bx,by,3,1,cl);P(bx+4,by,3,1,cl);P(bx,by+1,1,1,cl);P(bx+6,by+1,1,1,cl)}});
   // Galeone im Vordergrund, schaukelt, Abendlicht von rechts
-  {const b=Math.round(Math.sin(t/9)*1.5),rl=Math.sin(t/11)*.04,sx=innerWidth>innerHeight*1.1?30:104,sy=140+b,hull=X=>Math.round(sy+Math.pow(Math.abs(X-sx-34)/34,2)*-6+(X-sx)*rl);
+  {const b=Math.round(Math.sin(t/9)*1.5),rl=Math.sin(t/11)*.04,sx=innerWidth>innerHeight*1.1?30:(TESTLAUF?122:104),sy=(TESTLAUF&&innerWidth<=innerHeight*1.1?160:140)+b,hull=X=>Math.round(sy+Math.pow(Math.abs(X-sx-34)/34,2)*-6+(X-sx)*rl);
    for(let X=sx;X<sx+70;X++){const top=hull(X)-(X<sx+16?8:0)-(X>sx+60?4:0),bot=sy+12+b-Math.round(Math.pow(Math.abs(X-sx-36)/36,1.6)*8);for(let y=top;y<bot;y++){const o=y-top;let col=o%4===0?'#2a160a':(X>sx+46?'#8a5228':'#5e3a1a');if(o<2)col='#c88a4a';if(o===5&&X>sx+18&&X<sx+58&&(X-sx)%7<3)col='#140a04';P(X,y,1,1,col)}}
    for(let X=sx+4;X<sx+68;X+=3)P(X,hull(X)-3-(X<sx+16?8:0),1,3,'#3a2414');P(sx,hull(sx)-10,16,1,'#c88a4a');
    for(let X=sx+2;X<sx+68;X++){const bot=sy+12+b-Math.round(Math.pow(Math.abs(X-sx-36)/36,1.6)*8);if(hsh(X,t>>1)<.65)P(X,bot,1,1,'#ffe8d0');for(let k=2;k<12;k+=2){if(hsh(X,k*7+(t>>2))<.5-k*.03)P(X+Math.round(Math.sin(k+t/4)),bot+k,2,1,k<6?'#3a2030':'#4a3050')}}
@@ -2593,8 +2597,13 @@ function drawIntro(t){t=t||0;const c=$('inCv'),x=c.getContext('2d'),P=(a,b,w,h,c
   if(t===0&&!RM){let k=0;clearInterval(drawIntro.tm);drawIntro.tm=setInterval(()=>{if($('intro').classList.contains('hide')){clearInterval(drawIntro.tm);return}drawIntro(++k)},110)}}
 function closeIntro(){$('intro').classList.add('hide');if(!P())openWho()}
 $('inShip').src=boatImg;if(innerWidth>600)$('inStory').open=true;drawIntro();
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));applyStatic();musLbl();
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);if(window.introWeiter)introWeiter()});applyStatic();musLbl();
 $('inGo').onclick=closeIntro;$('inMus').onclick=()=>musicToggle();
+if(TESTLAUF){$('intro').classList.add('tlI');
+  window.introWeiter=()=>{const old=$('inWeiter');if(old)old.remove();if(!P())return;const ch=logChapters(),c=ch.filter(c=>c.open&&!c.done).pop()||ch[ch.length-1],d=document.createElement('div');d.id='inWeiter';
+    d.innerHTML=_`<p class="inwer">Weiter als <b>${esc(db.cur)}</b> · ${c?c.t:''}</p><button id="inNeu">Andere Person oder neues Spiel</button>`;$('inGo').textContent=_`Weiterspielen`;$('inGo').closest('.inbtn').after(d);
+    $('inNeu').onclick=()=>{$('intro').classList.add('hide');openWho()}};
+  setTimeout(()=>{try{introWeiter()}catch(e){}},0)}
 {{SLOT}}
 {{ONLINE}}
 hud();go(startScene());

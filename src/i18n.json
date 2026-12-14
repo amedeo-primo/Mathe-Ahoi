@@ -5886,5 +5886,21 @@
 "Zirkel und Lineal": [
 "Compass and ruler",
 "Compasso e righello"
+],
+"Musik ausschalten": [
+"Turn music off",
+"Spegni la musica"
+],
+"Musik einschalten": [
+"Turn music on",
+"Accendi la musica"
+],
+"Weiterspielen": [
+"Continue",
+"Continua"
+],
+"<p class=\"inwer\">Weiter als <b>{0}</b> · {1}</p><button id=\"inNeu\">Andere Person oder neues Spiel</button>": [
+"<p class=\"inwer\">Continue as <b>{0}</b> · {1}</p><button id=\"inNeu\">Another person or new game</button>",
+"<p class=\"inwer\">Continua come <b>{0}</b> · {1}</p><button id=\"inNeu\">Un'altra persona o nuova partita</button>"
 ]
 }
