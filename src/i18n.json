@@ -5931,22 +5931,6 @@
 "A tunnel leads from <b>{0}</b> to the next chamber. Read off the vector that leads there. Count the chalk dots in the x and y directions.",
 "Un cunicolo porta da <b>{0}</b> alla camera successiva. Leggi il vettore che porta lì. Conta i punti di gesso in direzione x e y."
 ],
-"Drei Gänge verschwinden im Dunkeln. An der Wand steht mit Kreide: <b>v = {0}</b>. Klicke auf den Punkt, zu dem dich v von <b>{1}</b> aus führt.": [
-"Three tunnels disappear into the dark. Written in chalk on the wall: <b>v = {0}</b>. Click the point that v leads to from <b>{1}</b>.",
-"Tre cunicoli spariscono nel buio. Sulla parete c'è scritto col gesso: <b>v = {0}</b>. Clicca sul punto a cui ti porta v partendo da <b>{1}</b>."
-],
-"In den Fels geritzt: <b>a = (1; 1)</b>, <b>b = (1; −1)</b>. Darunter: «Weiter mit <b>2·a + b</b>». Welcher Vektor ist das?": [
-"Carved into the rock: <b>a = (1; 1)</b>, <b>b = (1; −1)</b>. Below it: «Continue with <b>2·a + b</b>». Which vector is that?",
-"Inciso nella roccia: <b>a = (1; 1)</b>, <b>b = (1; −1)</b>. Sotto: «Prosegui con <b>2·a + b</b>». Quale vettore è?"
-],
-"Eine Leiter führt durch einen schrägen Schacht hinauf zur Kammer <b>E(5; 3; 1)</b>. Du stehst in <b>C(5; 5; 0)</b>. Welcher Vektor führt von C nach E?": [
-"A ladder leads up through a sloping shaft to chamber <b>E(5; 3; 1)</b>. You are standing in <b>C(5; 5; 0)</b>. Which vector leads from C to E?",
-"Una scala sale attraverso un pozzo inclinato fino alla camera <b>E(5; 3; 1)</b>. Ti trovi in <b>C(5; 5; 0)</b>. Quale vettore porta da C a E?"
-],
-"Auf dem Boden steht: «Der Ausgang liegt bei <b>−a</b>, mit <b>a = (1; 2; 0)</b>.» Welcher Vektor führt zum Ausgang?": [
-"Written on the floor: «The exit lies at <b>−a</b>, with <b>a = (1; 2; 0)</b>.» Which vector leads to the exit?",
-"Sul pavimento c'è scritto: «L'uscita si trova a <b>−a</b>, con <b>a = (1; 2; 0)</b>.» Quale vettore porta all'uscita?"
-],
 "KAPITEL 7 · IRRGANG": [
 "CHAPTER 7 · MAZE",
 "CAPITOLO 7 · LABIRINTO"
@@ -5967,10 +5951,6 @@
 "A cool draught... and up ahead: daylight! You have found your way through the maze.",
 "Una corrente d'aria fresca... e laggiù: la luce del giorno! Hai trovato la strada attraverso il labirinto."
 ],
-"<p class=\"verdict no\">{0} führt in den Fels. Die Laterne flackert, das Öl wird knapp. Versuch es nochmals.</p>": [
-"<p class=\"verdict no\">{0} leads into solid rock. The lantern flickers, the oil is running low. Try again.</p>",
-"<p class=\"verdict no\">{0} porta dentro la roccia. La lanterna tremola, l'olio sta finendo. Riprova.</p>"
-],
 "Die Laterne geht aus. Im Dunkeln tastest du dich zurück zur Leiter und füllst Öl nach. Noch einmal von vorn.": [
 "The lantern goes out. In the dark you feel your way back to the ladder and refill the oil. Start again from the beginning.",
 "La lanterna si spegne. Al buio torni a tentoni alla scala e rabbocchi l'olio. Si ricomincia da capo."
@@ -5982,5 +5962,25 @@
 "<b>Auftrag:</b> Finde mit den Vektoren an den Wänden den Weg aus dem Irrgang.": [
 "<b>Task:</b> Use the vectors on the walls to find your way out of the maze.",
 "<b>Missione:</b> Con i vettori sulle pareti trova l'uscita dal labirinto."
+],
+"Drei Gänge verschwinden im Dunkeln. An der Wand steht mit Kreide: {0}. Klicke auf den Punkt, zu dem dich {1} von <b>{2}</b> aus führt.": [
+"Three tunnels disappear into the dark. Written in chalk on the wall: {0}. Click the point that {1} leads to from <b>{2}</b>.",
+"Tre cunicoli spariscono nel buio. Sulla parete c'è scritto col gesso: {0}. Clicca sul punto a cui ti porta {1} partendo da <b>{2}</b>."
+],
+"In den Fels geritzt: {0} und {1}. Darunter: «Weiter mit {2}». Welcher Vektor ist das?": [
+"Carved into the rock: {0} and {1}. Below it: «Continue with {2}». Which vector is that?",
+"Inciso nella roccia: {0} e {1}. Sotto: «Prosegui con {2}». Quale vettore è?"
+],
+"Auf dem Boden steht: «Von hier aus führt der Vektor {0} zum Ausgang, mit {1}.» Welcher Vektor ist das?": [
+"Written on the floor: «From here the vector {0} leads to the exit, with {1}.» Which vector is that?",
+"Sul pavimento c'è scritto: «Da qui il vettore {0} porta all'uscita, con {1}.» Quale vettore è?"
+],
+"Eine Leiter führt durch einen schrägen Schacht hinauf zur Kammer <b>E(5; 3; 1)</b>. Du stehst in <b>C(5; 5; 0)</b>. Welcher Vektor {0} führt von C nach E?": [
+"A ladder leads up through a sloping shaft to chamber <b>E(5; 3; 1)</b>. You are standing in <b>C(5; 5; 0)</b>. Which vector {0} leads from C to E?",
+"Una scala sale attraverso un pozzo inclinato fino alla camera <b>E(5; 3; 1)</b>. Ti trovi in <b>C(5; 5; 0)</b>. Quale vettore {0} porta da C a E?"
+],
+"<p class=\"verdict no\">{0} führt in den Fels. Die Laterne flackert, das Öl wird knapp. Versuch es nochmals.</p>": [
+"<p class=\"verdict no\">{0} leads into solid rock. The lantern flickers, the oil is running low. Try again.</p>",
+"<p class=\"verdict no\">{0} porta dentro la roccia. La lanterna tremola, l'olio sta finendo. Riprova.</p>"
 ]
 }
