@@ -169,9 +169,9 @@ header .sign .anc{width:24px;height:24px;flex:none;filter:drop-shadow(2px 2px 0 
 #ov input{font:18px var(--ui);min-height:44px;padding:0 10px;border:2px solid var(--edge);border-radius:4px;flex:1}
 
 /* Testlauf: kompakte Leiste */
-body.tlUI header .byline{display:none}
+body.tlUI header>div:first-child{display:flex;align-items:center;gap:14px;flex-wrap:wrap}body.tlUI header .byline{margin:0;font-size:14px;opacity:.9}@media(max-width:700px){body.tlUI header .byline{font-size:11px;flex-basis:100%;margin-top:-4px}}
 body.tlUI header{grid-template-columns:1fr;align-items:center;gap:4px;margin-bottom:10px}body.tlUI header .sign{margin:-4px 0}
-body.tlUI header .sign{transform:scale(.8);transform-origin:left center}
+body.tlUI header .sign{zoom:.8}
 body.tlUI .hud{grid-column:auto;padding:6px 8px;gap:8px;flex-wrap:nowrap;align-items:center;position:relative}
 body.tlUI .avbtns{display:none!important}
 body.tlUI .avhead{flex-direction:row;padding:2px 8px 2px 2px;gap:6px;box-shadow:0 0 0 2px var(--edge);border-width:2px}
@@ -191,7 +191,7 @@ body.tlUI #setMenu.show{display:flex}
 body.tlUI #setMenu .lang{display:flex;gap:6px}body.tlUI #setMenu .lang button{flex:1}
 body.tlUI #setMenu>button{width:100%;min-height:40px}
 body.tlUI #setMenu #mus{display:flex;align-items:center;justify-content:center;gap:8px}
-@media(max-width:700px){body.tlUI header{grid-template-columns:1fr}body.tlUI header .sign{transform:scale(.7)}body.tlUI .hud{flex-wrap:wrap}body.tlUI header .hud .hudr{display:grid;grid-template-columns:1fr 1fr 44px;flex:1 1 100%}body.tlUI header .hud .hudr .chip{min-width:0}body.tlUI .coinbox .chip:first-child{order:1}body.tlUI #inv{order:2}body.tlUI #setBtn{order:3;margin:0}body.tlUI #shopBtn{order:4}body.tlUI #logBtn{order:5}body.tlUI .avbox{flex:1 1 100%}
+@media(max-width:700px){body.tlUI header{grid-template-columns:1fr}body.tlUI header .sign{zoom:.7}body.tlUI .hud{flex-wrap:wrap}body.tlUI header .hud .hudr{display:grid;grid-template-columns:1fr 1fr 44px;flex:1 1 100%}body.tlUI header .hud .hudr .chip{min-width:0}body.tlUI .coinbox .chip:first-child{order:1}body.tlUI #inv{order:2}body.tlUI #setBtn{order:3;margin:0}body.tlUI #shopBtn{order:4}body.tlUI #logBtn{order:5}body.tlUI .avbox{flex:1 1 100%}
  body.tlUI .coinbox .chip>span[data-i],body.tlUI .inv>span{display:none}body.tlUI .hcol .chip{padding:4px 6px}body.tlUI .inv img{width:24px;height:24px}
  body.tlUI .quest{left:auto;right:1.2%}}
 /* Karte: Ortsnamen auf Holzschildern */
@@ -1909,7 +1909,7 @@ function runTour(done){const p=P();if(!p||p.tour){done&&done();return}
   if(!$('intro').classList.contains('hide')||document.querySelector('.ov.show')){clearTimeout(runTour.w);runTour.w=setTimeout(()=>runTour(done),500);return}
   if(!$('tour').hidden)return;
   const st=[['#avHead',_`Das ist deine <b>Figur</b>. Klicke darauf, um sie jederzeit zu verändern.`],['#tokens',_`Für jede gelöste Aufgabe bekommst du <b>Dublonen</b>.`],['#shopBtn',_`Im <b>Laden</b> kaufst du mit deinen Dublonen coole Extras für deine Figur.`],
-    ['#inv',_`Im <b>Beutel</b> sind alle Gegenstände, die du findest. Klicke darauf, um sie anzusehen.`],['#logBtn',_`Im <b>Logbuch</b> siehst du deine Fortschritte in allen Kapiteln.`],['#mus',_`Hier schaltest du die <b>Musik</b> ein oder aus.`],
+    ['#inv',_`Im <b>Beutel</b> sind alle Gegenstände, die du findest. Klicke darauf, um sie anzusehen.`],['#logBtn',_`Im <b>Logbuch</b> siehst du deine Fortschritte in allen Kapiteln.`],['#setBtn',_`Unter dem <b>Zahnrad</b> findest du die Einstellungen: Sprache, Musik, Profil und Neustart.`],['#mus',_`Hier schaltest du die <b>Musik</b> ein oder aus.`],
     ['#chatBtn',_`Hast du ein Problem oder eine Frage? Hier schreibst du deiner <b>Lehrperson</b>.`],['#quest',_`Hier steht dein aktueller <b>Auftrag</b>. Tippe auf das Symbol, um ihn auf- oder zuzuklappen.`]]
     .filter(([q])=>{const e=document.querySelector(q);return e&&e.offsetParent!==null});
   const T=$('tour'),ring=T.querySelector('.tring'),bub=T.querySelector('.tbub');let i=0;
@@ -2649,7 +2649,7 @@ if(INTRO_NEU){$('intro').classList.add('tlI');
 {{SLOT}}
 {{ONLINE}}
 if(TESTLAUF){document.body.classList.add('tlUI');const hr=document.querySelector('.hudr'),b=document.createElement('button');b.id='setBtn';b.className='chip';b.setAttribute('aria-label',_`Einstellungen`);b.title=_`Einstellungen`;
-  b.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>';hr.appendChild(b);
+  b.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19.96 10.05 L22.86 10.25 L22.86 13.75 L19.96 13.95 L19.01 16.25 L20.92 18.44 L18.44 20.92 L16.25 19.01 L13.95 19.96 L13.75 22.86 L10.25 22.86 L10.05 19.96 L7.75 19.01 L5.56 20.92 L3.08 18.44 L4.99 16.25 L4.04 13.95 L1.14 13.75 L1.14 10.25 L4.04 10.05 L4.99 7.75 L3.08 5.56 L5.56 3.08 L7.75 4.99 L10.05 4.04 L10.25 1.14 L13.75 1.14 L13.95 4.04 L16.25 4.99 L18.44 3.08 L20.92 5.56 L19.01 7.75 Z M12 8.4a3.6 3.6 0 1 0 0 7.2a3.6 3.6 0 1 0 0-7.2Z"/></svg>';hr.appendChild(b);
   const m=document.createElement('div');m.id='setMenu';m.setAttribute('role','menu');document.querySelector('.hud').appendChild(m);
   m.appendChild(document.querySelector('.hudlang'));m.appendChild($('mus'));m.appendChild($('who'));m.appendChild($('restart'));
   b.onclick=e=>{e.stopPropagation();m.classList.toggle('show')};document.addEventListener('click',e=>{if(!m.contains(e.target)&&e.target!==b)m.classList.remove('show')});
