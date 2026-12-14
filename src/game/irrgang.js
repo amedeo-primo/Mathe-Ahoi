@@ -56,8 +56,12 @@ SCN.irrgang=function(t){const first=t===undefined;t=t||0;const s=igS(),st=IG_STE
     for(let k=0;k<=n*f;k++){const u=k/n,x=x0+(x1-x0)*u,y=y0+(y1-y0)*u,L=.3+.7*lit(x,y);g.fillStyle=`rgb(${140*L|0},${96*L|0},${50*L|0})`;g.fillRect(x-7,y-3,1,4);g.fillRect(x+6,y-3,1,4);if(k%2===0)g.fillRect(x-7,y-1,14,1)}}
   // Kammernamen mit Koordinaten an der Wand
   g.font='8px "Pixelify Sans",sans-serif';
-  for(const k of rooms){if(k==='X1'||k==='X2')continue;const [x,y,z]=IG_N[k];if(z>ebene)continue;const [sx,sy]=igQ(x,y,z),L=Math.max(.35,lit(sx,sy))*(z<ebene?.5:1),t2=`${k}(${x}; ${y}; ${z})`,w=g.measureText(t2).width;
-    g.fillStyle=`rgba(20,12,8,${(.85*L).toFixed(2)})`;g.fillRect(sx+16,sy-5,w+6,10);g.fillStyle=`rgba(240,232,210,${L.toFixed(2)})`;g.fillText(t2,sx+19,sy+3)}
+  {let box=document.getElementById('igLbl');if(!box){box=document.createElement('div');box.id='igLbl';box.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:3';layer.appendChild(box)}
+   const want=[...rooms].filter(k=>k!=='X1'&&k!=='X2'&&IG_N[k][2]<=ebene);
+   for(const el of [...box.children])if(!want.includes(el.dataset.k))el.remove();
+   for(const k of want){const [x,y,z]=IG_N[k],[sx,sy]=igQ(x,y,z),L=Math.max(.45,lit(sx,sy))*(z<ebene?.55:1);let el=box.querySelector(`[data-k="${k}"]`);
+     if(!el){el=document.createElement('span');el.dataset.k=k;el.className='igLb';el.textContent=`${k}(${x}; ${y}; ${z})`;box.appendChild(el)}
+     el.style.left=((sx+16)/3.2)+'%';el.style.top=((sy-6)/1.8)+'%';el.style.opacity=L.toFixed(2)}}
   // Ausgang: Tageslicht
   if(rooms.has('G')&&ebene===1){const [sx,sy]=igQ(...IG_N.G);const gl=g.createRadialGradient(sx,sy-8,2,sx,sy-8,30);gl.addColorStop(0,'rgba(255,246,210,.85)');gl.addColorStop(1,'rgba(255,246,210,0)');g.fillStyle=gl;g.fillRect(sx-30,sy-38,60,60)}
   // Achsenkreuz am Startpunkt S auf dem Boden
@@ -66,7 +70,8 @@ SCN.irrgang=function(t){const first=t===undefined;t=t||0;const s=igS(),st=IG_STE
   const pfeil=(a,b,col,w)=>{const [x0,y0]=igQ(...a),[x1,y1]=igQ(...b);if(Math.hypot(x1-x0,y1-y0)<2)return;g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.lineWidth=1;const an=Math.atan2(y1-y0,x1-x0);g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-7*Math.cos(an-.45),y1-7*Math.sin(an-.45));g.lineTo(x1-7*Math.cos(an+.45),y1-7*Math.sin(an+.45));g.fill()};
   if(GI.arrow){const [a,b]=GI.arrow,el=(performance.now()-(GI.arrow.t0||0))/600,p1=[b[0],a[1],a[2]],p2=[b[0],b[1],a[2]];
     if(GI.arrow.zer){if(el>0)pfeil(a,p1,'#e05a4a');if(el>1)pfeil(p1,p2,'#5ab05a');if(el>2&&b[2]!==a[2])pfeil(p2,b,'#5a8ae0');if(el>(b[2]!==a[2]?3:2))pfeil(a,b,'#ffd34d',3)}else pfeil(a,b,'#ff6a4a',3)}
-  if(GI.hover&&!GI.anim){pfeil(GI.pos,GI.hover,'rgba(255,211,77,.85)');const v=GI.hover.map((q,i)=>q-GI.pos[i]).slice(0,st.dim||2),[hx,hy]=igQ(...GI.hover),tx=igFmt(v),w=g.measureText(tx).width;g.fillStyle='#140a04';g.fillRect(hx+6,hy-17,w+6,11);g.fillStyle='#ffd34d';g.fillText(tx,hx+9,hy-8)}
+  {let hv=document.getElementById('igHov');if(!hv){hv=document.createElement('span');hv.id='igHov';hv.className='igLb';hv.style.color='#ffd34d';hv.style.zIndex=4;layer.appendChild(hv)}
+   if(GI.hover&&!GI.anim){pfeil(GI.pos,GI.hover,'rgba(255,211,77,.85)');const v=GI.hover.map((q,i)=>q-GI.pos[i]).slice(0,st.dim||2),[hx,hy]=igQ(...GI.hover);hv.textContent='v = '+igFmt(v);hv.style.left=((hx+8)/3.2)+'%';hv.style.top=((hy-20)/1.8)+'%';hv.style.display=''}else hv.style.display='none'}
   // Figur mit Laterne (doppelt so gross wie zuvor)
   {const wob=GI.wackel>0?Math.round(Math.sin(t*2)*2):0,bx=Math.round(px)+wob,by=Math.round(py),stp=GI.anim?(t>>1)%2:0,Q=(a,b,w,h,c)=>P(bx+a*2,by+b*2,w*2,h*2,c);
    const gl=g.createRadialGradient(bx+8,by-18,2,bx+8,by-18,40);gl.addColorStop(0,'rgba(255,200,110,.35)');gl.addColorStop(1,'rgba(255,200,110,0)');g.fillStyle=gl;g.fillRect(bx-40,by-60,90,90);
@@ -80,7 +85,7 @@ SCN.irrgang=function(t){const first=t===undefined;t=t||0;const s=igS(),st=IG_STE
   if(GI.wackel>0)GI.wackel--;
   if(first&&!RM){clearInterval(SCN.irrgang.tm);let k=0;SCN.irrgang.tm=setInterval(()=>{if(scene!=='irrgang'){clearInterval(SCN.irrgang.tm);return}SCN.irrgang(++k)},70)}};
 
-ENTER.irrgang=function(){const s=igS();layer.classList.add('night');try{quest()}catch(e){}GI.known=new Set();for(let i=0;i<Math.min(s.irr,IG_STEPS.length);i++){const st=IG_STEPS[i],k=IG_SEG.findIndex(([a,b])=>a===st.at&&b===st.to);GI.known.add(k)}
+ENTER.irrgang=function(){const s=igS();if(!document.getElementById('igCss')){const c=document.createElement('style');c.id='igCss';c.textContent='.igLb{position:absolute;font:400 clamp(10px,1.5vw,14px)/1 var(--px);color:#fff3d6;background:#140a04d9;border:1px solid #8a6a3a;border-radius:3px;padding:3px 5px;white-space:nowrap}';document.head.appendChild(c)}layer.classList.add('night');try{quest()}catch(e){}GI.known=new Set();for(let i=0;i<Math.min(s.irr,IG_STEPS.length);i++){const st=IG_STEPS[i],k=IG_SEG.findIndex(([a,b])=>a===st.at&&b===st.to);GI.known.add(k)}
   const cur=IG_STEPS[Math.min(s.irr,IG_STEPS.length-1)];GI.pos=s.irr>=IG_STEPS.length?IG_N.G.slice():IG_N[cur.at].slice();GI.anim=null;GI.arrow=null;GI.hover=null;
   // Klickfläche fürs Zeigen eines Vektors
   const hz=document.createElement('div');hz.className='igKlick';hz.style.cssText='position:absolute;inset:0;z-index:2';layer.appendChild(hz);
