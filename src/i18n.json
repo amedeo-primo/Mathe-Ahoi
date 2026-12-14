@@ -5866,5 +5866,21 @@
 "<b>Auftrag:</b> Brutus lässt dich nicht aus den Augen. Bei Figaro lag doch etwas, das ihn ablenken könnte... Über das Logbuch kommst du zurück ins Dorf.": [
 "<b>Task:</b> Brutus keeps a close eye on you. Wasn't there something at Figaro's that could distract him? You can get back to the village through the logbook.",
 "<b>Missione:</b> Brutus non ti perde di vista. Da Figaro non c'era qualcosa che potrebbe distrarlo? Dal diario di bordo puoi tornare al villaggio."
+],
+"Lineal": [
+"Ruler",
+"Righello"
+],
+"Drehen": [
+"Rotate",
+"Ruota"
+],
+"Ein <b>Zirkel</b> und ein <b>Lineal</b>! Mit dem Lineal kann ich in Zukunft gerade Linien ziehen.": [
+"A <b>compass</b> and a <b>ruler</b>! With the ruler I can draw straight lines from now on.",
+"Un <b>compasso</b> e un <b>righello</b>! Con il righello d'ora in poi posso tracciare linee dritte."
+],
+"Lag beim Zirkel im Sand. Beim Zeichnen im Koordinatensystem kannst du es mit dem Knopf <b>Lineal</b> einblenden, verschieben, drehen und gerade Linien daran entlang ziehen.": [
+"Was lying in the sand next to the compass. When drawing in the coordinate system, show it with the <b>Ruler</b> button, move it, rotate it and draw straight lines along it.",
+"Era nella sabbia vicino al compasso. Quando disegni nel sistema di coordinate puoi mostrarlo con il pulsante <b>Righello</b>, spostarlo, ruotarlo e tracciare linee dritte lungo il bordo."
 ]
 }
