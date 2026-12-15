@@ -58,10 +58,10 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
   const torches=[...besucht].filter(k=>k!=='G'&&IG_N[k]).map(k=>{const [x,y]=igQ(...IG_N[k]);return[x-IG.W*.55,y-IG.H*.55-16,IG_N[k][2]]});
   const lit=(sx,sy,z)=>{let l=Math.max(0,1-Math.hypot(sx-px,(sy-py)*1.3)/(118+fl*60));for(const [tx,ty,tz] of torches)if(tz===z)l=Math.max(l,.75*Math.max(0,1-Math.hypot(sx-tx,(sy-ty-14)*1.3)/70));return l};
   // Maske je Ebene: 1 = Boden, 2 = Boden am Ende eines Stummels
-  const maske=z=>{const M=new Uint8Array(320*180),segs=vis.filter(([i])=>IG_N[IG_SEG[i][0]][2]===z&&IG_N[IG_SEG[i][1]][2]===z),rs=[...rooms].filter(k=>IG_N[k][2]===z).map(k=>IG_N[k]);
+  const maske=z=>{const M=new Uint16Array(320*180),segs=vis.filter(([i])=>IG_N[IG_SEG[i][0]][2]===z&&IG_N[IG_SEG[i][1]][2]===z),rs=[...rooms].filter(k=>IG_N[k][2]===z).map(k=>IG_N[k]);
     for(let sy=0;sy<180;sy++)for(let sx=0;sx<320;sx++){const a=(sx-160)/IG.W,b=(sy-100+(z-igCam.z)*IG.Z)/IG.H,x=(a+b)/2+igCam.x,y=(b-a)/2+igCam.y;let c=0;
       for(const r of rs)if((x-r[0])**2+(y-r[1])**2<.72){c=1;break}
-      if(!c)for(const [i,f] of segs){const A=IG_N[IG_SEG[i][0]],B=IG_N[IG_SEG[i][1]],dx=B[0]-A[0],dy=B[1]-A[1],L=dx*dx+dy*dy,u=Math.max(0,Math.min(f,((x-A[0])*dx+(y-A[1])*dy)/L)),qx=A[0]+u*dx-x,qy=A[1]+u*dy-y;if(qx*qx+qy*qy<.2){c=f<1&&u>f*.75?2:1;break}}
+      if(!c)for(const [i,f] of segs){const A=IG_N[IG_SEG[i][0]],B=IG_N[IG_SEG[i][1]],dx=B[0]-A[0],dy=B[1]-A[1],L=dx*dx+dy*dy,u=Math.max(0,Math.min(f,((x-A[0])*dx+(y-A[1])*dy)/L)),qx=A[0]+u*dx-x,qy=A[1]+u*dy-y;if(qx*qx+qy*qy<.2){c=f<1&&u>f*.5?2+Math.min(250,Math.round((u-f*.5)/(f*.5)*250)):1;break}}
       M[sy*320+sx]=c}return M};
   const img=IGI||(IGI=g.createImageData(320,180)),D=img.data;for(let i=0;i<D.length;i+=4){D[i]=7;D[i+1]=6;D[i+2]=6;D[i+3]=255}
   const WH=22,cy0=Math.round(igCam.z*IG.Z);
@@ -74,10 +74,10 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
         if(hc>.82&&Math.abs((fx-fy)-(hc-.9)*3)<.025)f*=.5;
         if(hc<.07&&Math.hypot(fx-.5,fy-.5)<.28){base=[70,92,110];if(Math.hypot(fx-.42,fy-.38)<.06)base=[190,210,220]}
         if(n>.97)f*=.65;else if(n<.03)f*=1.2;
-        let wall=0;for(let d=1;d<=5;d++)if(sy-d>=0&&!M[(sy-d)*320+sx]){wall=6-d;break}
-        if(wall>2&&hsh(sx>>1,sy)>.45)base=[78,104,62];
-        const L=(.16+.95*lit(sx,sy,z))*dim*(m===2?.45:1)*(1-wall*.11);r=base[0]*f*L;gg=base[1]*f*L;b=base[2]*f*L;
-        if(Math.abs(x-Math.round(x))<.06&&Math.abs(y-Math.round(y))<.06&&m===1){r=236*L*1.15;gg=228*L*1.15;b=206*L*1.15}}
+        let wall=0;for(let d=1;d<=9;d++)if(sy-d>=0&&!M[(sy-d)*320+sx]){wall=(10-d)/9;break}
+        if(wall>.75&&hsh(sx>>1,sy)>.45)base=[78,104,62];
+        const L=(.16+.95*lit(sx,sy,z))*dim*(m>=2?1-(m-2)/250*.85:1)*(1-wall*wall*.32);r=base[0]*f*L;gg=base[1]*f*L;b=base[2]*f*L;
+        if(Math.abs(x-Math.round(x))<.06&&Math.abs(y-Math.round(y))<.06&&m<2){r=236*L*1.15;gg=228*L*1.15;b=206*L*1.15}}
       else{let k=0;for(let d=1;d<=WH&&sy+d<180;d++)if(M[(sy+d)*320+sx]){k=d;break}
         if(k){// Rückwand als rauer Fels: senkrechte Schattierung, keine Mauerfugen, oben eine klare Kante
           const wy=sy+cy0,u=k/WH,rau=hsh(sx>>1,wy>>2)*.5+hsh(sx>>2,(wy>>1)+3)*.5,riss=hsh(sx,7)>.93&&u>.2&&u<.85;
@@ -120,6 +120,14 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
   if(PL&&PL.isConnected){PL.style.left=(px/3.2)+'%';PL.style.bottom=((180-py-2)/1.8)+'%';PL.classList.toggle('walk',!!GI.anim);if(GI.anim){const d=igQ(...GI.anim.b)[0]-igQ(...GI.anim.a)[0];if(Math.abs(d)>1)PL.style.transform=`translateX(-50%)${d<0?' scaleX(-1)':''}`}
     if(GI.wackel>0)PL.style.marginLeft=(Math.sin(t*2)*.6)+'%';else PL.style.marginLeft=''}
   {const d=g.createRadialGradient(px,py-20,50,px,py-20,200);d.addColorStop(0,'rgba(6,5,5,0)');d.addColorStop(1,'rgba(6,5,5,.88)');g.fillStyle=d;g.fillRect(0,0,320,180)}
+  // bisheriger Weg als leuchtende Kreidespur, auch im Dunkeln sichtbar
+  {const weg=['S'];for(let i=0;i<Math.min(s.irr,IG_STEPS.length);i++)weg.push(IG_STEPS[i].to);
+   g.save();g.setLineDash([3,3]);g.lineDashOffset=-t*.4;
+   for(let i=0;i<weg.length-1;i++){const A=IG_N[weg[i]],B=IG_N[weg[i+1]];if(!A||!B)continue;const [x0,y0]=igQ(...A),[x1,y1]=igQ(...B),oben=Math.max(A[2],B[2])>ebene,unten=Math.min(A[2],B[2])<ebene&&Math.max(A[2],B[2])<=ebene&&A[2]===B[2];
+     g.globalAlpha=oben?.25:unten?.45:.9;g.strokeStyle='rgba(0,0,0,.6)';g.lineWidth=3;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.strokeStyle='#ffe9a8';g.lineWidth=1.5;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
+     const an=Math.atan2(y1-y0,x1-x0),mx=(x0+x1)/2,my=(y0+y1)/2;g.setLineDash([]);g.fillStyle='#ffe9a8';g.beginPath();g.moveTo(mx+5*Math.cos(an),my+5*Math.sin(an));g.lineTo(mx-4*Math.cos(an-.6),my-4*Math.sin(an-.6));g.lineTo(mx-4*Math.cos(an+.6),my-4*Math.sin(an+.6));g.fill();g.setLineDash([3,3])}
+   for(const k of weg){const p=IG_N[k];if(!p)continue;const [x,y]=igQ(...p);g.globalAlpha=p[2]>ebene?.25:p[2]<ebene?.45:.9;g.fillStyle='#ffe9a8';g.fillRect(x-2,y-2,4,4);g.fillStyle='#3a2a14';g.fillRect(x-1,y-1,2,2)}
+   g.restore()}
   // Achsenkreuz zur Orientierung und Öl der Laterne
   g.font='8px "Pixelify Sans",sans-serif';
   {const o=[34,150];for(const [d,col,lb] of [[[1,0,0],'#e05a4a','x'],[[0,1,0],'#5ab05a','y'],[[0,0,1],'#5a8ae0','z']]){const ex=o[0]+(d[0]-d[1])*IG.W*.6,ey=o[1]+(d[0]+d[1])*IG.H*.6-d[2]*IG.Z*.32;g.strokeStyle=col;g.lineWidth=2;g.beginPath();g.moveTo(o[0],o[1]);g.lineTo(ex,ey);g.stroke();g.lineWidth=1;g.fillStyle=col;g.fillText(lb,ex+(lb==='y'?-8:3),ey+(lb==='z'?-2:6))}}
