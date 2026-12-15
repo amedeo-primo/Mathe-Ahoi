@@ -43,6 +43,7 @@ function igS(){const s=S();if(s.irr==null)s.irr=0;if(s.irrOel==null)s.irrOel=IG_
 const igCam={x:0,y:0,z:0};
 const igQ=(x,y,z)=>[160+((x-igCam.x)-(y-igCam.y))*IG.W,100+((x-igCam.x)+(y-igCam.y))*IG.H-(z-igCam.z)*IG.Z];
 let IGI=null;
+function igWand(M,sx,sy){if(!M)return[sx-12,sy-30];sx=Math.round(sx);sy=Math.round(sy);for(const dx of [-12,-6,-16,0,6]){const x=sx+dx;if(x<0||x>319)continue;let y=sy;while(y>1&&M[(y-1)*320+x])y--;if(y<sy-2)return[x,y-14]}return[sx-12,sy-30]}
 // Gegenstände in den Kammern (je Kammer aus dem Startwert gewählt)
 function igRequisit(k){const h=hsh(k.charCodeAt(0)*7,(igS().irrSeed||1)%997);return k==='S'?'leiter':k==='G'?'licht':h<.2?'kiste':h<.4?'fass':h<.6?'knochen':h<.8?'lore':'pickel'}
 SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(),st=IG_STEPS[Math.min(s.irr,IG_STEPS.length-1)];
@@ -55,7 +56,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
   // Fackeln brennen in allen Kammern, die man schon erreicht hat
   const besucht=new Set(['S']);for(const i of GI.known){besucht.add(IG_SEG[i][0]);besucht.add(IG_SEG[i][1])}
   const fl=Math.sin(t*.9)*.06+Math.sin(t*2.3)*.04;
-  const torches=[...besucht].filter(k=>k!=='G'&&IG_N[k]).map(k=>{const [x,y]=igQ(...IG_N[k]);return[x-IG.W*.55,y-IG.H*.55-16,IG_N[k][2]]});
+  let torches=GI.torches||[];
   const lit=(sx,sy,z)=>{let l=Math.max(0,1-Math.hypot(sx-px,(sy-py)*1.3)/(118+fl*60));for(const [tx,ty,tz] of torches)if(tz===z)l=Math.max(l,.75*Math.max(0,1-Math.hypot(sx-tx,(sy-ty-14)*1.3)/70));return l};
   // Maske je Ebene: 1 = Boden, 2 = Boden am Ende eines Stummels
   const maske=z=>{const M=new Uint16Array(320*180),segs=vis.filter(([i])=>IG_N[IG_SEG[i][0]][2]===z&&IG_N[IG_SEG[i][1]][2]===z),rs=[...rooms].filter(k=>IG_N[k][2]===z).map(k=>IG_N[k]);
@@ -65,7 +66,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
       M[sy*320+sx]=c}return M};
   const img=IGI||(IGI=g.createImageData(320,180)),D=img.data;for(let i=0;i<D.length;i+=4){D[i]=7;D[i+1]=6;D[i+2]=6;D[i+3]=255}
   const WH=22,cy0=Math.round(igCam.z*IG.Z);
-  for(const z of (ebene===1?[0,1]:[0])){const M=maske(z),dim=z<ebene?.3:1;
+  const MASK={};for(const z of (ebene===1?[0,1]:[0])){const M=maske(z),dim=z<ebene?.16:1;MASK[z]=M;
     for(let sy=0;sy<180;sy++)for(let sx=0;sx<320;sx++){const o=sy*320+sx,m=M[o];let r=-1,gg,b;
       if(m){// Steinplatten: je Einheitsfeld eine Platte mit Fase, Rissen, Pfützen, Kies; Moos am Wandfuss
         const a=(sx-160)/IG.W,bb=(sy-100+(z-igCam.z)*IG.Z)/IG.H,x=(a+bb)/2+igCam.x,y=(bb-a)/2+igCam.y,cx=Math.floor(x),cyy=Math.floor(y),fx=x-cx,fy=y-cyy,hc=hsh(cx*13+z,cyy*7),n=hsh(sx+cy0,sy*3);
@@ -84,17 +85,24 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
           let f=(.55+.45*(1-u))*(.82+rau*.3);if(riss)f*=.55;if(k>=WH-1)f=1.35;else if(k>=WH-2)f*=.7;
           let base=[86,74,68];if(k<3&&hsh(sx,wy)>.55)base=[64,86,52];
           const L=(.08+.7*lit(sx,sy+k,z))*dim;r=base[0]*f*L;gg=base[1]*f*L;b=base[2]*f*L}}
+      if(r<0&&z===1&&ebene===1){// Balkon: Felskante unter dem Rand des oberen Bodens, darunter Schlagschatten
+        let d=0;for(let k=1;k<=26&&sy-k>=0;k++)if(M[(sy-k)*320+sx]){d=k;break}
+        if(d&&d<=9){const L=(.1+.55*lit(sx,sy-d,1)),f=(d<2?1.25:1-d/14)*(.85+hsh(sx>>1,sy>>1)*.3);r=92*f*L;gg=80*f*L;b=72*f*L}
+        else if(d){const i=o*4,k2=.35+.5*(d-9)/17;D[i]*=k2;D[i+1]*=k2;D[i+2]*=k2}}
       if(r>=0){const i=o*4;D[i]=r;D[i+1]=gg;D[i+2]=b}}}
   g.putImageData(img,0,0);
+  torches=GI.torches=[...besucht].filter(k=>k!=='G'&&IG_N[k]&&IG_N[k][2]===ebene).map(k=>{const [x,y]=igQ(...IG_N[k]);const w=igWand(MASK[IG_N[k][2]],x,y);return[w[0],w[1],IG_N[k][2]]});
+  // Geländer am vorderen Rand des oberen Bodens
+  if(ebene===1&&MASK[1]){const M=MASK[1];for(let sx=0;sx<320;sx++)for(let sy=1;sy<179;sy++){const o=sy*320+sx;if(M[o]&&!M[o+320]){const L=.2+.8*lit(sx,sy,1),c=`rgb(${150*L|0},${100*L|0},${54*L|0})`;g.fillStyle=c;g.fillRect(sx,sy-8,1,1);if(sx%7===0){g.fillRect(sx,sy-8,1,8)}g.fillStyle=`rgb(${100*L|0},${66*L|0},${34*L|0})`;g.fillRect(sx,sy-7,1,1)}}}
   // Kammer-Requisiten und Fackeln
-  for(const k of rooms){if(!IG_N[k])continue;const [x,y,z]=IG_N[k];if(z>ebene)continue;const [sx,sy]=igQ(x,y,z),L=Math.min(1,.2+lit(sx,sy,z))*(z<ebene?.4:1),req=igRequisit(k),C=(r,g2,b2)=>`rgb(${r*L|0},${g2*L|0},${b2*L|0})`,ox=sx+IG.W*.35,oy=sy-IG.H*.2;
+  for(const k of rooms){if(!IG_N[k])continue;const [x,y,z]=IG_N[k];if(z!==ebene)continue;const [sx,sy]=igQ(x,y,z),L=Math.min(1,.2+lit(sx,sy,z))*(z<ebene?.4:1),req=igRequisit(k),C=(r,g2,b2)=>`rgb(${r*L|0},${g2*L|0},${b2*L|0})`,ox=sx+IG.W*.35,oy=sy-IG.H*.2;
     if(req==='kiste'){P(ox-6,oy-8,12,9,C(120,80,40));P(ox-6,oy-8,12,2,C(160,110,60));P(ox-6,oy-4,12,1,C(80,50,24));P(ox-1,oy-8,1,9,C(80,50,24))}
     if(req==='fass'){P(ox-5,oy-11,10,12,C(110,70,36));P(ox-5,oy-9,10,1,C(60,60,70));P(ox-5,oy-3,10,1,C(60,60,70));P(ox-4,oy-11,8,2,C(140,96,52))}
     if(req==='knochen'){P(ox-4,oy-5,5,4,C(220,210,180));P(ox-3,oy-4,1,1,C(40,30,24));P(ox-1,oy-4,1,1,C(40,30,24));P(ox+2,oy-2,7,1,C(210,200,170));P(ox+8,oy-3,1,3,C(210,200,170))}
     if(req==='lore'){P(ox-7,oy-8,14,7,C(100,100,112));P(ox-7,oy-8,14,2,C(150,150,160));P(ox-6,oy-1,3,3,C(40,40,48));P(ox+3,oy-1,3,3,C(40,40,48));P(ox-5,oy-10,10,2,C(90,80,70))}
     if(req==='pickel'){for(let i=0;i<10;i++)P(ox-4+i,oy-2-i,1,1,C(120,80,40));P(ox+3,oy-12,7,2,C(150,150,160));P(ox+9,oy-11,1,2,C(150,150,160))}
     if(req==='leiter'){for(const dx of [-5,4])P(sx+dx,sy-46,2,46,C(120,80,40));for(let i=0;i<7;i++)P(sx-5,sy-44+i*7,11,2,C(150,100,52))}
-    if(besucht.has(k)&&k!=='G'){const tx=sx-IG.W*.55,ty=sy-IG.H*.55-16;P(tx-1,ty,3,9,'#3a2414');P(tx-3,ty+7,7,2,'#2a2a34');const fh=6+((t+k.charCodeAt(0))%3);for(let i=0;i<fh;i++){const w=Math.max(1,Math.round(4*(1-i/fh)));P(tx-w/2+.5,ty-1-i,w,1,i<2?'#fff3b0':i<fh*.6?'#ffb030':'#e0501c')}
+    if(besucht.has(k)&&k!=='G'){const W2=igWand(MASK[z],sx,sy),tx=W2[0],ty=W2[1];P(tx-1,ty,3,9,'#3a2414');P(tx-3,ty+7,7,2,'#2a2a34');const fh=6+((t+k.charCodeAt(0))%3);for(let i=0;i<fh;i++){const w=Math.max(1,Math.round(4*(1-i/fh)));P(tx-w/2+.5,ty-1-i,w,1,i<2?'#fff3b0':i<fh*.6?'#ffb030':'#e0501c')}
       const gl=g.createRadialGradient(tx,ty-3,1,tx,ty-3,22);gl.addColorStop(0,'rgba(255,190,90,.35)');gl.addColorStop(1,'rgba(255,190,90,0)');g.fillStyle=gl;g.fillRect(tx-22,ty-25,44,44)}}
   // Schacht: Holzleiter im schrägen Schacht
   g.save();if(ebene===1)g.globalAlpha=.4;
@@ -123,7 +131,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
   // bisheriger Weg als leuchtende Kreidespur, auch im Dunkeln sichtbar
   {const weg=['S'];for(let i=0;i<Math.min(s.irr,IG_STEPS.length);i++)weg.push(IG_STEPS[i].to);
    g.save();g.setLineDash([3,3]);g.lineDashOffset=-t*.4;
-   for(let i=0;i<weg.length-1;i++){const A=IG_N[weg[i]],B=IG_N[weg[i+1]];if(!A||!B)continue;const [x0,y0]=igQ(...A),[x1,y1]=igQ(...B),oben=Math.max(A[2],B[2])>ebene,unten=Math.min(A[2],B[2])<ebene&&Math.max(A[2],B[2])<=ebene&&A[2]===B[2];
+   for(let i=0;i<weg.length-1;i++){const A=IG_N[weg[i]],B=IG_N[weg[i+1]];if(!A||!B)continue;const sh=A[2]!==B[2]?11:0,[x0a,y0]=igQ(...A),[x1a,y1]=igQ(...B),x0=x0a+sh,x1=x1a+sh,oben=Math.max(A[2],B[2])>ebene,unten=Math.min(A[2],B[2])<ebene&&Math.max(A[2],B[2])<=ebene&&A[2]===B[2];
      g.globalAlpha=oben?.25:unten?.45:.9;g.strokeStyle='rgba(0,0,0,.6)';g.lineWidth=3;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.strokeStyle='#ffe9a8';g.lineWidth=1.5;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
      const an=Math.atan2(y1-y0,x1-x0),mx=(x0+x1)/2,my=(y0+y1)/2;g.setLineDash([]);g.fillStyle='#ffe9a8';g.beginPath();g.moveTo(mx+5*Math.cos(an),my+5*Math.sin(an));g.lineTo(mx-4*Math.cos(an-.6),my-4*Math.sin(an-.6));g.lineTo(mx-4*Math.cos(an+.6),my-4*Math.sin(an+.6));g.fill();g.setLineDash([3,3])}
    for(const k of weg){const p=IG_N[k];if(!p)continue;const [x,y]=igQ(...p);g.globalAlpha=p[2]>ebene?.25:p[2]<ebene?.45:.9;g.fillStyle='#ffe9a8';g.fillRect(x-2,y-2,4,4);g.fillStyle='#3a2a14';g.fillRect(x-1,y-1,2,2)}
@@ -134,11 +142,14 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
   {const n=s.irrOel;for(let k=0;k<IG_OEL;k++){const x=300-k*10,on=k<n;P(x,7,7,9,on?'#ffd34d':'#3a3024');P(x+1,6,5,1,on?'#c8a050':'#2a2018');P(x+2,9,2,4,on?'#fff6c0':'#3a3024');P(x,16,7,1,'#2a2018')}}
   // Kammernamen
   {let box=document.getElementById('igLbl');if(!box){box=document.createElement('div');box.id='igLbl';box.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:3';layer.appendChild(box)}
+   const weg2=['S'];for(let i=0;i<Math.min(s.irr,IG_STEPS.length);i++)weg2.push(IG_STEPS[i].to);
    const want=[...rooms].filter(k=>k!=='X1'&&k!=='X2'&&IG_N[k]&&IG_N[k][2]===ebene);
    for(const el of [...box.children])if(!want.includes(el.dataset.k)||el.dataset.c!==String(IG_N[el.dataset.k]))el.remove();
    for(const k of want){const [x,y,z]=IG_N[k],[sx,sy]=igQ(x,y,z),L=Math.max(.5,lit(sx,sy,z))*(z<ebene?.55:1);let el=box.querySelector(`[data-k="${k}"]`);
      if(!el){el=document.createElement('span');el.dataset.k=k;el.dataset.c=String(IG_N[k]);el.className='igLb';el.textContent=`${k}(${x}; ${y}; ${z})`;box.appendChild(el)}
-     el.style.left=((sx+18)/3.2)+'%';el.style.top=((sy-4)/1.8)+'%';el.style.opacity=L.toFixed(2)}}
+     const opts=[[18,-4],[18,10],[-18-el.offsetWidth/(PL&&PL.parentNode?PL.parentNode.clientWidth/320:3.5),-4],[-18-el.offsetWidth/(PL&&PL.parentNode?PL.parentNode.clientWidth/320:3.5),10]];let best=opts[0],bd=-1;
+     for(const [ox,oy] of opts){const cxl=sx+ox+(ox>0?20:-0),cyl=sy+oy+4;let dmin=1e9;for(let i=0;i<weg2.length-1;i++){const A=IG_N[weg2[i]],B=IG_N[weg2[i+1]];if(!A||!B)continue;const [a0,b0]=igQ(...A),[a1,b1]=igQ(...B);for(let u=0;u<=1;u+=.1)dmin=Math.min(dmin,Math.hypot(a0+(a1-a0)*u-cxl,b0+(b1-b0)*u-cyl))}if(dmin>bd){bd=dmin;best=[ox,oy]}}
+     el.style.left=((sx+best[0])/3.2)+'%';el.style.top=((sy+best[1]-4)/1.8)+'%';el.style.opacity=L.toFixed(2)}}
   if(GI.wackel>0)GI.wackel--;
   if(first&&!RM){clearInterval(SCN.irrgang.tm);let k=0;SCN.irrgang.tm=setInterval(()=>{if(scene!=='irrgang'){clearInterval(SCN.irrgang.tm);return}SCN.irrgang(++k)},70)}};
 
