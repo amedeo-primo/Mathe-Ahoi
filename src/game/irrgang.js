@@ -93,7 +93,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
   g.putImageData(img,0,0);
   torches=GI.torches=[...besucht].filter(k=>k!=='G'&&IG_N[k]&&IG_N[k][2]===ebene).map(k=>{const [x,y]=igQ(...IG_N[k]);const w=igWand(MASK[IG_N[k][2]],x,y);return[w[0],w[1],IG_N[k][2]]});
   // Geländer am vorderen Rand des oberen Bodens
-  if(ebene===1&&MASK[1]){const M=MASK[1];for(let sx=0;sx<320;sx++)for(let sy=1;sy<179;sy++){const o=sy*320+sx;if(M[o]&&!M[o+320]){const L=.2+.8*lit(sx,sy,1),c=`rgb(${150*L|0},${100*L|0},${54*L|0})`;g.fillStyle=c;g.fillRect(sx,sy-8,1,1);if(sx%7===0){g.fillRect(sx,sy-8,1,8)}g.fillStyle=`rgb(${100*L|0},${66*L|0},${34*L|0})`;g.fillRect(sx,sy-7,1,1)}}}
+  if(ebene===1&&MASK[1]){const M=MASK[1];for(let sx=0;sx<320;sx++)for(let sy=1;sy<179;sy++){const o=sy*320+sx;if(M[o]&&!M[o+320]&&!(GI.leiterOben&&Math.abs(sx-GI.leiterOben[0])<11&&Math.abs(sy-GI.leiterOben[1])<8)){const L=.2+.8*lit(sx,sy,1),c=`rgb(${150*L|0},${100*L|0},${54*L|0})`;g.fillStyle=c;g.fillRect(sx,sy-8,1,1);if(sx%7===0){g.fillRect(sx,sy-8,1,8)}g.fillStyle=`rgb(${100*L|0},${66*L|0},${34*L|0})`;g.fillRect(sx,sy-7,1,1)}}}
   // Kammer-Requisiten und Fackeln
   for(const k of rooms){if(!IG_N[k])continue;const [x,y,z]=IG_N[k];if(z!==ebene)continue;const [sx,sy]=igQ(x,y,z),L=Math.min(1,.2+lit(sx,sy,z))*(z<ebene?.4:1),req=igRequisit(k),C=(r,g2,b2)=>`rgb(${r*L|0},${g2*L|0},${b2*L|0})`,ox=sx+IG.W*.35,oy=sy-IG.H*.2;
     if(req==='kiste'){P(ox-6,oy-8,12,9,C(120,80,40));P(ox-6,oy-8,12,2,C(160,110,60));P(ox-6,oy-4,12,1,C(80,50,24));P(ox-1,oy-8,1,9,C(80,50,24))}
@@ -105,11 +105,15 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
     if(besucht.has(k)&&k!=='G'){const W2=igWand(MASK[z],sx,sy),tx=W2[0],ty=W2[1];P(tx-1,ty,3,9,'#3a2414');P(tx-3,ty+7,7,2,'#2a2a34');const fh=6+((t+k.charCodeAt(0))%3);for(let i=0;i<fh;i++){const w=Math.max(1,Math.round(4*(1-i/fh)));P(tx-w/2+.5,ty-1-i,w,1,i<2?'#fff3b0':i<fh*.6?'#ffb030':'#e0501c')}
       const gl=g.createRadialGradient(tx,ty-3,1,tx,ty-3,22);gl.addColorStop(0,'rgba(255,190,90,.35)');gl.addColorStop(1,'rgba(255,190,90,0)');g.fillStyle=gl;g.fillRect(tx-22,ty-25,44,44)}}
   // Schacht: Holzleiter im schrägen Schacht
-  g.save();if(ebene===1)g.globalAlpha=.4;
-  for(const [i,f] of vis){const A=IG_N[IG_SEG[i][0]],B=IG_N[IG_SEG[i][1]];if(A[2]===B[2])continue;const [x0,y0]=igQ(...A),[x1,y1]=igQ(...B),n=16;
-    for(let k=0;k<=n*f;k++){const u=k/n,x=x0+(x1-x0)*u,y=y0+(y1-y0)*u,L=.18+.8*lit(x,y,A[2]);P(x-14,y-18,28,20,`rgb(${44*L|0},${36*L|0},${30*L|0})`);P(x-14,y-18,2,20,`rgb(${90*L|0},${76*L|0},${66*L|0})`)}
-    for(let k=0;k<=n*f;k++){const u=k/n,x=x0+(x1-x0)*u,y=y0+(y1-y0)*u,L=.25+.75*lit(x,y,A[2]);P(x-7,y-5,2,6,`rgb(${130*L|0},${86*L|0},${44*L|0})`);P(x+6,y-5,2,6,`rgb(${110*L|0},${72*L|0},${36*L|0})`);if(k%2===0)P(x-7,y-2,15,2,`rgb(${160*L|0},${110*L|0},${58*L|0})`)}}
-  g.restore();
+  // Schacht: von unten ein Stollen mit Leiter; von oben nur die Leiter, die am Balkonrand nach unten führt
+  GI.leiterOben=null;
+  for(const [i,f] of vis){const A=IG_N[IG_SEG[i][0]],B=IG_N[IG_SEG[i][1]];if(A[2]===B[2])continue;const lo=A[2]<B[2]?A:B,hi=A[2]<B[2]?B:A,[x0,y0]=igQ(...lo),[x1,y1]=igQ(...hi),n=24;
+    let uMax=f;if(ebene===1&&MASK[1]){for(let k=n;k>=0;k--){const u=k/n,x=Math.round(x0+(x1-x0)*u),y=Math.round(y0+(y1-y0)*u);if(x<0||x>319||y<0||y>179||!MASK[1][y*320+x]){uMax=u;break}}const ux=x0+(x1-x0)*uMax,uy=y0+(y1-y0)*uMax;GI.leiterOben=[ux,uy];
+      // Öffnung im Geländer und dunkles Loch an der Kante
+      g.fillStyle='rgba(6,5,5,.9)';g.fillRect(ux-9,uy-3,18,5)}
+    if(ebene===0)for(let k=0;k<=n*uMax;k++){const u=k/n,x=x0+(x1-x0)*u,y=y0+(y1-y0)*u,L=.18+.8*lit(x,y,0);P(x-14,y-18,28,20,`rgb(${44*L|0},${36*L|0},${30*L|0})`);P(x-14,y-18,2,20,`rgb(${90*L|0},${76*L|0},${66*L|0})`)}
+    for(let k=0;k<=n*uMax;k++){const u=k/n,x=x0+(x1-x0)*u,y=y0+(y1-y0)*u,L=(.25+.75*lit(x,y,ebene))*(ebene===1?.9:1);P(x-7,y-5,2,6,`rgb(${130*L|0},${86*L|0},${44*L|0})`);P(x+6,y-5,2,6,`rgb(${110*L|0},${72*L|0},${36*L|0})`);if(k%2===0)P(x-7,y-2,15,2,`rgb(${160*L|0},${110*L|0},${58*L|0})`)}
+    if(ebene===1&&GI.leiterOben){const [ux,uy]=GI.leiterOben,L=.3+.7*lit(ux,uy,1);P(ux-8,uy-9,2,10,`rgb(${140*L|0},${92*L|0},${46*L|0})`);P(ux+6,uy-9,2,10,`rgb(${120*L|0},${78*L|0},${40*L|0})`)}}
   // Ausgang: Tageslicht fällt schräg ein
   if(rooms.has('G')&&ebene===1){const [sx,sy]=igQ(...IG_N.G);g.save();g.globalCompositeOperation='lighter';for(let k=0;k<5;k++){g.fillStyle=`rgba(255,240,200,${.06+.03*Math.sin(t/6+k)})`;g.beginPath();g.moveTo(sx-20+k*7,sy-90);g.lineTo(sx-4+k*7,sy-90);g.lineTo(sx+8+k*5,sy+4);g.lineTo(sx-14+k*5,sy+4);g.fill()}g.restore();
     for(let k=0;k<6;k++)P(sx-12+k*4,sy-2-(k%2),1,3,'#6aa84a')}
