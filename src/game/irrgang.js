@@ -76,14 +76,14 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
         if(n>.97)f*=.65;else if(n<.03)f*=1.2;
         let wall=0;for(let d=1;d<=5;d++)if(sy-d>=0&&!M[(sy-d)*320+sx]){wall=6-d;break}
         if(wall>2&&hsh(sx>>1,sy)>.45)base=[78,104,62];
-        const L=(.14+.95*lit(sx,sy,z))*dim*(m===2?.45:1)*(1-wall*.06);r=base[0]*f*L;gg=base[1]*f*L;b=base[2]*f*L;
+        const L=(.16+.95*lit(sx,sy,z))*dim*(m===2?.45:1)*(1-wall*.11);r=base[0]*f*L;gg=base[1]*f*L;b=base[2]*f*L;
         if(Math.abs(x-Math.round(x))<.06&&Math.abs(y-Math.round(y))<.06&&m===1){r=236*L*1.15;gg=228*L*1.15;b=206*L*1.15}}
       else{let k=0;for(let d=1;d<=WH&&sy+d<180;d++)if(M[(sy+d)*320+sx]){k=d;break}
-        if(k){// Rückwand: unregelmässige Steinlagen, Moos unten, Feuchtigkeit, oben dunkle Felskante
-          const wy=sy+cy0,row=Math.floor(wy/5),off=Math.floor(hsh(row,9)*11),bw=7+Math.floor(hsh(row,4)*6),bi=Math.floor((sx+off)/bw),fu=((sx+off)%bw)/bw,fv=(wy%5)/5,st2=hsh(bi,row*3+z);
-          let f=(fv<.2||fu<.12)?.5:fv<.4?1.15:1;f*=(.85+st2*.3);if(k>WH-3)f*=.55;
-          let base=[104,90,80];if(k<4&&hsh(sx,wy>>1)>.5)base=[70,96,58];if(hsh(sx>>2,7)>.9&&k<WH-4)f*=.8;
-          const L=(.1+.75*lit(sx,sy+k,z))*dim*(1-k/WH*.3);r=base[0]*f*L;gg=base[1]*f*L;b=base[2]*f*L}}
+        if(k){// Rückwand als rauer Fels: senkrechte Schattierung, keine Mauerfugen, oben eine klare Kante
+          const wy=sy+cy0,u=k/WH,rau=hsh(sx>>1,wy>>2)*.5+hsh(sx>>2,(wy>>1)+3)*.5,riss=hsh(sx,7)>.93&&u>.2&&u<.85;
+          let f=(.55+.45*(1-u))*(.82+rau*.3);if(riss)f*=.55;if(k>=WH-1)f=1.35;else if(k>=WH-2)f*=.7;
+          let base=[86,74,68];if(k<3&&hsh(sx,wy)>.55)base=[64,86,52];
+          const L=(.08+.7*lit(sx,sy+k,z))*dim;r=base[0]*f*L;gg=base[1]*f*L;b=base[2]*f*L}}
       if(r>=0){const i=o*4;D[i]=r;D[i+1]=gg;D[i+2]=b}}}
   g.putImageData(img,0,0);
   // Kammer-Requisiten und Fackeln
@@ -97,9 +97,11 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
     if(besucht.has(k)&&k!=='G'){const tx=sx-IG.W*.55,ty=sy-IG.H*.55-16;P(tx-1,ty,3,9,'#3a2414');P(tx-3,ty+7,7,2,'#2a2a34');const fh=6+((t+k.charCodeAt(0))%3);for(let i=0;i<fh;i++){const w=Math.max(1,Math.round(4*(1-i/fh)));P(tx-w/2+.5,ty-1-i,w,1,i<2?'#fff3b0':i<fh*.6?'#ffb030':'#e0501c')}
       const gl=g.createRadialGradient(tx,ty-3,1,tx,ty-3,22);gl.addColorStop(0,'rgba(255,190,90,.35)');gl.addColorStop(1,'rgba(255,190,90,0)');g.fillStyle=gl;g.fillRect(tx-22,ty-25,44,44)}}
   // Schacht: Holzleiter im schrägen Schacht
+  g.save();if(ebene===1)g.globalAlpha=.4;
   for(const [i,f] of vis){const A=IG_N[IG_SEG[i][0]],B=IG_N[IG_SEG[i][1]];if(A[2]===B[2])continue;const [x0,y0]=igQ(...A),[x1,y1]=igQ(...B),n=16;
     for(let k=0;k<=n*f;k++){const u=k/n,x=x0+(x1-x0)*u,y=y0+(y1-y0)*u,L=.18+.8*lit(x,y,A[2]);P(x-14,y-18,28,20,`rgb(${44*L|0},${36*L|0},${30*L|0})`);P(x-14,y-18,2,20,`rgb(${90*L|0},${76*L|0},${66*L|0})`)}
     for(let k=0;k<=n*f;k++){const u=k/n,x=x0+(x1-x0)*u,y=y0+(y1-y0)*u,L=.25+.75*lit(x,y,A[2]);P(x-7,y-5,2,6,`rgb(${130*L|0},${86*L|0},${44*L|0})`);P(x+6,y-5,2,6,`rgb(${110*L|0},${72*L|0},${36*L|0})`);if(k%2===0)P(x-7,y-2,15,2,`rgb(${160*L|0},${110*L|0},${58*L|0})`)}}
+  g.restore();
   // Ausgang: Tageslicht fällt schräg ein
   if(rooms.has('G')&&ebene===1){const [sx,sy]=igQ(...IG_N.G);g.save();g.globalCompositeOperation='lighter';for(let k=0;k<5;k++){g.fillStyle=`rgba(255,240,200,${.06+.03*Math.sin(t/6+k)})`;g.beginPath();g.moveTo(sx-20+k*7,sy-90);g.lineTo(sx-4+k*7,sy-90);g.lineTo(sx+8+k*5,sy+4);g.lineTo(sx-14+k*5,sy+4);g.fill()}g.restore();
     for(let k=0;k<6;k++)P(sx-12+k*4,sy-2-(k%2),1,3,'#6aa84a')}
