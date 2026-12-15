@@ -6067,12 +6067,12 @@
 "You are at {0}. The jetty {1} must be reached in one time unit. Current: {2}. With which rowing vector {3}?",
 "Siete in {0}. Il pontile {1} va raggiunto in un'unità di tempo. Corrente: {2}. Con quale vettore di remata {3}?"
 ],
-"Ihr legt bei Q ab und rudert zwei Zeiteinheiten lang mit {0}. Strömung: {1}. Wo seid ihr danach?": [
-"You cast off at Q and row for two time units with {0}. Current: {1}. Where are you afterwards?",
-"Partite da Q e remate per due unità di tempo con {0}. Corrente: {1}. Dove siete dopo?"
-],
 "In der Grotte bläst zusätzlich Wind: {0}. Strömung: {1}. Der Ausgang {2} soll in einer Zeiteinheit erreicht werden. Mit welchem {3}?": [
 "In the cave there is also wind: {0}. Current: {1}. The exit {2} must be reached in one time unit. With which {3}?",
 "Nella grotta soffia anche il vento: {0}. Corrente: {1}. L'uscita {2} va raggiunta in un'unità di tempo. Con quale {3}?"
+],
+"Ihr legt bei {0} ab und rudert zwei Zeiteinheiten lang mit {1}. Strömung: {2}. Wo seid ihr danach?": [
+"You cast off at {0} and row for two time units with {1}. Current: {2}. Where are you afterwards?",
+"Partite da {0} e remate per due unità di tempo con {1}. Corrente: {2}. Dove siete dopo?"
 ]
 }
