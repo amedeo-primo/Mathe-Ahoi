@@ -2073,7 +2073,7 @@ function sol(){const c=$('cs');if(!c)return;const s=c.getContext('2d');s.clearRe
   if(H.cur.kind==='schnitt'){s.strokeStyle='#2a6ad0';s.beginPath();let st=false;for(let k=0;k<=400;k++){const x=-U+2*U*k/400,y=H.cur.f2(x);if(Math.abs(y)>U+1){st=false;continue}st?s.lineTo(X(x),Y(y)):s.moveTo(X(x),Y(y));st=true}s.stroke();s.fillStyle='#140a04';s.beginPath();s.arc(X(H.cur.sx),Y(H.cur.sy),6,0,7);s.fill();s.font='bold 16px "STIX Two Text",serif';s.fillText('S',X(H.cur.sx)+8,Y(H.cur.sy)-8)}}
 const toU=q=>[q[0]*2*U-U,U-q[1]*2*U];
 function inkPts(){const er=13/W*2*U,pts=[];H.strokes.forEach((st,si)=>{if(st.era)return;const p=st.p.map(toU);for(let k=0;k<p.length;k++){const a=p[k],b=p[k+1]||a,d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d/0.05));for(let m=0;m<n;m++)pts.push({x:a[0]+(b[0]-a[0])*m/n,y:a[1]+(b[1]-a[1])*m/n,s:si})}});
-  const ers=H.strokes.map((st,si)=>st.era?{si,p:st.p.map(toU)}:null).filter(Boolean);return pts.filter(q=>!ers.some(e=>e.si>q.s&&e.p.some(r=>Math.hypot(r[0]-q.x,r[1]-q.y)<er)))}
+  const ers=H.strokes.map((st,si)=>st.era?{si,p:st.p.map(toU)}:null).filter(Boolean);return pts.filter(q=>Math.abs(q.x)<=U&&Math.abs(q.y)<=U&&!ers.some(e=>e.si>q.s&&e.p.some(r=>Math.hypot(r[0]-q.x,r[1]-q.y)<er)))}
 function grade(ink){const lim=U-0.15,cv=[];for(const seg of curve(4000,lim)){let last=null;for(const [x,y] of seg){if(!last||Math.hypot(x-last[0],y-last[1])>=0.1){cv.push([x,y]);last=[x,y]}}}
   const near=(x,y,arr)=>arr.some(q=>{const dx=(q.x??q[0])-x,dy=(q.y??q[1])-y;return dx*dx+dy*dy<TOL*TOL});
   const prec=ink.filter(q=>near(q.x,q.y,cv)).length/ink.length,cov=cv.filter(c=>near(c[0],c[1],ink)).length/Math.max(1,cv.length);return{prec,cov,ok:prec>=NEED_PREC&&cov>=NEED_COV}}
