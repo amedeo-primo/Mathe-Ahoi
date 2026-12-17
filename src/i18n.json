@@ -6090,5 +6090,29 @@
 "In D führt eine steile Treppe nach oben in die nächste Ebene des Irrgangs. Elias' Notizen werden dort schwieriger... (Ebene 2 folgt)": [
 "At D a steep staircase leads up to the next level of the maze. Elias' notes get harder there... (Level 2 coming soon)",
 "In D una ripida scala porta al livello successivo del labirinto. Lì gli appunti di Elias diventano più difficili... (il livello 2 arriverà presto)"
+],
+"Jakob will die Höhe der Klippe K in die Seekarte eintragen. Die Boote A und B liegen {0} m auseinander. Im Boot A misst Jo zwischen dem Boot B und dem Fuss der Klippe einen Winkel von {1}°, im Boot B misst Zora {2}°. Von A aus sieht Jo die Spitze der Klippe unter dem Höhenwinkel {3}°. Wie hoch <i>h</i> ist die Klippe?": [
+"Jakob wants to mark the height of cliff K on the sea chart. Boats A and B are {0} m apart. In boat A, Jo measures an angle of {1}° between boat B and the foot of the cliff; in boat B, Zora measures {2}°. From A, Jo sees the top of the cliff at an angle of elevation of {3}°. How high <i>h</i> is the cliff?",
+"Jakob vuole segnare sulla carta nautica l'altezza della scogliera K. Le barche A e B distano {0} m. Nella barca A, Jo misura un angolo di {1}° tra la barca B e il piede della scogliera; nella barca B, Zora misura {2}°. Da A, Jo vede la cima della scogliera con un angolo di elevazione di {3}°. Quanto è alta <i>h</i> la scogliera?"
+],
+"Rechtwinkliges Dreieck mit der Klippe": [
+"Right triangle with the cliff",
+"Triangolo rettangolo con la scogliera"
+],
+"Seitenansicht": [
+"Side view",
+"Vista laterale"
+],
+"Sinussatz im Dreieck ABK": [
+"Law of sines in triangle ABK",
+"Teorema del seno nel triangolo ABK"
+],
+"Skizze: Draufsicht und Seitenansicht der Klippe": [
+"Sketch: top view and side view of the cliff",
+"Schizzo: vista dall'alto e vista laterale della scogliera"
+],
+"Winkel bei K": [
+"Angle at K",
+"Angolo in K"
 ]
 }

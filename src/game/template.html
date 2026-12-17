@@ -2421,7 +2421,7 @@ function startTurm(keep){keep=keep===true;const s=S(),n=s.turm||0,seed=newSeed(k
     $('nx').onclick=startTurm;if($('tm'))$('tm').onclick=()=>go('karte');if($('rt'))$('rt').onclick=()=>{TQ.done=false;$('gRes').innerHTML='';const i=$('aIn');i.value='';i.focus()}});
 }
 // ---------- Galerie: Sinussatz und Cosinussatz (Navigatorin Ada) ----------
-var GAL_ZIEL=5,GAL_ORDER=['sws','wsw','sss','ssa','swsx'],GQ=null;
+var GAL_ZIEL=5,GAL_ORDER=['sws','wsw','sss','ssa','kli'],GQ=null;
 function jakobCrew(pre){const A=_`Der alte Wärter Jakob`,gal=[_`Zur Galerie hinauf`,()=>go('galerie')];
   say(A,pre,[[_`Kommst du mit in meine Crew?`,()=>say(A,_`Ich? Auf Schatzsuche? Hoho, nein, mein Kind. Dafür bin ich zu alt, meine Knochen gehören zu diesem Leuchtturm. Aber wenn ihr eines Nachts ausläuft, leuchte ich euch sicher an den Felsen vorbei. Und hilfst du mir noch einmal, dann habe ich <b>etwas für dich</b>. Komm mit hinauf auf die <b>Galerie</b>, dort oben gibt es noch einiges zu berechnen.`,[gal,[_`Weiter üben`,startTurm]])],[_`Weiter üben`,startTurm]])}
 const tavTip=()=>_`Viel Glück bei der Suche nach deiner Crew! Versuch es in der <b>Taverne</b> im Dorf! Dort sitzen immer ein paar zwielichtige Gestalten, die auf ein Abenteuer warten.`;
@@ -2468,6 +2468,24 @@ function sketchGal(q){
     labels+=txt(lx,ly,p.n,ink,'middle',17)}
   return `<svg class="sketch" viewBox="0 0 440 250" role="img" aria-label="${_`Skizze: Lageplan mit Leuchtturm und Schiffen`}">${waves}${sides}${angs}${icons}${labels}</svg>`;
 }
+function sketchKli(q){const top=sketchGal(q).replace('<svg class="sketch" viewBox="0 0 440 250"','<svg x="0" y="0" width="440" height="250" viewBox="0 0 440 250"');
+  const F='STIX Two Text,serif',ink='#1e2a3a',red='#c0242c',halo='stroke="#eef3ea" stroke-width="4" paint-order="stroke" stroke-linejoin="round"',e=q.ep*Math.PI/180;
+  const y0=250,Wy=y0+92,Ax=60,Kx=360,H=Math.min(70,(Kx-Ax)*Math.tan(e)*3),Ty=Wy-H;
+  const txt=(x,y,t,c=ink,anc='middle',sz=17)=>`<text x="${x}" y="${y}" text-anchor="${anc}" font-family="${F}" font-size="${sz}" fill="${c}" ${halo}>${t}</text>`;
+  const r=46,ae=Math.atan2(H,Kx-Ax);
+  return `<svg class="sketch" viewBox="0 0 440 360" role="img" aria-label="${_`Skizze: Draufsicht und Seitenansicht der Klippe`}">${top}
+   <rect x="4" y="${y0+4}" width="432" height="102" fill="#ead9b0"/><rect x="8" y="${y0+8}" width="424" height="${Wy-y0-8}" fill="#e4eef0"/><rect x="8" y="${Wy}" width="424" height="${y0+102-Wy}" fill="#b8d6dc"/>
+   <rect x="4" y="${y0+4}" width="432" height="102" fill="none" stroke="#8a6a3a" stroke-width="1"/>
+   ${txt(14,y0+24,_`Seitenansicht`,ink,'start',13)}
+   <path d="M${Kx} ${Wy}L${Kx} ${Ty}L${Kx+18} ${Ty-4}L${Kx+40} ${Ty+10}L${Kx+60} ${Wy}Z" fill="#8a7a64" stroke="${ink}" stroke-width="1.2"/>
+   <path d="M${Ax} ${Wy}H${Kx}" stroke="${ink}" stroke-width="1.6" stroke-dasharray="5 4"/>
+   <path d="M${Ax} ${Wy}L${Kx} ${Ty}" stroke="${ink}" stroke-width="2"/>
+   <path d="M${Kx} ${Wy}V${Ty}" stroke="${red}" stroke-width="3"/>
+   <path d="M${Kx-14} ${Wy}A14 14 0 0 1 ${Kx} ${Wy-14}" fill="none" stroke="${ink}" stroke-width="1.5"/><circle cx="${Kx-5}" cy="${Wy-5}" r="2" fill="${ink}"/>
+   <path d="M${Ax+r} ${Wy}A${r} ${r} 0 0 0 ${Ax+r*Math.cos(ae)} ${Wy-r*Math.sin(ae)}" fill="none" stroke="${ink}" stroke-width="1.6"/>
+   <path d="M${Ax-11} ${Wy-4}H${Ax+11}L${Ax+7} ${Wy+3}H${Ax-7}Z" fill="#7a4a1e"/><path d="M${Ax} ${Wy-5}V${Wy-20}L${Ax+9} ${Wy-8}Z" fill="#f4ecd8" stroke="${ink}" stroke-width=".8"/>
+   ${txt(Ax+r+8,Wy-6,q.ep+'°','start',15)}${txt(Ax,Wy+18,'A')}${txt((Ax+Kx)/2,Wy+18,'AK')}${txt(Kx+8,Wy+18,'K','start')}
+   ${txt(Kx-8,(Wy+Ty)/2+6,'<tspan font-style="italic">h</tspan> = ?',red,'end')}</svg>`}
 function genGal(kind){
   const D=Math.PI/180,pt=(n,t,x,y)=>({n,t,x,y}),pol=(r,a)=>[r*Math.cos(a*D),r*Math.sin(a*D)];
   const two=(pL,p1,p2,r1,r2,ang)=>{const [x1,y1]=pol(r1,90+ang/2),[x2,y2]=pol(r2,90-ang/2);return[pL,{...p1,x:x1,y:y1},{...p2,x:x2,y:y2}]};
@@ -2490,6 +2508,13 @@ function genGal(kind){
       return{ctx:_`Ein Fischerboot fährt von der Boje B zur Klippe K. Laut Seekarte ist die Boje ${a} m vom Leuchtturm entfernt, die Klippe ${b} m, und die Strecke von der Boje zur Klippe misst ${c} m. Unter welchem Winkel <i>γ</i> siehst du von der Galerie aus die Strecke BK?`,
         lab:'γ',u:'°',ans:g,sk:sketchGal,pts:two(pt('L','L',0,0),pt('B','B'),pt('K','K'),a,b,g),sides:[[0,1,a+' m'],[0,2,b+' m'],[1,2,c+' m']],angs:[[0,'γ = ?',1]],
         sol:`cos(γ) = ${fr(sq(a)+' + '+sq(b)+' − '+sq(c),'2 · '+a+' · '+b)}<br>cos(γ) ≈ ${f4(cg)}<br>γ ≈ ${g1(g)}°`}}}
+  // kli: Höhe einer Klippe in zwei Schritten (Sinussatz in der Draufsicht, dann tan im rechtwinkligen Dreieck)
+  if(kind==='kli'){
+    for(;;){const d=ri(20,60)*10,al=ri(35,75),be=ri(35,75),ka=180-al-be;if(ka<35)continue;const AK=d*Math.sin(be*D)/Math.sin(ka*D),ep=ri(3,15),h=AK*Math.tan(ep*D);if(h<25||h>150)continue;
+      const K_=pol(AK,al);
+      return{ctx:_`Jakob will die Höhe der Klippe K in die Seekarte eintragen. Die Boote A und B liegen ${d} m auseinander. Im Boot A misst Jo zwischen dem Boot B und dem Fuss der Klippe einen Winkel von ${al}°, im Boot B misst Zora ${be}°. Von A aus sieht Jo die Spitze der Klippe unter dem Höhenwinkel ${ep}°. Wie hoch <i>h</i> ist die Klippe?`,
+        lab:'h',u:'m',ans:h,ep,sk:sketchKli,pts:[pt('A','S',0,0),pt('B','S',d,0),pt('K','K',K_[0],K_[1])],sides:[[0,1,d+' m'],[0,2,''],[1,2,'']],angs:[[0,al+'°'],[1,be+'°']],
+        sol:`${_`Winkel bei K`}: κ = 180° − ${al}° − ${be}°<br>κ = ${ka}°<br>${_`Sinussatz im Dreieck ABK`}:<br>${fr('AK','sin('+be+'°)')} = ${fr(d,'sin('+ka+'°)')}<br>AK = ${fr(d+' · sin('+be+'°)','sin('+ka+'°)')}<br>AK ≈ ${g1(AK)} m<br>${_`Rechtwinkliges Dreieck mit der Klippe`}:<br>tan(${ep}°) = ${fr('<i>h</i>','AK')}<br><i>h</i> = AK · tan(${ep}°)<br><i>h</i> ≈ ${g1(h)} m`}}}
   // ssa: Winkel mit dem Sinussatz (eindeutig, weil die gegenüberliegende Seite länger ist)
   for(;;){const al=ri(40,110),b=ri(20,60)*10,a=Math.round(b*(1.2+Math.random()*0.6)/10)*10,sb=b*Math.sin(al*D)/a;if(sb>=0.98)continue;
     const be=Math.asin(sb)/D,ga=180-al-be,LS=a*Math.sin(ga*D)/Math.sin(al*D);
@@ -2497,7 +2522,7 @@ function genGal(kind){
       lab:'β',u:'°',ans:be,sk:sketchGal,pts:two(pt('L','L',0,0),pt('S','S'),pt('B','B'),LS,b,al),sides:[[0,1,''],[0,2,b+' m'],[1,2,a+' m']],angs:[[0,al+'°'],[1,'β = ?',1]],
       sol:`${fr('sin(β)',b)} = ${fr('sin('+al+'°)',a)}<br>sin(β) = ${fr(b+' · sin('+al+'°)',a)}<br>sin(β) ≈ ${f4(sb)}<br>β ≈ ${g1(be)}°<br><span style="font-size:14px">${_`Nur eine Lösung: ${b} m < ${a} m, also ist β kleiner als ${al}°.`}</span>`}}
 }
-function startGal(keep){keep=keep===true;const s=S(),n=s.gal||0,seed=newSeed(keep);GQ=seeded(seed,()=>genGal(!s.sextant&&n<GAL_ORDER.length?GAL_ORDER[n]:pick(['sws','wsw','sss','ssa','swsx'])));CUR={f:startGal,seed};
+function startGal(keep){keep=keep===true;const s=S(),n=s.gal||0,seed=newSeed(keep);GQ=seeded(seed,()=>genGal(!s.sextant&&n<GAL_ORDER.length?GAL_ORDER[n]:pick(['sws','wsw','sss','ssa','kli'])));CUR={f:startGal,seed};
   const A_=_`Der alte Wärter Jakob`;
   trigPanel(GQ,(s.sextant?_`FREIES ÜBEN`:_`AUFGABE ${n+1} VON ${GAL_ZIEL}`)+' · '+_`Allgemeines Dreieck`,ok=>{
     const p=P();let extra='';stat('gal',ok);if(ok)sfx('coin');
