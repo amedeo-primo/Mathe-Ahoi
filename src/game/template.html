@@ -2686,7 +2686,7 @@ $('inGo').onclick=closeIntro;$('inMus').onclick=()=>musicToggle();
 if(INTRO_NEU){$('intro').classList.add('tlI');
   window.introWeiter=()=>{const old=$('inWeiter');if(old)old.remove();if(!P())return;const d=document.createElement('div');d.id='inWeiter';
     d.innerHTML=_`<p class="inwer">Weiter als <b>${esc(db.cur)}</b></p><button id="inNeu">Andere Person oder neues Spiel</button>`;$('inGo').textContent=_`Weiterspielen`;$('inGo').closest('.inbtn').after(d);
-    $('inNeu').onclick=()=>{$('intro').classList.add('hide');openWho()}};
+    $('inNeu').onclick=()=>{$('intro').classList.add('hide');const w=$('who');if(w&&w.onclick)w.onclick();else openWho()}};
   setTimeout(()=>{try{introWeiter()}catch(e){}},0)}
 {{SLOT}}
 {{ONLINE}}
