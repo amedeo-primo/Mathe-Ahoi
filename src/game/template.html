@@ -1659,6 +1659,7 @@ TRACKS.barbier=(()=>{const CH={D:[62,66,69,74],A:[61,64,69,73],Bm:[62,66,71,74],
   {inst:'bass',vol:.42,...parse(bas)},
   {inst:'pad',vol:.06,...parse(pad(1))},{inst:'pad',vol:.05,...parse(pad(2))},
   {kicks:[0,8,10],bar:16,vol:.45,len:256},{snares:[4,12],bar:16,vol:.22,len:256},{hats:[2,6,10,14],bar:16,vol:.03,len:256}]}})();
+function introSicht(){const i=document.getElementById('intro');return !!(i&&!i.classList.contains('hide'))}
 function musicPlay(sc){
   if(!MUS.on||!MUS.ctx)return;const T=TRACKS[sc];if(MUS.cur===sc)return;MUS.cur=sc;
   const c=MUS.ctx,old=MUS.master;if(old){old.gain.setTargetAtTime(0,c.currentTime,.15);setTimeout(()=>old.disconnect(),900)}
@@ -1669,11 +1670,11 @@ function musicPlay(sc){
 }
 function musicToggle(){
   MUS.on=!MUS.on;try{localStorage.setItem('pinsel_musik',MUS.on?'an':'aus')}catch(e){}
-  if(MUS.on){if(!MUS.ctx)MUS.ctx=new (window.AudioContext||window.webkitAudioContext)();MUS.ctx.resume();sLoadAll();MUS.cur=null;musicPlay(scene)}
+  if(MUS.on){if(!MUS.ctx)MUS.ctx=new (window.AudioContext||window.webkitAudioContext)();MUS.ctx.resume();sLoadAll();MUS.cur=null;musicPlay(introSicht()?'karte':scene)}
   else{clearInterval(MUS.timer);if(MUS.master){MUS.master.gain.setTargetAtTime(0,MUS.ctx.currentTime,.1)}MUS.cur=null;fireBed(false)}
   musLbl()}
 // Browser erlauben Ton erst nach einer Berührung: beim ersten Klick starten, falls Musik eingeschaltet ist
-{const go=()=>{if(MUS.on&&!MUS.ctx){MUS.ctx=new (window.AudioContext||window.webkitAudioContext)();sLoadAll();MUS.cur=null;musicPlay(scene)}};document.addEventListener('pointerdown',go,{once:true});document.addEventListener('keydown',go,{once:true})}
+{const go=()=>{if(MUS.on&&!MUS.ctx){MUS.ctx=new (window.AudioContext||window.webkitAudioContext)();sLoadAll();MUS.cur=null;musicPlay(introSicht()?'karte':scene)}};document.addEventListener('pointerdown',go,{once:true});document.addEventListener('keydown',go,{once:true})}
 // ---------- Szenenwechsel ----------
 let scene='karte',busy=false;
 const layer=$('layer'),status=$('status');
@@ -2678,7 +2679,7 @@ function drawIntro(t){t=t||0;const c=$('inCv'),x=c.getContext('2d'),P=(a,b,w,h,c
    const fl=(t>>2)%2;P(sx+27,sy-60,10,6,'#140a04');P(sx+37,sy-59+fl,2,4,'#140a04');P(sx+30,sy-58,3,2,'#f4f4f4');P(sx+31,sy-56,1,1,'#f4f4f4');
    for(let k=0;k<20;k++){P(sx+27+k*1.1,sy-48+k*2.2,1,1,'#2a160a')}if((t>>3)%5)P(sx+2,hull(sx)-14,2,2,'#ffe066')}
   if(t===0&&!RM){let k=0;clearInterval(drawIntro.tm);drawIntro.tm=setInterval(()=>{if($('intro').classList.contains('hide')){clearInterval(drawIntro.tm);return}drawIntro(++k)},110)}}
-function closeIntro(){$('intro').classList.add('hide');if(!P())openWho()}
+function closeIntro(){$('intro').classList.add('hide');if(MUS.ctx)musicPlay(scene);if(!P())openWho()}
 $('inShip').src=boatImg;if(innerWidth>600)$('inStory').open=true;drawIntro();
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);if(window.introWeiter)introWeiter()});applyStatic();musLbl();
 $('inGo').onclick=closeIntro;$('inMus').onclick=()=>musicToggle();
