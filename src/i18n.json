@@ -6074,5 +6074,25 @@
 "Ihr legt bei {0} ab und rudert zwei Zeiteinheiten lang mit {1}. Strömung: {2}. Wo seid ihr danach?": [
 "You cast off at {0} and row for two time units with {1}. Current: {2}. Where are you afterwards?",
 "Partite da {0} e remate per due unità di tempo con {1}. Corrente: {2}. Dove siete dopo?"
+],
+"Auf Elias' Plan ist die nächste Kammer bei {0} eingezeichnet. Drei Gänge führen von hier ins Dunkle. Welcher Vektor {1} führt dich von {2} dorthin?": [
+"On Elias' map the next chamber is marked at {0}. Three tunnels lead from here into the dark. Which vector {1} takes you there from {2}?",
+"Sulla mappa di Elias la camera successiva è segnata in {0}. Da qui tre cunicoli portano nel buio. Quale vettore {1} ti porta lì da {2}?"
+],
+"Eine Seite aus Elias' Notizbuch: «{0}, {1}, {2}. Von hier aus: {3}.» Welcher Vektor ist das?": [
+"A page from Elias' notebook: «{0}, {1}, {2}. From here: {3}.» Which vector is that?",
+"Una pagina del taccuino di Elias: «{0}, {1}, {2}. Da qui: {3}.» Quale vettore è?"
+],
+"In die Tür ist eine Gleichung geritzt: «{0}», mit {1}, {2}, {3}. Der Vektor {4} öffnet den Weg. Bestimme {5}.": [
+"An equation is carved into the door: «{0}», with {1}, {2}, {3}. The vector {4} opens the way. Find {5}.",
+"Nella porta è incisa un'equazione: «{0}», con {1}, {2}, {3}. Il vettore {4} apre la strada. Determina {5}."
+],
+"Elias' Grundriss: «Die Punkte {0}, {1}, {2} und D bilden das Parallelogramm PQRD. In D liegt der Aufgang.» Welcher Vektor führt dich von {3} nach D?": [
+"Elias' floor plan: «The points {0}, {1}, {2} and D form the parallelogram PQRD. The way up is at D.» Which vector takes you from {3} to D?",
+"La pianta di Elias: «I punti {0}, {1}, {2} e D formano il parallelogramma PQRD. In D c'è la salita.» Quale vettore ti porta da {3} a D?"
+],
+"In D führt eine steile Treppe nach oben in die nächste Ebene des Irrgangs. Elias' Notizen werden dort schwieriger... (Ebene 2 folgt)": [
+"At D a steep staircase leads up to the next level of the maze. Elias' notes get harder there... (Level 2 coming soon)",
+"In D una ripida scala porta al livello successivo del labirinto. Lì gli appunti di Elias diventano più difficili... (il livello 2 arriverà presto)"
 ]
 }
