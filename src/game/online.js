@@ -225,4 +225,10 @@ if(ONLINE){(function(){
       else if(r.ver!==ses.ver){ses.p=fixP(r.progress);ses.ver=r.ver;store();adopt()}
     }).catch(e=>{if(e.offline){netDown=true;banner(offlineMsg())}else if(/session/.test(e.message))sessionLost()});
   }else db={cur:null,p:{}};
+  // Freischaltung des Spielautomaten nachladen: beim Betreten der Taverne und beim Zurückkehren zum Tab
+  let slotT=0;const slotCheck=()=>{if(!ses||!ses.token||Date.now()-slotT<4000)return;slotT=Date.now();
+    rpc('s_load',{p_token:ses.token}).then(r=>{const neu=!!r.slot;if(neu===!!ses.slot)return;ses.slot=neu;SLOT_ON=neu;store();
+      if(scene==='taverne'&&!busy)go('taverne');try{hud()}catch(e){}}).catch(()=>{})};
+  const goAlt=go;go=function(sc){const r=goAlt.apply(this,arguments);if(sc==='taverne')slotCheck();return r};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')slotCheck()});
 })()}
