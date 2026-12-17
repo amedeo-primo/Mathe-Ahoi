@@ -2512,7 +2512,7 @@ function genGal(kind){
   if(kind==='kli'){
     for(;;){const d=ri(20,60)*10,al=ri(35,75),be=ri(35,75),ka=180-al-be;if(ka<35)continue;const AK=d*Math.sin(be*D)/Math.sin(ka*D),ep=ri(3,15),h=AK*Math.tan(ep*D);if(h<25||h>150)continue;
       const K_=pol(AK,al);
-      return{ctx:_`Jakob will die Höhe der Klippe K in die Seekarte eintragen. Die Boote A und B liegen ${d} m auseinander. Im Boot A misst Jo zwischen dem Boot B und dem Fuss der Klippe einen Winkel von ${al}°, im Boot B misst Zora ${be}°. Von A aus sieht Jo die Spitze der Klippe unter dem Höhenwinkel ${ep}°. Wie hoch <i>h</i> ist die Klippe?`,
+      return{ctx:_`Jakob will die Höhe der Klippe K in die Seekarte eintragen. Zwei Fischerboote A und B ankern ${d} m voneinander entfernt. Vom Boot A aus misst man zwischen dem Boot B und dem Fuss der Klippe einen Winkel von ${al}°, vom Boot B aus ${be}°. Von A aus sieht man die Spitze der Klippe unter dem Höhenwinkel ${ep}°. Wie hoch <i>h</i> ist die Klippe?`,
         lab:'h',u:'m',ans:h,ep,sk:sketchKli,pts:[pt('A','S',0,0),pt('B','S',d,0),pt('K','K',K_[0],K_[1])],sides:[[0,1,d+' m'],[0,2,''],[1,2,'']],angs:[[0,al+'°'],[1,be+'°']],
         sol:`${_`Winkel bei K`}: κ = 180° − ${al}° − ${be}°<br>κ = ${ka}°<br>${_`Sinussatz im Dreieck ABK`}:<br>${fr('AK','sin('+be+'°)')} = ${fr(d,'sin('+ka+'°)')}<br>AK = ${fr(d+' · sin('+be+'°)','sin('+ka+'°)')}<br>AK ≈ ${g1(AK)} m<br>${_`Rechtwinkliges Dreieck mit der Klippe`}:<br>tan(${ep}°) = ${fr('<i>h</i>','AK')}<br><i>h</i> = AK · tan(${ep}°)<br><i>h</i> ≈ ${g1(h)} m`}}}
   // ssa: Winkel mit dem Sinussatz (eindeutig, weil die gegenüberliegende Seite länger ist)
