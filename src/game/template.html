@@ -1438,7 +1438,7 @@ function drawMap(){
 }
 // ---------- Figuren ----------
 const NPC={
- mara:{name:_`Kanonierin Mara`,eq:{figur:'B',haut:'bronze',frisur:'braid',haar:'black',kopf:'tuchrot',ohr:'ringl',shirt:'tank',farbe:'white',guertel:'scharot',hose:'pluder',schuhe:'stulpen'}},
+ mara:{name:_`Kanonierin Zora`,eq:{figur:'B',haut:'bronze',frisur:'braid',haar:'black',kopf:'tuchrot',ohr:'ringl',shirt:'tank',farbe:'white',guertel:'scharot',hose:'pluder',schuhe:'stulpen'}},
  jo:{name:_`Ausguck Jo`,eq:{figur:'C',haut:'taupe',frisur:'curly_short',haar:'ginger',kopf:'muetze',shirt:'hemd',farbe:'navy',guertel:'leder',hose:'leinen',schuhe:'stiefel',hals:'tuch'}},
  jakob:{name:_`Der alte Wärter Jakob`,eq:{figur:'A',haut:'light',frisur:'unkempt',haar:'white',bart:'winter',kopf:'muetze',shirt:'long',farbe:'navy',hose:'dunkel',schuhe:'stiefel',hals:'tuch'}},
  ada:{name:_`Navigatorin Ada`,eq:{figur:'B',haut:'olive',frisur:'high_ponytail',haar:'blonde',kopf:'dreispitz',shirt:'long',farbe:'white',guertel:'leder',hose:'leinen',schuhe:'stiefel',hals:'tuch'}},
@@ -1463,7 +1463,7 @@ function quest(){let q=document.getElementById('quest');if(!q){q=document.create
   else if(!s.jakob)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Bitte im Leuchtturm um Hilfe.`}</span>`;
   else if(!s.mara&&!s.fernrohr)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Der Wärter braucht Feuer. Wer auf der Insel könnte welches haben?`}</span>`;
   else if(!s.fernrohr)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Bestimme im Hafen mit Jo ${JO_ZIEL} Kurse (${s.jo||0}/${JO_ZIEL}). Belohnung: Fernrohr`}</span>`;
-  else if(!s.fackel)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Versenke im Hafen ${HAFEN_ZIEL} Schiffe (${s.hafen||0}/${HAFEN_ZIEL}). Belohnung: Mara kommt in deine Crew`}</span>`;
+  else if(!s.fackel)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Versenke im Hafen ${HAFEN_ZIEL} Schiffe (${s.hafen||0}/${HAFEN_ZIEL}). Belohnung: Zora kommt in deine Crew`}</span>`;
   else if(!s.licht)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Bring die Fackel zum alten Wärter im Leuchtturm`}</span>`;
   else if(!s.laterne)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem Wärter im Leuchtturm (${s.turm||0}/${TURM_ZIEL}). Belohnung: Laterne`}</span>`;
   else if(!s.sextant)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Hilf dem alten Wärter Jakob oben auf der Galerie (${s.gal||0}/${GAL_ZIEL}). Belohnung: Kartenteil`}</span>`;
@@ -1725,7 +1725,7 @@ const ENTER={
   const cc=document.createElement('img');cc.className='ccar';cc.src=carImg;cc.alt='';
   const cb=document.createElement('img');cb.className='cbar';cb.id='cbar';cb.src=barrelImg;cb.alt='';layer.insertBefore(cb,layer.firstChild);layer.insertBefore(cc,layer.firstChild);
   hot(266,108,40,66,'Rede mit Ausguck Jo',()=>walkTo(JO_STAND,()=>{if(typeof npcGeste==='function')npcGeste('jo');talkJo()}));
-  hot(mx-20,108,40,66,'Rede mit Kanonierin Mara',()=>walkTo(MARA_STAND,()=>{if(typeof npcGeste==='function')npcGeste('mara');talkMara()})).id='maraHs';
+  hot(mx-20,108,40,66,'Rede mit Kanonierin Zora',()=>walkTo(MARA_STAND,()=>{if(typeof npcGeste==='function')npcGeste('mara');talkMara()})).id='maraHs';
   hot(196,128,50,30,'Benutze die Kanone',()=>{if(!P()){openWho();return}if(!S().fernrohr){talkMara();return}startHafen()});
   hot(14,128,36,24,'Untersuche die Fässer',()=>{const st=S();if(!P())return;if(!st.fass){st.fass=true;P().t+=2;save();hud();say(_`Erzähler`,_`Im Fass klimpert etwas: <b>2 Dublonen</b>! Wer hat die wohl vergessen?`)}else say(_`Erzähler`,_`Nur noch Orangensaft. Gut gegen Skorbut.`)});
   hot(0,40,60,64,'Zurück zur Karte',()=>go('karte'));tag(30,40,_`← Karte`);
@@ -1926,7 +1926,7 @@ function openBag(){const s=S(),it=[];
   if(s.zirkel)it.push([ICON.zirkel,_`Zirkel`,_`Am Strand gefunden. Damit zeichnet man Kreise und misst Abstände auf Seekarten.`]);
   if(hatLineal())it.push([ICON.lineal,_`Lineal`,_`Lag beim Zirkel im Sand. Beim Zeichnen im Koordinatensystem kannst du es mit dem Knopf <b>Lineal</b> einblenden, verschieben, drehen und gerade Linien daran entlang ziehen.`]);
   if(s.fernrohr)it.push([ICON.fernrohr,_`Fernrohr`,_`Von Ausguck Jo. Damit sieht man weit hinaus aufs Meer.`]);
-  if(s.fackel&&!s.licht)it.push([ICON.fackel,_`Fackel`,_`Von Kanonierin Mara. Feuer für den Leuchtturm.`]);
+  if(s.fackel&&!s.licht)it.push([ICON.fackel,_`Fackel`,_`Von Kanonierin Zora. Feuer für den Leuchtturm.`]);
   if(s.laterne)it.push([ICON.laterne,_`Laterne`,_`Vom alten Wärter Jakob. Sie geht auch im kältesten Wind nicht aus.`,'laterne']);
   if(s.kompass)it.push([ICON.kompass,_`Goldkompass`,_`Ein glänzender Kompass aus Gold.`]);
   if(mapPieces())it.push([ICON.karte,_`Schatzkarte`,_`Ein paar Fetzen einer Schatzkarte. Sie sind noch viel zu klein, um etwas darauf zu erkennen.`]);
@@ -1979,15 +1979,15 @@ function jakobWalk(jk){const e=Object.assign({},DEF,NPC.jakob.eq);for(const [cat
   setTimeout(()=>{jk.classList.remove('walk');jk.style.transition='none';jk.style.backgroundImage=front;jk.style.backgroundPosition='0 0';jk.style.transform=''},2850);return true}
 function talkMara(){
   const s=S(),h=s.hafen||0;
-  if(!P()){say(_`Kanonierin Mara`,_`Ahoi! Wie heisst du denn?`,[[_`Name wählen`,openWho]]);return}
-  if(!s.fernrohr){const M=_`Kanonierin Mara`,first=!s.mara,toJo=[_`Zu Jo`,()=>walkTo(JO_STAND,talkJo)];s.mara=true;save();quest();
+  if(!P()){say(_`Kanonierin Zora`,_`Ahoi! Wie heisst du denn?`,[[_`Name wählen`,openWho]]);return}
+  if(!s.fernrohr){const M=_`Kanonierin Zora`,first=!s.mara,toJo=[_`Zu Jo`,()=>walkTo(JO_STAND,talkJo)];s.mara=true;save();quest();
     if(!first){say(M,_`Ohne <b>Fernrohr</b> schiesse ich nicht ins Blaue. Hol es dir bei <b>Ausguck Jo</b>.`,[toJo]);return}
     const asked={};
     const crew=()=>{asked.c=1;say(M,_`In deine Crew? Arrr, eine gute Kanonierin kann jede Crew gebrauchen. Aber zuerst muss das <b>feindliche Schiff</b> da draussen auf den Meeresgrund! Nur sehe ich es nicht: Ohne <b>Fernrohr</b> schiesse ich nicht ins Blaue. Geh zu <b>Ausguck Jo</b>, er hat eins.`,asked.f?[toJo]:[[_`Und deine Fackel?`,feuer],toJo])};
     const feuer=()=>{asked.f=1;say(M,_`Meine <b>Fackel</b>? Die kannst du haben, wenn du mir hilfst, das feindliche Schiff zu versenken. Aber ohne <b>Fernrohr</b> sehe ich es nicht! <b>Ausguck Jo</b> hat eins, frag ihn.`,asked.c?[toJo]:[[_`Willst du in meine Crew?`,crew],toJo])};
-    say(M,_`Ahoi, Landratte! Ich bin Mara, die beste Kanonierin dieser Insel. Was führt dich an meine Kanone?`,[[_`Ich brauche Feuer für den Leuchtturm.`,feuer],[_`Willst du in meine Crew?`,crew]]);return}
-  if(h<HAFEN_ZIEL)say(_`Kanonierin Mara`,h===0?_`Ahoi! Da draussen lauert ein feindliches Schiff. <b>Dein Auftrag:</b> Zeichne die Flugbahn der Kanonenkugel richtig ein, dann trifft die Kanone. Versenkst du <b>${HAFEN_ZIEL} Schiffe</b>, schenke ich dir meine <b>Fackel</b>.`:_`Schon ${h} von ${HAFEN_ZIEL} Schiffen versenkt. Noch ${HAFEN_ZIEL-h}, dann gehört die <b>Fackel</b> dir!`,[[_`Zur Kanone`,startHafen],[_`Später`,()=>say(_`Kanonierin Mara`,_`Die Kanone wartet auf dich.`)]]);
-  else say(_`Kanonierin Mara`,s.fackel?(s.licht?_`Gut gezielt! Für jedes weitere versenkte Schiff gibt es eine Dublone.`:_`Bring die Fackel zum alten Wärter im <b>Leuchtturm</b>. Für jedes weitere versenkte Schiff gibt es eine Dublone.`):_`Bravo!`,[[_`Weiter üben`,startHafen],[_`Zur Karte`,()=>go('karte')]]);
+    say(M,_`Ahoi, Landratte! Ich bin Zora, die beste Kanonierin dieser Insel. Was führt dich an meine Kanone?`,[[_`Ich brauche Feuer für den Leuchtturm.`,feuer],[_`Willst du in meine Crew?`,crew]]);return}
+  if(h<HAFEN_ZIEL)say(_`Kanonierin Zora`,h===0?_`Ahoi! Da draussen lauert ein feindliches Schiff. <b>Dein Auftrag:</b> Zeichne die Flugbahn der Kanonenkugel richtig ein, dann trifft die Kanone. Versenkst du <b>${HAFEN_ZIEL} Schiffe</b>, schenke ich dir meine <b>Fackel</b>.`:_`Schon ${h} von ${HAFEN_ZIEL} Schiffen versenkt. Noch ${HAFEN_ZIEL-h}, dann gehört die <b>Fackel</b> dir!`,[[_`Zur Kanone`,startHafen],[_`Später`,()=>say(_`Kanonierin Zora`,_`Die Kanone wartet auf dich.`)]]);
+  else say(_`Kanonierin Zora`,s.fackel?(s.licht?_`Gut gezielt! Für jedes weitere versenkte Schiff gibt es eine Dublone.`:_`Bring die Fackel zum alten Wärter im <b>Leuchtturm</b>. Für jedes weitere versenkte Schiff gibt es eine Dublone.`):_`Bravo!`,[[_`Weiter üben`,startHafen],[_`Zur Karte`,()=>go('karte')]]);
 }
 function startHafen(keep){keep=keep===true;
   const s=S(),h=s.hafen||0,seed=newSeed(keep),kind=seeded(seed,()=>h<ORDER.length?ORDER[h]:pick(['sp','nf','nor']));
@@ -2002,7 +2002,7 @@ function startHafen(keep){keep=keep===true;
    <button class="main" id="fire">${_`Feuer!`}</button><div id="hRes"></div></div>`;
   setupFig();
   $('fire').onclick=fire;
-  say(_`Kanonierin Mara`,{lin:_`Eine gerade Bahn! Starte beim y-Achsenabschnitt und zeichne mit dem Steigungsdreieck weiter.`,sp:_`Scheitelpunktform: Setze zuerst den Scheitelpunkt, dann achte auf Öffnung und Streckung.`,nf:_`Nullstellenform: Die Nullstellen kannst du ablesen. Der Scheitel liegt genau in der Mitte dazwischen.`,nor:_`Normalform: Bestimme zuerst den Scheitelpunkt oder die Nullstellen. Dann zielen!`}[H.cur.kind]);
+  say(_`Kanonierin Zora`,{lin:_`Eine gerade Bahn! Starte beim y-Achsenabschnitt und zeichne mit dem Steigungsdreieck weiter.`,sp:_`Scheitelpunktform: Setze zuerst den Scheitelpunkt, dann achte auf Öffnung und Streckung.`,nf:_`Nullstellenform: Die Nullstellen kannst du ablesen. Der Scheitel liegt genau in der Mitte dazwischen.`,nor:_`Normalform: Bestimme zuerst den Scheitelpunkt oder die Nullstellen. Dann zielen!`}[H.cur.kind]);
   t.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 let W=0;
@@ -2122,8 +2122,8 @@ function fire(){
     p.t+=1;p.score=(p.score||0)+1;s.hafen=(s.hafen||0)+1;let extra='';
     if(s.hafen===HAFEN_ZIEL&&!s.fackel){s.fackel=true;s.karte1=true;p.t+=5;extra=_` Du bekommst die <b>Fackel</b> und 5 Dublonen dazu!`}
     save();hud();document.querySelectorAll('.prog i').forEach((b,i)=>b.classList.toggle('on',i<Math.min(s.hafen,HAFEN_ZIEL)));txt=_`<p class="verdict ok">Volltreffer! Das Schiff sinkt. +1 Dublone.${extra}</p>`;
-    if(extra){const tg=$('tgoal');if(tg){tg.classList.remove('dim');tg.querySelector('span').innerHTML=_`<b>Fackel erhalten!</b> Bring sie zum alten Wärter im Leuchtturm.`}setTimeout(()=>toast(ICON.fackel,_`Neuer Gegenstand`,_`Fackel`),1800);setTimeout(()=>toast(ICON.karte,_`Mara kommt mit!`,_`Neu in deiner Crew`),4400);say(_`Kanonierin Mara`,_`Hervorragend! Wer so gut kanoniert, mit dem segle ich überallhin: Ich komme in deine <b>Crew</b>! Hier, meine <b>Fackel</b>. Der alte Wärter im <b>Leuchtturm</b> braucht dringend Feuer. Bring ihm die Fackel!`,[[_`Zum Leuchtturm gehen`,()=>{go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zum Leuchtturm"]');b&&b.click()},200)}],[_`Weiter üben`,startHafen]])}else say(_`Kanonierin Mara`,pick([_`Volltreffer!`,_`Arrr, sauber gezielt!`,_`Das sitzt!`])+(s.fackel?'':_` Noch ${HAFEN_ZIEL-s.hafen} bis zur Fackel.`));
-  }else{txt=_`<p class="verdict no">Daneben! Die Kugel platscht ins Wasser.</p>`+(g.cov<NEED_COV?_`<p>Es fehlen Teile der Flugbahn.</p>`:'')+(g.prec<NEED_PREC?_`<p>Teile deiner Zeichnung liegen neben der Flugbahn.</p>`:'');say(_`Kanonierin Mara`,pick([_`Knapp daneben. Vergleiche mit der roten Bahn.`,_`Nochmal! Schau dir Scheitelpunkt und Öffnung an.`]))}
+    if(extra){const tg=$('tgoal');if(tg){tg.classList.remove('dim');tg.querySelector('span').innerHTML=_`<b>Fackel erhalten!</b> Bring sie zum alten Wärter im Leuchtturm.`}setTimeout(()=>toast(ICON.fackel,_`Neuer Gegenstand`,_`Fackel`),1800);setTimeout(()=>toast(ICON.karte,_`Zora kommt mit!`,_`Neu in deiner Crew`),4400);say(_`Kanonierin Zora`,_`Hervorragend! Wer so gut kanoniert, mit dem segle ich überallhin: Ich komme in deine <b>Crew</b>! Hier, meine <b>Fackel</b>. Der alte Wärter im <b>Leuchtturm</b> braucht dringend Feuer. Bring ihm die Fackel!`,[[_`Zum Leuchtturm gehen`,()=>{go('karte');setTimeout(()=>{const b=document.querySelector('[data-k="Zum Leuchtturm"]');b&&b.click()},200)}],[_`Weiter üben`,startHafen]])}else say(_`Kanonierin Zora`,pick([_`Volltreffer!`,_`Arrr, sauber gezielt!`,_`Das sitzt!`])+(s.fackel?'':_` Noch ${HAFEN_ZIEL-s.hafen} bis zur Fackel.`));
+  }else{txt=_`<p class="verdict no">Daneben! Die Kugel platscht ins Wasser.</p>`+(g.cov<NEED_COV?_`<p>Es fehlen Teile der Flugbahn.</p>`:'')+(g.prec<NEED_PREC?_`<p>Teile deiner Zeichnung liegen neben der Flugbahn.</p>`:'');say(_`Kanonierin Zora`,pick([_`Knapp daneben. Vergleiche mit der roten Bahn.`,_`Nochmal! Schau dir Scheitelpunkt und Öffnung an.`]))}
   $('hRes').innerHTML=txt+bar(_`Bahn abgedeckt`,g.cov,NEED_COV)+bar(_`Zeichnung genau`,g.prec,NEED_PREC)+`<p style="margin-top:12px"><button class="main" id="next">${_`Nächstes Ziel`}</button> <button id="toMap">${_`Zur Karte`}</button></p>`;
   $('next').onclick=startHafen;$('toMap').onclick=()=>go('karte');
 }
@@ -2157,9 +2157,9 @@ function talkJo(){
   const s=S(),j=s.jo||0;
   if(!P()){say(_`Ausguck Jo`,_`Ahoi! Wie heisst du?`,[[_`Name wählen`,openWho]]);return}
   const J=_`Ausguck Jo`,auftrag=()=>say(J,_`Ah, du willst mein <b>Fernrohr</b>? Das gebe ich nicht einfach so her. Aber wenn du mir zuerst hilfst, gehört es dir. Jeder Kurs, den ich in die Seekarte eintrage, ist eine <b>Gerade</b>. <b>Dein Auftrag:</b> Bestimme mit mir <b>${JO_ZIEL} Kurse</b>.`,[[_`Kurse bestimmen`,startJo],[_`Später`,()=>say(J,_`Die Seekarte liegt bereit.`)]]);
-  if(!s.fernrohr&&j===0){say(J,_`Ahoi! Ich bin Jo, der Ausguck dieses Hafens. Hier oben entgeht mir kein Schiff.`,[[_`Mara schickt mich. Ich brauche dein Fernrohr.`,auftrag],[_`Was machst du hier oben?`,()=>say(J,_`Ich beobachte mit meinem Fernrohr jedes Schiff, das vorbeifährt, und trage seinen Kurs in die Seekarte ein. So weiss der Hafen immer, wer kommt und wer geht.`,[[_`Ich brauche dein Fernrohr.`,auftrag]])]]);return}
+  if(!s.fernrohr&&j===0){say(J,_`Ahoi! Ich bin Jo, der Ausguck dieses Hafens. Hier oben entgeht mir kein Schiff.`,[[_`Zora schickt mich. Ich brauche dein Fernrohr.`,auftrag],[_`Was machst du hier oben?`,()=>say(J,_`Ich beobachte mit meinem Fernrohr jedes Schiff, das vorbeifährt, und trage seinen Kurs in die Seekarte ein. So weiss der Hafen immer, wer kommt und wer geht.`,[[_`Ich brauche dein Fernrohr.`,auftrag]])]]);return}
   if(!s.fernrohr)say(_`Ausguck Jo`,j===0?'':_`Schon ${j} von ${JO_ZIEL} Kursen bestimmt. Noch ${JO_ZIEL-j}, dann gehört das <b>Fernrohr</b> dir!`,[[_`Kurse bestimmen`,startJo],[_`Später`,()=>say(_`Ausguck Jo`,_`Die Seekarte liegt bereit.`)]]);
-  else say(_`Ausguck Jo`,_`Danke für deine scharfen Augen! Mit dem Fernrohr sieht Mara jetzt das feindliche Schiff: Rede mit ihr! Oder bestimme weitere Kurse, jeder bringt eine Dublone.`,[[_`Weiter Kurse üben`,startJo]]);
+  else say(_`Ausguck Jo`,_`Danke für deine scharfen Augen! Mit dem Fernrohr sieht Zora jetzt das feindliche Schiff: Rede mit ihr! Oder bestimme weitere Kurse, jeder bringt eine Dublone.`,[[_`Weiter Kurse üben`,startJo]]);
 }
 let JQ=null;
 function startJo(keep){keep=keep===true;
@@ -2194,9 +2194,9 @@ function joWin(ok,extraTxt){
   const s=S(),p=P();let extra='';stat('jo',ok);
   if(ok){p.t+=1;p.score=(p.score||0)+1;s.jo=(s.jo||0)+1;
     if(s.jo>=JO_ZIEL&&!s.fernrohr){s.fernrohr=true;p.t+=3;extra=_` Du bekommst das <b>Fernrohr</b> und 3 Dublonen dazu!`;
-      setTimeout(maraComes,1800);const jg=$('jgoal');if(jg){jg.classList.remove('dim');jg.querySelector('span').innerHTML=_`<b>Fernrohr erhalten!</b> Jetzt sieht Mara das feindliche Schiff.`}
+      setTimeout(maraComes,1800);const jg=$('jgoal');if(jg){jg.classList.remove('dim');jg.querySelector('span').innerHTML=_`<b>Fernrohr erhalten!</b> Jetzt sieht Zora das feindliche Schiff.`}
       setTimeout(()=>toast(ICON.fernrohr,_`Neuer Gegenstand`,_`Fernrohr`),900);
-      say(_`Ausguck Jo`,_`Perfekt beobachtet! Hier, mein <b>Fernrohr</b>: Du hast es dir verdient! Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>. Geh zu ihr und bring ihr das Fernrohr!`,[[_`Weiter Kurse üben`,startJo]]);
+      say(_`Ausguck Jo`,_`Perfekt beobachtet! Hier, mein <b>Fernrohr</b>: Du hast es dir verdient! Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Zora an der Kanone</b>. Geh zu ihr und bring ihr das Fernrohr!`,[[_`Weiter Kurse üben`,startJo]]);
     }else say(_`Ausguck Jo`,pick([_`Genau auf Kurs!`,_`Gut beobachtet!`,_`Genau so fährt das Schiff!`])+(s.fernrohr?'':_` Noch ${JO_ZIEL-s.jo} bis zum Fernrohr.`));
     save();hud();document.querySelectorAll('.prog i').forEach((b,i)=>b.classList.toggle('on',i<Math.min(s.jo,JO_ZIEL)));
   }else say(_`Ausguck Jo`,pick([_`Das Schiff fährt anders! Vergleiche mit dem roten Kurs.`,_`Das war knapp daneben. Schau dir Steigung und Achsenabschnitt nochmals an.`]));
@@ -2581,7 +2581,7 @@ const openShop=mode=>{if(!P()){openWho();return}shopMode=mode;preview=null;$('bu
 function logChapters(){const s=S(),st=s.st||{},rf=k=>st[k]||[0,0];
   return[
    {k:'jo',t:_`Kapitel 1 · Hafen: Ausguck Jo`,topic:_`Geraden und Schnittpunkte`,open:true,done:!!s.fernrohr,n:Math.min(s.jo||0,JO_ZIEL),z:JO_ZIEL,rew:_`Fernrohr`,go:'hafen',hk:'Zum Hafen'},
-   {k:'mara',t:_`Kapitel 2 · Hafen: Kanonierin Mara`,topic:_`Parabeln`,open:!!s.fernrohr,done:!!s.fackel,n:Math.min(s.hafen||0,HAFEN_ZIEL),z:HAFEN_ZIEL,rew:_`Mara in der Crew, Fackel`,go:'hafen',hk:'Zum Hafen'},
+   {k:'mara',t:_`Kapitel 2 · Hafen: Kanonierin Zora`,topic:_`Parabeln`,open:!!s.fernrohr,done:!!s.fackel,n:Math.min(s.hafen||0,HAFEN_ZIEL),z:HAFEN_ZIEL,rew:_`Zora in der Crew, Fackel`,go:'hafen',hk:'Zum Hafen'},
    {k:'turm',t:_`Kapitel 3 · Leuchtturm: Wärter Jakob`,topic:_`Trigonometrie im rechtwinkligen Dreieck`,open:!!s.fackel,done:!!s.laterne,n:Math.min(s.turm||0,TURM_ZIEL),z:TURM_ZIEL,rew:_`Laterne`,go:'turm',hk:'Zum Leuchtturm',pre:s.fackel&&!s.licht?_`Zuerst die Lampe mit der Fackel anzünden.`:''},
    {k:'gal',t:_`Kapitel 4 · Galerie: Wärter Jakob`,topic:_`Sinussatz und Cosinussatz`,open:!!s.laterne,done:!!s.sextant,n:Math.min(s.gal||0,GAL_ZIEL),z:GAL_ZIEL,rew:_`Kartenteil`,go:'galerie',hk:''},
    {k:'barb',t:_`Kapitel 5 · Dorf: Barbier Figaro`,topic:_`Quadratische Gleichungen (Textaufgaben)`,open:!!S().laeuse||!!S().barb,done:!!S().barbFertig,n:Math.min(S().barb||0,BARB_ZIEL),z:BARB_ZIEL,rew:_`Keine Läuse mehr, Dublonen`,go:'dorf',hk:'Zum Dorf'},

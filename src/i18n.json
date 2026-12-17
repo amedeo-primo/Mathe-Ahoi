@@ -839,9 +839,9 @@
 "<b>Torch received!</b> Bring it to the old lighthouse keeper.",
 "<b>Fiaccola ricevuta!</b> Portala al vecchio guardiano del faro."
 ],
-"<b>Fernrohr erhalten!</b> Jetzt sieht Mara das feindliche Schiff.": [
-"<b>Spyglass received!</b> Now Mara can see the enemy ship.",
-"<b>Cannocchiale ricevuto!</b> Ora Mara vede la nave nemica."
+"<b>Fernrohr erhalten!</b> Jetzt sieht Zora das feindliche Schiff.": [
+"<b>Spyglass received!</b> Now Zora can see the enemy ship.",
+"<b>Cannocchiale ricevuto!</b> Ora Zora vede la nave nemica."
 ],
 "<b>Geschafft!</b> Weitere Orte öffnen sich bald.": [
 "<b>Done!</b> More places will open soon.",
@@ -919,9 +919,9 @@
 "Cancel",
 "Annulla"
 ],
-"Ach, endlich Besuch! Der Sturm hat mein Leuchtfeuer ausgeblasen, und ohne Licht zerschellen die Schiffe an den Felsen. Bring mir <b>Feuer</b>! Kanonierin Mara im Hafen hat eine Fackel, aber die gibt sie nur guten Schützen.": [
-"Ah, a visitor at last! The storm blew out my beacon, and without light the ships will smash on the rocks. Bring me <b>fire</b>! Gunner Mara in the harbour has a torch, but she only gives it to good shots.",
-"Ah, finalmente una visita! La tempesta ha spento il mio faro e senza luce le navi si schiantano sugli scogli. Portami del <b>fuoco</b>! La cannoniera Mara al porto ha una fiaccola, ma la dà solo a chi mira bene."
+"Ach, endlich Besuch! Der Sturm hat mein Leuchtfeuer ausgeblasen, und ohne Licht zerschellen die Schiffe an den Felsen. Bring mir <b>Feuer</b>! Kanonierin Zora im Hafen hat eine Fackel, aber die gibt sie nur guten Schützen.": [
+"Ah, a visitor at last! The storm blew out my beacon, and without light the ships will smash on the rocks. Bring me <b>fire</b>! Gunner Zora in the harbour has a torch, but she only gives it to good shots.",
+"Ah, finalmente una visita! La tempesta ha spento il mio faro e senza luce le navi si schiantano sugli scogli. Portami del <b>fuoco</b>! La cannoniera Zora al porto ha una fiaccola, ma la dà solo a chi mira bene."
 ],
 "Achsenabschnitt q": [
 "Intercept q",
@@ -935,9 +935,9 @@
 "Ahoy! An enemy ship is lurking out there. <b>Your quest:</b> draw the cannonball's trajectory correctly and the cannon will hit. Sink <b>{0} ships</b> and I'll give you my <b>torch</b>.",
 "Ahoi! Là fuori c'è una nave nemica in agguato. <b>La tua missione:</b> disegna bene la traiettoria della palla di cannone e il cannone colpirà. Affonda <b>{0} navi</b> e ti regalo la mia <b>fiaccola</b>."
 ],
-"Ahoi! Ich bin Jo und halte das Steuerrad. Bevor wir angreifen können, muss unser Schiff sicher zwischen den Felsen durch. <b>Dein Auftrag:</b> Bestimme <b>{0} Kurse</b> auf der Seekarte. Jeder Kurs ist eine <b>Gerade</b>. Dann bekommst du mein <b>Fernrohr</b>, und Mara kann das feindliche Schiff sehen.": [
-"Ahoy! I'm Jo and I steer the ship. Before we can attack, our ship has to get safely through the rocks. <b>Your quest:</b> plot <b>{0} courses</b> on the sea chart. Every course is a <b>straight line</b>. Then you get my <b>spyglass</b> and Mara can see the enemy ship.",
-"Ahoi! Sono Jo e tengo il timone. Prima di attaccare, la nave deve passare sicura tra gli scogli. <b>La tua missione:</b> traccia <b>{0} rotte</b> sulla carta nautica. Ogni rotta è una <b>retta</b>. Poi avrai il mio <b>cannocchiale</b> e Mara potrà vedere la nave nemica."
+"Ahoi! Ich bin Jo und halte das Steuerrad. Bevor wir angreifen können, muss unser Schiff sicher zwischen den Felsen durch. <b>Dein Auftrag:</b> Bestimme <b>{0} Kurse</b> auf der Seekarte. Jeder Kurs ist eine <b>Gerade</b>. Dann bekommst du mein <b>Fernrohr</b>, und Zora kann das feindliche Schiff sehen.": [
+"Ahoy! I'm Jo and I steer the ship. Before we can attack, our ship has to get safely through the rocks. <b>Your quest:</b> plot <b>{0} courses</b> on the sea chart. Every course is a <b>straight line</b>. Then you get my <b>spyglass</b> and Zora can see the enemy ship.",
+"Ahoi! Sono Jo e tengo il timone. Prima di attaccare, la nave deve passare sicura tra gli scogli. <b>La tua missione:</b> traccia <b>{0} rotte</b> sulla carta nautica. Ogni rotta è una <b>retta</b>. Poi avrai il mio <b>cannocchiale</b> e Zora potrà vedere la nave nemica."
 ],
 "Ahoi! Wer bist du? Wähle zuerst deinen Namen.": [
 "Ahoy! Who are you? Choose your name first.",
@@ -1059,9 +1059,9 @@
 "Fractions like 2/3 or −1/2 are allowed.",
 "Sono ammesse frazioni come 2/3 o −1/2."
 ],
-"Dank dir fahren wir sicher. Mit dem Fernrohr sieht Mara jetzt das feindliche Schiff: Rede mit ihr! Oder übe weiter Kurse, jeder bringt eine Dublone.": [
-"Thanks to you we sail safely. With the spyglass Mara can now see the enemy ship: talk to her! Or keep practising courses, each one earns a doubloon.",
-"Grazie a te navighiamo sicuri. Con il cannocchiale Mara ora vede la nave nemica: parla con lei! Oppure esercitati ancora con le rotte, ognuna vale un doblone."
+"Dank dir fahren wir sicher. Mit dem Fernrohr sieht Zora jetzt das feindliche Schiff: Rede mit ihr! Oder übe weiter Kurse, jeder bringt eine Dublone.": [
+"Thanks to you we sail safely. With the spyglass Zora can now see the enemy ship: talk to her! Or keep practising courses, each one earns a doubloon.",
+"Grazie a te navighiamo sicuri. Con il cannocchiale Zora ora vede la nave nemica: parla con lei! Oppure esercitati ancora con le rotte, ognuna vale un doblone."
 ],
 "Danke für deine Hilfe! Jede weitere Aufgabe bringt eine Dublone.": [
 "Thanks for your help! Every further task earns a doubloon.",
@@ -1375,9 +1375,9 @@
 "COURSE {0} OF {1}",
 "ROTTA {0} DI {1}"
 ],
-"Kanonierin Mara": [
-"Gunner Mara",
-"Cannoniera Mara"
+"Kanonierin Zora": [
+"Gunner Zora",
+"Cannoniera Zora"
 ],
 "Klack! Die Truhe ist offen. Der Schatz gehört dir!": [
 "Click! The chest is open. The treasure is yours!",
@@ -1547,9 +1547,9 @@
 "Parabola",
 "Parabola"
 ],
-"Perfekt navigiert! Hier, mein <b>Fernrohr</b>. Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>.": [
-"Perfect navigation! Here, my <b>spyglass</b>. Look: there's the enemy ship out there! Now <b>Mara at the cannon</b> needs you.",
-"Navigazione perfetta! Ecco il mio <b>cannocchiale</b>. Guarda: là fuori c'è la nave nemica! Ora ha bisogno di te <b>Mara al cannone</b>."
+"Perfekt navigiert! Hier, mein <b>Fernrohr</b>. Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Zora an der Kanone</b>.": [
+"Perfect navigation! Here, my <b>spyglass</b>. Look: there's the enemy ship out there! Now <b>Zora at the cannon</b> needs you.",
+"Navigazione perfetta! Ecco il mio <b>cannocchiale</b>. Guarda: là fuori c'è la nave nemica! Ora ha bisogno di te <b>Zora al cannone</b>."
 ],
 "Piratenladen": [
 "Pirate shop",
@@ -1587,9 +1587,9 @@
 "Talk to Jo at the helm",
 "Parla con Jo del timone"
 ],
-"Rede mit Kanonierin Mara": [
-"Talk to Gunner Mara",
-"Parla con la cannoniera Mara"
+"Rede mit Kanonierin Zora": [
+"Talk to Gunner Zora",
+"Parla con la cannoniera Zora"
 ],
 "Rede mit Knochen-Ben": [
 "Talk to Bony Ben",
@@ -1799,9 +1799,9 @@
 "To Jo",
 "Da Jo"
 ],
-"Zu Mara": [
-"To Mara",
-"Da Mara"
+"Zu Zora": [
+"To Zora",
+"Da Zora"
 ],
 "Zu wenig Dublonen: {0} kostet {1}.": [
 "Not enough doubloons: {0} costs {1}.",
@@ -1915,17 +1915,17 @@
 "I can't see the enemy ship! Without a <b>spyglass</b> I won't fire blindly. First get the spyglass from <b>Jo the Lookout</b>.",
 "Non vedo la nave nemica! Senza <b>cannocchiale</b> non sparo alla cieca. Prima prendi il cannocchiale da <b>Jo la vedetta</b>."
 ],
-"Ahoi! Ich bin Jo, der Ausguck dieses Hafens. Mit meinem Fernrohr beobachte ich jedes Schiff, das vorbeifährt, und trage seinen Kurs in die Seekarte ein. Jeder Kurs ist eine <b>Gerade</b>. <b>Dein Auftrag:</b> Bestimme mit mir <b>{0} Kurse</b>. Schaffst du das, leihe ich dir mein <b>Fernrohr</b>, und Mara kann das feindliche Schiff sehen.": [
-"Ahoy! I'm Jo, the lookout of this harbour. With my spyglass I watch every ship that passes and mark its course on the sea chart. Every course is a <b>straight line</b>. <b>Your quest:</b> work out <b>{0} courses</b> with me. If you manage, I'll lend you my <b>spyglass</b> and Mara can see the enemy ship.",
-"Ahoi! Sono Jo, la vedetta di questo porto. Con il mio cannocchiale osservo ogni nave che passa e segno la sua rotta sulla carta nautica. Ogni rotta è una <b>retta</b>. <b>La tua missione:</b> trova con me <b>{0} rotte</b>. Se ce la fai, ti presto il mio <b>cannocchiale</b> e Mara potrà vedere la nave nemica."
+"Ahoi! Ich bin Jo, der Ausguck dieses Hafens. Mit meinem Fernrohr beobachte ich jedes Schiff, das vorbeifährt, und trage seinen Kurs in die Seekarte ein. Jeder Kurs ist eine <b>Gerade</b>. <b>Dein Auftrag:</b> Bestimme mit mir <b>{0} Kurse</b>. Schaffst du das, leihe ich dir mein <b>Fernrohr</b>, und Zora kann das feindliche Schiff sehen.": [
+"Ahoy! I'm Jo, the lookout of this harbour. With my spyglass I watch every ship that passes and mark its course on the sea chart. Every course is a <b>straight line</b>. <b>Your quest:</b> work out <b>{0} courses</b> with me. If you manage, I'll lend you my <b>spyglass</b> and Zora can see the enemy ship.",
+"Ahoi! Sono Jo, la vedetta di questo porto. Con il mio cannocchiale osservo ogni nave che passa e segno la sua rotta sulla carta nautica. Ogni rotta è una <b>retta</b>. <b>La tua missione:</b> trova con me <b>{0} rotte</b>. Se ce la fai, ti presto il mio <b>cannocchiale</b> e Zora potrà vedere la nave nemica."
 ],
-"Danke für deine scharfen Augen! Mit dem Fernrohr sieht Mara jetzt das feindliche Schiff: Rede mit ihr! Oder bestimme weitere Kurse, jeder bringt eine Dublone.": [
-"Thanks for your sharp eyes! With the spyglass Mara can now see the enemy ship: talk to her! Or work out more courses, each one earns a doubloon.",
-"Grazie per i tuoi occhi attenti! Con il cannocchiale Mara ora vede la nave nemica: parla con lei! Oppure trova altre rotte, ognuna vale un doblone."
+"Danke für deine scharfen Augen! Mit dem Fernrohr sieht Zora jetzt das feindliche Schiff: Rede mit ihr! Oder bestimme weitere Kurse, jeder bringt eine Dublone.": [
+"Thanks for your sharp eyes! With the spyglass Zora can now see the enemy ship: talk to her! Or work out more courses, each one earns a doubloon.",
+"Grazie per i tuoi occhi attenti! Con il cannocchiale Zora ora vede la nave nemica: parla con lei! Oppure trova altre rotte, ognuna vale un doblone."
 ],
-"Perfekt beobachtet! Hier, ich leihe dir mein <b>Fernrohr</b>. Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>.": [
-"Perfectly observed! Here, I'll lend you my <b>spyglass</b>. Look: there's the enemy ship out there! Now <b>Mara at the cannon</b> needs you.",
-"Osservato alla perfezione! Ecco, ti presto il mio <b>cannocchiale</b>. Guarda: là fuori c'è la nave nemica! Ora ha bisogno di te <b>Mara al cannone</b>."
+"Perfekt beobachtet! Hier, ich leihe dir mein <b>Fernrohr</b>. Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Zora an der Kanone</b>.": [
+"Perfectly observed! Here, I'll lend you my <b>spyglass</b>. Look: there's the enemy ship out there! Now <b>Zora at the cannon</b> needs you.",
+"Osservato alla perfezione! Ecco, ti presto il mio <b>cannocchiale</b>. Guarda: là fuori c'è la nave nemica! Ora ha bisogno di te <b>Zora al cannone</b>."
 ],
 "Gut beobachtet!": [
 "Well spotted!",
@@ -1987,9 +1987,9 @@
 "Straight lines and intersection points",
 "Rette e punti d'intersezione"
 ],
-"Kapitel 2 · Hafen: Kanonierin Mara": [
-"Chapter 2 · Harbour: Gunner Mara",
-"Capitolo 2 · Porto: la cannoniera Mara"
+"Kapitel 2 · Hafen: Kanonierin Zora": [
+"Chapter 2 · Harbour: Gunner Zora",
+"Capitolo 2 · Porto: la cannoniera Zora"
 ],
 "Parabeln": [
 "Parabolas",
@@ -2443,9 +2443,9 @@
 "<b>Quest:</b> Plot {0} courses with Jo in the harbour ({1}/{2}). Reward: Jo joins your crew",
 "<b>Missione:</b> traccia {0} rotte con Jo al porto ({1}/{2}). Premio: Jo entra nel tuo equipaggio"
 ],
-"<b>Auftrag:</b> Versenke im Hafen {0} Schiffe ({1}/{2}). Belohnung: Mara kommt in deine Crew": [
-"<b>Quest:</b> Sink {0} ships from the harbour ({1}/{2}). Reward: Mara joins your crew",
-"<b>Missione:</b> affonda {0} navi dal porto ({1}/{2}). Premio: Mara entra nel tuo equipaggio"
+"<b>Auftrag:</b> Versenke im Hafen {0} Schiffe ({1}/{2}). Belohnung: Zora kommt in deine Crew": [
+"<b>Quest:</b> Sink {0} ships from the harbour ({1}/{2}). Reward: Zora joins your crew",
+"<b>Missione:</b> affonda {0} navi dal porto ({1}/{2}). Premio: Zora entra nel tuo equipaggio"
 ],
 "<b>Auftrag:</b> Hilf dem alten Wärter Jakob oben auf der Galerie ({0}/{1}). Belohnung: Sextant und Kartenteil": [
 "<b>Quest:</b> Help old keeper Jakob up on the gallery ({0}/{1}). Reward: sextant and map piece",
@@ -2459,9 +2459,9 @@
 "Treasure map: {0} pieces",
 "Mappa del tesoro: {0} pezzi"
 ],
-"Mara kommt mit!": [
-"Mara is coming along!",
-"Mara viene con te!"
+"Zora kommt mit!": [
+"Zora is coming along!",
+"Zora viene con te!"
 ],
 "Jo kommt mit!": [
 "Jo is coming along!",
@@ -2475,9 +2475,9 @@
 "Outstanding! With an eye like that you need a gunner on board: count me in! Here, my <b>torch</b>, and a <b>piece of an old treasure map</b> from a message in a bottle. The old keeper at the <b>lighthouse</b> urgently needs fire. Bring him the torch!",
 "Fantastico! Con una mira così ti serve una cannoniera a bordo: ci sto! Ecco la mia <b>fiaccola</b> e un <b>pezzo di una vecchia mappa del tesoro</b> trovato in una bottiglia. Il vecchio guardiano del <b>faro</b> ha bisogno urgente di fuoco. Portagli la fiaccola!"
 ],
-"Perfekt beobachtet! Hier, mein <b>Fernrohr</b>. Und weisst du was? Wenn du zur Schatzinsel segelst, komme ich als <b>Ausguck</b> mit! Dieses <b>Kartenstück</b> habe ich vom Mast aus gezeichnet. Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>.": [
-"Perfectly observed! Here, my <b>spyglass</b>. And you know what? When you sail to Treasure Island, I'm coming along as <b>lookout</b>! I drew this <b>map piece</b> from the masthead. Look: there's the enemy ship out there! Now <b>Mara at the cannon</b> needs you.",
-"Osservato alla perfezione! Ecco il mio <b>cannocchiale</b>. E sai una cosa? Quando salperai per l'Isola del Tesoro, verrò con te come <b>vedetta</b>! Questo <b>pezzo di mappa</b> l'ho disegnato dalla coffa. Guarda: là fuori c'è la nave nemica! Ora ha bisogno di te <b>Mara al cannone</b>."
+"Perfekt beobachtet! Hier, mein <b>Fernrohr</b>. Und weisst du was? Wenn du zur Schatzinsel segelst, komme ich als <b>Ausguck</b> mit! Dieses <b>Kartenstück</b> habe ich vom Mast aus gezeichnet. Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Zora an der Kanone</b>.": [
+"Perfectly observed! Here, my <b>spyglass</b>. And you know what? When you sail to Treasure Island, I'm coming along as <b>lookout</b>! I drew this <b>map piece</b> from the masthead. Look: there's the enemy ship out there! Now <b>Zora at the cannon</b> needs you.",
+"Osservato alla perfezione! Ecco il mio <b>cannocchiale</b>. E sai una cosa? Quando salperai per l'Isola del Tesoro, verrò con te come <b>vedetta</b>! Questo <b>pezzo di mappa</b> l'ho disegnato dalla coffa. Guarda: là fuori c'è la nave nemica! Ora ha bisogno di te <b>Zora al cannone</b>."
 ],
 "Mit Sinus, Cosinus und Tangens berechnen wir Höhen, Entfernungen und Winkel. Löse <b>{0} Aufgaben</b> im rechtwinkligen Dreieck, dann schenke ich dir meine <b>Laterne</b> und ein <b>Kartenstück</b>.": [
 "With sine, cosine and tangent we calculate heights, distances and angles. Solve <b>{0} tasks</b> in the right triangle and I'll give you my <b>lantern</b> and a <b>map piece</b>.",
@@ -2531,9 +2531,9 @@
 "Jo in the crew, spyglass, map piece",
 "Jo nell'equipaggio, cannocchiale, pezzo di mappa"
 ],
-"Mara in der Crew, Fackel, Kartenteil": [
-"Mara in the crew, torch, map piece",
-"Mara nell'equipaggio, fiaccola, pezzo di mappa"
+"Zora in der Crew, Fackel, Kartenteil": [
+"Zora in the crew, torch, map piece",
+"Zora nell'equipaggio, fiaccola, pezzo di mappa"
 ],
 "Kapitel 4 · Galerie: Wärter Jakob": [
 "Chapter 4 · Gallery: Keeper Jakob",
@@ -2655,9 +2655,9 @@
 "Examine the wreck",
 "Esamina il relitto"
 ],
-"Ahoi! Ich bin Jo, der Ausguck dieses Hafens. Mara schickt dich? Mit meinem Fernrohr beobachte ich jedes Schiff, das vorbeifährt, und trage seinen Kurs in die Seekarte ein. Jeder Kurs ist eine <b>Gerade</b>. <b>Dein Auftrag:</b> Bestimme mit mir <b>{0} Kurse</b>. Schaffst du das, leihe ich dir mein <b>Fernrohr</b>, und Mara kann das feindliche Schiff sehen.": [
-"Ahoy! I'm Jo, the lookout of this harbour. Mara sent you? With my spyglass I watch every ship that passes and mark its course on the sea chart. Every course is a <b>straight line</b>. <b>Your quest:</b> work out <b>{0} courses</b> with me. If you manage, I'll lend you my <b>spyglass</b> and Mara can see the enemy ship.",
-"Ahoi! Sono Jo, la vedetta di questo porto. Ti manda Mara? Con il mio cannocchiale osservo ogni nave che passa e segno la sua rotta sulla carta nautica. Ogni rotta è una <b>retta</b>. <b>La tua missione:</b> trova con me <b>{0} rotte</b>. Se ce la fai, ti presto il mio <b>cannocchiale</b> e Mara potrà vedere la nave nemica."
+"Ahoi! Ich bin Jo, der Ausguck dieses Hafens. Zora schickt dich? Mit meinem Fernrohr beobachte ich jedes Schiff, das vorbeifährt, und trage seinen Kurs in die Seekarte ein. Jeder Kurs ist eine <b>Gerade</b>. <b>Dein Auftrag:</b> Bestimme mit mir <b>{0} Kurse</b>. Schaffst du das, leihe ich dir mein <b>Fernrohr</b>, und Zora kann das feindliche Schiff sehen.": [
+"Ahoy! I'm Jo, the lookout of this harbour. Zora sent you? With my spyglass I watch every ship that passes and mark its course on the sea chart. Every course is a <b>straight line</b>. <b>Your quest:</b> work out <b>{0} courses</b> with me. If you manage, I'll lend you my <b>spyglass</b> and Zora can see the enemy ship.",
+"Ahoi! Sono Jo, la vedetta di questo porto. Ti manda Zora? Con il mio cannocchiale osservo ogni nave che passa e segno la sua rotta sulla carta nautica. Ogni rotta è una <b>retta</b>. <b>La tua missione:</b> trova con me <b>{0} rotte</b>. Se ce la fai, ti presto il mio <b>cannocchiale</b> e Zora potrà vedere la nave nemica."
 ],
 "<b>Auftrag:</b> Sieh dich am Strand um.": [
 "<b>Quest:</b> Look around the beach.",
@@ -2707,9 +2707,9 @@
 "From Lookout Jo. Lets you see far out to sea.",
 "Dalla vedetta Jo. Permette di vedere lontano sul mare."
 ],
-"Von Kanonierin Mara. Feuer für den Leuchtturm.": [
-"From gunner Mara. Fire for the lighthouse.",
-"Dalla cannoniera Mara. Fuoco per il faro."
+"Von Kanonierin Zora. Feuer für den Leuchtturm.": [
+"From gunner Zora. Fire for the lighthouse.",
+"Dalla cannoniera Zora. Fuoco per il faro."
 ],
 "Vom alten Wärter Jakob. Sie geht auch im kältesten Wind nicht aus.": [
 "From old keeper Jakob. It never goes out, even in the coldest wind.",
@@ -3203,9 +3203,9 @@
 "Excellent! With an eye like that you need a gunner on board: I'm in! Here, my <b>torch</b>. The old keeper in the <b>lighthouse</b> badly needs fire. Bring him the torch!",
 "Eccellente! Con un occhio così ti serve una cannoniera a bordo: ci sto! Ecco la mia <b>torcia</b>. Il vecchio guardiano del <b>faro</b> ha urgente bisogno di fuoco. Portagli la torcia!"
 ],
-"Perfekt beobachtet! Hier, mein <b>Fernrohr</b>. Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>.": [
-"Perfectly observed! Here, my <b>spyglass</b>. Look: the enemy ship is out there! Now <b>Mara at the cannon</b> needs you.",
-"Osservato alla perfezione! Ecco il mio <b>cannocchiale</b>. Guarda: là fuori c'è la nave nemica! Ora ha bisogno di te <b>Mara al cannone</b>."
+"Perfekt beobachtet! Hier, mein <b>Fernrohr</b>. Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Zora an der Kanone</b>.": [
+"Perfectly observed! Here, my <b>spyglass</b>. Look: the enemy ship is out there! Now <b>Zora at the cannon</b> needs you.",
+"Osservato alla perfezione! Ecco il mio <b>cannocchiale</b>. Guarda: là fuori c'è la nave nemica! Ora ha bisogno di te <b>Zora al cannone</b>."
 ],
 "Ausgezeichnet! Hier ist meine <b>Laterne</b>. Mit auf die Schatzinsel komme ich nicht mehr, dafür sind meine Knochen zu alt. Aber wenn ihr eines Nachts ausläuft, leuchte ich euch sicher an den Felsen vorbei. Komm mit hinauf auf die <b>Galerie</b>: Meine Augen sind schwach, und dort oben brauche ich deine Hilfe.": [
 "Excellent! Here is my <b>lantern</b>. I won't come to the treasure island any more, my bones are too old for that. But if you set sail one night, I'll light your way safely past the rocks. Come up to the <b>gallery</b> with me: my eyes are weak, and I need your help up there.",
@@ -3215,9 +3215,9 @@
 " You get the <b>sextant</b>, a <b>map piece</b> and 10 doubloons!",
 " Ricevi il <b>sestante</b>, un <b>pezzo di mappa</b> e 10 dobloni!"
 ],
-"Mara in der Crew, Fackel": [
-"Mara in the crew, torch",
-"Mara nella crew, torcia"
+"Zora in der Crew, Fackel": [
+"Zora in the crew, torch",
+"Zora nella crew, torcia"
 ],
 "<b>Auftrag:</b> Hilf dem alten Wärter Jakob oben auf der Galerie ({0}/{1}). Belohnung: Kartenteil": [
 "<b>Task:</b> Help old keeper Jakob up on the gallery ({0}/{1}). Reward: map piece",
@@ -4699,9 +4699,9 @@
 "Do you want to join my crew?",
 "Vuoi unirti alla mia ciurma?"
 ],
-"Ahoi, Landratte! Ich bin Mara, die beste Kanonierin dieser Insel. Was führt dich an meine Kanone?": [
-"Ahoy, landlubber! I'm Mara, the best gunner on this island. What brings you to my cannon?",
-"Ahoy, marinaio d'acqua dolce! Sono Mara, la migliore cannoniera dell'isola. Cosa ti porta al mio cannone?"
+"Ahoi, Landratte! Ich bin Zora, die beste Kanonierin dieser Insel. Was führt dich an meine Kanone?": [
+"Ahoy, landlubber! I'm Zora, the best gunner on this island. What brings you to my cannon?",
+"Ahoy, marinaio d'acqua dolce! Sono Zora, la migliore cannoniera dell'isola. Cosa ti porta al mio cannone?"
 ],
 "Ich brauche Feuer für den Leuchtturm.": [
 "I need fire for the lighthouse.",
@@ -4719,9 +4719,9 @@
 "Ahoy! I'm Jo, the lookout of this harbour. Up here no ship escapes me.",
 "Ahoy! Sono Jo, la vedetta di questo porto. Da quassù non mi sfugge nessuna nave."
 ],
-"Mara schickt mich. Ich brauche dein Fernrohr.": [
-"Mara sent me. I need your telescope.",
-"Mi manda Mara. Mi serve il tuo cannocchiale."
+"Zora schickt mich. Ich brauche dein Fernrohr.": [
+"Zora sent me. I need your telescope.",
+"Mi manda Zora. Mi serve il tuo cannocchiale."
 ],
 "Was machst du hier oben?": [
 "What are you doing up here?",
@@ -4735,9 +4735,9 @@
 "I need your telescope.",
 "Mi serve il tuo cannocchiale."
 ],
-"Perfekt beobachtet! Hier, mein <b>Fernrohr</b>: Du hast es dir verdient! Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>.": [
-"Perfectly observed! Here, my <b>telescope</b>: you've earned it! Look: the enemy ship is out there! Now <b>Mara at the cannon</b> needs you.",
-"Osservato alla perfezione! Ecco il mio <b>cannocchiale</b>: te lo sei meritato! Guarda: laggiù c'è la nave nemica! Ora <b>Mara al cannone</b> ha bisogno di te."
+"Perfekt beobachtet! Hier, mein <b>Fernrohr</b>: Du hast es dir verdient! Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Zora an der Kanone</b>.": [
+"Perfectly observed! Here, my <b>telescope</b>: you've earned it! Look: the enemy ship is out there! Now <b>Zora at the cannon</b> needs you.",
+"Osservato alla perfezione! Ecco il mio <b>cannocchiale</b>: te lo sei meritato! Guarda: laggiù c'è la nave nemica! Ora <b>Zora al cannone</b> ha bisogno di te."
 ],
 "Komm mit hinauf auf die <b>Galerie</b>! Hilf mir dort oben, dann habe ich etwas für dich.": [
 "Come up to the <b>gallery</b> with me! Help me up there, and I'll have something for you.",
@@ -4847,9 +4847,9 @@
 "Plot courses",
 "Traccia le rotte"
 ],
-"Perfekt beobachtet! Hier, mein <b>Fernrohr</b>: Du hast es dir verdient! Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Mara an der Kanone</b>. Geh zu ihr und bring ihr das Fernrohr!": [
-"Perfectly observed! Here, my <b>spyglass</b>: you have earned it! Look: the enemy ship is out there! Now <b>Mara at the cannon</b> needs you. Go to her and bring her the spyglass!",
-"Osservato alla perfezione! Ecco il mio <b>cannocchiale</b>: te lo sei meritato! Guarda: là fuori c'è la nave nemica! Ora <b>Mara al cannone</b> ha bisogno di te. Vai da lei e portale il cannocchiale!"
+"Perfekt beobachtet! Hier, mein <b>Fernrohr</b>: Du hast es dir verdient! Schau: Da draussen ist das feindliche Schiff! Jetzt braucht dich <b>Zora an der Kanone</b>. Geh zu ihr und bring ihr das Fernrohr!": [
+"Perfectly observed! Here, my <b>spyglass</b>: you have earned it! Look: the enemy ship is out there! Now <b>Zora at the cannon</b> needs you. Go to her and bring her the spyglass!",
+"Osservato alla perfezione! Ecco il mio <b>cannocchiale</b>: te lo sei meritato! Guarda: là fuori c'è la nave nemica! Ora <b>Zora al cannone</b> ha bisogno di te. Vai da lei e portale il cannocchiale!"
 ],
 "Erwischt! Hast du das <b>Dekret des Gouverneurs</b> nicht gelesen? Es ist verboten, ohne Erlaubnis eine <b>Crew</b> zusammenzustellen. Du bist verhaftet!": [
 "Caught! Haven't you read the <b>governor's decree</b>? It is forbidden to put together a <b>crew</b> without permission. You are under arrest!",
