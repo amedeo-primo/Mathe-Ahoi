@@ -200,11 +200,11 @@ if(ONLINE){(function(){
       try{const r=await rpc('s_chat_send',{p_token:ses.token,p_body:v});
         if(r.error){$('chatErr').textContent=r.error==='too_many'?_`Zu viele Nachrichten. Warte ein paar Minuten.`:r.error==='disabled'?_`Der Chat ist für deine Klasse gerade ausgeschaltet.`:_`Nachricht zu lang.`;return}
         $('chatTxt').value='';await pollChat(true)}catch(err){$('chatErr').textContent=err.offline?_`Der Server ist nicht erreichbar. Versuch es später nochmals.`:err.message}}}
-  async function pollChat(mark){if(!ses)return;
+  async function pollChat(mark){if(!ses)return;cb.style.display='';chatLbl();
     try{const r=await rpc('s_chat',{p_token:ses.token,p_since:chat.last,p_mark:!!mark});
       const fresh=r.msgs.filter(m=>m.from_teacher&&m.id>chat.last);
       chat.msgs=chat.msgs.concat(r.msgs.filter(m=>m.id>chat.last));if(chat.msgs.length)chat.last=chat.msgs[chat.msgs.length-1].id;
-      chat.enabled=r.enabled;chat.unread=mark?0:r.unread;cb.style.display=(r.enabled||chat.msgs.length)?'':'none';chatLbl();
+      chat.enabled=r.enabled;chat.unread=mark?0:r.unread;cb.style.display='';chatLbl();
       if(fresh.length&&!mark&&chat.loaded)toast(ICON.kompass,_`Neue Nachricht`,_`von deiner Lehrperson`);
       chat.loaded=true;renderChat()}catch(e){if(/session/.test(e.message))sessionLost()}
     schedule()}
