@@ -102,5 +102,7 @@ Per i test end-to-end costruisci prima `dist/` con `REST_URL=http://127.0.0.1:87
 
 ## Licenze
 
+© 2026 Amedeo Primo. Tutti i diritti riservati (vedi `LICENSE`). Fanno eccezione i componenti di terzi elencati qui sotto, che restano sotto le loro licenze.
+
 - Figure: Liberated Pixel Cup (LPC), CC-BY-SA / GPL (vedi i crediti nel gioco).
 - Font: STIX Two Text (OFL, `STIX-OFL-LICENSE.txt`), Press Start 2P e Pixelify Sans (OFL).

@@ -1011,10 +1011,6 @@
 "Excellent! Here is my <b>lantern</b>, it never goes out, even in the coldest wind. And this old <b>map piece</b>... Hold it next to yours: the map is complete! The X marks a <b>cave in the northeast</b>!",
 "Eccellente! Ecco la mia <b>lanterna</b>: non si spegne nemmeno con il vento più freddo. E questo vecchio <b>pezzo di mappa</b>... Mettilo accanto al tuo: la mappa è completa! La X indica una <b>grotta a nord-est</b>!"
 ],
-"Autor: Amedeo Primo, Kantonsschule Wiedikon · erstellt mit Claude (Anthropic)": [
-"Author: Amedeo Primo, Kantonsschule Wiedikon · made with Claude (Anthropic)",
-"Autore: Amedeo Primo, Kantonsschule Wiedikon · realizzato con Claude (Anthropic)"
-],
 "Bahn abgedeckt": [
 "Trajectory covered",
 "Traiettoria coperta"
@@ -6114,5 +6110,9 @@
 "Winkel bei K": [
 "Angle at K",
 "Angolo in K"
+],
+"Copyright 2026 Amedeo Primo, Kantonsschule Wiedikon · Alle Rechte vorbehalten · erstellt mit Claude (Anthropic)": [
+"Copyright 2026 Amedeo Primo, Kantonsschule Wiedikon · All rights reserved · made with Claude (Anthropic)",
+"Copyright 2026 Amedeo Primo, Kantonsschule Wiedikon · Tutti i diritti riservati · realizzato con Claude (Anthropic)"
 ]
 }
