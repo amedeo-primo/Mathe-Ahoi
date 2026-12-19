@@ -1,6 +1,6 @@
 // Kapitel 7 (vorerst nur im Testlauf): Der Irrgang der Vektoren.
 // Isometrisches Stollennetz auf zwei Ebenen, der Weg hinaus führt über Vektoren (grafisch und in Komponenten).
-const IG={W:26,H:18,Z:54,ox:160,oy:46,HZ:9};
+const IG={W:26,H:18,Z:54,ox:160,oy:46,HZ:14};
 const igP=(x,y,z)=>[IG.ox+(x-y)*IG.W,IG.oy+(x+y)*IG.H-z*IG.Z];
 let IG_N={},IG_SEG=[];
 const igV=(a,b)=>IG_N[b].map((v,i)=>v-IG_N[a][i]);
@@ -156,7 +156,17 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
     g.fillStyle=g.strokeStyle='#8e7c68';form(g,HZ,.06);
     g.fillStyle=g.strokeStyle='#5e4d3f';form(g,HZ,0);
     // Boden: nur der Teil, der durch die Öffnung sichtbar ist
-    {const [c,x]=off('boden');x.fillStyle=x.strokeStyle='#d8c29e';form(x,0,0);WT(x,0);x.globalCompositeOperation='source-atop';x.strokeStyle='rgba(90,72,54,.55)';x.lineWidth=.05;x.beginPath();for(let k=-10;k<=10;k++){x.moveTo(k+.5,-10);x.lineTo(k+.5,10);x.moveTo(-10,k+.5);x.lineTo(10,k+.5)}x.stroke();
+    {const [c,x]=off('boden');
+     // Boden in Pixel-Art: 320×180 je Pixel berechnet, dann ohne Glättung vergrössert
+     const pc=SCN.irrgang.pc||(SCN.irrgang.pc=document.createElement('canvas'));if(pc.width!==320){pc.width=320;pc.height=180}const px2=pc.getContext('2d'),pim=SCN.irrgang.pim||(SCN.irrgang.pim=px2.createImageData(320,180)),PD=pim.data;
+     for(let sy=0;sy<180;sy++)for(let sx=0;sx<320;sx++){const a=(sx-160)/IG.W,b=(sy-100)/IG.H,wx=(a+b)/2+igCam.x,wy=(b-a)/2+igCam.y,i=(sy*320+sx)*4;
+       const cx=Math.floor(wx+.5),cyy=Math.floor(wy+.5),fx=wx+.5-cx,fy=wy+.5-cyy,hc=hsh(cx*13,cyy*7),n=hsh(sx+cy0,sy*3);let base=[200+hc*26,178+hc*22,144+hc*18],f=1;
+       if(fx<.04||fy<.04||fx>.96||fy>.96)f=.55;else if(fx<.1||fy<.1)f=1.1;else if(fx>.9||fy>.9)f=.8;
+       if(hc>.8&&Math.abs((fx-fy)-(hc-.9)*3)<.03)f*=.6;
+       if(hc<.08&&Math.hypot(fx-.5,fy-.5)<.26){base=[86,110,128];if(Math.hypot(fx-.42,fy-.38)<.06)base=[196,214,224]}
+       if(n>.96)f*=.75;else if(n<.03)f*=1.12;
+       PD[i]=base[0]*f;PD[i+1]=base[1]*f;PD[i+2]=base[2]*f;PD[i+3]=255}
+     px2.putImageData(pim,0,0);x.imageSmoothingEnabled=false;x.drawImage(pc,0,0,960,540);
      const [cm,xm]=off('maske');xm.fillStyle=xm.strokeStyle='#000';form(xm,HZ,0);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-in';x.drawImage(cm,0,0);g.setTransform(1,0,0,1,0,0);g.drawImage(c,0,0)}
     // Licht: Laterne, bisheriger Weg, Fackeln
     {const [c,x]=off('licht');x.fillStyle='#080808';x.fillRect(0,0,960,540);x.globalCompositeOperation='lighter';WT(x,0);
