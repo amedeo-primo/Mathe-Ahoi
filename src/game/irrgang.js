@@ -170,8 +170,8 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
      for(const q of [.2,.4,.6,.8,1]){const [cm,xm]=off('maske');xm.fillStyle=xm.strokeStyle='#000';form(xm,HZ*q,0);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-in';x.drawImage(cm,0,0)}g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=true;g.drawImage(c,0,0,960,540)}
     // Licht: Laterne, bisheriger Weg, Fackeln
     {const [c,x]=off('licht');x.fillStyle='#080808';x.fillRect(0,0,640,360);x.globalCompositeOperation='lighter';WT(x,0);
-     const rad=(cx,cy,r,a)=>{const gr=x.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,`rgba(255,244,228,${a})`);gr.addColorStop(.8,`rgba(255,244,228,${a})`);gr.addColorStop(1,'rgba(255,244,228,0)');x.fillStyle=gr;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill()};
-     rad(pos[0],pos[1],3.2+fl*.6,1);for(const k of besucht)if(IG_N[k])rad(IG_N[k][0],IG_N[k][1],1.4,.5);
+     const rad=(cx,cy,r,a)=>{const gr=x.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,`rgba(255,244,228,${a})`);gr.addColorStop(.35,`rgba(255,244,228,${a*.95})`);gr.addColorStop(.7,`rgba(255,244,228,${a*.5})`);gr.addColorStop(1,'rgba(255,244,228,0)');x.fillStyle=gr;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill()};
+     rad(pos[0],pos[1],4.2,1);for(const k of besucht)if(IG_N[k])rad(IG_N[k][0],IG_N[k][1],1.4,.5);
      x.lineCap='round';for(const [lw,al] of [[1.6,.5]]){x.strokeStyle=`rgba(255,240,215,${al})`;x.lineWidth=lw;x.beginPath();for(let i=0;i<weg.length-1;i++){const A=IG_N[weg[i]],B=IG_N[weg[i+1]];if(A&&B){x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1])}}x.stroke()}
      g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='multiply';g.drawImage(c,0,0,960,540);g.globalCompositeOperation='source-over'}
     // hinter dem Eingangsbogen schwarz
@@ -222,7 +222,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
   {let hv=document.getElementById('igHov');if(!hv){hv=document.createElement('span');hv.id='igHov';hv.className='igLb';hv.style.color='#ffd34d';hv.style.zIndex=4;layer.appendChild(hv)}
    if(GI.hover&&!GI.anim){pfeil(GI.pos,GI.hover,'rgba(255,211,77,.9)');const v=GI.hover.map((q,i)=>q-GI.pos[i]).slice(0,st.dim||2),[hx,hy]=igQ(...GI.hover);hv.innerHTML=igVec('v',v);hv.style.left=((hx+8)/3.2)+'%';hv.style.top=((hy-24)/1.8)+'%';hv.style.display=''}else hv.style.display='none'}
   // Lichtschein der Laterne und Staub im Licht
-  {const gl=g.createRadialGradient(px+6,py-26,2,px+6,py-26,48+fl*30);gl.addColorStop(0,'rgba(255,196,110,.28)');gl.addColorStop(1,'rgba(255,196,110,0)');g.fillStyle=gl;g.fillRect(px-50,py-80,110,110);
+  if(!MODELL){const gl=g.createRadialGradient(px+6,py-26,2,px+6,py-26,48+fl*30);gl.addColorStop(0,'rgba(255,196,110,.28)');gl.addColorStop(1,'rgba(255,196,110,0)');g.fillStyle=gl;g.fillRect(px-50,py-80,110,110);
    for(let k=0;k<14;k++){const a=(t*.02+k*1.7)%6.28,r=10+((k*37+t)%40),x=px+Math.cos(a+k)*r,y=py-26+Math.sin(a*1.3+k)*r*.6;P(x,y,1,1,'rgba(255,230,180,.5)')}}
   // Figur: die echte Spielfigur, an die Position gesetzt
   if(PL&&PL.isConnected){PL.style.left=(px/3.2)+'%';PL.style.bottom=((180-py-2)/1.8)+'%';PL.classList.toggle('walk',!!GI.anim);if(GI.anim){const d=igQ(...GI.anim.b)[0]-igQ(...GI.anim.a)[0];if(Math.abs(d)>1)PL.style.transform=`translateX(-50%)${d<0?' scaleX(-1)':''}`}
