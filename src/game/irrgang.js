@@ -148,9 +148,9 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
     if(bg.width!==960){bg.width=960;bg.height=540}
     const HZ=IG.HZ,G=igFreiGrid(),weg=['S'];for(let i=0;i<Math.min(s.irr,IG_STEPS.length);i++)weg.push(IG_STEPS[i].to);if(st&&st.art==='ablesen'&&s.irr===0)weg.push(st.to);
     const ends=new Set();for(const [a,b] of IG_SEG){ends.add(a);ends.add(b)}
-    const WT=(c,hz)=>c.setTransform(3*IG.W,3*IG.H,-3*IG.W,3*IG.H,3*(160-(igCam.x-igCam.y)*IG.W),3*(100-(igCam.x+igCam.y)*IG.H-hz));
+    const WT=(c,hz)=>{const k=c.canvas.width/320;c.setTransform(k*IG.W,k*IG.H,-k*IG.W,k*IG.H,k*(160-(igCam.x-igCam.y)*IG.W),k*(100-(igCam.x+igCam.y)*IG.H-hz))};
     const form=(c,hz,pad)=>{WT(c,hz);c.beginPath();for(const n of ends){const q=IG_N[n];c.moveTo(q[0]+.65+pad,q[1]);c.arc(q[0],q[1],.65+pad,0,Math.PI*2)}c.fill();c.lineCap='round';c.lineWidth=.64+2*pad;c.beginPath();for(const [a,b] of IG_SEG){c.moveTo(IG_N[a][0],IG_N[a][1]);c.lineTo(IG_N[b][0],IG_N[b][1])}c.stroke()};
-    const off=k=>{const c=(SCN.irrgang.off||(SCN.irrgang.off={}))[k]||(SCN.irrgang.off[k]=document.createElement('canvas'));if(c.width!==960){c.width=960;c.height=540}const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,960,540);return [c,x]};
+    const off=k=>{const c=(SCN.irrgang.off||(SCN.irrgang.off={}))[k]||(SCN.irrgang.off[k]=document.createElement('canvas'));if(c.width!==640){c.width=640;c.height=360}const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,640,360);return [c,x]};
     // Fels (Schnittfläche) und Gangöffnung mit heller Kante
     g.setTransform(1,0,0,1,0,0);g.fillStyle='#3c332c';g.fillRect(0,0,960,540);
     g.fillStyle=g.strokeStyle='#8e7c68';form(g,HZ,.06);
@@ -166,14 +166,14 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
        if(hc<.08&&Math.hypot(fx-.5,fy-.5)<.26){base=[86,110,128];if(Math.hypot(fx-.42,fy-.38)<.06)base=[196,214,224]}
        if(n>.96)f*=.75;else if(n<.03)f*=1.12;
        PD[i]=base[0]*f;PD[i+1]=base[1]*f;PD[i+2]=base[2]*f;PD[i+3]=255}
-     px2.putImageData(pim,0,0);x.fillStyle=x.strokeStyle='#000';form(x,0,0);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-in';x.imageSmoothingEnabled=false;x.drawImage(pc,0,0,960,540);x.globalCompositeOperation='source-over';
-     const [cm,xm]=off('maske');xm.fillStyle=xm.strokeStyle='#000';form(xm,HZ,0);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-in';x.drawImage(cm,0,0);g.setTransform(1,0,0,1,0,0);g.drawImage(c,0,0)}
+     px2.putImageData(pim,0,0);x.fillStyle=x.strokeStyle='#000';form(x,0,0);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-in';x.imageSmoothingEnabled=false;x.drawImage(pc,0,0,640,360);x.globalCompositeOperation='source-over';
+     for(const q of [.2,.4,.6,.8,1]){const [cm,xm]=off('maske');xm.fillStyle=xm.strokeStyle='#000';form(xm,HZ*q,0);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-in';x.drawImage(cm,0,0)}g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=true;g.drawImage(c,0,0,960,540)}
     // Licht: Laterne, bisheriger Weg, Fackeln
-    {const [c,x]=off('licht');x.fillStyle='#080808';x.fillRect(0,0,960,540);x.globalCompositeOperation='lighter';WT(x,0);
+    {const [c,x]=off('licht');x.fillStyle='#080808';x.fillRect(0,0,640,360);x.globalCompositeOperation='lighter';WT(x,0);
      const rad=(cx,cy,r,a)=>{const gr=x.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,`rgba(255,244,228,${a})`);gr.addColorStop(.8,`rgba(255,244,228,${a})`);gr.addColorStop(1,'rgba(255,244,228,0)');x.fillStyle=gr;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill()};
      rad(pos[0],pos[1],3.2+fl*.6,1);for(const k of besucht)if(IG_N[k])rad(IG_N[k][0],IG_N[k][1],1.4,.5);
      x.lineCap='round';for(const [lw,al] of [[1.6,.5]]){x.strokeStyle=`rgba(255,240,215,${al})`;x.lineWidth=lw;x.beginPath();for(let i=0;i<weg.length-1;i++){const A=IG_N[weg[i]],B=IG_N[weg[i+1]];if(A&&B){x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1])}}x.stroke()}
-     g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='multiply';g.drawImage(c,0,0);g.globalCompositeOperation='source-over'}
+     g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='multiply';g.drawImage(c,0,0,960,540);g.globalCompositeOperation='source-over'}
     // hinter dem Eingangsbogen schwarz
     g.setTransform(3,0,0,3,0,0);if(BOG[1]>0){const gr=g.createLinearGradient(BOG[0]-50,0,BOG[0]+50,0);gr.addColorStop(0,'rgba(7,6,6,0)');gr.addColorStop(.3,'rgba(7,6,6,1)');gr.addColorStop(.7,'rgba(7,6,6,1)');gr.addColorStop(1,'rgba(7,6,6,0)');g.fillStyle=gr;g.fillRect(BOG[0]-50,0,100,BOG[1]-2)}
     // Bodenmaske (320×180) für Fackeln und Gitterpunkte
