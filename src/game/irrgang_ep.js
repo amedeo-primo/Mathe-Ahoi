@@ -5,6 +5,11 @@ function igEPdreh(){const z=igEPyawZiel();if(z===null)return;let d=z-GI.yaw;whil
 // Felstextur und Licht
 const igEPfels=(u,v,hx,hy)=>{const bu=Math.floor(u*6),bv=Math.floor(v*5+(bu%2)*.5),n=hsh(bu*7+Math.floor(hx*3),bv*5+Math.floor(hy*3)),n2=hsh(Math.floor(u*40),Math.floor(v*40));
   let c=[108+n*30,94+n*24,80+n*18];const fu=u*6-bu,fv=(v*5+(bu%2)*.5)%1;if(fu<.06||fv<.07)c=[c[0]*.55,c[1]*.55,c[2]*.55];if(n2>.92)c=[c[0]*.8,c[1]*.8,c[2]*.8];if(v>.86&&n2>.45)c=[64,88,52];return c};
+// Katakomben: helles Mauerwerk mit Nischen und Schädeln
+const igEPkata=(u,v,hx,hy)=>{const bu=Math.floor(u*4),bv=Math.floor(v*7+(bu%2)*.5),n=hsh(bu*5+Math.floor(hx*2),bv*3+Math.floor(hy*2)),fu=u*4-bu,fv=(v*7+(bu%2)*.5)%1;
+  let c=[150+n*24,140+n*20,118+n*16];if(fu<.05||fv<.08)c=[96,88,74];
+  const ni=hsh(Math.floor(hx*1.2+hy*.8)*7,3)>.55,nu=(u*2)%1;if(ni&&v>.32&&v<.62&&nu>.2&&nu<.8){c=[34,28,24];const su=(nu-.5)/.3,sv=(v-.5)/.1;if(su*su+sv*sv<.55)c=[206,196,170];if(Math.abs(su+.28)<.12&&Math.abs(sv+.15)<.25||Math.abs(su-.28)<.12&&Math.abs(sv+.15)<.25)c=[30,24,20]}
+  return c};
 function igEP(t,s,st,pos,besucht,first){
   if(bg.width!==960){bg.width=960;bg.height=540}
   const G=igFreiGrid(),VW=EPV.W,VH=EPV.H,hor=VH/2,tf=Math.tan(EPV.fov/2);if(GI.yaw===undefined)GI.yaw=Math.PI/4;igEPdreh();
@@ -20,7 +25,7 @@ function igEP(t,s,st,pos,besucht,first){
     const hx=pos[0]+dx*tt,hy=pos[1]+dy*tt,perp=Math.max(.05,tt*cosr),lh=VH*.72/perp,top=hz-lh/2,bot=hz+lh/2;zb[cx]=perp;
     const u=((hx*1.31+hy*1.73)%1+1)%1,balk=((hx+hy)*.5%1+1)%1<.06,L=hit?licht(hx,hy,tt):0;
     for(let y=0;y<VH;y++){const i=(y*VW+cx)*4;let r=5,gg=4,b=4;
-      if(y>=top&&y<bot&&hit){const v=(y-top)/lh;let col=balk?[92+20*hsh(cx,1),62,36]:igEPfels(u,v,hx,hy);if(balk&&(v<.05))col=[60,40,24];r=col[0]*L;gg=col[1]*L;b=col[2]*L}
+      if(y>=top&&y<bot&&hit){const v=(y-top)/lh;let col=(igS().irrEb===2)?igEPkata(u,v,hx,hy):balk?[92+20*hsh(cx,1),62,36]:igEPfels(u,v,hx,hy);if(balk&&(v<.05))col=[60,40,24];r=col[0]*L;gg=col[1]*L;b=col[2]*L}
       else if(y>=bot||(!hit&&y>hz)){const rd=VH*.36/(y-hz+.5),dd=rd/cosr,wx=pos[0]+dx*dd,wy=pos[1]+dy*dd,Lf=licht(wx,wy,dd);
         if(IG_SEE&&igInPoly([wx,wy],IG_SEE)){const qx=wx*1.5-Math.floor(wx*1.5),qy=wy*1.5-Math.floor(wy*1.5),hc2=hsh(Math.floor(wx*1.5)*3,Math.floor(wy*1.5)*5);let f2=(qx<.05||qy<.05)?.45:1;let c3=[132+hc2*20,124+hc2*18,116+hc2*16];if(hc2>.85&&Math.abs(qx-.5)<.3&&Math.abs(qy-.5)<.2)c3=[c3[0]*.82,c3[1]*.82,c3[2]*.82];const gx2=Math.round(wx),gy2=Math.round(wy);if(Math.hypot(wx-gx2,wy-gy2)<.06+dd*.012){c3=[255,240,190];f2=1/Math.max(.4,Lf)}r=c3[0]*f2*Lf;gg=c3[1]*f2*Lf;b=c3[2]*f2*Lf}
         else{const fx=wx+.5-Math.floor(wx+.5),fy=wy+.5-Math.floor(wy+.5),hc=hsh(Math.floor(wx+.5)*13,Math.floor(wy+.5)*7);let f=1;if(fx<.04||fy<.04||fx>.96||fy>.96)f=.5;else if(fx<.1||fy<.1)f=1.08;
@@ -51,7 +56,7 @@ function igEP(t,s,st,pos,besucht,first){
 // Elias' Karte: das Koordinatensystem mit allem, was man schon kennt
 function igEPkarte(t,s,st,pos,besucht,yaw){g.setTransform(1,0,0,1,0,0);const X0=600,BW=360;
   g.fillStyle='#ead9b0';g.fillRect(X0,0,BW,540);g.fillStyle='#6a4424';g.fillRect(X0,0,6,540);
-  g.fillStyle='#4a3018';g.font='26px "Pixelify Sans",monospace';g.fillText(_`Elias' Karte`,X0+24,40);
+  g.fillStyle='#4a3018';g.font='26px "Pixelify Sans",monospace';g.fillText(_`Elias' Karte`+(s.irrEb===2?' · '+_`Ebene 2`:''),X0+24,40);
   const sc=18.4,cx=X0+186,cy=250,M=(x,y)=>[cx+x*sc,cy-y*sc];
   g.lineWidth=1;g.strokeStyle='rgba(150,120,80,.35)';g.beginPath();for(let k=-9;k<=9;k++){g.moveTo(...M(k,-9));g.lineTo(...M(k,9));g.moveTo(...M(-9,k));g.lineTo(...M(9,k))}g.stroke();
   const pfeil=(a,b,col,w,dash)=>{const [x0,y0]=M(...a),[x1,y1]=M(...b),an=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<2)return;g.strokeStyle=g.fillStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1-Math.cos(an)*w*2.5,y1-Math.sin(an)*w*2.5);g.stroke();g.setLineDash([]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-Math.cos(an-.42)*w*4.5,y1-Math.sin(an-.42)*w*4.5);g.lineTo(x1-Math.cos(an+.42)*w*4.5,y1-Math.sin(an+.42)*w*4.5);g.fill()};

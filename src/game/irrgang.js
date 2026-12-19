@@ -90,7 +90,7 @@ function igFreiGrid(){const k=igS().irrSeed;if(igFreiGrid.k===k&&igFreiGrid.N===
   igFreiGrid.k=k;igFreiGrid.N=IG_N;igFreiGrid.G=G;return G}
 const igFrei=(G,x,y)=>{const i=Math.floor((x+9)*8),j=Math.floor((y+9)*8);return i>=0&&j>=0&&i<144&&j<144&&G[j*144+i]===1};
 const igV0=(p,q)=>[q[0]-p[0],q[1]-p[1]];
-function igBereit(){const s=igS();if(!s.irrSeed){s.irrSeed=1+Math.floor(Math.random()*1e9);save()}if(igBereit.k!==s.irrSeed){while(!igGen1(s.irrSeed))s.irrSeed++;save();igBereit.k=s.irrSeed}}
+function igBereit(){const s=igS();if(!s.irrSeed){s.irrSeed=1+Math.floor(Math.random()*1e9);save()}const gen=s.irrEb===2?igGen2:igGen1;if(igBereit.k!==s.irrSeed+'/'+(s.irrEb||1)){while(!gen(s.irrSeed))s.irrSeed++;save();igBereit.k=s.irrSeed+'/'+(s.irrEb||1)}}
 const IG_OEL=6;
 const GI={pos:[0,0,0],known:new Set(),anim:null,hover:null,arrow:null,wackel:0};
 function igS(){const s=S();if(s.irr==null)s.irr=0;if(s.irrOel==null)s.irrOel=IG_OEL;return s}
@@ -305,23 +305,32 @@ function igAufgabe(){const s=igS(),st=IG_STEPS[s.irr];if(!st)return;['dWho','dTx
   if(st.art==='gleichung'){const eq=st.typ===0?`${st.tx[0]}·${igVn('x')} − ${igVn('a')} = ${st.tx[1]===1?'':st.tx[1]+'·'}(${igVn('b')} − ${igVn('x')}) + ${igVn('c')}`:st.typ===1?`½·(${igVn('x')} + ${igVn('a')}) = ${igVn('b')} − ${igVn('c')}`:`${st.tx[0]}·(${igVn('x')} − ${igVn('b')}) − ${igVn('a')} = ${igVn('c')} − ${igVn('x')}`;
     txt=_`In die Tür ist eine Gleichung geritzt: «${eq}», mit ${igVec('a',st.a)}, ${igVec('b',st.b)}, ${igVec('c',st.c)}. Der Vektor ${igVn('x')} öffnet den Weg. Bestimme ${igVn('x')}.`}
   if(st.art==='parallelogramm')txt=_`Du stehst am Eingang einer alten Krypta unter der Gefängniskapelle. Auf Elias' Karte ist sie verschmiert, nur seine Notiz ist noch lesbar: «Die Krypta ist ein Parallelogramm PQR${st.to}, an jeder Ecke steht ein Pfeiler. Pfeiler ${pt('P',st.P)}, Pfeiler ${pt('Q',st.Q)}. Von Q zum Pfeiler R: ${igVec('QR',[st.R[0]-st.Q[0],st.R[1]-st.Q[1]])}. Beim vierten Pfeiler ${st.to} ist die Decke eingestürzt, hinter den Trümmern beginnt die Treppe nach oben.» Mit welchem Vektor gelangst du von ${pt(st.at,IG_N[st.at])} zum Pfeiler ${st.to}?`;
-  const inp=st.art==='zeichnen'?'':`<form class="ans igAns" id="igF"><span class="unit">${igVn({verbindung:st.at+st.to,gleichung:'x',parallelogramm:st.at+st.to}[st.art]||'v')} =</span><span class="vcol vin">${['x','y','z'].slice(0,st.dim).map(c=>`<input id="ig${c}" inputmode="numeric" autocomplete="off" aria-label="${c}">`).join('')}</span><button class="main">${_`Gehen`}</button></form>`;
-  t.innerHTML=`<div class="panel order"><p class="goal">${_`KAPITEL 7 · IRRGANG`} · ${_`Schritt ${s.irr+1} von ${IG_STEPS.length}`}</p><p>${txt}</p>${inp}<div id="igRes"></div></div>`;
+  if(s.irrEb===2)txt=igText2(st,pt);
+  const inp=st.art==='zeichnen'?'':st.art==='laenge'?`<form class="ans igAns" id="igL"><span class="unit">${_`Länge`} =</span><input id="igl" inputmode="decimal" autocomplete="off" aria-label="Länge" style="width:5.5em"><button class="main">${_`Gehen`}</button></form>`:`<form class="ans igAns" id="igF"><span class="unit">${igVn({verbindung:st.at+st.to,gleichung:'x',parallelogramm:st.at+st.to}[st.art]||'v')} =</span><span class="vcol vin">${['x','y','z'].slice(0,st.dim).map(c=>`<input id="ig${c}" inputmode="numeric" autocomplete="off" aria-label="${c}">`).join('')}</span><button class="main">${_`Gehen`}</button></form>`;
+  t.innerHTML=`<div class="panel order"><p class="goal">${_`KAPITEL 7 · IRRGANG`} · ${s.irrEb===2?_`Ebene 2`+' · ':''}${_`Schritt ${s.irr+1} von ${IG_STEPS.length}`}</p><p>${txt}</p>${inp}<div id="igRes"></div></div>`;
+  const fl2=$('igL');if(fl2){fl2.onsubmit=e=>{e.preventDefault();const x=igBruch($('igl').value);if(!isFinite(x)){$('igRes').innerHTML=_`<p class="verdict no">Gib eine Zahl ein.</p>`;return}igPruefenL(x)};$('igl').focus({preventScroll:true})}
   const f=$('igF');if(f){f.onsubmit=e=>{e.preventDefault();const v=['x','y','z'].slice(0,st.dim).map(c=>igBruch($('ig'+c).value));if(v.some(x=>!isFinite(x))){$('igRes').innerHTML=_`<p class="verdict no">Gib alle Komponenten ein.</p>`;return}igPruefen(st.dim===2?[...v,0]:v)};$('igx').focus({preventScroll:true})}
   t.scrollIntoView({behavior:'smooth',block:'nearest'})}
 
 function igBruch(t){t=String(t).trim().replace('−','-');const m=t.match(/^(-?\d+(?:[.,]\d+)?)\s*\/\s*(-?\d+(?:[.,]\d+)?)$/);if(m)return parseNum(m[1])/parseNum(m[2]);return parseNum(t)}
-function igPruefen(v){const s=igS(),st=IG_STEPS[s.irr];if(!st||GI.anim)return;const soll=igV(st.at,st.to),ok=v.length===3&&v.every((x,i)=>Math.abs(x-soll[i])<1e-9);
+function igPruefen(v,still){const s=igS(),st=IG_STEPS[s.irr];if(!st||GI.anim)return;const soll=igV(st.at,st.to),ok=v.length===3&&v.every((x,i)=>Math.abs(x-soll[i])<1e-9);
   const ziel=GI.pos.map((p,i)=>p+(v[i]||0));
   if(ok){$('igRes')&&($('igRes').innerHTML=_`<p class="verdict ok">Richtig! Der Gang führt dich weiter.</p>`);GI.arrow=[GI.pos.slice(),ziel];GI.arrow.zer=true;GI.arrow.t0=performance.now();
     const k=IG_SEG.findIndex(([a,b])=>a===st.at&&b===st.to);GI.known.add(k);if(soll[2]&&typeof splay==='function')splay('leiter',.3);
-    GI.anim={a:GI.pos.slice(),b:ziel,t0:performance.now()+500,d:900+Math.hypot(...soll)*260,cb:()=>{GI.pos=ziel;GI.arrow=null;s.irr++;save();quest&&quest();if(s.irr>=IG_STEPS.length){$('task').classList.remove('show');say(_`Erzähler`,_`In ${IG_STEPS[IG_STEPS.length-1].to} führt eine steile Treppe nach oben in die nächste Ebene des Irrgangs. Elias' Notizen werden dort schwieriger... (Ebene 2 folgt)`,[[_`Weiter`,igEnde]])}else igAufgabe()}};
+    GI.anim={a:GI.pos.slice(),b:ziel,t0:performance.now()+500,d:900+Math.hypot(...soll)*260,cb:()=>{GI.pos=ziel;GI.arrow=null;s.irr++;save();quest&&quest();if(s.irr>=IG_STEPS.length){$('task').classList.remove('show');igEbeneFertig()}else igAufgabe()}};
     GI.anim.t0=performance.now()+(soll[2]?2600:2000)}
   else{save();GI.arrow=[GI.pos.slice(),ziel];GI.arrow.t0=performance.now();{const a0=GI.pos.slice(),G0=igFreiGrid(),dx=ziel[0]-a0[0],dy=ziel[1]-a0[1],L0=Math.hypot(dx,dy)||1;let tt=0;while(tt<L0&&igFrei(G0,a0[0]+dx/L0*(tt+.35),a0[1]+dy/L0*(tt+.35)))tt+=.05;const e0=[a0[0]+dx/L0*tt,a0[1]+dy/L0*tt,a0[2]];GI.anim={a:a0,b:e0,t0:performance.now()+700,d:300+tt*300,cb:()=>{GI.pos=e0;GI.wackel=8}}}setTimeout(()=>{GI.arrow=null},1900);
     const t=v.slice(0,st.dim||2);
-    $('igRes')&&($('igRes').innerHTML=_`<p class="verdict no">${igCol(t.map(igFr))} führt in den Fels.</p>`);
+    if(!still)$('igRes')&&($('igRes').innerHTML=_`<p class="verdict no">${igCol(t.map(igFr))} führt in den Fels.</p>`);
     setTimeout(()=>{if(scene!=='irrgang')return;GI.anim=null;$('task').classList.remove('show');say(_`Erzähler`,_`Sackgasse! Du tastest dich durch die Stollen zurück zum Eingang. Dort entdeckst du neue Kreidezeichen von Elias.`,[[_`Neu beginnen`,()=>{s.irr=0;s.irrSeed=0;save();GI.neu=true;go('irrgang')}]])},2300)}}
 
 function igCss(){if(!document.getElementById('igCss')){const c=document.createElement('style');c.id='igCss';c.textContent='.spr.iso{width:12%}.vcol{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;padding:0 .35em;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:.7em;line-height:1.15;font-weight:600}.vcol>span{min-width:1.2em;text-align:center}.vpf{position:relative;display:inline-block;font-style:italic;font-weight:600;padding-top:.25em}.vpf:after{content:"→";position:absolute;left:58%;top:-.4em;transform:translateX(-50%);font-size:.7em;font-style:normal;line-height:1}.igAns{align-items:center}.vin{padding:.2em .4em;gap:4px}.vin input{width:3.2em;text-align:center}#igHov .vcol{line-height:1.05}.igLb{position:absolute;font:400 clamp(10px,1.5vw,14px)/1 var(--px);color:#fff3d6;background:#140a04d9;border:1px solid #8a6a3a;border-radius:3px;padding:3px 5px;white-space:nowrap}';document.head.appendChild(c)}}
+function igEbeneFertig(){const s=igS();$('task').classList.remove('show');
+  if((s.irrEb||1)===1)say(_`Erzähler`,_`Hinter den Trümmern führt eine steile Treppe nach oben. Sie endet in den Katakomben unter der Kapelle: Nischen voller Knochen, alte Grabplatten, Elias' Kreidezeichen an den Wänden.`,[[_`Weiter`,()=>{s.irrEb=2;s.irr=0;s.irrSeed=0;save();go('irrgang')}]]);
+  else say(_`Erzähler`,_`Durch die Tür gelangst du in einen engen Schacht. Er führt in drei Richtungen zugleich weiter: Hier brauchst du Vektoren mit drei Komponenten. (Ebene 3 folgt)`,[[_`Weiter`,igEnde]])}
+// Ebene 2, Schritt 1: Antwort ist eine Länge
+function igPruefenL(x){const s=igS(),st=IG_STEPS[s.irr];if(!st||GI.anim)return;const soll=igV(st.at,st.to),L=Math.hypot(soll[0],soll[1]);
+  if(Math.abs(x-L)<.011){$('igRes').innerHTML=_`<p class="verdict ok">Richtig! Der Gang ist ${L.toFixed(2)} lang.</p>`;igPruefen(soll)}
+  else{const v=st.vs.find(w=>Math.abs(Math.hypot(w[0],w[1])-x)<.011);$('igRes').innerHTML=v?_`<p class="verdict no">Dieser Gang ist zu lang für die Laterne.</p>`:_`<p class="verdict no">Keiner der Gänge hat diese Länge.</p>`;igPruefen(v?[v[0],v[1],0]:[soll[0]*.3+.7,soll[1]*.3-.7,0],true)}}
 function igEnde(){if(typeof fluchtEnde==='function')fluchtEnde()}
 if(typeof TRACKS!=='undefined'&&TRACKS.geheimgang)TRACKS.irrgang=TRACKS.geheimgang;
