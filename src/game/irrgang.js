@@ -107,7 +107,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
       if(!c)for(const [i,f] of segs){const A=IG_N[IG_SEG[i][0]],B=IG_N[IG_SEG[i][1]],dx=B[0]-A[0],dy=B[1]-A[1],L=dx*dx+dy*dy,u=Math.max(0,Math.min(f,((x-A[0])*dx+(y-A[1])*dy)/L)),qx=A[0]+u*dx-x,qy=A[1]+u*dy-y;if(qx*qx+qy*qy<.2){c=f<1&&u>f*.5?2+Math.min(250,Math.round((u-f*.5)/(f*.5)*250)):1;break}}
       M[sy*320+sx]=c}return M};
   const img=IGI||(IGI=g.createImageData(320,180)),D=img.data;for(let i=0;i<D.length;i+=4){D[i]=7;D[i+1]=6;D[i+2]=6;D[i+3]=255}
-  const WH=22,cy0=Math.round(igCam.z*IG.Z);
+  const WH=22,cy0=Math.round(igCam.z*IG.Z),BOG=IG_N.S?igQ(IG_N.S[0]-.95,IG_N.S[1]-.95,IG_N.S[2]):[-999,-999],hinterBogen=(sx,sy)=>sy<BOG[1]-2&&Math.abs(sx-BOG[0])<50?Math.max(0,Math.min(1,(Math.abs(sx-BOG[0])-34)/16,(BOG[1]-2-sy)<0?1:1)):1;
   const MASK={};for(const z of (ebene===1?[0,1]:[0])){const M=maske(z),dim=z<ebene?.16:1;MASK[z]=M;
     for(let sy=0;sy<180;sy++)for(let sx=0;sx<320;sx++){const o=sy*320+sx,m=M[o];let r=-1,gg,b;
       if(m){// Steinplatten: je Einheitsfeld eine Platte mit Fase, Rissen, Pfützen, Kies; Moos am Wandfuss
@@ -131,7 +131,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
           const wy=sy+cy0,n1=hsh(sx>>2,wy>>2),n2=hsh(sx>>1,(wy>>1)+5),kante=sy+WH+1<180&&M[(sy+WH+1)*320+sx]?1:0;
           let f=.78+n1*.22+n2*.12;if(hsh(sx>>3,wy>>3)>.86)f*=.8;if(kante)f=1.28;
           let base=[112,100,88];if(n2>.9)base=[78,100,64];
-          const L=(.05+.85*lit(sx,sy+WH,z))*dim;r=base[0]*f*L;gg=base[1]*f*L;b=base[2]*f*L}}
+          const L=(.05+.85*lit(sx,sy+WH,z))*dim*hinterBogen(sx,sy);r=base[0]*f*L;gg=base[1]*f*L;b=base[2]*f*L}}
       if(r<0&&z===1&&ebene===1){// Balkon: Felskante unter dem Rand des oberen Bodens, darunter Schlagschatten
         let d=0;for(let k=1;k<=26&&sy-k>=0;k++)if(M[(sy-k)*320+sx]){d=k;break}
         if(d&&d<=9){const L=(.1+.55*lit(sx,sy-d,1)),f=(d<2?1.25:1-d/14)*(.85+hsh(sx>>1,sy>>1)*.3);r=92*f*L;gg=80*f*L;b=72*f*L}
@@ -188,7 +188,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
   {const d=g.createRadialGradient(px,py-20,50,px,py-20,200);d.addColorStop(0,'rgba(6,5,5,0)');d.addColorStop(1,'rgba(6,5,5,.88)');g.fillStyle=d;g.fillRect(0,0,320,180)}
   // Gitterpunkte leuchten auf dem Boden (Axonometrie des Gitters)
   {const M=MASK[ebene];if(M){g.save();g.globalCompositeOperation='lighter';
-    for(let gx=Math.floor(igCam.x)-9;gx<=Math.ceil(igCam.x)+9;gx++)for(let gy=Math.floor(igCam.y)-9;gy<=Math.ceil(igCam.y)+9;gy++){const [sx,sy]=igQ(gx,gy,ebene),ix=Math.round(sx),iy=Math.round(sy);if(ix<2||ix>317||iy<2||iy>177)continue;const m=M[iy*320+ix],dz=Math.hypot(gx-igCam.x,gy-igCam.y),fern=Math.max(0,1-Math.max(0,dz-3.5)/3);if(!fern)continue;
+    for(let gx=Math.floor(igCam.x)-9;gx<=Math.ceil(igCam.x)+9;gx++)for(let gy=Math.floor(igCam.y)-9;gy<=Math.ceil(igCam.y)+9;gy++){const [sx,sy]=igQ(gx,gy,ebene),ix=Math.round(sx),iy=Math.round(sy);if(ix<2||ix>317||iy<2||iy>177||(iy<BOG[1]+2&&Math.abs(ix-BOG[0])<50))continue;const m=M[iy*320+ix],dz=Math.hypot(gx-igCam.x,gy-igCam.y),fern=Math.max(0,1-Math.max(0,dz-3.5)/3);if(!fern)continue;
       const tw=.75+.25*Math.sin(t*.35+gx*1.7+gy*2.3),a=(m===1?Math.max(.45,Math.min(1,.3+lit(sx,sy,ebene))):.2)*tw*fern,gr=g.createRadialGradient(sx,sy,0,sx,sy,6);gr.addColorStop(0,`rgba(255,236,170,${(.55*a).toFixed(3)})`);gr.addColorStop(1,'rgba(255,236,170,0)');g.fillStyle=gr;g.fillRect(sx-6,sy-6,12,12);g.fillStyle=`rgba(255,250,225,${a.toFixed(3)})`;g.fillRect(ix-1,iy,3,1);g.fillRect(ix,iy-1,1,3)}
     g.restore()}}
   if(st&&st.art==='ablesen'&&s.irr===0&&!GI.arrow&&!GI.anim){const [x0,y0]=igQ(...IG_N[st.at]),[x1,y1]=igQ(...IG_N[st.to]),an=Math.atan2(y1-y0,x1-x0),e=[x1-5*Math.cos(an),y1-5*Math.sin(an)];g.strokeStyle='rgba(0,0,0,.55)';g.lineWidth=4;g.beginPath();g.moveTo(x0,y0);g.lineTo(e[0],e[1]);g.stroke();g.strokeStyle='#fff6dc';g.lineWidth=2;g.beginPath();g.moveTo(x0,y0);g.lineTo(e[0],e[1]);g.stroke();g.lineWidth=1;g.fillStyle='#fff6dc';g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-9*Math.cos(an-.45),y1-9*Math.sin(an-.45));g.lineTo(x1-9*Math.cos(an+.45),y1-9*Math.sin(an+.45));g.fill();
