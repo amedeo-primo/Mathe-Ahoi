@@ -49,7 +49,7 @@ function igGen1(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pi
     const x=nz(-5,5);if(!lang(x))continue;const ga=nz(-4,4),gb=nz(-4,4),typ=ri(0,2),p=ri(2,3),q=ri(1,2);let gc,tx;
     if(typ===0){gc=[(p+q)*x[0]-q*gb[0]-ga[0],(p+q)*x[1]-q*gb[1]-ga[1]];tx=[p,q]}
     else if(typ===1){gc=[gb[0]-(x[0]+ga[0])/2,gb[1]-(x[1]+ga[1])/2];if(gc.some(v=>v%1))continue;tx=[]}
-    else{gc=[(p+1)*x[0]-p*gb[0]+ga[0],(p+1)*x[1]-p*gb[1]+ga[1]];tx=[p]}
+    else{gc=[(p+1)*x[0]-p*gb[0]-ga[0],(p+1)*x[1]-p*gb[1]-ga[1]];tx=[p]}
     if(gc.some(v=>Math.abs(v)>14))continue;N.C=add(N.B,x);if(!inB(N.C))continue;
     // 4: Parallelogramm aus Elias' Grundriss: D = A + C − B (eigene Bezeichnungen P, Q, R)
     const P0=[ri(-7,7),ri(-7,7)],Q0=[ri(-7,7),ri(-7,7)],R0=[ri(-7,7),ri(-7,7)];const D0=[P0[0]+R0[0]-Q0[0],P0[1]+R0[1]-Q0[1],0];
@@ -71,6 +71,7 @@ function igGen1(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pi
       {at:'C',to:'D',art:'parallelogramm',show:show('C'),dim:2,P:P0,Q:Q0,R:R0}];
     return true}
   return false}
+const igFr=v=>{if(typeof v!=='number'||Number.isInteger(v))return v;for(let d=2;d<=12;d++){const n=Math.round(v*d);if(Math.abs(n/d-v)<1e-9)return (n<0?'−':'')+Math.abs(n)+'/'+d}return +v.toFixed(2)};
 const igV0=(p,q)=>[q[0]-p[0],q[1]-p[1]];
 function igBereit(){const s=igS();if(!s.irrSeed){s.irrSeed=1+Math.floor(Math.random()*1e9);save()}if(igBereit.k!==s.irrSeed){while(!igGen1(s.irrSeed))s.irrSeed++;save();igBereit.k=s.irrSeed}}
 const IG_OEL=6;
@@ -234,7 +235,7 @@ function igPruefen(v){const s=igS(),st=IG_STEPS[s.irr];if(!st||GI.anim)return;co
     GI.anim.t0=performance.now()+(soll[2]?2600:2000)}
   else{s.irrOel=Math.max(0,s.irrOel-1);save();GI.wackel=8;GI.arrow=[GI.pos.slice(),ziel];GI.arrow.t0=performance.now();setTimeout(()=>{GI.arrow=null},1200);
     const t=v.slice(0,st.dim||2);
-    if(s.irrOel>0)$('igRes')&&($('igRes').innerHTML=_`<p class="verdict no">${igCol(t)} führt in den Fels. Die Laterne flackert, das Öl wird knapp. Versuch es nochmals.</p>`);
+    if(s.irrOel>0)$('igRes')&&($('igRes').innerHTML=_`<p class="verdict no">${igCol(t.map(igFr))} führt in den Fels. Die Laterne flackert, das Öl wird knapp. Versuch es nochmals.</p>`);
     else{$('task').classList.remove('show');say(_`Erzähler`,_`Die Laterne geht aus. Im Dunkeln tastest du dich zurück zur Leiter und füllst Öl nach. Noch einmal von vorn.`,[[_`Neu beginnen`,()=>{s.irr=0;s.irrOel=IG_OEL;s.irrSeed=0;save();go('irrgang')}]])}}}
 
 function igCss(){if(!document.getElementById('igCss')){const c=document.createElement('style');c.id='igCss';c.textContent='.spr.iso{width:12%}.vcol{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;padding:0 .35em;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:.7em;line-height:1.15;font-weight:600}.vcol>span{min-width:1.2em;text-align:center}.vpf{position:relative;display:inline-block;font-style:italic;font-weight:600;padding-top:.25em}.vpf:after{content:"→";position:absolute;left:58%;top:-.4em;transform:translateX(-50%);font-size:.7em;font-style:normal;line-height:1}.igAns{align-items:center}.vin{padding:.2em .4em;gap:4px}.vin input{width:3.2em;text-align:center}#igHov .vcol{line-height:1.05}.igLb{position:absolute;font:400 clamp(10px,1.5vw,14px)/1 var(--px);color:#fff3d6;background:#140a04d9;border:1px solid #8a6a3a;border-radius:3px;padding:3px 5px;white-space:nowrap}';document.head.appendChild(c)}}
