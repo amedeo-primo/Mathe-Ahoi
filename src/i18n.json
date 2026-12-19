@@ -6123,8 +6123,8 @@
 "Drag or ← → : look around",
 "Trascina o ← → : guardati intorno"
 ],
-"Vor dir liegt ein unterirdischer See. Auf Elias' Karte ist er vom Wasser verwischt, nur seine Notiz ist noch lesbar: «Der See ist ein Parallelogramm PQR{0}. Pfahl {1}, Pfahl {2}. Von Q zum Pfahl R: {3}. In {4} beginnt die Treppe nach oben.» Du stehst mit dem Floss bei {5}. Mit welchem Vektor bringt dich das Floss nach {6}?": [
-"An underground lake lies before you. On Elias' map it is smudged by water, only his note is still legible: «The lake is a parallelogram PQR{0}. Post {1}, post {2}. From Q to post R: {3}. The stairs up begin at {4}.» You are standing with the raft at {5}. Which vector takes the raft to {6}?",
-"Davanti a te c'è un lago sotterraneo. Sulla carta di Elias è sbavato dall'acqua, si legge solo la sua nota: «Il lago è un parallelogramma PQR{0}. Palo {1}, palo {2}. Da Q al palo R: {3}. In {4} comincia la scala che sale.» Sei con la zattera in {5}. Con quale vettore la zattera ti porta in {6}?"
+"Du stehst am Eingang einer alten Krypta unter der Gefängniskapelle. Auf Elias' Karte ist sie verschmiert, nur seine Notiz ist noch lesbar: «Die Krypta ist ein Parallelogramm PQR{0}, an jeder Ecke steht ein Pfeiler. Pfeiler {1}, Pfeiler {2}. Von Q zum Pfeiler R: {3}. Beim vierten Pfeiler {4} ist die Decke eingestürzt, hinter den Trümmern beginnt die Treppe nach oben.» Mit welchem Vektor gelangst du von {5} zum Pfeiler {6}?": [
+"You are standing at the entrance of an old crypt beneath the prison chapel. On Elias' map it is smudged, only his note is still legible: «The crypt is a parallelogram PQR{0}, with a pillar at each corner. Pillar {1}, pillar {2}. From Q to pillar R: {3}. At the fourth pillar {4} the ceiling has collapsed; behind the rubble the stairs lead up.» Which vector takes you from {5} to pillar {6}?",
+"Sei all'ingresso di una vecchia cripta sotto la cappella della prigione. Sulla carta di Elias è sbavata, si legge solo la sua nota: «La cripta è un parallelogramma PQR{0}, a ogni angolo c'è un pilastro. Pilastro {1}, pilastro {2}. Da Q al pilastro R: {3}. Al quarto pilastro {4} il soffitto è crollato; dietro le macerie comincia la scala che sale.» Con quale vettore arrivi da {5} al pilastro {6}?"
 ]
 }

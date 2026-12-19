@@ -22,7 +22,7 @@ function igEP(t,s,st,pos,besucht,first){
     for(let y=0;y<VH;y++){const i=(y*VW+cx)*4;let r=5,gg=4,b=4;
       if(y>=top&&y<bot&&hit){const v=(y-top)/lh;let col=balk?[92+20*hsh(cx,1),62,36]:igEPfels(u,v,hx,hy);if(balk&&(v<.05))col=[60,40,24];r=col[0]*L;gg=col[1]*L;b=col[2]*L}
       else if(y>=bot||(!hit&&y>hz)){const rd=VH*.36/(y-hz+.5),dd=rd/cosr,wx=pos[0]+dx*dd,wy=pos[1]+dy*dd,Lf=licht(wx,wy,dd);
-        if(IG_SEE&&igInPoly([wx,wy],IG_SEE)){const w2=hsh(Math.floor(wx*9+t*.2),Math.floor(wy*9));const c3=w2>.9?[110,150,176]:[30,60,86];r=c3[0]*Lf;gg=c3[1]*Lf;b=c3[2]*Lf}
+        if(IG_SEE&&igInPoly([wx,wy],IG_SEE)){const qx=wx*1.5-Math.floor(wx*1.5),qy=wy*1.5-Math.floor(wy*1.5),hc2=hsh(Math.floor(wx*1.5)*3,Math.floor(wy*1.5)*5);let f2=(qx<.05||qy<.05)?.45:1;let c3=[132+hc2*20,124+hc2*18,116+hc2*16];if(hc2>.85&&Math.abs(qx-.5)<.3&&Math.abs(qy-.5)<.2)c3=[c3[0]*.82,c3[1]*.82,c3[2]*.82];const gx2=Math.round(wx),gy2=Math.round(wy);if(Math.hypot(wx-gx2,wy-gy2)<.06+dd*.012){c3=[255,240,190];f2=1/Math.max(.4,Lf)}r=c3[0]*f2*Lf;gg=c3[1]*f2*Lf;b=c3[2]*f2*Lf}
         else{const fx=wx+.5-Math.floor(wx+.5),fy=wy+.5-Math.floor(wy+.5),hc=hsh(Math.floor(wx+.5)*13,Math.floor(wy+.5)*7);let f=1;if(fx<.04||fy<.04||fx>.96||fy>.96)f=.5;else if(fx<.1||fy<.1)f=1.08;
           let col=[176+hc*22,156+hc*18,126+hc*14];const gx=Math.round(wx),gy=Math.round(wy);{const e=Math.hypot(wx-gx,wy-gy),rr=.06+dd*.012;if(e<rr){col=[255,240,190];f=1/Math.max(.4,Lf)}else if(e<rr*2.6){const k=1-(e-rr)/(rr*1.6);col=[col[0]+(255-col[0])*k*.5,col[1]+(236-col[1])*k*.5,col[2]+(170-col[2])*k*.5]}}r=col[0]*f*Lf;gg=col[1]*f*Lf;b=col[2]*f*Lf}}
       else if(y<top){const rd=VH*.36/(hz-y+.5),dd=rd/cosr,wx=pos[0]+dx*dd,wy=pos[1]+dy*dd,Lc=licht(wx,wy,dd)*.6,n=hsh(Math.floor(wx*4),Math.floor(wy*4));r=(52+n*14)*Lc;gg=(46+n*12)*Lc;b=(40+n*10)*Lc}
@@ -30,15 +30,16 @@ function igEP(t,s,st,pos,besucht,first){
   x2.putImageData(im,0,0);
   // Billboards: Leiter am Eingang, Pfähle mit Laternen, Floss
   const bills=[];if(IG_N.S)bills.push({p:[IG_N.S[0]-.58,IG_N.S[1]-.58],h:1.05,w:.42,art:'leiter'});
-  if(IG_SEE&&s.irr>=4){for(const k of ['P','Q','R'])bills.push({p:IG_N[k],h:.9,w:.12,art:'pfahl'});if(s.irr===4){const E2=IG_N.E,D2=IG_N.D,L2=Math.hypot(E2[0]-D2[0],E2[1]-D2[1]),fp=GI.anim?pos:[D2[0]+(E2[0]-D2[0])/L2*.75,D2[1]+(E2[1]-D2[1])/L2*.75];if(!GI.anim)bills.push({p:fp,h:.12,w:.7,art:'floss',boden:true})}}
+  if(IG_SEE&&s.irr>=4){for(const k of ['P','Q','R','E'])bills.push({p:IG_N[k],h:1.38,w:.36,art:'pfeiler',k});if(s.irr===4){const E2=IG_N.E,D2=IG_N.D,L2=Math.hypot(E2[0]-D2[0],E2[1]-D2[1]);bills.push({p:[E2[0]+(D2[0]-E2[0])/L2*.45,E2[1]+(D2[1]-E2[1])/L2*.45],h:.42,w:.9,art:'truemmer'})}}
   const fx=Math.cos(yaw),fy=Math.sin(yaw);bills.sort((a,b)=>Math.hypot(b.p[0]-pos[0],b.p[1]-pos[1])-Math.hypot(a.p[0]-pos[0],a.p[1]-pos[1]));
   for(const bl of bills){const rx=bl.p[0]-pos[0],ry=bl.p[1]-pos[1],dep=rx*fx+ry*fy,lat=rx*fy-ry*fx;if(dep<.15)continue;const sx=VW/2+lat/dep*(VW/2)/tf,sc=VH*.72/dep,wpx=bl.w*sc*1.4,hpx=bl.h*sc,base=hz+sc/2,L=licht(bl.p[0],bl.p[1],dep);
     for(let cx=Math.max(0,Math.floor(sx-wpx/2));cx<Math.min(VW,sx+wpx/2);cx++){if(zb[cx]<dep-.05)continue;const u=(cx-(sx-wpx/2))/wpx;
       for(let y=Math.max(0,Math.floor(base-hpx));y<Math.min(VH,base);y++){const v=(y-(base-hpx))/hpx;let col=null;
         if(bl.art==='leiter'){if(u<.14||u>.86)col=[120,80,40];else if((v*8)%1<.16)col=[150,100,52]}
-        else if(bl.art==='pfahl'){if(v<.14)col=(t%4<2)?[255,224,138]:[255,200,96];else if(v<.2)col=[40,30,22];else col=u<.4?[138,94,52]:[106,68,36]}
-        else if(bl.art==='floss'){col=(u*5)%1<.12?[74,46,24]:[122,82,48]}
-        if(col){const i=(y*VW+cx)*4,LL=bl.art==='pfahl'&&v<.14?1:L;D[i]=col[0]*LL;D[i+1]=col[1]*LL;D[i+2]=col[2]*LL}}}}
+        else if(bl.art==='pfeiler'){const kap=v<.09||v>.94,br=kap?1:Math.abs(u-.5)<.38;if(br){const n3=hsh(Math.floor(u*8),Math.floor(v*18));col=kap?[150,140,128]:[120+n3*22,112+n3*20,102+n3*18];if(!kap&&(v*9)%1<.07)col=[col[0]*.6,col[1]*.6,col[2]*.6];if(u<.2||u>.8)col=[col[0]*.78,col[1]*.78,col[2]*.78]}
+          if(bl.k!=='E'&&v>.3&&v<.42&&u>.62&&u<.86)col=v<.33?[40,30,22]:((t%4<2)?[255,224,138]:[255,200,96])}
+        else if(bl.art==='truemmer'){const hgt=.25+.75*Math.abs(Math.sin(u*9.3))*Math.max(0,1-Math.abs(u-.5)*1.6);if(1-v<hgt){const n3=hsh(Math.floor(u*14),Math.floor(v*8));col=[96+n3*40,88+n3*36,80+n3*30]}}
+        if(col){const i=(y*VW+cx)*4,LL=bl.art==='pfeiler'&&bl.k!=='E'&&v>.33&&v<.42&&u>.62&&u<.86?1:L;D[i]=col[0]*LL;D[i+1]=col[1]*LL;D[i+2]=col[2]*LL}}}}
   x2.putImageData(im,0,0);
   g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.fillStyle='#120e0c';g.fillRect(0,0,960,540);g.drawImage(c,0,0,VW,VH,shk*3,0,600,540);
   // Laterne in der Hand
@@ -61,8 +62,8 @@ function igEPkarte(t,s,st,pos,besucht,yaw){g.setTransform(1,0,0,1,0,0);const X0=
   if(IG_SEE&&s.irr===4){const xs=IG_SEE.map(q=>q[0]),ys=IG_SEE.map(q=>q[1]),mx=(Math.min(...xs)+Math.max(...xs))/2,my=(Math.min(...ys)+Math.max(...ys))/2,rx=(Math.max(...xs)-Math.min(...xs))/2+2.2,ry=(Math.max(...ys)-Math.min(...ys))/2+2.2,[ox,oy]=M(mx,my);
     g.save();g.translate(ox,oy);for(let k=0;k<26;k++){const a=k/26*Math.PI*2,r1=1+.18*Math.sin(k*2.7)+.1*Math.cos(k*5.3);g.fillStyle=k%2?'rgba(96,74,52,.16)':'rgba(70,58,46,.14)';g.beginPath();g.ellipse(Math.cos(a)*rx*sc*.35*r1,Math.sin(a)*ry*sc*.35*r1,rx*sc*.75,ry*sc*.75,a,0,Math.PI*2);g.fill()}
     g.fillStyle='rgba(120,96,66,.55)';g.beginPath();g.ellipse(0,0,rx*sc*.95,ry*sc*.95,0,0,Math.PI*2);g.fill();g.fillStyle='rgba(234,217,176,.35)';g.beginPath();g.ellipse(-rx*sc*.2,-ry*sc*.25,rx*sc*.45,ry*sc*.3,-.4,0,Math.PI*2);g.fill();g.restore()}
-  if(IG_SEE&&s.irr>=5){g.strokeStyle='#2f5f86';g.lineWidth=4;g.beginPath();g.moveTo(...M(...IG_N.P));g.lineTo(...M(...IG_N.Q));g.lineTo(...M(...IG_N.R));g.stroke();
-    for(const k of ['P','Q','R']){const [qx,qy]=M(...IG_N[k]);g.fillStyle='#2f5f86';g.beginPath();g.arc(qx,qy,6,0,Math.PI*2);g.fill();g.fillStyle='#22406a';g.font='15px "Pixelify Sans",monospace';g.fillText(`${k}(${igN(IG_N[k][0])}; ${igN(IG_N[k][1])})`,qx+8,qy-8)}}
+  if(IG_SEE&&s.irr>=5){g.fillStyle='rgba(122,104,84,.35)';g.strokeStyle='#5a4632';g.lineWidth=3;g.beginPath();g.moveTo(...M(...IG_N.P));for(const k of ['Q','R','E','P'])g.lineTo(...M(...IG_N[k]));g.fill();g.stroke();
+    for(const k of ['P','Q','R']){const [qx,qy]=M(...IG_N[k]);g.fillStyle='#5a4632';g.beginPath();g.arc(qx,qy,6,0,Math.PI*2);g.fill();g.fillStyle='#3a2a18';g.font='15px "Pixelify Sans",monospace';g.fillText(`${k}(${igN(IG_N[k][0])}; ${igN(IG_N[k][1])})`,qx+8,qy-8)}}
   // bekannte Gänge und Stümpfe
   g.lineCap='round';g.strokeStyle='#7a5230';g.lineWidth=9;g.beginPath();for(const i of GI.known){const [a,b]=IG_SEG[i];g.moveTo(...M(...IG_N[a]));g.lineTo(...M(...IG_N[b]))}g.stroke();
   if(s.irr<IG_STEPS.length){g.strokeStyle='rgba(122,82,48,.45)';g.beginPath();for(const [i] of st.show){if(GI.known.has(i))continue;const [a,b]=IG_SEG[i],A=IG_N[a],B=IG_N[b],L=Math.hypot(B[0]-A[0],B[1]-A[1]),e=[A[0]+(B[0]-A[0])/L*1.1,A[1]+(B[1]-A[1])/L*1.1];g.moveTo(...M(...A));g.lineTo(...M(...e))}g.stroke()}
