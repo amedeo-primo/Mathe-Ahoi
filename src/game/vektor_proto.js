@@ -11,9 +11,12 @@ function vpPanel(goal,txt,kind,name,onOk){igCss();const t=$('task');t.classList.
   const inp=kind==='vec'?`<span class="unit">${igVn(name)} =</span><span class="vcol vin"><input id="vpx" inputmode="numeric" autocomplete="off" aria-label="x"><input id="vpy" inputmode="numeric" autocomplete="off" aria-label="y"></span>`
     :`<span class="unit"><b>${name}</b>(</span><input id="vpx" inputmode="numeric" autocomplete="off" aria-label="x" style="width:3.2em;text-align:center"><span class="unit">;</span><input id="vpy" inputmode="numeric" autocomplete="off" aria-label="y" style="width:3.2em;text-align:center"><span class="unit">)</span>`;
   t.innerHTML=`<div class="panel order"><p class="goal">${goal}</p><p>${txt}</p><form class="ans igAns" id="vpF">${inp}<button class="main">${_`Prüfen`}</button></form><div id="vpRes"></div></div>`;
-  $('vpF').onsubmit=e=>{e.preventDefault();const v=[parseNum($('vpx').value),parseNum($('vpy').value)];if(v.some(x=>!isFinite(x))){$('vpRes').innerHTML=_`<p class="verdict no">Gib beide Werte ein.</p>`;return}onOk(v)};
+  VP_ON=onOk;$('vpF').onsubmit=e=>{e.preventDefault();const v=[parseNum($('vpx').value),parseNum($('vpy').value)];if(v.some(x=>!isFinite(x))){$('vpRes').innerHTML=_`<p class="verdict no">Gib beide Werte ein.</p>`;return}onOk(v)};
   $('vpx').focus({preventScroll:true});t.scrollIntoView({behavior:'smooth',block:'nearest'})}
-const vpGleich=(a,b)=>Math.abs(a[0]-b[0])<1e-9&&Math.abs(a[1]-b[1])<1e-9;
+let VP_PROBE=null,VP_ON=null;
+const vpGleich=(a,b)=>{if(VP_PROBE){VP_PROBE.b=b;throw VP_PROBE}return Math.abs(a[0]-b[0])<1e-9&&Math.abs(a[1]-b[1])<1e-9};
+// Testlauf: richtige Antwort der offenen Prototyp-Aufgabe
+function vpLoesung(){if(!VP_ON)return null;VP_PROBE={};try{VP_ON([0,0])}catch(e){}const b=VP_PROBE.b;VP_PROBE=null;return b||null}
 function vpPfeil(a,b,col,w){const [x0,y0]=vpS(...a),[x1,y1]=vpS(...b);if(Math.hypot(x1-x0,y1-y0)<2)return;g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.lineWidth=1;const an=Math.atan2(y1-y0,x1-x0);g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-7*Math.cos(an-.45),y1-7*Math.sin(an-.45));g.lineTo(x1-7*Math.cos(an+.45),y1-7*Math.sin(an+.45));g.fill()}
 // scharfe Beschriftungen als HTML über dem Bild
 function vpLabels(list){let box=document.getElementById('vpLbl');if(!box){box=document.createElement('div');box.id='vpLbl';box.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:3';layer.appendChild(box)}
