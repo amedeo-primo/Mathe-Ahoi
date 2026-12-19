@@ -1460,7 +1460,8 @@ function quest(){let q=document.getElementById('quest');if(!q){q=document.create
   const p=P(),s=S();if(!p){q.style.display='none';return}q.style.display='';
   const mini=QMIN===null?($('stage').clientWidth<700):QMIN;q.classList.toggle('min',mini);q.setAttribute('aria-expanded',String(!mini));q.title=_`Auftrag ein- oder ausblenden`;
   const old=q.dataset.k;queueMicrotask(()=>{const sp=q.querySelector('span');if(sp)sp.className='qt';const k=q.textContent;if(old!==undefined&&old!==k&&q.classList.contains('min'))q.classList.add('new');q.dataset.k=k});
-  if(!s.strand)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Sieh dich am Strand um.`}</span>`;
+  if(scene==='irrgang')q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Finde mit den Vektoren an den Wänden den Weg aus dem Irrgang.`}</span>`;
+  else if(!s.strand)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Sieh dich am Strand um.`}</span>`;
   else if(!s.jakob)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Bitte im Leuchtturm um Hilfe.`}</span>`;
   else if(!s.mara&&!s.fernrohr)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Der Wärter braucht Feuer. Wer auf der Insel könnte welches haben?`}</span>`;
   else if(!s.fernrohr)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Bestimme im Hafen mit Jo ${JO_ZIEL} Kurse (${s.jo||0}/${JO_ZIEL}). Belohnung: Fernrohr`}</span>`;
