@@ -6111,10 +6111,6 @@
 "Dead end! You feel your way back through the tunnels to the entrance. There you discover new chalk marks from Elias.",
 "Vicolo cieco! Torni a tentoni lungo i cunicoli fino all'ingresso. Lì scopri nuovi segni di gesso di Elias."
 ],
-"Vor dir liegt ein unterirdischer See. Elias' Notiz: «Der See hat die Form eines Parallelogramms PQR{0}. An den Ecken {1}, {2} und {3} stehen Pfähle mit Laternen. An der vierten Ecke {4} beginnt die Treppe nach oben.» Du stehst mit dem Floss bei {5}. Mit welchem Vektor bringt dich das Floss nach {6}?": [
-"An underground lake lies before you. Elias' note: «The lake has the shape of a parallelogram PQR{0}. At the corners {1}, {2} and {3} there are posts with lanterns. At the fourth corner {4} the stairs up begin.» You are standing with the raft at {5}. Which vector takes the raft to {6}?",
-"Davanti a te c'è un lago sotterraneo. Nota di Elias: «Il lago ha la forma di un parallelogramma PQR{0}. Agli angoli {1}, {2} e {3} ci sono pali con lanterne. Al quarto angolo {4} comincia la scala che sale.» Sei con la zattera in {5}. Con quale vettore la zattera ti porta in {6}?"
-],
 "Auf Elias' Karte ist ein Pfeil {0} eingezeichnet. Er zeigt in den richtigen Gang. Lies die Komponenten von {1} ab.": [
 "An arrow {0} is drawn on Elias' map. It points into the right tunnel. Read off the components of {1}.",
 "Sulla carta di Elias è disegnata una freccia {0}. Indica il cunicolo giusto. Leggi le componenti di {1}."
@@ -6126,5 +6122,9 @@
 "Ziehen oder ← → : umschauen": [
 "Drag or ← → : look around",
 "Trascina o ← → : guardati intorno"
+],
+"Vor dir liegt ein unterirdischer See. Auf Elias' Karte ist er vom Wasser verwischt, nur seine Notiz ist noch lesbar: «Der See ist ein Parallelogramm PQR{0}. Pfahl {1}, Pfahl {2}. Von Q zum Pfahl R: {3}. In {4} beginnt die Treppe nach oben.» Du stehst mit dem Floss bei {5}. Mit welchem Vektor bringt dich das Floss nach {6}?": [
+"An underground lake lies before you. On Elias' map it is smudged by water, only his note is still legible: «The lake is a parallelogram PQR{0}. Post {1}, post {2}. From Q to post R: {3}. The stairs up begin at {4}.» You are standing with the raft at {5}. Which vector takes the raft to {6}?",
+"Davanti a te c'è un lago sotterraneo. Sulla carta di Elias è sbavato dall'acqua, si legge solo la sua nota: «Il lago è un parallelogramma PQR{0}. Palo {1}, palo {2}. Da Q al palo R: {3}. In {4} comincia la scala che sale.» Sei con la zattera in {5}. Con quale vettore la zattera ti porta in {6}?"
 ]
 }

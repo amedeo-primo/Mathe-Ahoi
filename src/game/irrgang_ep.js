@@ -57,7 +57,11 @@ function igEPkarte(t,s,st,pos,besucht,yaw){g.setTransform(1,0,0,1,0,0);const X0=
   pfeil([-9.3,0],[9.4,0],'#b0402e',2);pfeil([0,-9.3],[0,9.4],'#3d8a44',2);g.font='20px "Pixelify Sans",monospace';g.fillStyle='#b0402e';g.fillText('x',M(9.2,0)[0]-4,M(0,0)[1]+22);g.fillStyle='#3d8a44';g.fillText('y',M(0,9)[0]+8,M(0,9.2)[1]+6);
   g.fillStyle='#7a5a36';g.font='13px "Pixelify Sans",monospace';for(const k of [-8,-4,4,8]){g.fillText(igN(k),M(k,0)[0]-6,M(0,0)[1]+16);g.fillText(igN(k),M(0,0)[0]+5,M(0,k)[1]+5)}
   // See: Ufer PQ und QR mit den Pfählen
-  if(IG_SEE&&s.irr>=4){g.strokeStyle='#2f5f86';g.lineWidth=4;g.beginPath();g.moveTo(...M(...IG_N.P));g.lineTo(...M(...IG_N.Q));g.lineTo(...M(...IG_N.R));g.stroke();
+  // Wasserfleck: die Karte ist am See verwischt
+  if(IG_SEE&&s.irr===4){const xs=IG_SEE.map(q=>q[0]),ys=IG_SEE.map(q=>q[1]),mx=(Math.min(...xs)+Math.max(...xs))/2,my=(Math.min(...ys)+Math.max(...ys))/2,rx=(Math.max(...xs)-Math.min(...xs))/2+2.2,ry=(Math.max(...ys)-Math.min(...ys))/2+2.2,[ox,oy]=M(mx,my);
+    g.save();g.translate(ox,oy);for(let k=0;k<26;k++){const a=k/26*Math.PI*2,r1=1+.18*Math.sin(k*2.7)+.1*Math.cos(k*5.3);g.fillStyle=k%2?'rgba(96,74,52,.16)':'rgba(70,58,46,.14)';g.beginPath();g.ellipse(Math.cos(a)*rx*sc*.35*r1,Math.sin(a)*ry*sc*.35*r1,rx*sc*.75,ry*sc*.75,a,0,Math.PI*2);g.fill()}
+    g.fillStyle='rgba(120,96,66,.55)';g.beginPath();g.ellipse(0,0,rx*sc*.95,ry*sc*.95,0,0,Math.PI*2);g.fill();g.fillStyle='rgba(234,217,176,.35)';g.beginPath();g.ellipse(-rx*sc*.2,-ry*sc*.25,rx*sc*.45,ry*sc*.3,-.4,0,Math.PI*2);g.fill();g.restore()}
+  if(IG_SEE&&s.irr>=5){g.strokeStyle='#2f5f86';g.lineWidth=4;g.beginPath();g.moveTo(...M(...IG_N.P));g.lineTo(...M(...IG_N.Q));g.lineTo(...M(...IG_N.R));g.stroke();
     for(const k of ['P','Q','R']){const [qx,qy]=M(...IG_N[k]);g.fillStyle='#2f5f86';g.beginPath();g.arc(qx,qy,6,0,Math.PI*2);g.fill();g.fillStyle='#22406a';g.font='15px "Pixelify Sans",monospace';g.fillText(`${k}(${igN(IG_N[k][0])}; ${igN(IG_N[k][1])})`,qx+8,qy-8)}}
   // bekannte Gänge und Stümpfe
   g.lineCap='round';g.strokeStyle='#7a5230';g.lineWidth=9;g.beginPath();for(const i of GI.known){const [a,b]=IG_SEG[i];g.moveTo(...M(...IG_N[a]));g.lineTo(...M(...IG_N[b]))}g.stroke();
