@@ -1,6 +1,6 @@
 // Kapitel 7 (vorerst nur im Testlauf): Der Irrgang der Vektoren.
 // Isometrisches Stollennetz auf zwei Ebenen, der Weg hinaus führt über Vektoren (grafisch und in Komponenten).
-const IG={W:26,H:18,Z:54,ox:160,oy:46,HZ:13};
+const IG={W:26,H:18,Z:54,ox:160,oy:46,HZ:9};
 const igP=(x,y,z)=>[IG.ox+(x-y)*IG.W,IG.oy+(x+y)*IG.H-z*IG.Z];
 let IG_N={},IG_SEG=[];
 const igV=(a,b)=>IG_N[b].map((v,i)=>v-IG_N[a][i]);
@@ -37,7 +37,7 @@ function igGen(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pic
 
 // Ebene 1 (Stufe wie im Unterricht): Verbindungsvektor, Notiz in a/b/c, Vektorgleichung, Parallelogramm. Alles in der Ebene z = 0.
 function igGen1(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pick=a=>a[Math.floor(R()*a.length)],nz=(lo,hi)=>{let v;do v=[ri(lo,hi),ri(lo,hi)];while(!v[0]&&!v[1]);return v};
-  const inB=p=>Math.abs(p[0])<=7&&Math.abs(p[1])<=7,add=(p,v,k)=>[p[0]+(k||1)*v[0],p[1]+(k||1)*v[1],0],lang=v=>Math.abs(v[0])+Math.abs(v[1])>=3&&Math.abs(v[0])<=6&&Math.abs(v[1])<=6;
+  const inB=p=>Math.abs(p[0])<=8&&Math.abs(p[1])<=8,add=(p,v,k)=>[p[0]+(k||1)*v[0],p[1]+(k||1)*v[1],0],lang=v=>Math.abs(v[0])+Math.abs(v[1])>=3&&Math.abs(v[0])<=6&&Math.abs(v[1])<=6;
   const segD=(p,q,r,t)=>{let m=1e9;for(let k=0;k<=16;k++){const u=k/16,x=p[0]+(q[0]-p[0])*u,y=p[1]+(q[1]-p[1])*u;for(let j=0;j<=16;j++){const w=j/16;m=Math.min(m,Math.hypot(r[0]+(t[0]-r[0])*w-x,r[1]+(t[1]-r[1])*w-y))}}return m};
   for(let tries=0;tries<6000;tries++){const sx=ri(2,6)*pick([1,-1]),sy=ri(2,6)*pick([1,-1]);const N={S:[sx,sy,0]},steps=[];
     // 1: Kreidepfeil ablesen
@@ -57,14 +57,14 @@ function igGen1(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pi
     const P0=[ri(-7,7),ri(-7,7)],Q0=[ri(-7,7),ri(-7,7)],R0=[ri(-7,7),ri(-7,7)];const D0=[P0[0]+R0[0]-Q0[0],P0[1]+R0[1]-Q0[1],0];
     if(!inB(D0)||Math.abs((Q0[0]-P0[0])*(R0[1]-P0[1])-(Q0[1]-P0[1])*(R0[0]-P0[0]))<6)continue;const v4=[D0[0]-N.D[0],D0[1]-N.D[1]];if(!lang(v4))continue;N.E=D0;
     // Kammern auseinander, Gänge kreuzungsfrei
-    const keys=Object.keys(N);let ok=true;for(let i=0;i<keys.length&&ok;i++)for(let j=i+1;j<keys.length;j++)if(Math.hypot(N[keys[i]][0]-N[keys[j]][0],N[keys[i]][1]-N[keys[j]][1])<2.2){ok=false;break}if(!ok)continue;
+    const keys=Object.keys(N);let ok=true;for(let i=0;i<keys.length&&ok;i++)for(let j=i+1;j<keys.length;j++)if(Math.hypot(N[keys[i]][0]-N[keys[j]][0],N[keys[i]][1]-N[keys[j]][1])<3){ok=false;break}if(!ok)continue;
     const route=[['S','A'],['A','B'],['B','C'],['C','D'],['D','E']];
     // Köder: zwei Gänge pro Kammer, die ins Dunkle führen
     const SEG=route.slice(),deko=[];let nd=0;for(const [von] of route){for(let k=0;k<2;k++){let got=false;for(let t2=0;t2<40&&!got;t2++){const d=nz(-5,5);if(!lang(d)||(von==='S'&&d[0]<=0&&d[1]<=0))continue;const e=add(N[von],d);if(!inB(e))continue;const nm='X'+(nd);
-        if(Object.values(N).some(pp=>Math.hypot(pp[0]-e[0],pp[1]-e[1])<1.6))continue;const cand=[von,nm];N[nm]=e;let ok2=true;for(const sg of SEG){if(sg.includes(von))continue;if(segD(N[sg[0]],N[sg[1]],N[von],e)<1.1){ok2=false;break}}
-        for(const sg of SEG)if(sg[0]===von&&sg!==cand){const u=igV0(N[sg[0]],N[sg[1]]),w=d;if(Math.abs(Math.atan2(u[1],u[0])-Math.atan2(w[1],w[0]))<.5){ok2=false;break}}
+        if(Object.values(N).some(pp=>Math.hypot(pp[0]-e[0],pp[1]-e[1])<2.6))continue;const cand=[von,nm];N[nm]=e;let ok2=true;for(const sg of SEG){if(sg.includes(von))continue;if(segD(N[sg[0]],N[sg[1]],N[von],e)<1.7){ok2=false;break}}
+        for(const sg of SEG)if(sg[0]===von&&sg!==cand){const u=igV0(N[sg[0]],N[sg[1]]),w=d;if(Math.abs(Math.atan2(u[1],u[0])-Math.atan2(w[1],w[0]))<.75){ok2=false;break}}
         if(!ok2){delete N[nm];continue}SEG.push(cand);deko.push([von,SEG.length-1]);nd++;got=true}}}
-    for(let i=0;i<route.length&&ok;i++)for(let j=i+1;j<route.length;j++){if(route[i].some(n=>route[j].includes(n)))continue;if(segD(N[route[i][0]],N[route[i][1]],N[route[j][0]],N[route[j][1]])<1.1){ok=false;break}}if(!ok)continue;
+    for(let i=0;i<route.length&&ok;i++)for(let j=i+1;j<route.length;j++){if(route[i].some(n=>route[j].includes(n)))continue;if(segD(N[route[i][0]],N[route[i][1]],N[route[j][0]],N[route[j][1]])<1.7){ok=false;break}}if(!ok)continue;
     const show=von=>[[route.findIndex(r=>r[0]===von),'stumpf'],...deko.filter(d=>d[0]===von).map(d=>[d[1],'stumpf'])].sort(()=>R()-.5);
     IG_N=N;IG_SEG=SEG;
     IG_STEPS=[{at:'S',to:'A',art:'ablesen',show:show('S').map(([i,m])=>[i,i===0?'voll':m]),dim:2},
@@ -76,8 +76,8 @@ function igGen1(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pi
   return false}
 const igFr=v=>{if(typeof v!=='number'||Number.isInteger(v))return v;for(let d=2;d<=12;d++){const n=Math.round(v*d);if(Math.abs(n/d-v)<1e-9)return (n<0?'−':'')+Math.abs(n)+'/'+d}return +v.toFixed(2)};
 function igFreiGrid(){const k=igS().irrSeed;if(igFreiGrid.k===k&&igFreiGrid.N===IG_N)return igFreiGrid.G;const N2=144,G=new Uint8Array(N2*N2),ends=new Set();for(const [a,b] of IG_SEG){ends.add(a);ends.add(b)}
-  for(let j=0;j<N2;j++)for(let i=0;i<N2;i++){const x=(i+.5)/8-9,y=(j+.5)/8-9;let f=0;for(const n of ends){const p=IG_N[n];if((x-p[0])**2+(y-p[1])**2<.72){f=1;break}}
-    if(!f)for(const [a,b] of IG_SEG){const A=IG_N[a],B=IG_N[b],dx=B[0]-A[0],dy=B[1]-A[1],L=dx*dx+dy*dy,u=Math.max(0,Math.min(1,((x-A[0])*dx+(y-A[1])*dy)/L)),qx=A[0]+u*dx-x,qy=A[1]+u*dy-y;if(qx*qx+qy*qy<.25){f=1;break}}
+  for(let j=0;j<N2;j++)for(let i=0;i<N2;i++){const x=(i+.5)/8-9,y=(j+.5)/8-9;let f=0;for(const n of ends){const p=IG_N[n];if((x-p[0])**2+(y-p[1])**2<.42){f=1;break}}
+    if(!f)for(const [a,b] of IG_SEG){const A=IG_N[a],B=IG_N[b],dx=B[0]-A[0],dy=B[1]-A[1],L=dx*dx+dy*dy,u=Math.max(0,Math.min(1,((x-A[0])*dx+(y-A[1])*dy)/L)),qx=A[0]+u*dx-x,qy=A[1]+u*dy-y;if(qx*qx+qy*qy<.1){f=1;break}}
     G[j*N2+i]=f}
   igFreiGrid.k=k;igFreiGrid.N=IG_N;igFreiGrid.G=G;return G}
 const igFrei=(G,x,y)=>{const i=Math.floor((x+9)*8),j=Math.floor((y+9)*8);return i>=0&&j>=0&&i<144&&j<144&&G[j*144+i]===1};
@@ -113,7 +113,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
       if(!c)for(const [i,f] of segs){const A=IG_N[IG_SEG[i][0]],B=IG_N[IG_SEG[i][1]],dx=B[0]-A[0],dy=B[1]-A[1],L=dx*dx+dy*dy,u=Math.max(0,Math.min(f,((x-A[0])*dx+(y-A[1])*dy)/L)),qx=A[0]+u*dx-x,qy=A[1]+u*dy-y;if(qx*qx+qy*qy<.2){c=f<1&&u>f*.5?2+Math.min(250,Math.round((u-f*.5)/(f*.5)*250)):1;break}}
       M[sy*320+sx]=c}return M};
   const img=IGI||(IGI=g.createImageData(320,180)),D=img.data;for(let i=0;i<D.length;i+=4){D[i]=7;D[i+1]=6;D[i+2]=6;D[i+3]=255}
-  const WH=22,cy0=Math.round(igCam.z*IG.Z),BOG=IG_N.S?igQ(IG_N.S[0]-.62,IG_N.S[1]-.62,IG_N.S[2]):[-999,-999],hinterBogen=(sx,sy)=>sy<BOG[1]-2&&Math.abs(sx-BOG[0])<50?Math.max(0,Math.min(1,(Math.abs(sx-BOG[0])-34)/16,(BOG[1]-2-sy)<0?1:1)):1;
+  const WH=22,cy0=Math.round(igCam.z*IG.Z),BOG=IG_N.S?igQ(IG_N.S[0]-.47,IG_N.S[1]-.47,IG_N.S[2]):[-999,-999],hinterBogen=(sx,sy)=>sy<BOG[1]-2&&Math.abs(sx-BOG[0])<50?Math.max(0,Math.min(1,(Math.abs(sx-BOG[0])-34)/16,(BOG[1]-2-sy)<0?1:1)):1;
   const MODELL=ebene===0&&IG_STEPS.every(q=>q.dim===2);
   const MASK={};for(const z of (MODELL?[]:ebene===1?[0,1]:[0])){const M=maske(z),dim=z<ebene?.16:1;MASK[z]=M;
     for(let sy=0;sy<180;sy++)for(let sx=0;sx<320;sx++){const o=sy*320+sx,m=M[o];let r=-1,gg,b;
@@ -149,7 +149,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
     const HZ=IG.HZ,G=igFreiGrid(),weg=['S'];for(let i=0;i<Math.min(s.irr,IG_STEPS.length);i++)weg.push(IG_STEPS[i].to);if(st&&st.art==='ablesen'&&s.irr===0)weg.push(st.to);
     const ends=new Set();for(const [a,b] of IG_SEG){ends.add(a);ends.add(b)}
     const WT=(c,hz)=>c.setTransform(3*IG.W,3*IG.H,-3*IG.W,3*IG.H,3*(160-(igCam.x-igCam.y)*IG.W),3*(100-(igCam.x+igCam.y)*IG.H-hz));
-    const form=(c,hz,pad)=>{WT(c,hz);c.beginPath();for(const n of ends){const q=IG_N[n];c.moveTo(q[0]+.85+pad,q[1]);c.arc(q[0],q[1],.85+pad,0,Math.PI*2)}c.fill();c.lineCap='round';c.lineWidth=1+2*pad;c.beginPath();for(const [a,b] of IG_SEG){c.moveTo(IG_N[a][0],IG_N[a][1]);c.lineTo(IG_N[b][0],IG_N[b][1])}c.stroke()};
+    const form=(c,hz,pad)=>{WT(c,hz);c.beginPath();for(const n of ends){const q=IG_N[n];c.moveTo(q[0]+.65+pad,q[1]);c.arc(q[0],q[1],.65+pad,0,Math.PI*2)}c.fill();c.lineCap='round';c.lineWidth=.64+2*pad;c.beginPath();for(const [a,b] of IG_SEG){c.moveTo(IG_N[a][0],IG_N[a][1]);c.lineTo(IG_N[b][0],IG_N[b][1])}c.stroke()};
     const off=k=>{const c=(SCN.irrgang.off||(SCN.irrgang.off={}))[k]||(SCN.irrgang.off[k]=document.createElement('canvas'));if(c.width!==960){c.width=960;c.height=540}const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,960,540);return [c,x]};
     // Fels (Schnittfläche) und Gangöffnung mit heller Kante
     g.setTransform(1,0,0,1,0,0);g.fillStyle='#3c332c';g.fillRect(0,0,960,540);
@@ -157,12 +157,12 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
     g.fillStyle=g.strokeStyle='#5e4d3f';form(g,HZ,0);
     // Boden: nur der Teil, der durch die Öffnung sichtbar ist
     {const [c,x]=off('boden');x.fillStyle=x.strokeStyle='#d8c29e';form(x,0,0);WT(x,0);x.globalCompositeOperation='source-atop';x.strokeStyle='rgba(90,72,54,.55)';x.lineWidth=.05;x.beginPath();for(let k=-10;k<=10;k++){x.moveTo(k+.5,-10);x.lineTo(k+.5,10);x.moveTo(-10,k+.5);x.lineTo(10,k+.5)}x.stroke();
-     x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-in';x.fillStyle=x.strokeStyle='#000';form(x,HZ,0);g.setTransform(1,0,0,1,0,0);g.drawImage(c,0,0)}
+     const [cm,xm]=off('maske');xm.fillStyle=xm.strokeStyle='#000';form(xm,HZ,0);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-in';x.drawImage(cm,0,0);g.setTransform(1,0,0,1,0,0);g.drawImage(c,0,0)}
     // Licht: Laterne, bisheriger Weg, Fackeln
     {const [c,x]=off('licht');x.fillStyle='#080808';x.fillRect(0,0,960,540);x.globalCompositeOperation='lighter';WT(x,0);
-     const rad=(cx,cy,r,a)=>{const gr=x.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,`rgba(255,240,215,${a})`);gr.addColorStop(.55,`rgba(255,240,215,${a*.55})`);gr.addColorStop(1,'rgba(255,240,215,0)');x.fillStyle=gr;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill()};
-     rad(pos[0],pos[1],3.1+fl*1.5,1);for(const k of besucht)if(IG_N[k])rad(IG_N[k][0],IG_N[k][1],1.8,.45);
-     x.lineCap='round';for(const [lw,al] of [[2.6,.12],[1.8,.14],[1.1,.16]]){x.strokeStyle=`rgba(255,240,215,${al})`;x.lineWidth=lw;x.beginPath();for(let i=0;i<weg.length-1;i++){const A=IG_N[weg[i]],B=IG_N[weg[i+1]];if(A&&B){x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1])}}x.stroke()}
+     const rad=(cx,cy,r,a)=>{const gr=x.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,`rgba(255,244,228,${a})`);gr.addColorStop(.8,`rgba(255,244,228,${a})`);gr.addColorStop(1,'rgba(255,244,228,0)');x.fillStyle=gr;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill()};
+     rad(pos[0],pos[1],3.2+fl*.6,1);for(const k of besucht)if(IG_N[k])rad(IG_N[k][0],IG_N[k][1],1.4,.5);
+     x.lineCap='round';for(const [lw,al] of [[1.6,.5]]){x.strokeStyle=`rgba(255,240,215,${al})`;x.lineWidth=lw;x.beginPath();for(let i=0;i<weg.length-1;i++){const A=IG_N[weg[i]],B=IG_N[weg[i+1]];if(A&&B){x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1])}}x.stroke()}
      g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='multiply';g.drawImage(c,0,0);g.globalCompositeOperation='source-over'}
     // hinter dem Eingangsbogen schwarz
     g.setTransform(3,0,0,3,0,0);if(BOG[1]>0){const gr=g.createLinearGradient(BOG[0]-50,0,BOG[0]+50,0);gr.addColorStop(0,'rgba(7,6,6,0)');gr.addColorStop(.3,'rgba(7,6,6,1)');gr.addColorStop(.7,'rgba(7,6,6,1)');gr.addColorStop(1,'rgba(7,6,6,0)');g.fillStyle=gr;g.fillRect(BOG[0]-50,0,100,BOG[1]-2)}
@@ -180,7 +180,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
     if(req==='knochen'){P(ox-4,oy-5,5,4,C(220,210,180));P(ox-3,oy-4,1,1,C(40,30,24));P(ox-1,oy-4,1,1,C(40,30,24));P(ox+2,oy-2,7,1,C(210,200,170));P(ox+8,oy-3,1,3,C(210,200,170))}
     if(req==='lore'){P(ox-7,oy-8,14,7,C(100,100,112));P(ox-7,oy-8,14,2,C(150,150,160));P(ox-6,oy-1,3,3,C(40,40,48));P(ox+3,oy-1,3,3,C(40,40,48));P(ox-5,oy-10,10,2,C(90,80,70))}
     if(req==='pickel'){for(let i=0;i<10;i++)P(ox-4+i,oy-2-i,1,1,C(120,80,40));P(ox+3,oy-12,7,2,C(150,150,160));P(ox+9,oy-11,1,2,C(150,150,160))}
-    if(req==='bogen'){const [bx,by]=igQ(x-.62,y-.62,z),Lb=Math.min(1,.25+lit(bx,by+8,z)),Cb=(r,g2,b2)=>`rgb(${r*Lb|0},${g2*Lb|0},${b2*Lb|0})`,w=13,h=30;
+    if(req==='bogen'){const [bx,by]=igQ(x-.47,y-.47,z),Lb=Math.min(1,.25+lit(bx,by+8,z)),Cb=(r,g2,b2)=>`rgb(${r*Lb|0},${g2*Lb|0},${b2*Lb|0})`,w=13,h=30;
       // Öffnung mit Leiter im Schacht
       for(let yy=0;yy<h;yy++){const hw=yy<w?Math.round(Math.sqrt(w*w-(w-yy)**2)):w;P(bx-hw,by-h+yy,hw*2,1,'#0a0706')}
       for(const dx of [-6,4])P(bx+dx,by-h+4,2,h-4,Cb(120,80,40));for(let i=0;i<4;i++)P(bx-6,by-h+8+i*6,12,2,Cb(150,100,52));
@@ -217,7 +217,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
   // Figur: die echte Spielfigur, an die Position gesetzt
   if(PL&&PL.isConnected){PL.style.left=(px/3.2)+'%';PL.style.bottom=((180-py-2)/1.8)+'%';PL.classList.toggle('walk',!!GI.anim);if(GI.anim){const d=igQ(...GI.anim.b)[0]-igQ(...GI.anim.a)[0];if(Math.abs(d)>1)PL.style.transform=`translateX(-50%)${d<0?' scaleX(-1)':''}`}
     if(GI.wackel>0)PL.style.marginLeft=(Math.sin(t*2)*.6)+'%';else PL.style.marginLeft=''}
-  {const d=g.createRadialGradient(px,py-20,50,px,py-20,200);d.addColorStop(0,'rgba(6,5,5,0)');d.addColorStop(1,'rgba(6,5,5,.88)');g.fillStyle=d;g.fillRect(0,0,320,180)}
+  if(!MODELL){const d=g.createRadialGradient(px,py-20,50,px,py-20,200);d.addColorStop(0,'rgba(6,5,5,0)');d.addColorStop(1,'rgba(6,5,5,.88)');g.fillStyle=d;g.fillRect(0,0,320,180)}
   // Gitterpunkte leuchten auf dem Boden (Axonometrie des Gitters)
   {const M=MASK[ebene];if(M){g.save();g.globalCompositeOperation='lighter';
     for(let gx=Math.floor(igCam.x)-9;gx<=Math.ceil(igCam.x)+9;gx++)for(let gy=Math.floor(igCam.y)-9;gy<=Math.ceil(igCam.y)+9;gy++){const [sx,sy]=igQ(gx,gy,ebene),ix=Math.round(sx),iy=Math.round(sy);if(ix<2||ix>317||iy<2||iy>177||(iy<BOG[1]+2&&Math.abs(ix-BOG[0])<50))continue;const m=M[iy*320+ix],dz=Math.hypot(gx-igCam.x,gy-igCam.y),fern=1;if(!fern)continue;
@@ -254,7 +254,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
 
 ENTER.irrgang=function(){igBereit();const s=igS();PL=sprite(P()?P().eq:{},160,100,'iso');PL._eq=P()?P().eq:{};layer.appendChild(PL);if(typeof zLatHand==='function'){const l=document.createElement('img');l.className='zLat';l.src=ICON.laterne;l.alt='';PL.appendChild(l)}igCss();layer.classList.add('night');try{quest()}catch(e){}GI.known=new Set();for(let i=0;i<Math.min(s.irr,IG_STEPS.length);i++){const st=IG_STEPS[i],k=IG_SEG.findIndex(([a,b])=>a===st.at&&b===st.to);GI.known.add(k)}
   const cur=IG_STEPS[Math.min(s.irr,IG_STEPS.length-1)];GI.pos=s.irr>=IG_STEPS.length?IG_N[IG_STEPS[IG_STEPS.length-1].to].slice():IG_N[cur.at].slice();GI.anim=null;GI.arrow=null;GI.hover=null;
-  if(s.irr===0){const S0=IG_N.S,a=[S0[0]-.5,S0[1]-.5,S0[2]];GI.pos=a;GI.anim={a,b:S0.slice(),t0:performance.now()+500,d:1300,cb:()=>{GI.pos=S0.slice()}}}
+  if(s.irr===0){const S0=IG_N.S,a=[S0[0]-.4,S0[1]-.4,S0[2]];GI.pos=a;GI.anim={a,b:S0.slice(),t0:performance.now()+500,d:1300,cb:()=>{GI.pos=S0.slice()}}}
   // Klickfläche fürs Zeigen eines Vektors
   const hz=document.createElement('div');hz.className='igKlick';hz.style.cssText='position:absolute;inset:0;z-index:2';layer.appendChild(hz);
   const toGrid=e=>{const r=$('stage').getBoundingClientRect(),sx=(e.clientX-r.left)/r.width*320,sy=(e.clientY-r.top)/r.height*180,z=GI.pos[2],a=(sx-160)/IG.W,b=(sy-100+(z-igCam.z)*IG.Z)/IG.H;return[Math.round((a+b)/2+igCam.x),Math.round((b-a)/2+igCam.y),z]};
