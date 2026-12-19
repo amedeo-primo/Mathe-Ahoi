@@ -6135,10 +6135,6 @@
 "Behind the rubble a steep staircase leads up. It ends in the catacombs beneath the chapel: niches full of bones, old grave slabs, Elias' chalk marks on the walls.",
 "Dietro le macerie una ripida scala sale. Finisce nelle catacombe sotto la cappella: nicchie piene di ossa, vecchie lastre tombali, i segni di gesso di Elias sulle pareti."
 ],
-"Durch die Tür gelangst du in einen engen Schacht. Er führt in drei Richtungen zugleich weiter: Hier brauchst du Vektoren mit drei Komponenten. (Ebene 3 folgt)": [
-"Through the door you reach a narrow shaft. It continues in three directions at once: here you need vectors with three components. (Level 3 coming soon)",
-"Oltre la porta arrivi in uno stretto pozzo. Prosegue in tre direzioni insieme: qui servono vettori con tre componenti. (Livello 3 in arrivo)"
-],
 "<p class=\"verdict ok\">Richtig! Der Gang ist {0} lang.</p>": [
 "<p class=\"verdict ok\">Correct! The tunnel is {0} long.</p>",
 "<p class=\"verdict ok\">Giusto! Il cunicolo è lungo {0}.</p>"
@@ -6186,5 +6182,57 @@
 "Elias: «Für die Ausgangstür T gilt {0} = 2·{1}, mit {2} und {3}.» Mit welchem Vektor gelangst du von {4} zur Tür T?": [
 "Elias: «For the exit door T we have {0} = 2·{1}, with {2} and {3}.» Which vector takes you from {4} to the door T?",
 "Elias: «Per la porta d'uscita T vale {0} = 2·{1}, con {2} e {3}.» Con quale vettore arrivi da {4} alla porta T?"
+],
+"Öffnen": [
+"Open",
+"Apri"
+],
+"Ebene 3": [
+"Level 3",
+"Livello 3"
+],
+"<p class=\"verdict no\">Stelle alle drei Räder ein.</p>": [
+"<p class=\"verdict no\">Set all three wheels.</p>",
+"<p class=\"verdict no\">Imposta tutte e tre le ruote.</p>"
+],
+"Durch die Tür gelangst du in einen engen Schacht. Er führt in drei Richtungen zugleich weiter: Hier brauchst du Vektoren mit drei Komponenten.": [
+"Through the door you reach a narrow shaft. It continues in three directions at once: here you need vectors with three components.",
+"Oltre la porta arrivi in uno stretto pozzo. Prosegue in tre direzioni insieme: qui servono vettori con tre componenti."
+],
+"Über dir schimmert Tageslicht durch ein Gitter. Du drückst es auf und kletterst hinaus... (Fortsetzung folgt)": [
+"Daylight shimmers through a grate above you. You push it open and climb out... (to be continued)",
+"Sopra di te filtra la luce del giorno attraverso una grata. La spingi e ti arrampichi fuori... (continua)"
+],
+"Der Schacht steigt an. Auf Elias' Karte ist die nächste Kammer bei {0} eingezeichnet. Mit welchem Vektor gelangst du von {1} dorthin?": [
+"The shaft rises. On Elias' map the next chamber is marked at {0}. Which vector takes you there from {1}?",
+"Il pozzo sale. Sulla carta di Elias la camera successiva è segnata in {0}. Con quale vettore ci arrivi da {1}?"
+],
+"Drei Schächte führen weiter: {0}. Elias: «Die Leiter, die ich hier versteckt habe, ist nur 5 lang. Nur einer der Schächte ist kürzer.» Wie lang ist dieser Schacht? (auf zwei Dezimalen)": [
+"Three shafts lead on: {0}. Elias: «The ladder I hid here is only 5 long. Only one of the shafts is shorter.» How long is that shaft? (to two decimal places)",
+"Tre pozzi proseguono: {0}. Elias: «La scala che ho nascosto qui è lunga solo 5. Solo uno dei pozzi è più corto.» Quanto è lungo quel pozzo? (con due decimali)"
+],
+"In den Fels geritzt: {0}, {1}. Darunter: «Weiter mit {2}.» Welcher Vektor ist das?": [
+"Carved into the rock: {0}, {1}. Below: «Continue with {2}.» Which vector is that?",
+"Inciso nella roccia: {0}, {1}. Sotto: «Prosegui con {2}.» Che vettore è?"
+],
+"Eine Tür mit einem Zahlenschloss aus drei Rädern r, s, t. Elias: «Der Gang hinter der Tür ist {0}. Es gilt {1} = r·{2} + s·{3} + t·{4} mit {5}, {6}, {7}.» Stelle das Schloss ein.": [
+"A door with a combination lock of three wheels r, s, t. Elias: «The tunnel behind the door is {0}. We have {1} = r·{2} + s·{3} + t·{4} with {5}, {6}, {7}.» Set the lock.",
+"Una porta con un lucchetto a combinazione di tre ruote r, s, t. Elias: «Il cunicolo dietro la porta è {0}. Vale {1} = r·{2} + s·{3} + t·{4} con {5}, {6}, {7}.» Imposta il lucchetto."
+],
+"An der Wand der Kammer steht Elias' letzte Notiz: «Spiegle die Fackel {0} an der Ebene z = {1}. Das Spiegelbild ist der Ausgang T.» Mit welchem Vektor gelangst du von {2} zum Ausgang T?": [
+"On the chamber wall is Elias' last note: «Reflect the torch {0} in the plane z = {1}. The mirror image is the exit T.» Which vector takes you from {2} to the exit T?",
+"Sulla parete della camera c'è l'ultima nota di Elias: «Rifletti la fiaccola {0} rispetto al piano z = {1}. L'immagine riflessa è l'uscita T.» Con quale vettore arrivi da {2} all'uscita T?"
+],
+"An der Wand der Kammer steht Elias' letzte Notiz: «Spiegle die Fackel {0} am Punkt {1}. Das Spiegelbild ist der Ausgang T.» Mit welchem Vektor gelangst du von {2} zum Ausgang T?": [
+"On the chamber wall is Elias' last note: «Reflect the torch {0} in the point {1}. The mirror image is the exit T.» Which vector takes you from {2} to the exit T?",
+"Sulla parete della camera c'è l'ultima nota di Elias: «Rifletti la fiaccola {0} rispetto al punto {1}. L'immagine riflessa è l'uscita T.» Con quale vettore arrivi da {2} all'uscita T?"
+],
+"<p class=\"verdict ok\">Klick! Das Schloss springt auf.</p>": [
+"<p class=\"verdict ok\">Click! The lock springs open.</p>",
+"<p class=\"verdict ok\">Clic! Il lucchetto si apre.</p>"
+],
+"<p class=\"verdict no\">Das Schloss klemmt.</p>": [
+"<p class=\"verdict no\">The lock is stuck.</p>",
+"<p class=\"verdict no\">Il lucchetto non si apre.</p>"
 ]
 }
