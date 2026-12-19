@@ -40,23 +40,25 @@ function igGen1(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pi
   const inB=p=>Math.abs(p[0])<=7&&Math.abs(p[1])<=7,add=(p,v,k)=>[p[0]+(k||1)*v[0],p[1]+(k||1)*v[1],0],lang=v=>Math.abs(v[0])+Math.abs(v[1])>=3&&Math.abs(v[0])<=6&&Math.abs(v[1])<=6;
   const segD=(p,q,r,t)=>{let m=1e9;for(let k=0;k<=16;k++){const u=k/16,x=p[0]+(q[0]-p[0])*u,y=p[1]+(q[1]-p[1])*u;for(let j=0;j<=16;j++){const w=j/16;m=Math.min(m,Math.hypot(r[0]+(t[0]-r[0])*w-x,r[1]+(t[1]-r[1])*w-y))}}return m};
   for(let tries=0;tries<6000;tries++){const sx=ri(2,6)*pick([1,-1]),sy=ri(2,6)*pick([1,-1]);const N={S:[sx,sy,0]},steps=[];
-    // 1: Verbindungsvektor zu einem Punkt aus Elias' Plan
-    const v1=nz(-6,6);if(!lang(v1))continue;N.A=add(N.S,v1);if(!inB(N.A))continue;
+    // 1: Kreidepfeil ablesen
+    const v0=nz(-4,4);if(!lang(v0)||Math.abs(v0[0])+Math.abs(v0[1])>6)continue;N.A=add(N.S,v0);if(!inB(N.A))continue;
+    // 2: Verbindungsvektor zu einem Punkt aus Elias' Plan
+    const v1=nz(-6,6);if(!lang(v1))continue;N.B=add(N.A,v1);if(!inB(N.B))continue;
     // 2: Notiz in a, b, c mit Brüchen
     const a=nz(-3,3),b=[2*ri(-2,2),2*ri(-2,2)],c=nz(-2,2);if(!b[0]&&!b[1])continue;const k1=pick([2,3,-1,-2]),k2=pick([.5,-.5,1.5,-1.5]),k3=pick([1,-1,2,-3]);
-    const v2=[k1*a[0]+k2*b[0]+k3*c[0],k1*a[1]+k2*b[1]+k3*c[1]];if(!lang(v2))continue;N.B=add(N.A,v2);if(!inB(N.B))continue;
+    const v2=[k1*a[0]+k2*b[0]+k3*c[0],k1*a[1]+k2*b[1]+k3*c[1]];if(!lang(v2))continue;N.C=add(N.B,v2);if(!inB(N.C))continue;
     // 3: Vektorgleichung, Lösung x ganzzahlig
     const x=nz(-5,5);if(!lang(x))continue;const ga=nz(-4,4),gb=nz(-4,4),typ=ri(0,2),p=ri(2,3),q=ri(1,2);let gc,tx;
     if(typ===0){gc=[(p+q)*x[0]-q*gb[0]-ga[0],(p+q)*x[1]-q*gb[1]-ga[1]];tx=[p,q]}
     else if(typ===1){gc=[gb[0]-(x[0]+ga[0])/2,gb[1]-(x[1]+ga[1])/2];if(gc.some(v=>v%1))continue;tx=[]}
     else{gc=[(p+1)*x[0]-p*gb[0]-ga[0],(p+1)*x[1]-p*gb[1]-ga[1]];tx=[p]}
-    if(gc.some(v=>Math.abs(v)>14))continue;N.C=add(N.B,x);if(!inB(N.C))continue;
+    if(gc.some(v=>Math.abs(v)>14))continue;N.D=add(N.C,x);if(!inB(N.D))continue;
     // 4: Parallelogramm aus Elias' Grundriss: D = A + C − B (eigene Bezeichnungen P, Q, R)
     const P0=[ri(-7,7),ri(-7,7)],Q0=[ri(-7,7),ri(-7,7)],R0=[ri(-7,7),ri(-7,7)];const D0=[P0[0]+R0[0]-Q0[0],P0[1]+R0[1]-Q0[1],0];
-    if(!inB(D0)||Math.abs((Q0[0]-P0[0])*(R0[1]-P0[1])-(Q0[1]-P0[1])*(R0[0]-P0[0]))<6)continue;const v4=[D0[0]-N.C[0],D0[1]-N.C[1]];if(!lang(v4))continue;N.D=D0;
+    if(!inB(D0)||Math.abs((Q0[0]-P0[0])*(R0[1]-P0[1])-(Q0[1]-P0[1])*(R0[0]-P0[0]))<6)continue;const v4=[D0[0]-N.D[0],D0[1]-N.D[1]];if(!lang(v4))continue;N.E=D0;
     // Kammern auseinander, Gänge kreuzungsfrei
     const keys=Object.keys(N);let ok=true;for(let i=0;i<keys.length&&ok;i++)for(let j=i+1;j<keys.length;j++)if(Math.hypot(N[keys[i]][0]-N[keys[j]][0],N[keys[i]][1]-N[keys[j]][1])<2.2){ok=false;break}if(!ok)continue;
-    const route=[['S','A'],['A','B'],['B','C'],['C','D']];
+    const route=[['S','A'],['A','B'],['B','C'],['C','D'],['D','E']];
     // Köder: zwei Gänge pro Kammer, die ins Dunkle führen
     const SEG=route.slice(),deko=[];let nd=0;for(const [von] of route){for(let k=0;k<2;k++){let got=false;for(let t2=0;t2<40&&!got;t2++){const d=nz(-5,5);if(!lang(d))continue;const e=add(N[von],d);if(!inB(e))continue;const nm='X'+(nd);
         if(Object.values(N).some(pp=>Math.hypot(pp[0]-e[0],pp[1]-e[1])<1.6))continue;const cand=[von,nm];N[nm]=e;let ok2=true;for(const sg of SEG){if(sg.includes(von))continue;if(segD(N[sg[0]],N[sg[1]],N[von],e)<1.1){ok2=false;break}}
@@ -65,10 +67,11 @@ function igGen1(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pi
     for(let i=0;i<route.length&&ok;i++)for(let j=i+1;j<route.length;j++){if(route[i].some(n=>route[j].includes(n)))continue;if(segD(N[route[i][0]],N[route[i][1]],N[route[j][0]],N[route[j][1]])<1.1){ok=false;break}}if(!ok)continue;
     const show=von=>[[route.findIndex(r=>r[0]===von),'stumpf'],...deko.filter(d=>d[0]===von).map(d=>[d[1],'stumpf'])].sort(()=>R()-.5);
     IG_N=N;IG_SEG=SEG;
-    IG_STEPS=[{at:'S',to:'A',art:'verbindung',show:show('S'),dim:2},
-      {at:'A',to:'B',art:'notiz',show:show('A'),dim:2,a,b,c,k:[k1,k2,k3]},
-      {at:'B',to:'C',art:'gleichung',show:show('B'),dim:2,a:ga,b:gb,c:gc,typ,tx},
-      {at:'C',to:'D',art:'parallelogramm',show:show('C'),dim:2,P:P0,Q:Q0,R:R0}];
+    IG_STEPS=[{at:'S',to:'A',art:'ablesen',show:show('S').map(([i,m])=>[i,i===0?'voll':m]),dim:2},
+      {at:'A',to:'B',art:'verbindung',show:show('A'),dim:2},
+      {at:'B',to:'C',art:'notiz',show:show('B'),dim:2,a,b,c,k:[k1,k2,k3]},
+      {at:'C',to:'D',art:'gleichung',show:show('C'),dim:2,a:ga,b:gb,c:gc,typ,tx},
+      {at:'D',to:'E',art:'parallelogramm',show:show('D'),dim:2,P:P0,Q:Q0,R:R0}];
     return true}
   return false}
 const igFr=v=>{if(typeof v!=='number'||Number.isInteger(v))return v;for(let d=2;d<=12;d++){const n=Math.round(v*d);if(Math.abs(n/d-v)<1e-9)return (n<0?'−':'')+Math.abs(n)+'/'+d}return +v.toFixed(2)};
@@ -88,7 +91,7 @@ function igRequisit(k){const h=hsh(k.charCodeAt(0)*7,(igS().irrSeed||1)%997);ret
 SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(),st=IG_STEPS[Math.min(s.irr,IG_STEPS.length-1)];
   const P=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(a|0,b|0,w|0,h|0)};
   let pos=GI.pos;if(GI.anim){const u=Math.max(0,Math.min(1,(performance.now()-GI.anim.t0)/GI.anim.d));const e=u<.5?2*u*u:1-2*(1-u)*(1-u);pos=GI.anim.a.map((v,i)=>v+(GI.anim.b[i]-v)*e);if(u>=1){const cb=GI.anim.cb;GI.anim=null;cb&&cb()}}
-  igCam.x+=(pos[0]-igCam.x)*.22;igCam.y+=(pos[1]-igCam.y)*.22;igCam.z+=(pos[2]-igCam.z)*.22;if(first){igCam.x=pos[0];igCam.y=pos[1];igCam.z=pos[2]}
+  const cz=(st&&st.art==='ablesen'&&s.irr===0&&!GI.anim&&!(GI.arrow&&GI.arrow.zer))?IG_N[st.at].map((v,i)=>(v+IG_N[st.to][i])/2):pos;igCam.x+=(cz[0]-igCam.x)*.22;igCam.y+=(cz[1]-igCam.y)*.22;igCam.z+=(cz[2]-igCam.z)*.22;if(first){igCam.x=cz[0];igCam.y=cz[1];igCam.z=cz[2]}
   const [px,py]=igQ(...pos),ebene=Math.round(pos[2]);
   const vis=[];for(const i of GI.known)vis.push([i,1]);if(s.irr<IG_STEPS.length)for(const [i,m] of st.show)if(!GI.known.has(i))vis.push([i,m==='voll'?1:.4]);
   const rooms=new Set(['S']);for(const [i,f] of vis){rooms.add(IG_SEG[i][0]);if(f>=1)rooms.add(IG_SEG[i][1])}
@@ -117,7 +120,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
         let wall=0;for(let d=1;d<=9;d++)if(sy-d>=0&&!M[(sy-d)*320+sx]){wall=(10-d)/9;break}
         if(wall>.75&&hsh(sx>>1,sy)>.45)base=[78,104,62];
         const L=(.16+.95*lit(sx,sy,z))*dim*(m>=2?1-(m-2)/250*.85:1)*(1-wall*wall*.32);r=base[0]*f*L;gg=base[1]*f*L;b=base[2]*f*L;
-        if(Math.abs(x-Math.round(x))<.06&&Math.abs(y-Math.round(y))<.06&&m<2){r=236*L*1.15;gg=228*L*1.15;b=206*L*1.15}}
+      }
       else{let k=0;for(let d=1;d<=WH&&sy+d<180;d++)if(M[(sy+d)*320+sx]){k=d;break}
         if(k){// Rückwand als rauer Fels: senkrechte Schattierung, keine Mauerfugen, oben eine klare Kante
           const wy=sy+cy0,u=k/WH,rau=hsh(sx>>1,wy>>2)*.5+hsh(sx>>2,(wy>>1)+3)*.5,riss=hsh(sx,7)>.93&&u>.2&&u<.85;
@@ -156,12 +159,12 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
   // Ausgang: Tageslicht fällt schräg ein
   if(rooms.has('G')&&ebene===1){const [sx,sy]=igQ(...IG_N.G);g.save();g.globalCompositeOperation='lighter';for(let k=0;k<5;k++){g.fillStyle=`rgba(255,240,200,${.06+.03*Math.sin(t/6+k)})`;g.beginPath();g.moveTo(sx-20+k*7,sy-90);g.lineTo(sx-4+k*7,sy-90);g.lineTo(sx+8+k*5,sy+4);g.lineTo(sx-14+k*5,sy+4);g.fill()}g.restore();
     for(let k=0;k<6;k++)P(sx-12+k*4,sy-2-(k%2),1,3,'#6aa84a')}
-  // Achsen am Start auf dem Boden
-  if(ebene===0){const [ox,oy]=igQ(0,0,0);g.lineWidth=2;for(const [d,col] of [[[1,0],'#e05a4a'],[[0,1],'#5ab05a']]){const [ex,ey]=igQ(d[0],d[1],0);g.strokeStyle=col;g.globalAlpha=.85;g.beginPath();g.moveTo(ox,oy);g.lineTo(ex,ey);g.stroke();g.globalAlpha=1}g.lineWidth=1}
   // Pfeile
   const pfeil=(a,b,col,w)=>{const [x0,y0]=igQ(...a),[x1,y1]=igQ(...b);if(Math.hypot(x1-x0,y1-y0)<2)return;g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=(w||2)+2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.lineWidth=1;const an=Math.atan2(y1-y0,x1-x0);g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-8*Math.cos(an-.45),y1-8*Math.sin(an-.45));g.lineTo(x1-8*Math.cos(an+.45),y1-8*Math.sin(an+.45));g.fill()};
   if(GI.arrow){const [a,b]=GI.arrow,el=(performance.now()-(GI.arrow.t0||0))/600,p1=[b[0],a[1],a[2]],p2=[b[0],b[1],a[2]];
-    if(GI.arrow.zer){if(el>0)pfeil(a,p1,'#e05a4a');if(el>1)pfeil(p1,p2,'#5ab05a');if(el>2&&b[2]!==a[2])pfeil(p2,b,'#5a8ae0');if(el>(b[2]!==a[2]?3:2))pfeil(a,b,'#ffd34d',3)}else pfeil(a,b,'#ff6a4a',3)}
+    if(GI.arrow.zer){const lauf=GI.anim?Math.max(0,(performance.now()-GI.anim.t0)/500):0,al=Math.max(0,1-lauf),gl=(u,v,f)=>v.map((q,i)=>u[i]+(q-u[i])*f);
+      if(al>0){g.save();g.globalAlpha=al;g.setLineDash([4,3]);if(el>0)pfeil(a,gl(a,p1,Math.min(1,el)),'#ff8a7a');if(el>1)pfeil(p1,gl(p1,p2,Math.min(1,el-1)),'#8ad88a');if(el>2&&b[2]!==a[2])pfeil(p2,gl(p2,b,Math.min(1,el-2)),'#8ab0ff');g.restore()}
+      if(el>(b[2]!==a[2]?3:2))pfeil(GI.anim?GI.anim.a:a,GI.anim?GI.anim.b:b,'#ffd34d',3)}else pfeil(a,b,'#ff6a4a',3)}
   {let hv=document.getElementById('igHov');if(!hv){hv=document.createElement('span');hv.id='igHov';hv.className='igLb';hv.style.color='#ffd34d';hv.style.zIndex=4;layer.appendChild(hv)}
    if(GI.hover&&!GI.anim){pfeil(GI.pos,GI.hover,'rgba(255,211,77,.9)');const v=GI.hover.map((q,i)=>q-GI.pos[i]).slice(0,st.dim||2),[hx,hy]=igQ(...GI.hover);hv.innerHTML=igVec('v',v);hv.style.left=((hx+8)/3.2)+'%';hv.style.top=((hy-24)/1.8)+'%';hv.style.display=''}else hv.style.display='none'}
   // Lichtschein der Laterne und Staub im Licht
@@ -171,6 +174,14 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
   if(PL&&PL.isConnected){PL.style.left=(px/3.2)+'%';PL.style.bottom=((180-py-2)/1.8)+'%';PL.classList.toggle('walk',!!GI.anim);if(GI.anim){const d=igQ(...GI.anim.b)[0]-igQ(...GI.anim.a)[0];if(Math.abs(d)>1)PL.style.transform=`translateX(-50%)${d<0?' scaleX(-1)':''}`}
     if(GI.wackel>0)PL.style.marginLeft=(Math.sin(t*2)*.6)+'%';else PL.style.marginLeft=''}
   {const d=g.createRadialGradient(px,py-20,50,px,py-20,200);d.addColorStop(0,'rgba(6,5,5,0)');d.addColorStop(1,'rgba(6,5,5,.88)');g.fillStyle=d;g.fillRect(0,0,320,180)}
+  // Gitterpunkte leuchten auf dem Boden (Axonometrie des Gitters)
+  {const M=MASK[ebene];if(M){g.save();g.globalCompositeOperation='lighter';
+    for(let gx=Math.floor(igCam.x)-9;gx<=Math.ceil(igCam.x)+9;gx++)for(let gy=Math.floor(igCam.y)-9;gy<=Math.ceil(igCam.y)+9;gy++){const [sx,sy]=igQ(gx,gy,ebene),ix=Math.round(sx),iy=Math.round(sy);if(ix<2||ix>317||iy<2||iy>177)continue;const m=M[iy*320+ix],dz=Math.hypot(gx-igCam.x,gy-igCam.y),fern=Math.max(0,1-Math.max(0,dz-4)/5);if(!fern)continue;
+      const tw=.75+.25*Math.sin(t*.35+gx*1.7+gy*2.3),a=(m===1?Math.max(.45,Math.min(1,.3+lit(sx,sy,ebene))):.3)*tw*fern,gr=g.createRadialGradient(sx,sy,0,sx,sy,6);gr.addColorStop(0,`rgba(255,236,170,${(.55*a).toFixed(3)})`);gr.addColorStop(1,'rgba(255,236,170,0)');g.fillStyle=gr;g.fillRect(sx-6,sy-6,12,12);g.fillStyle=`rgba(255,250,225,${a.toFixed(3)})`;g.fillRect(ix-1,iy,3,1);g.fillRect(ix,iy-1,1,3)}
+    g.restore()}}
+  if(st&&st.art==='ablesen'&&s.irr===0&&!GI.arrow&&!GI.anim){const [x0,y0]=igQ(...IG_N[st.at]),[x1,y1]=igQ(...IG_N[st.to]),an=Math.atan2(y1-y0,x1-x0),e=[x1-5*Math.cos(an),y1-5*Math.sin(an)];g.strokeStyle='rgba(0,0,0,.55)';g.lineWidth=4;g.beginPath();g.moveTo(x0,y0);g.lineTo(e[0],e[1]);g.stroke();g.strokeStyle='#fff6dc';g.lineWidth=2;g.beginPath();g.moveTo(x0,y0);g.lineTo(e[0],e[1]);g.stroke();g.lineWidth=1;g.fillStyle='#fff6dc';g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-9*Math.cos(an-.45),y1-9*Math.sin(an-.45));g.lineTo(x1-9*Math.cos(an+.45),y1-9*Math.sin(an+.45));g.fill();
+    let el=document.getElementById('igVlb');if(!el){el=document.createElement('span');el.id='igVlb';el.className='igLb';el.style.zIndex=4;layer.appendChild(el)}el.innerHTML=igVn('v');const mx=(x0+x1)/2,my=(y0+y1)/2;el.style.left=((mx+6)/3.2)+'%';el.style.top=((my-20)/1.8)+'%';el.style.display=''}
+  else{const el=document.getElementById('igVlb');if(el)el.style.display='none'}
   // bisheriger Weg als leuchtende Kreidespur, auch im Dunkeln sichtbar
   {const weg=['S'];for(let i=0;i<Math.min(s.irr,IG_STEPS.length);i++)weg.push(IG_STEPS[i].to);
    g.save();g.setLineDash([3,3]);g.lineDashOffset=-t*.4;
@@ -181,12 +192,13 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
    g.restore()}
   // Achsenkreuz zur Orientierung und Öl der Laterne
   g.font='8px "Pixelify Sans",sans-serif';
-  {const o=[34,150];for(const [d,col,lb] of [[[1,0,0],'#e05a4a','x'],[[0,1,0],'#5ab05a','y'],[[0,0,1],'#5a8ae0','z']]){const ex=o[0]+(d[0]-d[1])*IG.W*.6,ey=o[1]+(d[0]+d[1])*IG.H*.6-d[2]*IG.Z*.32;g.strokeStyle=col;g.lineWidth=2;g.beginPath();g.moveTo(o[0],o[1]);g.lineTo(ex,ey);g.stroke();g.lineWidth=1;g.fillStyle=col;g.fillText(lb,ex+(lb==='y'?-8:3),ey+(lb==='z'?-2:6))}}
+  {const o=[30,146],ax=IG_STEPS.every(q=>q.dim===2)?[[[1,0,0],'#e05a4a','x'],[[0,1,0],'#5ab05a','y']]:[[[1,0,0],'#e05a4a','x'],[[0,1,0],'#5ab05a','y'],[[0,0,1],'#5a8ae0','z']];
+   for(const [d,col,lb] of ax){const ex=o[0]+(d[0]-d[1])*IG.W*.7,ey=o[1]+(d[0]+d[1])*IG.H*.7-d[2]*IG.Z*.32,an=Math.atan2(ey-o[1],ex-o[0]);g.strokeStyle=col;g.lineWidth=2;g.beginPath();g.moveTo(o[0],o[1]);g.lineTo(ex-3*Math.cos(an),ey-3*Math.sin(an));g.stroke();g.lineWidth=1;g.fillStyle=col;g.beginPath();g.moveTo(ex+2*Math.cos(an),ey+2*Math.sin(an));g.lineTo(ex-5*Math.cos(an-.5),ey-5*Math.sin(an-.5));g.lineTo(ex-5*Math.cos(an+.5),ey-5*Math.sin(an+.5));g.fill();g.fillText(lb,ex+(lb==='y'?-9:4),ey+(lb==='z'?-2:7))}}
   {const n=s.irrOel;for(let k=0;k<IG_OEL;k++){const x=300-k*10,on=k<n;P(x,7,7,9,on?'#ffd34d':'#3a3024');P(x+1,6,5,1,on?'#c8a050':'#2a2018');P(x+2,9,2,4,on?'#fff6c0':'#3a3024');P(x,16,7,1,'#2a2018')}}
   // Kammernamen
   {let box=document.getElementById('igLbl');if(!box){box=document.createElement('div');box.id='igLbl';box.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:3';layer.appendChild(box)}
    const weg2=['S'];for(let i=0;i<Math.min(s.irr,IG_STEPS.length);i++)weg2.push(IG_STEPS[i].to);
-   const want=[...rooms].filter(k=>!/^X/.test(k)&&IG_N[k]&&IG_N[k][2]===ebene);
+   const want=[...rooms].filter(k=>!/^X/.test(k)&&IG_N[k]&&IG_N[k][2]===ebene&&!(s.irr<IG_STEPS.length&&st.art==='ablesen'&&k===st.to));
    for(const el of [...box.children])if(!want.includes(el.dataset.k)||el.dataset.c!==String(IG_N[el.dataset.k]))el.remove();
    for(const k of want){const [x,y,z]=IG_N[k],[sx,sy]=igQ(x,y,z),L=Math.max(.5,lit(sx,sy,z))*(z<ebene?.55:1);let el=box.querySelector(`[data-k="${k}"]`);
      if(!el){el=document.createElement('span');el.dataset.k=k;el.dataset.c=String(IG_N[k]);el.className='igLb';el.textContent=IG_STEPS.every(q=>q.dim===2)?`${k}(${x}; ${y})`:`${k}(${x}; ${y}; ${z})`;box.appendChild(el)}
@@ -216,12 +228,13 @@ function igAufgabe(){const s=igS(),st=IG_STEPS[s.irr];if(!st)return;['dWho','dTx
   if(st.art==='schacht')txt=_`Eine Leiter führt durch einen schrägen Schacht hinauf zur Kammer <b>E(${IG_N.E.join('; ')})</b>. Du stehst in <b>C(${IG_N.C.join('; ')})</b>. Welcher Vektor ${igVn('CE')} führt von C nach E?`;
   if(st.art==='gegen')txt=_`Auf dem Boden steht: «Von hier aus führt der Vektor ${'−'+igVn('a')} zum Ausgang, mit ${igVec('a',st.a)}.» Welcher Vektor ist das?`;
   const pt=(n,p)=>`<b>${n}(${p.slice(0,st.dim).map(igN).join('; ')})</b>`,koef=(k,n,first)=>{const sg=k<0?' − ':(first?'':' + '),m=Math.abs(k);return (first&&k<0?'−':sg)+(m===1?'':(m===.5?'½':String(m))+'·')+igVn(n)};
-  if(st.art==='verbindung')txt=_`Auf Elias' Plan ist die nächste Kammer bei ${pt('A',IG_N.A)} eingezeichnet. Drei Gänge führen von hier ins Dunkle. Welcher Vektor ${igVn('SA')} führt dich von ${pt('S',IG_N.S)} dorthin?`;
+  if(st.art==='ablesen')txt=_`Auf den Boden hat Elias einen Kreidepfeil ${igVn('v')} gezeichnet. Er zeigt in den richtigen Gang. Lies die Komponenten von ${igVn('v')} ab: Zähle die leuchtenden Gitterpunkte in x- und in y-Richtung.`;
+  if(st.art==='verbindung')txt=_`Auf Elias' Plan ist die nächste Kammer bei ${pt(st.to,IG_N[st.to])} eingezeichnet. Drei Gänge führen von hier ins Dunkle. Welcher Vektor ${igVn(st.at+st.to)} führt dich von ${pt(st.at,IG_N[st.at])} dorthin?`;
   if(st.art==='notiz')txt=_`Eine Seite aus Elias' Notizbuch: «${igVec('a',st.a)}, ${igVec('b',st.b)}, ${igVec('c',st.c)}. Von hier aus: ${koef(st.k[0],'a',true)+koef(st.k[1],'b')+koef(st.k[2],'c')}.» Welcher Vektor ist das?`;
   if(st.art==='gleichung'){const eq=st.typ===0?`${st.tx[0]}·${igVn('x')} − ${igVn('a')} = ${st.tx[1]===1?'':st.tx[1]+'·'}(${igVn('b')} − ${igVn('x')}) + ${igVn('c')}`:st.typ===1?`½·(${igVn('x')} + ${igVn('a')}) = ${igVn('b')} − ${igVn('c')}`:`${st.tx[0]}·(${igVn('x')} − ${igVn('b')}) − ${igVn('a')} = ${igVn('c')} − ${igVn('x')}`;
     txt=_`In die Tür ist eine Gleichung geritzt: «${eq}», mit ${igVec('a',st.a)}, ${igVec('b',st.b)}, ${igVec('c',st.c)}. Der Vektor ${igVn('x')} öffnet den Weg. Bestimme ${igVn('x')}.`}
-  if(st.art==='parallelogramm')txt=_`Elias' Grundriss: «Die Punkte ${pt('P',st.P)}, ${pt('Q',st.Q)}, ${pt('R',st.R)} und D bilden das Parallelogramm PQRD. In D liegt der Aufgang.» Welcher Vektor führt dich von ${pt('C',IG_N.C)} nach D?`;
-  const inp=st.art==='zeichnen'?'':`<form class="ans igAns" id="igF"><span class="unit">${igVn({verbindung:st.at+st.to,gleichung:'x',parallelogramm:st.at+'D'}[st.art]||'v')} =</span><span class="vcol vin">${['x','y','z'].slice(0,st.dim).map(c=>`<input id="ig${c}" inputmode="numeric" autocomplete="off" aria-label="${c}">`).join('')}</span><button class="main">${_`Gehen`}</button></form>`;
+  if(st.art==='parallelogramm')txt=_`Elias' Grundriss: «Die Punkte ${pt('P',st.P)}, ${pt('Q',st.Q)}, ${pt('R',st.R)} und ${st.to} bilden das Parallelogramm PQR${st.to}. In ${st.to} liegt der Aufgang.» Welcher Vektor führt dich von ${pt(st.at,IG_N[st.at])} nach ${st.to}?`;
+  const inp=st.art==='zeichnen'?'':`<form class="ans igAns" id="igF"><span class="unit">${igVn({verbindung:st.at+st.to,gleichung:'x',parallelogramm:st.at+st.to}[st.art]||'v')} =</span><span class="vcol vin">${['x','y','z'].slice(0,st.dim).map(c=>`<input id="ig${c}" inputmode="numeric" autocomplete="off" aria-label="${c}">`).join('')}</span><button class="main">${_`Gehen`}</button></form>`;
   t.innerHTML=`<div class="panel order"><p class="goal">${_`KAPITEL 7 · IRRGANG`} · ${_`Schritt ${s.irr+1} von ${IG_STEPS.length}`}</p><p>${txt}</p>${inp}<div id="igRes"></div></div>`;
   const f=$('igF');if(f){f.onsubmit=e=>{e.preventDefault();const v=['x','y','z'].slice(0,st.dim).map(c=>igBruch($('ig'+c).value));if(v.some(x=>!isFinite(x))){$('igRes').innerHTML=_`<p class="verdict no">Gib alle Komponenten ein.</p>`;return}igPruefen(st.dim===2?[...v,0]:v)};$('igx').focus({preventScroll:true})}
   t.scrollIntoView({behavior:'smooth',block:'nearest'})}
@@ -231,7 +244,7 @@ function igPruefen(v){const s=igS(),st=IG_STEPS[s.irr];if(!st||GI.anim)return;co
   const ziel=GI.pos.map((p,i)=>p+(v[i]||0));
   if(ok){$('igRes')&&($('igRes').innerHTML=_`<p class="verdict ok">Richtig! Der Gang führt dich weiter.</p>`);GI.arrow=[GI.pos.slice(),ziel];GI.arrow.zer=true;GI.arrow.t0=performance.now();
     const k=IG_SEG.findIndex(([a,b])=>a===st.at&&b===st.to);GI.known.add(k);if(soll[2]&&typeof splay==='function')splay('leiter',.3);
-    GI.anim={a:GI.pos.slice(),b:ziel,t0:performance.now()+500,d:900+Math.hypot(...soll)*260,cb:()=>{GI.pos=ziel;GI.arrow=null;s.irr++;save();quest&&quest();if(s.irr>=IG_STEPS.length){$('task').classList.remove('show');say(_`Erzähler`,_`In D führt eine steile Treppe nach oben in die nächste Ebene des Irrgangs. Elias' Notizen werden dort schwieriger... (Ebene 2 folgt)`,[[_`Weiter`,igEnde]])}else igAufgabe()}};
+    GI.anim={a:GI.pos.slice(),b:ziel,t0:performance.now()+500,d:900+Math.hypot(...soll)*260,cb:()=>{GI.pos=ziel;GI.arrow=null;s.irr++;save();quest&&quest();if(s.irr>=IG_STEPS.length){$('task').classList.remove('show');say(_`Erzähler`,_`In ${IG_STEPS[IG_STEPS.length-1].to} führt eine steile Treppe nach oben in die nächste Ebene des Irrgangs. Elias' Notizen werden dort schwieriger... (Ebene 2 folgt)`,[[_`Weiter`,igEnde]])}else igAufgabe()}};
     GI.anim.t0=performance.now()+(soll[2]?2600:2000)}
   else{s.irrOel=Math.max(0,s.irrOel-1);save();GI.wackel=8;GI.arrow=[GI.pos.slice(),ziel];GI.arrow.t0=performance.now();setTimeout(()=>{GI.arrow=null},1200);
     const t=v.slice(0,st.dim||2);

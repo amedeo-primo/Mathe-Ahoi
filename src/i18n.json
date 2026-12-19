@@ -6079,14 +6079,6 @@
 "An equation is carved into the door: «{0}», with {1}, {2}, {3}. The vector {4} opens the way. Find {5}.",
 "Nella porta è incisa un'equazione: «{0}», con {1}, {2}, {3}. Il vettore {4} apre la strada. Determina {5}."
 ],
-"Elias' Grundriss: «Die Punkte {0}, {1}, {2} und D bilden das Parallelogramm PQRD. In D liegt der Aufgang.» Welcher Vektor führt dich von {3} nach D?": [
-"Elias' floor plan: «The points {0}, {1}, {2} and D form the parallelogram PQRD. The way up is at D.» Which vector takes you from {3} to D?",
-"La pianta di Elias: «I punti {0}, {1}, {2} e D formano il parallelogramma PQRD. In D c'è la salita.» Quale vettore ti porta da {3} a D?"
-],
-"In D führt eine steile Treppe nach oben in die nächste Ebene des Irrgangs. Elias' Notizen werden dort schwieriger... (Ebene 2 folgt)": [
-"At D a steep staircase leads up to the next level of the maze. Elias' notes get harder there... (Level 2 coming soon)",
-"In D una ripida scala porta al livello successivo del labirinto. Lì gli appunti di Elias diventano più difficili... (il livello 2 arriverà presto)"
-],
 "Jakob will die Höhe der Klippe K in die Seekarte eintragen. Zwei Fischerboote A und B ankern {0} m voneinander entfernt. Vom Boot A aus misst man zwischen dem Boot B und dem Fuss der Klippe einen Winkel von {1}°, vom Boot B aus {2}°. Von A aus sieht man die Spitze der Klippe unter dem Höhenwinkel {3}°. Wie hoch <i>h</i> ist die Klippe?": [
 "Jakob wants to mark the height of cliff K on the sea chart. Two fishing boats A and B are anchored {0} m apart. From boat A, the angle between boat B and the foot of the cliff measures {1}°; from boat B it measures {2}°. From A, the top of the cliff is seen at an angle of elevation of {3}°. How high <i>h</i> is the cliff?",
 "Jakob vuole segnare sulla carta nautica l'altezza della scogliera K. Due barche da pesca A e B sono ancorate a {0} m di distanza. Dalla barca A, l'angolo tra la barca B e il piede della scogliera misura {1}°; dalla barca B misura {2}°. Da A si vede la cima della scogliera con un angolo di elevazione di {3}°. Quanto è alta <i>h</i> la scogliera?"
@@ -6114,5 +6106,17 @@
 "Copyright 2026 Amedeo Primo, Kantonsschule Wiedikon · Alle Rechte vorbehalten · erstellt mit Claude (Anthropic)": [
 "Copyright 2026 Amedeo Primo, Kantonsschule Wiedikon · All rights reserved · made with Claude (Anthropic)",
 "Copyright 2026 Amedeo Primo, Kantonsschule Wiedikon · Tutti i diritti riservati · realizzato con Claude (Anthropic)"
+],
+"Auf den Boden hat Elias einen Kreidepfeil {0} gezeichnet. Er zeigt in den richtigen Gang. Lies die Komponenten von {1} ab: Zähle die leuchtenden Gitterpunkte in x- und in y-Richtung.": [
+"Elias has drawn a chalk arrow {0} on the floor. It points into the right tunnel. Read off the components of {1}: count the glowing grid points in the x and y directions.",
+"Elias ha disegnato sul pavimento una freccia di gesso {0}. Indica il cunicolo giusto. Leggi le componenti di {1}: conta i punti luminosi della griglia in direzione x e y."
+],
+"Elias' Grundriss: «Die Punkte {0}, {1}, {2} und {3} bilden das Parallelogramm PQR{4}. In {5} liegt der Aufgang.» Welcher Vektor führt dich von {6} nach {7}?": [
+"Elias' floor plan: «The points {0}, {1}, {2} and {3} form the parallelogram PQR{4}. The way up is at {5}.» Which vector takes you from {6} to {7}?",
+"Pianta di Elias: «I punti {0}, {1}, {2} e {3} formano il parallelogramma PQR{4}. In {5} c'è la salita.» Quale vettore ti porta da {6} a {7}?"
+],
+"In {0} führt eine steile Treppe nach oben in die nächste Ebene des Irrgangs. Elias' Notizen werden dort schwieriger... (Ebene 2 folgt)": [
+"At {0} a steep staircase leads up to the next level of the maze. Elias' notes get harder there... (level 2 coming soon)",
+"In {0} una ripida scala sale al livello successivo del labirinto. Lì gli appunti di Elias diventano più difficili... (livello 2 in arrivo)"
 ]
 }
