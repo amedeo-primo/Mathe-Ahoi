@@ -166,7 +166,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
        if(hc<.08&&Math.hypot(fx-.5,fy-.5)<.26){base=[86,110,128];if(Math.hypot(fx-.42,fy-.38)<.06)base=[196,214,224]}
        if(n>.96)f*=.75;else if(n<.03)f*=1.12;
        PD[i]=base[0]*f;PD[i+1]=base[1]*f;PD[i+2]=base[2]*f;PD[i+3]=255}
-     px2.putImageData(pim,0,0);x.imageSmoothingEnabled=false;x.drawImage(pc,0,0,960,540);
+     px2.putImageData(pim,0,0);x.fillStyle=x.strokeStyle='#000';form(x,0,0);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-in';x.imageSmoothingEnabled=false;x.drawImage(pc,0,0,960,540);x.globalCompositeOperation='source-over';
      const [cm,xm]=off('maske');xm.fillStyle=xm.strokeStyle='#000';form(xm,HZ,0);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-in';x.drawImage(cm,0,0);g.setTransform(1,0,0,1,0,0);g.drawImage(c,0,0)}
     // Licht: Laterne, bisheriger Weg, Fackeln
     {const [c,x]=off('licht');x.fillStyle='#080808';x.fillRect(0,0,960,540);x.globalCompositeOperation='lighter';WT(x,0);
