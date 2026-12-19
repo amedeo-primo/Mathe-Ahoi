@@ -41,7 +41,7 @@ function igGen1(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pi
   const segD=(p,q,r,t)=>{let m=1e9;for(let k=0;k<=16;k++){const u=k/16,x=p[0]+(q[0]-p[0])*u,y=p[1]+(q[1]-p[1])*u;for(let j=0;j<=16;j++){const w=j/16;m=Math.min(m,Math.hypot(r[0]+(t[0]-r[0])*w-x,r[1]+(t[1]-r[1])*w-y))}}return m};
   for(let tries=0;tries<6000;tries++){const sx=ri(2,6)*pick([1,-1]),sy=ri(2,6)*pick([1,-1]);const N={S:[sx,sy,0]},steps=[];
     // 1: Kreidepfeil ablesen
-    const v0=nz(-4,4);if(!lang(v0)||Math.abs(v0[0])+Math.abs(v0[1])>6)continue;N.A=add(N.S,v0);if(!inB(N.A))continue;
+    const v0=nz(-4,4);if(!lang(v0)||Math.abs(v0[0])+Math.abs(v0[1])>6||(v0[0]<=0&&v0[1]<=0))continue;N.A=add(N.S,v0);if(!inB(N.A))continue;
     // 2: Verbindungsvektor zu einem Punkt aus Elias' Plan
     const v1=nz(-6,6);if(!lang(v1))continue;N.B=add(N.A,v1);if(!inB(N.B))continue;
     // 2: Notiz in a, b, c mit Brüchen
@@ -60,7 +60,7 @@ function igGen1(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pi
     const keys=Object.keys(N);let ok=true;for(let i=0;i<keys.length&&ok;i++)for(let j=i+1;j<keys.length;j++)if(Math.hypot(N[keys[i]][0]-N[keys[j]][0],N[keys[i]][1]-N[keys[j]][1])<2.2){ok=false;break}if(!ok)continue;
     const route=[['S','A'],['A','B'],['B','C'],['C','D'],['D','E']];
     // Köder: zwei Gänge pro Kammer, die ins Dunkle führen
-    const SEG=route.slice(),deko=[];let nd=0;for(const [von] of route){for(let k=0;k<2;k++){let got=false;for(let t2=0;t2<40&&!got;t2++){const d=nz(-5,5);if(!lang(d))continue;const e=add(N[von],d);if(!inB(e))continue;const nm='X'+(nd);
+    const SEG=route.slice(),deko=[];let nd=0;for(const [von] of route){for(let k=0;k<2;k++){let got=false;for(let t2=0;t2<40&&!got;t2++){const d=nz(-5,5);if(!lang(d)||(von==='S'&&d[0]<=0&&d[1]<=0))continue;const e=add(N[von],d);if(!inB(e))continue;const nm='X'+(nd);
         if(Object.values(N).some(pp=>Math.hypot(pp[0]-e[0],pp[1]-e[1])<1.6))continue;const cand=[von,nm];N[nm]=e;let ok2=true;for(const sg of SEG){if(sg.includes(von))continue;if(segD(N[sg[0]],N[sg[1]],N[von],e)<1.1){ok2=false;break}}
         for(const sg of SEG)if(sg[0]===von&&sg!==cand){const u=igV0(N[sg[0]],N[sg[1]]),w=d;if(Math.abs(Math.atan2(u[1],u[0])-Math.atan2(w[1],w[0]))<.5){ok2=false;break}}
         if(!ok2){delete N[nm];continue}SEG.push(cand);deko.push([von,SEG.length-1]);nd++;got=true}}}
@@ -87,7 +87,7 @@ const igQ=(x,y,z)=>[160+((x-igCam.x)-(y-igCam.y))*IG.W,100+((x-igCam.x)+(y-igCam
 let IGI=null;
 function igWand(M,sx,sy){if(!M)return[sx-12,sy-30];sx=Math.round(sx);sy=Math.round(sy);for(const dx of [-12,-6,-16,0,6]){const x=sx+dx;if(x<0||x>319)continue;let y=sy;while(y>1&&M[(y-1)*320+x])y--;if(y<sy-2)return[x,y-14]}return[sx-12,sy-30]}
 // Gegenstände in den Kammern (je Kammer aus dem Startwert gewählt)
-function igRequisit(k){const h=hsh(k.charCodeAt(0)*7,(igS().irrSeed||1)%997);return k==='S'?'leiter':k==='G'?'licht':h<.2?'kiste':h<.4?'fass':h<.6?'knochen':h<.8?'lore':'pickel'}
+function igRequisit(k){const h=hsh(k.charCodeAt(0)*7,(igS().irrSeed||1)%997);return k==='S'?'bogen':k==='G'?'licht':h<.2?'kiste':h<.4?'fass':h<.6?'knochen':h<.8?'lore':'pickel'}
 SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(),st=IG_STEPS[Math.min(s.irr,IG_STEPS.length-1)];
   const P=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(a|0,b|0,w|0,h|0)};
   let pos=GI.pos;if(GI.anim){const u=Math.max(0,Math.min(1,(performance.now()-GI.anim.t0)/GI.anim.d));const e=u<.5?2*u*u:1-2*(1-u)*(1-u);pos=GI.anim.a.map((v,i)=>v+(GI.anim.b[i]-v)*e);if(u>=1){const cb=GI.anim.cb;GI.anim=null;cb&&cb()}}
@@ -126,7 +126,12 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
           const wy=sy+cy0,u=k/WH,rau=hsh(sx>>1,wy>>2)*.5+hsh(sx>>2,(wy>>1)+3)*.5,riss=hsh(sx,7)>.93&&u>.2&&u<.85;
           let f=(.55+.45*(1-u))*(.82+rau*.3);if(riss)f*=.55;if(k>=WH-1)f=1.35;else if(k>=WH-2)f*=.7;
           let base=[86,74,68];if(k<3&&hsh(sx,wy)>.55)base=[64,86,52];
-          const L=(.08+.7*lit(sx,sy+k,z))*dim;r=base[0]*f*L;gg=base[1]*f*L;b=base[2]*f*L}}
+          const L=(.08+.7*lit(sx,sy+k,z))*dim;r=base[0]*f*L;gg=base[1]*f*L;b=base[2]*f*L}
+        else if(ebene===0){// Felsblöcke von oben: Oberseite der Wände wie bei einem Modell, nur im Licht sichtbar
+          const wy=sy+cy0,n1=hsh(sx>>2,wy>>2),n2=hsh(sx>>1,(wy>>1)+5),kante=sy+WH+1<180&&M[(sy+WH+1)*320+sx]?1:0;
+          let f=.78+n1*.22+n2*.12;if(hsh(sx>>3,wy>>3)>.86)f*=.8;if(kante)f=1.28;
+          let base=[112,100,88];if(n2>.9)base=[78,100,64];
+          const L=(.05+.85*lit(sx,sy+WH,z))*dim;r=base[0]*f*L;gg=base[1]*f*L;b=base[2]*f*L}}
       if(r<0&&z===1&&ebene===1){// Balkon: Felskante unter dem Rand des oberen Bodens, darunter Schlagschatten
         let d=0;for(let k=1;k<=26&&sy-k>=0;k++)if(M[(sy-k)*320+sx]){d=k;break}
         if(d&&d<=9){const L=(.1+.55*lit(sx,sy-d,1)),f=(d<2?1.25:1-d/14)*(.85+hsh(sx>>1,sy>>1)*.3);r=92*f*L;gg=80*f*L;b=72*f*L}
@@ -143,7 +148,14 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
     if(req==='knochen'){P(ox-4,oy-5,5,4,C(220,210,180));P(ox-3,oy-4,1,1,C(40,30,24));P(ox-1,oy-4,1,1,C(40,30,24));P(ox+2,oy-2,7,1,C(210,200,170));P(ox+8,oy-3,1,3,C(210,200,170))}
     if(req==='lore'){P(ox-7,oy-8,14,7,C(100,100,112));P(ox-7,oy-8,14,2,C(150,150,160));P(ox-6,oy-1,3,3,C(40,40,48));P(ox+3,oy-1,3,3,C(40,40,48));P(ox-5,oy-10,10,2,C(90,80,70))}
     if(req==='pickel'){for(let i=0;i<10;i++)P(ox-4+i,oy-2-i,1,1,C(120,80,40));P(ox+3,oy-12,7,2,C(150,150,160));P(ox+9,oy-11,1,2,C(150,150,160))}
-    if(req==='leiter'){for(const dx of [-5,4])P(sx+dx,sy-46,2,46,C(120,80,40));for(let i=0;i<7;i++)P(sx-5,sy-44+i*7,11,2,C(150,100,52))}
+    if(req==='bogen'){const [bx,by]=igQ(x-.95,y-.95,z),Lb=Math.min(1,.25+lit(bx,by+8,z)),Cb=(r,g2,b2)=>`rgb(${r*Lb|0},${g2*Lb|0},${b2*Lb|0})`,w=13,h=30;
+      // Öffnung mit Leiter im Schacht
+      for(let yy=0;yy<h;yy++){const hw=yy<w?Math.round(Math.sqrt(w*w-(w-yy)**2)):w;P(bx-hw,by-h+yy,hw*2,1,'#0a0706')}
+      for(const dx of [-6,4])P(bx+dx,by-h+4,2,h-4,Cb(120,80,40));for(let i=0;i<4;i++)P(bx-6,by-h+8+i*6,12,2,Cb(150,100,52));
+      // Bogensteine
+      for(let a=0;a<=12;a++){const an=Math.PI*(1-a/12),cx=bx+Math.cos(an)*(w+2),cy=by-h+w-Math.sin(an)*(w+2);P(cx-2,cy-2,5,5,Cb(a%2?150:128,a%2?136:116,a%2?120:102));P(cx-2,cy-2,5,1,Cb(185,170,150))}
+      for(let yy=0;yy<h-w;yy+=5){P(bx-w-4,by-h+w+yy,5,4,Cb(yy%10?134:148,yy%10?120:132,yy%10?106:116));P(bx+w,by-h+w+yy,5,4,Cb(yy%10?148:134,yy%10?132:120,yy%10?116:106))}
+      P(bx-3,by-h-4,7,5,Cb(196,180,150));P(bx-1,by-h-3,3,3,Cb(120,96,60))}
     if(besucht.has(k)&&k!=='G'){const W2=igWand(MASK[z],sx,sy),tx=W2[0],ty=W2[1];P(tx-1,ty,3,9,'#3a2414');P(tx-3,ty+7,7,2,'#2a2a34');const fh=6+((t+k.charCodeAt(0))%3);for(let i=0;i<fh;i++){const w=Math.max(1,Math.round(4*(1-i/fh)));P(tx-w/2+.5,ty-1-i,w,1,i<2?'#fff3b0':i<fh*.6?'#ffb030':'#e0501c')}
       const gl=g.createRadialGradient(tx,ty-3,1,tx,ty-3,22);gl.addColorStop(0,'rgba(255,190,90,.35)');gl.addColorStop(1,'rgba(255,190,90,0)');g.fillStyle=gl;g.fillRect(tx-22,ty-25,44,44)}}
   // Schacht: Holzleiter im schrägen Schacht
@@ -176,8 +188,8 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
   {const d=g.createRadialGradient(px,py-20,50,px,py-20,200);d.addColorStop(0,'rgba(6,5,5,0)');d.addColorStop(1,'rgba(6,5,5,.88)');g.fillStyle=d;g.fillRect(0,0,320,180)}
   // Gitterpunkte leuchten auf dem Boden (Axonometrie des Gitters)
   {const M=MASK[ebene];if(M){g.save();g.globalCompositeOperation='lighter';
-    for(let gx=Math.floor(igCam.x)-9;gx<=Math.ceil(igCam.x)+9;gx++)for(let gy=Math.floor(igCam.y)-9;gy<=Math.ceil(igCam.y)+9;gy++){const [sx,sy]=igQ(gx,gy,ebene),ix=Math.round(sx),iy=Math.round(sy);if(ix<2||ix>317||iy<2||iy>177)continue;const m=M[iy*320+ix],dz=Math.hypot(gx-igCam.x,gy-igCam.y),fern=Math.max(0,1-Math.max(0,dz-4)/5);if(!fern)continue;
-      const tw=.75+.25*Math.sin(t*.35+gx*1.7+gy*2.3),a=(m===1?Math.max(.45,Math.min(1,.3+lit(sx,sy,ebene))):.3)*tw*fern,gr=g.createRadialGradient(sx,sy,0,sx,sy,6);gr.addColorStop(0,`rgba(255,236,170,${(.55*a).toFixed(3)})`);gr.addColorStop(1,'rgba(255,236,170,0)');g.fillStyle=gr;g.fillRect(sx-6,sy-6,12,12);g.fillStyle=`rgba(255,250,225,${a.toFixed(3)})`;g.fillRect(ix-1,iy,3,1);g.fillRect(ix,iy-1,1,3)}
+    for(let gx=Math.floor(igCam.x)-9;gx<=Math.ceil(igCam.x)+9;gx++)for(let gy=Math.floor(igCam.y)-9;gy<=Math.ceil(igCam.y)+9;gy++){const [sx,sy]=igQ(gx,gy,ebene),ix=Math.round(sx),iy=Math.round(sy);if(ix<2||ix>317||iy<2||iy>177)continue;const m=M[iy*320+ix],dz=Math.hypot(gx-igCam.x,gy-igCam.y),fern=Math.max(0,1-Math.max(0,dz-3.5)/3);if(!fern)continue;
+      const tw=.75+.25*Math.sin(t*.35+gx*1.7+gy*2.3),a=(m===1?Math.max(.45,Math.min(1,.3+lit(sx,sy,ebene))):.2)*tw*fern,gr=g.createRadialGradient(sx,sy,0,sx,sy,6);gr.addColorStop(0,`rgba(255,236,170,${(.55*a).toFixed(3)})`);gr.addColorStop(1,'rgba(255,236,170,0)');g.fillStyle=gr;g.fillRect(sx-6,sy-6,12,12);g.fillStyle=`rgba(255,250,225,${a.toFixed(3)})`;g.fillRect(ix-1,iy,3,1);g.fillRect(ix,iy-1,1,3)}
     g.restore()}}
   if(st&&st.art==='ablesen'&&s.irr===0&&!GI.arrow&&!GI.anim){const [x0,y0]=igQ(...IG_N[st.at]),[x1,y1]=igQ(...IG_N[st.to]),an=Math.atan2(y1-y0,x1-x0),e=[x1-5*Math.cos(an),y1-5*Math.sin(an)];g.strokeStyle='rgba(0,0,0,.55)';g.lineWidth=4;g.beginPath();g.moveTo(x0,y0);g.lineTo(e[0],e[1]);g.stroke();g.strokeStyle='#fff6dc';g.lineWidth=2;g.beginPath();g.moveTo(x0,y0);g.lineTo(e[0],e[1]);g.stroke();g.lineWidth=1;g.fillStyle='#fff6dc';g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-9*Math.cos(an-.45),y1-9*Math.sin(an-.45));g.lineTo(x1-9*Math.cos(an+.45),y1-9*Math.sin(an+.45));g.fill();
     let el=document.getElementById('igVlb');if(!el){el=document.createElement('span');el.id='igVlb';el.className='igLb';el.style.zIndex=4;layer.appendChild(el)}el.innerHTML=igVn('v');const mx=(x0+x1)/2,my=(y0+y1)/2;el.style.left=((mx+6)/3.2)+'%';el.style.top=((my-20)/1.8)+'%';el.style.display=''}
@@ -194,7 +206,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
   g.font='8px "Pixelify Sans",sans-serif';
   {const o=[30,146],ax=IG_STEPS.every(q=>q.dim===2)?[[[1,0,0],'#e05a4a','x'],[[0,1,0],'#5ab05a','y']]:[[[1,0,0],'#e05a4a','x'],[[0,1,0],'#5ab05a','y'],[[0,0,1],'#5a8ae0','z']];
    for(const [d,col,lb] of ax){const ex=o[0]+(d[0]-d[1])*IG.W*.7,ey=o[1]+(d[0]+d[1])*IG.H*.7-d[2]*IG.Z*.32,an=Math.atan2(ey-o[1],ex-o[0]);g.strokeStyle=col;g.lineWidth=2;g.beginPath();g.moveTo(o[0],o[1]);g.lineTo(ex-3*Math.cos(an),ey-3*Math.sin(an));g.stroke();g.lineWidth=1;g.fillStyle=col;g.beginPath();g.moveTo(ex+2*Math.cos(an),ey+2*Math.sin(an));g.lineTo(ex-5*Math.cos(an-.5),ey-5*Math.sin(an-.5));g.lineTo(ex-5*Math.cos(an+.5),ey-5*Math.sin(an+.5));g.fill();g.fillText(lb,ex+(lb==='y'?-9:4),ey+(lb==='z'?-2:7))}}
-  {const n=s.irrOel;for(let k=0;k<IG_OEL;k++){const x=300-k*10,on=k<n;P(x,7,7,9,on?'#ffd34d':'#3a3024');P(x+1,6,5,1,on?'#c8a050':'#2a2018');P(x+2,9,2,4,on?'#fff6c0':'#3a3024');P(x,16,7,1,'#2a2018')}}
+  if(0){const n=s.irrOel;for(let k=0;k<IG_OEL;k++){const x=300-k*10,on=k<n;P(x,7,7,9,on?'#ffd34d':'#3a3024');P(x+1,6,5,1,on?'#c8a050':'#2a2018');P(x+2,9,2,4,on?'#fff6c0':'#3a3024');P(x,16,7,1,'#2a2018')}}
   // Kammernamen
   {let box=document.getElementById('igLbl');if(!box){box=document.createElement('div');box.id='igLbl';box.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:3';layer.appendChild(box)}
    const weg2=['S'];for(let i=0;i<Math.min(s.irr,IG_STEPS.length);i++)weg2.push(IG_STEPS[i].to);
@@ -210,6 +222,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
 
 ENTER.irrgang=function(){igBereit();const s=igS();PL=sprite(P()?P().eq:{},160,100,'iso');PL._eq=P()?P().eq:{};layer.appendChild(PL);if(typeof zLatHand==='function'){const l=document.createElement('img');l.className='zLat';l.src=ICON.laterne;l.alt='';PL.appendChild(l)}igCss();layer.classList.add('night');try{quest()}catch(e){}GI.known=new Set();for(let i=0;i<Math.min(s.irr,IG_STEPS.length);i++){const st=IG_STEPS[i],k=IG_SEG.findIndex(([a,b])=>a===st.at&&b===st.to);GI.known.add(k)}
   const cur=IG_STEPS[Math.min(s.irr,IG_STEPS.length-1)];GI.pos=s.irr>=IG_STEPS.length?IG_N[IG_STEPS[IG_STEPS.length-1].to].slice():IG_N[cur.at].slice();GI.anim=null;GI.arrow=null;GI.hover=null;
+  if(s.irr===0){const S0=IG_N.S,a=[S0[0]-.75,S0[1]-.75,S0[2]];GI.pos=a;GI.anim={a,b:S0.slice(),t0:performance.now()+500,d:1300,cb:()=>{GI.pos=S0.slice()}}}
   // Klickfläche fürs Zeigen eines Vektors
   const hz=document.createElement('div');hz.className='igKlick';hz.style.cssText='position:absolute;inset:0;z-index:2';layer.appendChild(hz);
   const toGrid=e=>{const r=$('stage').getBoundingClientRect(),sx=(e.clientX-r.left)/r.width*320,sy=(e.clientY-r.top)/r.height*180,z=GI.pos[2],a=(sx-160)/IG.W,b=(sy-100+(z-igCam.z)*IG.Z)/IG.H;return[Math.round((a+b)/2+igCam.x),Math.round((b-a)/2+igCam.y),z]};
@@ -217,7 +230,7 @@ ENTER.irrgang=function(){igBereit();const s=igS();PL=sprite(P()?P().eq:{},160,10
   hz.addEventListener('mouseleave',()=>GI.hover=null);
   hz.addEventListener('click',e=>{const st=IG_STEPS[igS().irr];if(!st||st.art!=='zeichnen'||GI.anim)return;const q=toGrid(e);igPruefen(q.map((v,i)=>v-GI.pos[i]))});
   if(s.irr>=IG_STEPS.length){say(_`Erzähler`,_`Hier fällt Tageslicht in den Stollen. Der Ausgang!`,[[_`Hinaus`,igEnde]]);return}
-  if(s.irr===0)say(_`Erzähler`,_`Unten an der Leiter: ein Netz aus niedrigen Stollen, auf zwei Ebenen übereinander. An den Wänden stehen Kreidezeichen. Elias Rook hat hier Vektoren notiert. Mit ihnen findest du den Weg hinaus. Aber das Öl der Laterne reicht nur für wenige Fehler.`,[[_`Los geht's`,igAufgabe]]);
+  if(s.irr===0)say(_`Erzähler`,_`Unten an der Leiter: ein Netz aus niedrigen Stollen. An den Wänden stehen Kreidezeichen. Elias Rook hat hier Vektoren notiert. Mit ihnen findest du den Weg hinaus. Aber Vorsicht: Wer sich verrechnet, landet im Fels und muss zurück zum Eingang.`,[[_`Los geht's`,igAufgabe]]);
   else igAufgabe()};
 
 function igAufgabe(){const s=igS(),st=IG_STEPS[s.irr];if(!st)return;['dWho','dTxt','dOpts'].forEach(i=>{const e=$(i);if(e)e.innerHTML=''});
@@ -246,10 +259,10 @@ function igPruefen(v){const s=igS(),st=IG_STEPS[s.irr];if(!st||GI.anim)return;co
     const k=IG_SEG.findIndex(([a,b])=>a===st.at&&b===st.to);GI.known.add(k);if(soll[2]&&typeof splay==='function')splay('leiter',.3);
     GI.anim={a:GI.pos.slice(),b:ziel,t0:performance.now()+500,d:900+Math.hypot(...soll)*260,cb:()=>{GI.pos=ziel;GI.arrow=null;s.irr++;save();quest&&quest();if(s.irr>=IG_STEPS.length){$('task').classList.remove('show');say(_`Erzähler`,_`In ${IG_STEPS[IG_STEPS.length-1].to} führt eine steile Treppe nach oben in die nächste Ebene des Irrgangs. Elias' Notizen werden dort schwieriger... (Ebene 2 folgt)`,[[_`Weiter`,igEnde]])}else igAufgabe()}};
     GI.anim.t0=performance.now()+(soll[2]?2600:2000)}
-  else{s.irrOel=Math.max(0,s.irrOel-1);save();GI.wackel=8;GI.arrow=[GI.pos.slice(),ziel];GI.arrow.t0=performance.now();setTimeout(()=>{GI.arrow=null},1200);
+  else{save();GI.wackel=8;GI.arrow=[GI.pos.slice(),ziel];GI.arrow.t0=performance.now();setTimeout(()=>{GI.arrow=null},1200);
     const t=v.slice(0,st.dim||2);
-    if(s.irrOel>0)$('igRes')&&($('igRes').innerHTML=_`<p class="verdict no">${igCol(t.map(igFr))} führt in den Fels. Die Laterne flackert, das Öl wird knapp. Versuch es nochmals.</p>`);
-    else{$('task').classList.remove('show');say(_`Erzähler`,_`Die Laterne geht aus. Im Dunkeln tastest du dich zurück zur Leiter und füllst Öl nach. Noch einmal von vorn.`,[[_`Neu beginnen`,()=>{s.irr=0;s.irrOel=IG_OEL;s.irrSeed=0;save();go('irrgang')}]])}}}
+    $('igRes')&&($('igRes').innerHTML=_`<p class="verdict no">${igCol(t.map(igFr))} führt in den Fels.</p>`);
+    setTimeout(()=>{if(scene!=='irrgang')return;$('task').classList.remove('show');say(_`Erzähler`,_`Sackgasse! Du tastest dich durch die Stollen zurück zum Eingang. Dort entdeckst du neue Kreidezeichen von Elias.`,[[_`Neu beginnen`,()=>{s.irr=0;s.irrSeed=0;save();GI.neu=true;go('irrgang')}]])},1300)}}
 
 function igCss(){if(!document.getElementById('igCss')){const c=document.createElement('style');c.id='igCss';c.textContent='.spr.iso{width:12%}.vcol{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;padding:0 .35em;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:.7em;line-height:1.15;font-weight:600}.vcol>span{min-width:1.2em;text-align:center}.vpf{position:relative;display:inline-block;font-style:italic;font-weight:600;padding-top:.25em}.vpf:after{content:"→";position:absolute;left:58%;top:-.4em;transform:translateX(-50%);font-size:.7em;font-style:normal;line-height:1}.igAns{align-items:center}.vin{padding:.2em .4em;gap:4px}.vin input{width:3.2em;text-align:center}#igHov .vcol{line-height:1.05}.igLb{position:absolute;font:400 clamp(10px,1.5vw,14px)/1 var(--px);color:#fff3d6;background:#140a04d9;border:1px solid #8a6a3a;border-radius:3px;padding:3px 5px;white-space:nowrap}';document.head.appendChild(c)}}
 function igEnde(){if(typeof fluchtEnde==='function')fluchtEnde()}

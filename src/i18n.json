@@ -5911,10 +5911,6 @@
 "Get out",
 "Fuori"
 ],
-"Unten an der Leiter: ein Netz aus niedrigen Stollen, auf zwei Ebenen übereinander. An den Wänden stehen Kreidezeichen. Elias Rook hat hier Vektoren notiert. Mit ihnen findest du den Weg hinaus. Aber das Öl der Laterne reicht nur für wenige Fehler.": [
-"At the foot of the ladder: a network of low tunnels on two levels, one above the other. There are chalk marks on the walls. Elias Rook wrote down vectors here. They will show you the way out. But the lantern oil only lasts for a few mistakes.",
-"Ai piedi della scala: una rete di cunicoli bassi, su due livelli uno sopra l'altro. Sulle pareti ci sono segni di gesso. Qui Elias Rook ha annotato dei vettori. Con loro trovi la via d'uscita. Ma l'olio della lanterna basta solo per pochi errori."
-],
 "Du bist jetzt auf der oberen Ebene (z = 1). Ein Gang führt von <b>{0}</b> zur nächsten Kammer. Lies den Vektor mit drei Komponenten ab.": [
 "You are now on the upper level (z = 1). A tunnel leads from <b>{0}</b> to the next chamber. Read off the vector with three components.",
 "Ora sei al livello superiore (z = 1). Un cunicolo porta da <b>{0}</b> alla camera successiva. Leggi il vettore con tre componenti."
@@ -5943,10 +5939,6 @@
 "A cool draught... and up ahead: daylight! You have found your way through the maze.",
 "Una corrente d'aria fresca... e laggiù: la luce del giorno! Hai trovato la strada attraverso il labirinto."
 ],
-"Die Laterne geht aus. Im Dunkeln tastest du dich zurück zur Leiter und füllst Öl nach. Noch einmal von vorn.": [
-"The lantern goes out. In the dark you feel your way back to the ladder and refill the oil. Start again from the beginning.",
-"La lanterna si spegne. Al buio torni a tentoni alla scala e rabbocchi l'olio. Si ricomincia da capo."
-],
 "Neu beginnen": [
 "Start again",
 "Ricomincia"
@@ -5966,10 +5958,6 @@
 "Auf dem Boden steht: «Von hier aus führt der Vektor {0} zum Ausgang, mit {1}.» Welcher Vektor ist das?": [
 "Written on the floor: «From here the vector {0} leads to the exit, with {1}.» Which vector is that?",
 "Sul pavimento c'è scritto: «Da qui il vettore {0} porta all'uscita, con {1}.» Quale vettore è?"
-],
-"<p class=\"verdict no\">{0} führt in den Fels. Die Laterne flackert, das Öl wird knapp. Versuch es nochmals.</p>": [
-"<p class=\"verdict no\">{0} leads into solid rock. The lantern flickers, the oil is running low. Try again.</p>",
-"<p class=\"verdict no\">{0} porta dentro la roccia. La lanterna tremola, l'olio sta finendo. Riprova.</p>"
 ],
 "Eine Leiter führt durch einen schrägen Schacht hinauf zur Kammer <b>E({0})</b>. Du stehst in <b>C({1})</b>. Welcher Vektor {2} führt von C nach E?": [
 "A ladder leads up through a sloping shaft to chamber <b>E({0})</b>. You are standing in <b>C({1})</b>. Which vector {2} leads from C to E?",
@@ -6118,5 +6106,17 @@
 "In {0} führt eine steile Treppe nach oben in die nächste Ebene des Irrgangs. Elias' Notizen werden dort schwieriger... (Ebene 2 folgt)": [
 "At {0} a steep staircase leads up to the next level of the maze. Elias' notes get harder there... (level 2 coming soon)",
 "In {0} una ripida scala sale al livello successivo del labirinto. Lì gli appunti di Elias diventano più difficili... (livello 2 in arrivo)"
+],
+"Unten an der Leiter: ein Netz aus niedrigen Stollen. An den Wänden stehen Kreidezeichen. Elias Rook hat hier Vektoren notiert. Mit ihnen findest du den Weg hinaus. Aber Vorsicht: Wer sich verrechnet, landet im Fels und muss zurück zum Eingang.": [
+"At the foot of the ladder: a network of low tunnels. There are chalk marks on the walls. Elias Rook noted vectors here. They will show you the way out. But careful: if you miscalculate, you hit rock and have to go back to the entrance.",
+"Ai piedi della scala: una rete di cunicoli bassi. Sulle pareti ci sono segni di gesso. Elias Rook qui ha annotato dei vettori. Con loro trovi la via d'uscita. Ma attenzione: chi sbaglia i calcoli finisce nella roccia e deve tornare all'ingresso."
+],
+"<p class=\"verdict no\">{0} führt in den Fels.</p>": [
+"<p class=\"verdict no\">{0} leads into the rock.</p>",
+"<p class=\"verdict no\">{0} porta nella roccia.</p>"
+],
+"Sackgasse! Du tastest dich durch die Stollen zurück zum Eingang. Dort entdeckst du neue Kreidezeichen von Elias.": [
+"Dead end! You feel your way back through the tunnels to the entrance. There you discover new chalk marks from Elias.",
+"Vicolo cieco! Torni a tentoni lungo i cunicoli fino all'ingresso. Lì scopri nuovi segni di gesso di Elias."
 ]
 }
