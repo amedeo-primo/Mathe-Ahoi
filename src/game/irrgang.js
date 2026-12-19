@@ -112,6 +112,9 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
   // Fackeln brennen in allen Kammern, die man schon erreicht hat
   const besucht=new Set(['S']);for(const i of GI.known){besucht.add(IG_SEG[i][0]);besucht.add(IG_SEG[i][1])}
   const fl=Math.sin(t*.9)*.06+Math.sin(t*2.3)*.04;
+  if(Math.round(pos[2])===0&&IG_STEPS.every(q=>q.dim===2)){if(PL)PL.style.display='none';for(const id of ['igLbl','igHov','igVlb']){const e=document.getElementById(id);if(e)e.style.display='none'}if(GI.wackel>0)GI.wackel--;
+    igEP(t,s,st,pos,besucht,first);
+    if(first&&!RM){clearInterval(SCN.irrgang.tm);let k=0;SCN.irrgang.tm=setInterval(()=>{if(scene!=='irrgang'){clearInterval(SCN.irrgang.tm);return}SCN.irrgang(++k)},70)}return}
   let torches=GI.torches||[];
   const lit=(sx,sy,z)=>{let l=Math.max(0,1-Math.hypot(sx-px,(sy-py)*1.3)/(118+fl*60));for(const [tx,ty,tz] of torches)if(tz===z)l=Math.max(l,.75*Math.max(0,1-Math.hypot(sx-tx,(sy-ty-14)*1.3)/70));return l};
   // Maske je Ebene: 1 = Boden, 2 = Boden am Ende eines Stummels
@@ -276,6 +279,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
 
 ENTER.irrgang=function(){igBereit();const s=igS();PL=sprite(P()?P().eq:{},160,100,'iso');PL._eq=P()?P().eq:{};layer.appendChild(PL);if(typeof zLatHand==='function'){const l=document.createElement('img');l.className='zLat';l.src=ICON.laterne;l.alt='';PL.appendChild(l)}igCss();layer.classList.add('night');try{quest()}catch(e){}GI.known=new Set();for(let i=0;i<Math.min(s.irr,IG_STEPS.length);i++){const st=IG_STEPS[i],k=IG_SEG.findIndex(([a,b])=>a===st.at&&b===st.to);GI.known.add(k)}
   const cur=IG_STEPS[Math.min(s.irr,IG_STEPS.length-1)];GI.pos=s.irr>=IG_STEPS.length?IG_N[IG_STEPS[IG_STEPS.length-1].to].slice():IG_N[cur.at].slice();GI.anim=null;GI.arrow=null;GI.hover=null;
+  GI.yaw=Math.PI/4;GI.blick=null;igEPsteuer();{const c0=IG_STEPS[Math.min(s.irr,IG_STEPS.length-1)];if(s.irr===0&&c0)GI.blick=Math.atan2(IG_N[c0.to][1]-IG_N[c0.at][1],IG_N[c0.to][0]-IG_N[c0.at][0])}
   if(s.irr===0){const S0=IG_N.S,a=[S0[0]-.4,S0[1]-.4,S0[2]];GI.pos=a;GI.anim={a,b:S0.slice(),t0:performance.now()+500,d:1300,cb:()=>{GI.pos=S0.slice()}}}
   // Klickfläche fürs Zeigen eines Vektors
   const hz=document.createElement('div');hz.className='igKlick';hz.style.cssText='position:absolute;inset:0;z-index:2';layer.appendChild(hz);
@@ -295,7 +299,7 @@ function igAufgabe(){const s=igS(),st=IG_STEPS[s.irr];if(!st)return;['dWho','dTx
   if(st.art==='schacht')txt=_`Eine Leiter führt durch einen schrägen Schacht hinauf zur Kammer <b>E(${IG_N.E.join('; ')})</b>. Du stehst in <b>C(${IG_N.C.join('; ')})</b>. Welcher Vektor ${igVn('CE')} führt von C nach E?`;
   if(st.art==='gegen')txt=_`Auf dem Boden steht: «Von hier aus führt der Vektor ${'−'+igVn('a')} zum Ausgang, mit ${igVec('a',st.a)}.» Welcher Vektor ist das?`;
   const pt=(n,p)=>`<b>${n}(${p.slice(0,st.dim).map(igN).join('; ')})</b>`,koef=(k,n,first)=>{const sg=k<0?' − ':(first?'':' + '),m=Math.abs(k);return (first&&k<0?'−':sg)+(m===1?'':(m===.5?'½':String(m))+'·')+igVn(n)};
-  if(st.art==='ablesen')txt=_`Auf den Boden hat Elias einen Kreidepfeil ${igVn('v')} gezeichnet. Er zeigt in den richtigen Gang. Lies die Komponenten von ${igVn('v')} ab: Zähle die leuchtenden Gitterpunkte in x- und in y-Richtung.`;
+  if(st.art==='ablesen')txt=_`Auf Elias' Karte ist ein Pfeil ${igVn('v')} eingezeichnet. Er zeigt in den richtigen Gang. Lies die Komponenten von ${igVn('v')} ab.`;
   if(st.art==='verbindung')txt=_`Auf Elias' Plan ist die nächste Kammer bei ${pt(st.to,IG_N[st.to])} eingezeichnet. Drei Gänge führen von hier ins Dunkle. Welcher Vektor ${igVn(st.at+st.to)} führt dich von ${pt(st.at,IG_N[st.at])} dorthin?`;
   if(st.art==='notiz')txt=_`Eine Seite aus Elias' Notizbuch: «${igVec('a',st.a)}, ${igVec('b',st.b)}, ${igVec('c',st.c)}. Von hier aus: ${koef(st.k[0],'a',true)+koef(st.k[1],'b')+koef(st.k[2],'c')}.» Welcher Vektor ist das?`;
   if(st.art==='gleichung'){const eq=st.typ===0?`${st.tx[0]}·${igVn('x')} − ${igVn('a')} = ${st.tx[1]===1?'':st.tx[1]+'·'}(${igVn('b')} − ${igVn('x')}) + ${igVn('c')}`:st.typ===1?`½·(${igVn('x')} + ${igVn('a')}) = ${igVn('b')} − ${igVn('c')}`:`${st.tx[0]}·(${igVn('x')} − ${igVn('b')}) − ${igVn('a')} = ${igVn('c')} − ${igVn('x')}`;
@@ -313,10 +317,10 @@ function igPruefen(v){const s=igS(),st=IG_STEPS[s.irr];if(!st||GI.anim)return;co
     const k=IG_SEG.findIndex(([a,b])=>a===st.at&&b===st.to);GI.known.add(k);if(soll[2]&&typeof splay==='function')splay('leiter',.3);
     GI.anim={a:GI.pos.slice(),b:ziel,t0:performance.now()+500,d:900+Math.hypot(...soll)*260,cb:()=>{GI.pos=ziel;GI.arrow=null;s.irr++;save();quest&&quest();if(s.irr>=IG_STEPS.length){$('task').classList.remove('show');say(_`Erzähler`,_`In ${IG_STEPS[IG_STEPS.length-1].to} führt eine steile Treppe nach oben in die nächste Ebene des Irrgangs. Elias' Notizen werden dort schwieriger... (Ebene 2 folgt)`,[[_`Weiter`,igEnde]])}else igAufgabe()}};
     GI.anim.t0=performance.now()+(soll[2]?2600:2000)}
-  else{save();GI.wackel=8;GI.arrow=[GI.pos.slice(),ziel];GI.arrow.t0=performance.now();setTimeout(()=>{GI.arrow=null},1200);
+  else{save();GI.arrow=[GI.pos.slice(),ziel];GI.arrow.t0=performance.now();{const a0=GI.pos.slice(),G0=igFreiGrid(),dx=ziel[0]-a0[0],dy=ziel[1]-a0[1],L0=Math.hypot(dx,dy)||1;let tt=0;while(tt<L0&&igFrei(G0,a0[0]+dx/L0*(tt+.35),a0[1]+dy/L0*(tt+.35)))tt+=.05;const e0=[a0[0]+dx/L0*tt,a0[1]+dy/L0*tt,a0[2]];GI.anim={a:a0,b:e0,t0:performance.now()+700,d:300+tt*300,cb:()=>{GI.pos=e0;GI.wackel=8}}}setTimeout(()=>{GI.arrow=null},1900);
     const t=v.slice(0,st.dim||2);
     $('igRes')&&($('igRes').innerHTML=_`<p class="verdict no">${igCol(t.map(igFr))} führt in den Fels.</p>`);
-    setTimeout(()=>{if(scene!=='irrgang')return;$('task').classList.remove('show');say(_`Erzähler`,_`Sackgasse! Du tastest dich durch die Stollen zurück zum Eingang. Dort entdeckst du neue Kreidezeichen von Elias.`,[[_`Neu beginnen`,()=>{s.irr=0;s.irrSeed=0;save();GI.neu=true;go('irrgang')}]])},1300)}}
+    setTimeout(()=>{if(scene!=='irrgang')return;GI.anim=null;$('task').classList.remove('show');say(_`Erzähler`,_`Sackgasse! Du tastest dich durch die Stollen zurück zum Eingang. Dort entdeckst du neue Kreidezeichen von Elias.`,[[_`Neu beginnen`,()=>{s.irr=0;s.irrSeed=0;save();GI.neu=true;go('irrgang')}]])},2300)}}
 
 function igCss(){if(!document.getElementById('igCss')){const c=document.createElement('style');c.id='igCss';c.textContent='.spr.iso{width:12%}.vcol{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;padding:0 .35em;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:.7em;line-height:1.15;font-weight:600}.vcol>span{min-width:1.2em;text-align:center}.vpf{position:relative;display:inline-block;font-style:italic;font-weight:600;padding-top:.25em}.vpf:after{content:"→";position:absolute;left:58%;top:-.4em;transform:translateX(-50%);font-size:.7em;font-style:normal;line-height:1}.igAns{align-items:center}.vin{padding:.2em .4em;gap:4px}.vin input{width:3.2em;text-align:center}#igHov .vcol{line-height:1.05}.igLb{position:absolute;font:400 clamp(10px,1.5vw,14px)/1 var(--px);color:#fff3d6;background:#140a04d9;border:1px solid #8a6a3a;border-radius:3px;padding:3px 5px;white-space:nowrap}';document.head.appendChild(c)}}
 function igEnde(){if(typeof fluchtEnde==='function')fluchtEnde()}

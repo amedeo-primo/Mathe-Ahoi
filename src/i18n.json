@@ -6095,10 +6095,6 @@
 "Copyright 2026 Amedeo Primo, Kantonsschule Wiedikon · All rights reserved · made with Claude (Anthropic)",
 "Copyright 2026 Amedeo Primo, Kantonsschule Wiedikon · Tutti i diritti riservati · realizzato con Claude (Anthropic)"
 ],
-"Auf den Boden hat Elias einen Kreidepfeil {0} gezeichnet. Er zeigt in den richtigen Gang. Lies die Komponenten von {1} ab: Zähle die leuchtenden Gitterpunkte in x- und in y-Richtung.": [
-"Elias has drawn a chalk arrow {0} on the floor. It points into the right tunnel. Read off the components of {1}: count the glowing grid points in the x and y directions.",
-"Elias ha disegnato sul pavimento una freccia di gesso {0}. Indica il cunicolo giusto. Leggi le componenti di {1}: conta i punti luminosi della griglia in direzione x e y."
-],
 "In {0} führt eine steile Treppe nach oben in die nächste Ebene des Irrgangs. Elias' Notizen werden dort schwieriger... (Ebene 2 folgt)": [
 "At {0} a steep staircase leads up to the next level of the maze. Elias' notes get harder there... (level 2 coming soon)",
 "In {0} una ripida scala sale al livello successivo del labirinto. Lì gli appunti di Elias diventano più difficili... (livello 2 in arrivo)"
@@ -6118,5 +6114,17 @@
 "Vor dir liegt ein unterirdischer See. Elias' Notiz: «Der See hat die Form eines Parallelogramms PQR{0}. An den Ecken {1}, {2} und {3} stehen Pfähle mit Laternen. An der vierten Ecke {4} beginnt die Treppe nach oben.» Du stehst mit dem Floss bei {5}. Mit welchem Vektor bringt dich das Floss nach {6}?": [
 "An underground lake lies before you. Elias' note: «The lake has the shape of a parallelogram PQR{0}. At the corners {1}, {2} and {3} there are posts with lanterns. At the fourth corner {4} the stairs up begin.» You are standing with the raft at {5}. Which vector takes the raft to {6}?",
 "Davanti a te c'è un lago sotterraneo. Nota di Elias: «Il lago ha la forma di un parallelogramma PQR{0}. Agli angoli {1}, {2} e {3} ci sono pali con lanterne. Al quarto angolo {4} comincia la scala che sale.» Sei con la zattera in {5}. Con quale vettore la zattera ti porta in {6}?"
+],
+"Auf Elias' Karte ist ein Pfeil {0} eingezeichnet. Er zeigt in den richtigen Gang. Lies die Komponenten von {1} ab.": [
+"An arrow {0} is drawn on Elias' map. It points into the right tunnel. Read off the components of {1}.",
+"Sulla carta di Elias è disegnata una freccia {0}. Indica il cunicolo giusto. Leggi le componenti di {1}."
+],
+"Elias' Karte": [
+"Elias' map",
+"La carta di Elias"
+],
+"Ziehen oder ← → : umschauen": [
+"Drag or ← → : look around",
+"Trascina o ← → : guardati intorno"
 ]
 }
