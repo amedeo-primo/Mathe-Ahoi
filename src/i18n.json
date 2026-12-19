@@ -6099,10 +6099,6 @@
 "Elias has drawn a chalk arrow {0} on the floor. It points into the right tunnel. Read off the components of {1}: count the glowing grid points in the x and y directions.",
 "Elias ha disegnato sul pavimento una freccia di gesso {0}. Indica il cunicolo giusto. Leggi le componenti di {1}: conta i punti luminosi della griglia in direzione x e y."
 ],
-"Elias' Grundriss: «Die Punkte {0}, {1}, {2} und {3} bilden das Parallelogramm PQR{4}. In {5} liegt der Aufgang.» Welcher Vektor führt dich von {6} nach {7}?": [
-"Elias' floor plan: «The points {0}, {1}, {2} and {3} form the parallelogram PQR{4}. The way up is at {5}.» Which vector takes you from {6} to {7}?",
-"Pianta di Elias: «I punti {0}, {1}, {2} e {3} formano il parallelogramma PQR{4}. In {5} c'è la salita.» Quale vettore ti porta da {6} a {7}?"
-],
 "In {0} führt eine steile Treppe nach oben in die nächste Ebene des Irrgangs. Elias' Notizen werden dort schwieriger... (Ebene 2 folgt)": [
 "At {0} a steep staircase leads up to the next level of the maze. Elias' notes get harder there... (level 2 coming soon)",
 "In {0} una ripida scala sale al livello successivo del labirinto. Lì gli appunti di Elias diventano più difficili... (livello 2 in arrivo)"
@@ -6118,5 +6114,9 @@
 "Sackgasse! Du tastest dich durch die Stollen zurück zum Eingang. Dort entdeckst du neue Kreidezeichen von Elias.": [
 "Dead end! You feel your way back through the tunnels to the entrance. There you discover new chalk marks from Elias.",
 "Vicolo cieco! Torni a tentoni lungo i cunicoli fino all'ingresso. Lì scopri nuovi segni di gesso di Elias."
+],
+"Vor dir liegt ein unterirdischer See. Elias' Notiz: «Der See hat die Form eines Parallelogramms PQR{0}. An den Ecken {1}, {2} und {3} stehen Pfähle mit Laternen. An der vierten Ecke {4} beginnt die Treppe nach oben.» Du stehst mit dem Floss bei {5}. Mit welchem Vektor bringt dich das Floss nach {6}?": [
+"An underground lake lies before you. Elias' note: «The lake has the shape of a parallelogram PQR{0}. At the corners {1}, {2} and {3} there are posts with lanterns. At the fourth corner {4} the stairs up begin.» You are standing with the raft at {5}. Which vector takes the raft to {6}?",
+"Davanti a te c'è un lago sotterraneo. Nota di Elias: «Il lago ha la forma di un parallelogramma PQR{0}. Agli angoli {1}, {2} e {3} ci sono pali con lanterne. Al quarto angolo {4} comincia la scala che sale.» Sei con la zattera in {5}. Con quale vettore la zattera ti porta in {6}?"
 ]
 }
