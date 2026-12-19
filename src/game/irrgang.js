@@ -36,8 +36,8 @@ function igGen(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pic
   return false}
 
 // Ebene 1 (Stufe wie im Unterricht): Verbindungsvektor, Notiz in a/b/c, Vektorgleichung, Parallelogramm. Alles in der Ebene z = 0.
-function igGen1(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pick=a=>a[Math.floor(R()*a.length)],nz=(lo,hi)=>{let v;do v=[ri(lo,hi),ri(lo,hi)];while(!v[0]&&!v[1]);return v};
-  const inB=p=>Math.abs(p[0])<=8&&Math.abs(p[1])<=8,add=(p,v,k)=>[p[0]+(k||1)*v[0],p[1]+(k||1)*v[1],0],lang=v=>Math.abs(v[0])+Math.abs(v[1])>=3&&Math.abs(v[0])<=6&&Math.abs(v[1])<=6;
+function igGen1(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pick=a=>a[Math.floor(R()*a.length)],nz=(lo,hi)=>{let v;do v=[ri(lo,hi),ri(lo,hi)];while(!v[0]||!v[1]);return v};
+  const inB=p=>Math.abs(p[0])<=8&&Math.abs(p[1])<=8,add=(p,v,k)=>[p[0]+(k||1)*v[0],p[1]+(k||1)*v[1],0],lang=v=>v[0]!==0&&v[1]!==0&&Math.abs(v[0])+Math.abs(v[1])>=3&&Math.abs(v[0])<=6&&Math.abs(v[1])<=6;
   const segD=(p,q,r,t)=>{let m=1e9;for(let k=0;k<=16;k++){const u=k/16,x=p[0]+(q[0]-p[0])*u,y=p[1]+(q[1]-p[1])*u;for(let j=0;j<=16;j++){const w=j/16;m=Math.min(m,Math.hypot(r[0]+(t[0]-r[0])*w-x,r[1]+(t[1]-r[1])*w-y))}}return m};
   for(let tries=0;tries<6000;tries++){const sx=ri(2,6)*pick([1,-1]),sy=ri(2,6)*pick([1,-1]);const N={S:[sx,sy,0]},steps=[];
     // 1: Kreidepfeil ablesen
@@ -45,14 +45,14 @@ function igGen1(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pi
     // 2: Verbindungsvektor zu einem Punkt aus Elias' Plan
     const v1=nz(-6,6);if(!lang(v1))continue;N.B=add(N.A,v1);if(!inB(N.B))continue;
     // 2: Notiz in a, b, c mit Brüchen
-    const a=nz(-3,3),b=[2*ri(-2,2),2*ri(-2,2)],c=nz(-2,2);if(!b[0]&&!b[1])continue;const k1=pick([2,3,-1,-2]),k2=pick([.5,-.5,1.5,-1.5]),k3=pick([1,-1,2,-3]);
+    const a=nz(-3,3),b=[2*ri(-2,2),2*ri(-2,2)],c=nz(-2,2);if(!b[0]||!b[1])continue;const k1=pick([2,3,-1,-2]),k2=pick([.5,-.5,1.5,-1.5]),k3=pick([1,-1,2,-3]);
     const v2=[k1*a[0]+k2*b[0]+k3*c[0],k1*a[1]+k2*b[1]+k3*c[1]];if(!lang(v2))continue;N.C=add(N.B,v2);if(!inB(N.C))continue;
     // 3: Vektorgleichung, Lösung x ganzzahlig
     const x=nz(-5,5);if(!lang(x))continue;const ga=nz(-4,4),gb=nz(-4,4),typ=ri(0,2),p=ri(2,3),q=ri(1,2);let gc,tx;
     if(typ===0){gc=[(p+q)*x[0]-q*gb[0]-ga[0],(p+q)*x[1]-q*gb[1]-ga[1]];tx=[p,q]}
     else if(typ===1){gc=[gb[0]-(x[0]+ga[0])/2,gb[1]-(x[1]+ga[1])/2];if(gc.some(v=>v%1))continue;tx=[]}
     else{gc=[(p+1)*x[0]-p*gb[0]-ga[0],(p+1)*x[1]-p*gb[1]-ga[1]];tx=[p]}
-    if(gc.some(v=>Math.abs(v)>14))continue;N.D=add(N.C,x);if(!inB(N.D))continue;
+    if(gc.some(v=>Math.abs(v)>14||v===0))continue;N.D=add(N.C,x);if(!inB(N.D))continue;
     // 5: Unterirdischer See in Form eines Parallelogramms PQRE; D liegt am Ufer in der Mitte von PQ, E ist die vierte Ecke
     const h=nz(-3,3),k4=nz(-5,5);if(Math.abs(h[0])+Math.abs(h[1])<2||Math.abs(k4[0])+Math.abs(k4[1])<3||Math.abs(h[0]*k4[1]-h[1]*k4[0])<6)continue;
     const P0=[N.D[0]+h[0],N.D[1]+h[1]],Q0=[N.D[0]-h[0],N.D[1]-h[1]],R0=[Q0[0]+k4[0],Q0[1]+k4[1]],D0=[P0[0]+k4[0],P0[1]+k4[1],0];
