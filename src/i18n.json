@@ -6602,5 +6602,9 @@
 "Auf Elias' Plan ist die nächste Kammer bei {0} eingezeichnet. Welcher Vektor {1} führt dich von {2} dorthin?": [
 "On Elias' map the next chamber is marked at {0}. Which vector {1} takes you there from {2}?",
 "Sulla mappa di Elias la camera successiva è segnata in {0}. Quale vettore {1} ti porta lì da {2}?"
+],
+"Neben der Karte hat Elias notiert: «Mit {0}, {1} und {2} gilt für den Gang von {3} zur nächsten Kammer {4}: {5} = {6}.» Du stehst in {7}. Berechne die Koordinaten der Kammer {8}.": [
+"Next to the map Elias noted: «With {0}, {1} and {2}, for the tunnel from {3} to the next chamber {4}: {5} = {6}.» You are standing at {7}. Calculate the coordinates of chamber {8}.",
+"Accanto alla mappa Elias ha annotato: «Con {0}, {1} e {2} per il cunicolo da {3} alla camera successiva {4} vale: {5} = {6}.» Ti trovi in {7}. Calcola le coordinate della camera {8}."
 ]
 }

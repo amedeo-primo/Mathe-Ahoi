@@ -26,7 +26,7 @@ if(TESTLAUF){(function(){
     if($('igK')&&scene==='irrgang'){const st=IG_STEPS[igS().irr],v=igV(st.at,st.to),i=st.opt.findIndex(o=>o.every((x,j)=>x===v[j]));$('igK').querySelectorAll('button')[i].click();return}
     if($('igB')&&scene==='irrgang'){const st=IG_STEPS[igS().irr];['r','s','t'].forEach((c,i)=>fill('igb'+c,String(st.rst[i])));sub('igB');return}
     if($('igL')&&scene==='irrgang'){const st=IG_STEPS[igS().irr];const v=igV(st.at,st.to);fill('igl',Math.hypot(...v).toFixed(2));sub('igL');return}
-    if($('igF')&&typeof IG_STEPS!=='undefined'&&scene==='irrgang'){const st=IG_STEPS[igS().irr];if(st){const v=igV(st.at,st.to);['x','y','z'].slice(0,st.dim).forEach((c,i)=>fill('ig'+c,dec(v[i])));sub('igF');return}}
+    if($('igF')&&typeof IG_STEPS!=='undefined'&&scene==='irrgang'){const st=IG_STEPS[igS().irr];if(st){const v=st.art==='notiz'?IG_N[st.to]:igV(st.at,st.to);['x','y','z'].slice(0,st.dim).forEach((c,i)=>fill('ig'+c,dec(v[i])));sub('igF');return}}
     if($('vpF')&&typeof vpLoesung==='function'){const v=vpLoesung();if(v){fill('vpx',dec(v[0]));fill('vpy',dec(v[1]));sub('vpF');return}}
     if($('aIn')&&TPQ){fill('aIn',dec(TPQ.ans));sub('aF');return}
     if($('bF')&&BQ){if(BQ.two){fill('b1',BQ.two[0]);fill('b2',BQ.two[1])}else fill('b1',dec(BQ.ans));sub('bF');return}
