@@ -65,7 +65,7 @@ function igGen1(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pi
     // 5: Vektorgleichung, Lösung x ganzzahlig
     let x=null,ga,gb,typ,gc,tx;for(let r=0;r<300&&!x;r++){const w=nz(-5,5);if(!lang(w))continue;const q0=add(N.C,w);if(!inB(q0)||!far(q0))continue;ga=nz(-4,4);gb=nz(-4,4);typ=ri(0,2);const p=ri(2,3),q=ri(1,2);
       if(typ===0){gc=[(p+q)*w[0]-q*gb[0]-ga[0],(p+q)*w[1]-q*gb[1]-ga[1]];tx=[p,q]}
-      else if(typ===1){gc=[gb[0]-(w[0]+ga[0])/2,gb[1]-(w[1]+ga[1])/2];if(gc.some(v=>v%1))continue;tx=[]}
+      else if(typ===1){gc=[(3*w[0]+ga[0])/2-gb[0],(3*w[1]+ga[1])/2-gb[1]];if(gc.some(v=>v%1))continue;tx=[]}
       else{gc=[(p+1)*w[0]-p*gb[0]-ga[0],(p+1)*w[1]-p*gb[1]-ga[1]];tx=[p]}
       if(gc.some(v=>Math.abs(v)>14||v===0))continue;x=w}if(!x)continue;N.D=add(N.C,x);
     // 6: Krypta in Form eines Parallelogramms PQRE; D liegt in der Mitte von PQ, E ist die vierte Ecke
@@ -327,8 +327,8 @@ function igAufgabe(){const s=igS(),st=IG_STEPS[s.irr];if(!st)return;['dWho','dTx
   if(st.art==='verbindung')txt=_`Auf Elias' Plan ist die nächste Kammer bei ${pt(igLbl(st.to),IG_N[st.to])} eingezeichnet. Welcher Vektor ${igVn(igLbl(st.at)+igLbl(st.to))} führt dich von ${pt(igLbl(st.at),IG_N[st.at])} dorthin?`;
   if(st.art==='kombiG')txt=_`Auf Elias' Karte sind drei Vektoren ${igVn('a')}, ${igVn('b')} und ${igVn('c')} eingezeichnet. Daneben steht: «Der richtige Gang zeigt in Richtung ${koef(st.K[0],'a',true)+koef(st.K[1],'b')+koef(st.K[2],'c')}.» Drei Gänge führen von hier weiter. Konstruiere den Vektor auf der Karte: Welcher Gang ist der richtige?`;
   if(st.art==='notiz')txt=_`Neben der Karte hat Elias notiert: «Mit ${igVec('a',st.a)}, ${igVec('b',st.b)} und ${igVec('c',st.c)} gilt für den Gang von ${igLbl(st.at)} zur nächsten Kammer ${igLbl(st.to)}: ${igVn(igLbl(st.at)+igLbl(st.to))} = ${koef(st.k[0],'a',true)+koef(st.k[1],'b')+koef(st.k[2],'c')}.» Du stehst in ${pt(igLbl(st.at),IG_N[st.at])}. Berechne die Koordinaten der Kammer ${igLbl(st.to)}.`;
-  if(st.art==='gleichung'){const eq=st.typ===0?`${st.tx[0]}·${igVn('x')} − ${igVn('a')} = ${st.tx[1]===1?'':st.tx[1]+'·'}(${igVn('b')} − ${igVn('x')}) + ${igVn('c')}`:st.typ===1?`½·(${igVn('x')} + ${igVn('a')}) = ${igVn('b')} − ${igVn('c')}`:`${st.tx[0]}·(${igVn('x')} − ${igVn('b')}) − ${igVn('a')} = ${igVn('c')} − ${igVn('x')}`;
-    txt=_`Den nächsten Gang hat Elias als Rätsel notiert: «${eq}, mit ${igVec('a',st.a)}, ${igVec('b',st.b)}, ${igVec('c',st.c)}. Der Vektor ${igVn('x')} führt von ${igLbl(st.at)} bis zur nächsten Kammer ${igLbl(st.to)}.» Bestimme ${igVn('x')}.`}
+  if(st.art==='gleichung'){const eq=st.typ===0?`${st.tx[0]}·${igVn('x')} − ${igVn('a')} = ${st.tx[1]===1?'':st.tx[1]+'·'}(${igVn('b')} − ${igVn('x')}) + ${igVn('c')}`:st.typ===1?`½·(${igVn('x')} + ${igVn('a')}) = ${igVn('b')} − ${igVn('x')} + ${igVn('c')}`:`${st.tx[0]}·(${igVn('x')} − ${igVn('b')}) − ${igVn('a')} = ${igVn('c')} − ${igVn('x')}`;
+    txt=_`Elias hat notiert: «Für den Vektor ${igVn('x')} von ${igLbl(st.at)} zur nächsten Kammer ${igLbl(st.to)} gilt: ${eq}, mit ${igVec('a',st.a)}, ${igVec('b',st.b)} und ${igVec('c',st.c)}.» Bestimme ${igVn('x')}.`}
   if(st.art==='parallelogramm')txt=_`In der Ecke des Zettels hat Elias viel gerechnet und alles wieder durchgestrichen. Lesbar ist nur noch: «Die Krypta ist ein Parallelogramm PQR${igLbl(st.to)}, an jeder Ecke steht ein Pfeiler. Pfeiler ${pt('P',st.P)}, Pfeiler ${pt('Q',st.Q)}. Von Q zum Pfeiler R: ${igVec('QR',[st.R[0]-st.Q[0],st.R[1]-st.Q[1]])}. Beim vierten Pfeiler ${igLbl(st.to)} beginnt die Treppe nach oben, aber die Decke ist eingestürzt. Wo genau muss ich graben?» Mit welchem Vektor gelangst du von ${pt(igLbl(st.at),IG_N[st.at])} zum Pfeiler ${igLbl(st.to)}?`;
   $('task').classList.add('igT');
   if(s.irrEb===2)txt=igText2(st,pt);

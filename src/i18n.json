@@ -6606,5 +6606,9 @@
 "Neben der Karte hat Elias notiert: «Mit {0}, {1} und {2} gilt für den Gang von {3} zur nächsten Kammer {4}: {5} = {6}.» Du stehst in {7}. Berechne die Koordinaten der Kammer {8}.": [
 "Next to the map Elias noted: «With {0}, {1} and {2}, for the tunnel from {3} to the next chamber {4}: {5} = {6}.» You are standing at {7}. Calculate the coordinates of chamber {8}.",
 "Accanto alla mappa Elias ha annotato: «Con {0}, {1} e {2} per il cunicolo da {3} alla camera successiva {4} vale: {5} = {6}.» Ti trovi in {7}. Calcola le coordinate della camera {8}."
+],
+"Elias hat notiert: «Für den Vektor {0} von {1} zur nächsten Kammer {2} gilt: {3}, mit {4}, {5} und {6}.» Bestimme {7}.": [
+"Elias noted: «For the vector {0} from {1} to the next chamber {2}: {3}, with {4}, {5} and {6}.» Find {7}.",
+"Elias ha annotato: «Per il vettore {0} da {1} alla camera successiva {2} vale: {3}, con {4}, {5} e {6}.» Determina {7}."
 ]
 }
