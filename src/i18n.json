@@ -6574,5 +6574,17 @@
 "Eine alte Gittertür der Mönche mit einem Zahlenschloss aus drei Rädern r, s, t. In den Rahmen geritzt: «Der Gang hinter der Tür führt von {0} bis zur Kammer {1}: {2}. Es gilt {3} = r·{4} + s·{5} + t·{6} mit {7}, {8}, {9}.» Stelle das Schloss ein.": [
 "An old iron gate of the monks with a combination lock of three wheels r, s, t. Carved into the frame: «The passage behind the gate leads from {0} to chamber {1}: {2}. It holds that {3} = r·{4} + s·{5} + t·{6} with {7}, {8}, {9}.» Set the lock.",
 "Un vecchio cancello dei monaci con un lucchetto a tre rotelle r, s, t. Inciso sulla cornice: «Il passaggio dietro il cancello va da {0} fino alla camera {1}: {2}. Vale {3} = r·{4} + s·{5} + t·{6} con {7}, {8}, {9}.» Imposta il lucchetto."
+],
+"Start": [
+"Start",
+"Partenza"
+],
+"Auf Elias' Karte ist ein Vektor {0} eingezeichnet. Er führt vom Start bis zur ersten Kammer {1}. Lies die Komponenten von {2} ab.": [
+"Elias' map shows a vector {0}. It leads from the start to the first chamber {1}. Read off the components of {2}.",
+"Sulla mappa di Elias è disegnato un vettore {0}. Va dalla partenza fino alla prima camera {1}. Leggi le componenti di {2}."
+],
+"Unter der Krypta führt ein Schacht weiter nach oben. Am Rand von Elias' Zettel ist er als Vektor {0} skizziert, vom Start am Fuss der Treppe bis zur Kammer {1}. Die gestrichelten Linien zeigen, wie hoch er steigt. Lies die drei Komponenten von {2} ab.": [
+"Beneath the crypt a shaft leads further up. On the edge of Elias' note it is sketched as a vector {0}, from the start at the foot of the stairs to chamber {1}. The dashed lines show how high it rises. Read off the three components of {2}.",
+"Sotto la cripta un pozzo sale più in alto. Sul bordo del biglietto di Elias è abbozzato come vettore {0}, dalla partenza ai piedi della scala fino alla camera {1}. Le linee tratteggiate mostrano quanto sale. Leggi le tre componenti di {2}."
 ]
 }
