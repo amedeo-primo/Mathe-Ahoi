@@ -6610,5 +6610,17 @@
 "Elias hat notiert: «Für den Vektor {0} von {1} zur nächsten Kammer {2} gilt: {3}, mit {4}, {5} und {6}.» Bestimme {7}.": [
 "Elias noted: «For the vector {0} from {1} to the next chamber {2}: {3}, with {4}, {5} and {6}.» Find {7}.",
 "Elias ha annotato: «Per il vettore {0} da {1} alla camera successiva {2} vale: {3}, con {4}, {5} e {6}.» Determina {7}."
+],
+"In der Ecke des Zettels hat Elias viel gerechnet und alles wieder durchgestrichen. Lesbar ist nur noch: «Die Krypta ist ein Parallelogramm PQR{0}, an jeder Ecke steht eine Säule. Säule {1}, Säule {2}. Von Q zur Säule R: {3}. Bei der vierten Säule {4} beginnt die Treppe nach oben, aber die Decke ist eingestürzt. Wo genau muss ich graben?» Mit welchem Vektor gelangst du von {5} zur Säule {6}?": [
+"In the corner of the note Elias calculated a lot and crossed everything out again. Only this is still legible: «The crypt is a parallelogram PQR{0}, with a column at every corner. Column {1}, column {2}. From Q to column R: {3}. At the fourth column {4} the stairs lead up, but the ceiling has collapsed. Where exactly must I dig?» Which vector takes you from {5} to column {6}?",
+"Nell'angolo del biglietto Elias ha fatto molti calcoli e li ha cancellati tutti. Si legge solo: «La cripta è un parallelogramma PQR{0}, a ogni angolo c'è una colonna. Colonna {1}, colonna {2}. Da Q alla colonna R: {3}. Alla quarta colonna {4} comincia la scala verso l'alto, ma il soffitto è crollato. Dove devo scavare esattamente?» Con quale vettore vai da {5} alla colonna {6}?"
+],
+"Du räumst die Trümmer bei der vierten Säule zur Seite. Darunter öffnet sich ein Netz aus engen Schächten, die nach oben, unten und zur Seite führen. Hier brauchst du Vektoren mit drei Komponenten.": [
+"You clear away the rubble at the fourth column. Beneath it opens a network of narrow shafts leading up, down and sideways. Here you need vectors with three components.",
+"Sposti le macerie presso la quarta colonna. Sotto si apre una rete di pozzi stretti che vanno in alto, in basso e di lato. Qui servono vettori con tre componenti."
+],
+"Die Flamme brennt heller als je zuvor und riecht nach Lavendel. Jetzt siehst du die Krypta: Säulen, Bögen, und dort, wo die vierte Säule stehen müsste, ein Berg aus Trümmern. Bis hierher ist Elias gekommen.": [
+"The flame burns brighter than ever and smells of lavender. Now you can see the crypt: columns, arches, and where the fourth column should stand, a heap of rubble. This is as far as Elias got.",
+"La fiamma brucia più luminosa che mai e profuma di lavanda. Ora vedi la cripta: colonne, archi e, dove dovrebbe esserci la quarta colonna, un mucchio di macerie. Fin qui è arrivato Elias."
 ]
 }
