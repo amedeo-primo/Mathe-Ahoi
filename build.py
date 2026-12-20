@@ -59,7 +59,7 @@ def main():
             .replace('{{AVATAR}}', read('game', 'avatar.js'))
             .replace('{{CONFIG}}', config)
             .replace('{{I18N}}', i18n)
-            .replace('{{SLOT}}', sounds_js() + read('game', 'slot.js') + '\n' + read('game', 'barbier.js') + '\n' + read('game', 'npc_anim.js') + '\n' + read('game', 'kerker.js') + '\n' + read('game', 'zelle.js') + '\n' + read('game', 'flucht.js') + '\n' + read('game', 'irrgang.js') + '\n' + read('game', 'irrgang2.js') + '\n' + read('game', 'irrgang3.js') + '\n' + read('game', 'irrgang_ep.js') + '\n' + read('game', 'vektor_proto.js') + '\n' + read('game', 'kanonefx.js') + '\n' + read('game', 'testlauf.js'))
+            .replace('{{SLOT}}', sounds_js() + read('game', 'slot.js') + '\n' + read('game', 'barbier.js') + '\n' + read('game', 'npc_anim.js') + '\n' + read('game', 'kerker.js') + '\n' + read('game', 'zelle.js') + '\n' + read('game', 'flucht.js') + '\n' + read('game', 'irrgang.js') + '\n' + read('game', 'irrgang2.js') + '\n' + read('game', 'irrgang3.js') + '\n' + read('game', 'irrgang_ep.js') + '\n' + read('game', 'kirche.js') + '\n' + read('game', 'vektor_proto.js') + '\n' + read('game', 'kanonefx.js') + '\n' + read('game', 'testlauf.js'))
             .replace('{{ONLINE}}', read('net.js') + '\n' + read('game', 'online.js')))
     left = re.findall(r'\{\{[A-Z0-9_]+\}\}', game)
     if left:

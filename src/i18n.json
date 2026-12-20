@@ -6478,5 +6478,73 @@
 "Sackgasse! Du tastest dich durch die Stollen zurück zum Eingang. Auf dem Zettel findest du einen anderen Weg.": [
 "Dead end! You feel your way back through the tunnels to the entrance. On the note you find another way.",
 "Vicolo cieco! Torni a tentoni lungo i cunicoli fino all'ingresso. Sul biglietto trovi un'altra strada."
+],
+"Du räumst die Trümmer beim vierten Pfeiler zur Seite. Darunter öffnet sich ein Netz aus engen Schächten, die nach oben, unten und zur Seite führen. Hier brauchst du Vektoren mit drei Komponenten.": [
+"You clear away the rubble at the fourth pillar. Beneath it opens a network of narrow shafts leading up, down and sideways. Here you need vectors with three components.",
+"Sposti le macerie presso il quarto pilastro. Sotto si apre una rete di pozzi stretti che vanno in alto, in basso e di lato. Qui servono vettori con tre componenti."
+],
+"Unter der Krypta führt ein Schacht weiter nach oben. Am Rand von Elias' Zettel ist sein Anfang skizziert: ein Pfeil {0}. Die gestrichelten Linien zeigen, wie hoch er steigt. Lies die drei Komponenten von {1} ab.": [
+"Beneath the crypt a shaft leads further up. Its beginning is sketched on the edge of Elias' note: an arrow {0}. The dashed lines show how high it rises. Read off the three components of {1}.",
+"Sotto la cripta un pozzo sale più in alto. Il suo inizio è abbozzato sul bordo del biglietto di Elias: una freccia {0}. Le linee tratteggiate mostrano quanto sale. Leggi le tre componenti di {1}."
+],
+"Daneben hat Elias drei Pfeile {0}, {1} und {2} gezeichnet, mit ihren Schatten am Boden. Darunter steht: «Weiter mit {3}». Drei Schächte führen von hier weiter. Welcher ist der richtige?": [
+"Next to it Elias drew three arrows {0}, {1} and {2}, with their shadows on the floor. Below it says: «Continue with {3}». Three shafts lead on from here. Which is the right one?",
+"Accanto Elias ha disegnato tre frecce {0}, {1} e {2}, con le loro ombre sul pavimento. Sotto c'è scritto: «Avanti con {3}». Da qui partono tre pozzi. Qual è quello giusto?"
+],
+"Drei Schächte führen weiter: {0}. In der Flasche war nicht viel Lotion: Das Licht reicht nur noch für einen Schacht, der kürzer als 5 ist. Wie lang ist dieser Schacht? (auf zwei Dezimalen)": [
+"Three shafts lead on: {0}. There wasn't much lotion in the bottle: the light only lasts for a shaft shorter than 5. How long is this shaft? (two decimals)",
+"Tre pozzi proseguono: {0}. Nella bottiglia non c'era molta lozione: la luce basta solo per un pozzo più corto di 5. Quanto è lungo questo pozzo? (due decimali)"
+],
+"Der Gang von {0} nach {1} ist eingestürzt. Nach zwei Dritteln des Weges von U nach W weht frische Luft durch ein Loch in der Decke. Mit welchem Vektor gelangst du von {2} zu diesem Loch?": [
+"The passage from {0} to {1} has collapsed. Two thirds of the way from U to W fresh air blows through a hole in the ceiling. Which vector takes you from {2} to this hole?",
+"Il passaggio da {0} a {1} è crollato. A due terzi del percorso da U a W entra aria fresca da un buco nel soffitto. Con quale vettore vai da {2} a quel buco?"
+],
+"Ein dünner Lichtstrahl fällt durch eine Ritze. Er streift die Punkte {0} und {1} und läuft geradeaus weiter, bis er die Wand {2} = {3} trifft. Dort ist der nächste Durchgang. Mit welchem Vektor gelangst du von {4} dorthin?": [
+"A thin ray of light falls through a crack. It touches the points {0} and {1} and runs straight on until it hits the wall {2} = {3}. That is where the next passage is. Which vector takes you from {4} there?",
+"Un sottile raggio di luce entra da una fessura. Sfiora i punti {0} e {1} e prosegue dritto finché colpisce la parete {2} = {3}. Lì c'è il prossimo passaggio. Con quale vettore ci arrivi da {4}?"
+],
+"Eine alte Gittertür der Mönche mit einem Zahlenschloss aus drei Rädern r, s, t. In den Rahmen geritzt: «Der Gang hinter der Tür ist {0}. Es gilt {1} = r·{2} + s·{3} + t·{4} mit {5}, {6}, {7}.» Stelle das Schloss ein.": [
+"An old iron gate of the monks with a combination lock of three wheels r, s, t. Carved into the frame: «The passage behind the gate is {0}. It holds that {1} = r·{2} + s·{3} + t·{4} with {5}, {6}, {7}.» Set the lock.",
+"Un vecchio cancello dei monaci con un lucchetto a tre rotelle r, s, t. Inciso sulla cornice: «Il passaggio dietro il cancello è {0}. Vale {1} = r·{2} + s·{3} + t·{4} con {5}, {6}, {7}.» Imposta il lucchetto."
+],
+"Über dir liegt der Boden der Kirche. Die Grabplatte T liegt auf der Kante zwischen der Wand y = {0} und der Decke z = {1}.": [
+"Above you lies the floor of the church. The grave slab T lies on the edge between the wall y = {0} and the ceiling z = {1}.",
+"Sopra di te c'è il pavimento della chiesa. La lastra tombale T si trova sullo spigolo tra la parete y = {0} e il soffitto z = {1}."
+],
+"Durch zwei Ritzen {0} und {1} fällt Licht. T ist von F und G gleich weit entfernt. Mit welchem Vektor gelangst du von {2} zur Grabplatte T?": [
+"Light falls through two cracks {0} and {1}. T is equally far from F and G. Which vector takes you from {2} to the grave slab T?",
+"Da due fessure {0} e {1} entra luce. T è alla stessa distanza da F e da G. Con quale vettore vai da {2} alla lastra tombale T?"
+],
+"T ist genau {0} Einheiten von der Ritze {1} entfernt, und zwar {2}. Mit welchem Vektor gelangst du von {3} zur Grabplatte T?": [
+"T is exactly {0} units from the crack {1}, namely {2}. Which vector takes you from {3} to the grave slab T?",
+"T dista esattamente {0} unità dalla fessura {1}, e precisamente {2}. Con quale vettore vai da {3} alla lastra tombale T?"
+],
+"Über dir liegt der Boden der Kirche. Für die Grabplatte T gilt {0} = 2·{1}, mit {2} und {3}. Mit welchem Vektor gelangst du von {4} zur Grabplatte T?": [
+"Above you lies the floor of the church. For the grave slab T it holds that {0} = 2·{1}, with {2} and {3}. Which vector takes you from {4} to the grave slab T?",
+"Sopra di te c'è il pavimento della chiesa. Per la lastra tombale T vale {0} = 2·{1}, con {2} e {3}. Con quale vettore vai da {4} alla lastra tombale T?"
+],
+"auf der Seite mit dem grösseren x-Wert": [
+"on the side with the larger x-value",
+"dalla parte con il valore di x maggiore"
+],
+"auf der Seite mit dem kleineren x-Wert": [
+"on the side with the smaller x-value",
+"dalla parte con il valore di x minore"
+],
+"<b>Geschafft!</b> Du bist aus dem Irrgang entkommen.": [
+"<b>Done!</b> You escaped from the maze.",
+"<b>Ce l'hai fatta!</b> Sei uscito dal labirinto."
+],
+"Staub rieselt durch das bunte Licht der Fenster. Du stehst mitten in der Kirche über dem Gefängnis. Hinter dir liegt das Grab, durch das du gekommen bist. Niemand hat dich gesehen.": [
+"Dust drifts through the colourful light of the windows. You are standing in the middle of the church above the prison. Behind you lies the grave you came through. Nobody saw you.",
+"La polvere scende nella luce colorata delle vetrate. Sei in mezzo alla chiesa sopra la prigione. Dietro di te c'è la tomba da cui sei uscito. Nessuno ti ha visto."
+],
+"Ein Altar mit einem goldenen Kreuz. Die Kerzen brennen, also war vor kurzem jemand hier.": [
+"An altar with a golden cross. The candles are burning, so someone was here not long ago.",
+"Un altare con una croce d'oro. Le candele sono accese: qualcuno è stato qui da poco."
+],
+"Bunte Glasfenster. Draussen scheint die Sonne.": [
+"Stained glass windows. The sun is shining outside.",
+"Vetrate colorate. Fuori splende il sole."
 ]
 }
