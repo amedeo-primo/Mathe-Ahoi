@@ -6282,5 +6282,21 @@
 "Gang": [
 "Tunnel",
 "Cunicolo"
+],
+"Du stehst am Eingang einer alten Krypta unter der Gefängniskapelle. Die Ecke von Elias' Karte mit der Krypta ist abgerissen, nur seine Notiz ist noch lesbar: «Die Krypta ist ein Parallelogramm PQR{0}, an jeder Ecke steht ein Pfeiler. Pfeiler {1}, Pfeiler {2}. Von Q zum Pfeiler R: {3}. Beim vierten Pfeiler {4} beginnt die Treppe nach oben.» Mit welchem Vektor gelangst du von {5} zum Pfeiler {6}?": [
+"You are standing at the entrance of an old crypt beneath the prison chapel. The corner of Elias' map with the crypt is torn off, only his note is still legible: «The crypt is a parallelogram PQR{0}, with a pillar at every corner. Pillar {1}, pillar {2}. From Q to pillar R: {3}. At the fourth pillar {4} the stairs lead up.» Which vector takes you from {5} to pillar {6}?",
+"Sei all'ingresso di una vecchia cripta sotto la cappella della prigione. L'angolo della mappa di Elias con la cripta è strappato, si legge solo la sua nota: «La cripta è un parallelogramma PQR{0}, a ogni angolo c'è un pilastro. Pilastro {1}, pilastro {2}. Da Q al pilastro R: {3}. Al quarto pilastro {4} comincia la scala verso l'alto.» Con quale vettore vai da {5} al pilastro {6}?"
+],
+"Die Flamme deiner Laterne wird immer kleiner. Dann erlischt sie. Stockdunkel. Ohne Licht kommst du nicht weiter.": [
+"The flame of your lantern grows smaller and smaller. Then it goes out. Pitch dark. Without light you can't go any further.",
+"La fiamma della lanterna si fa sempre più piccola. Poi si spegne. Buio pesto. Senza luce non puoi andare avanti."
+],
+"Essig und Lavendelöl... Öl brennt!": [
+"Vinegar and lavender oil... oil burns!",
+"Aceto e olio di lavanda... l'olio brucia!"
+],
+"Ein Tropfen fällt in eine Rinne im Boden. Das Feuer läuft die Rinne entlang, von Pfeiler zu Pfeiler. Jetzt siehst du die Krypta. Dort, wo der vierte Pfeiler stehen müsste, ist die Decke eingestürzt.": [
+"A drop falls into a groove in the floor. The fire runs along the groove, from pillar to pillar. Now you can see the crypt. Where the fourth pillar should stand, the ceiling has collapsed.",
+"Una goccia cade in un solco nel pavimento. Il fuoco corre lungo il solco, da un pilastro all'altro. Ora vedi la cripta. Dove dovrebbe esserci il quarto pilastro, il soffitto è crollato."
 ]
 }

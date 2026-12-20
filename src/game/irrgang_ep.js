@@ -86,7 +86,10 @@ const IGSPDEF={
  pfeiler:{w:12,h:42,f:(x,y,w,h)=>{const kap=y<4,bas=y>h-5;if(kap||bas){if(y===0||y===h-1)return sp('k');return sp(y===1||y===h-4?'U':'T')}if(x<2||x>w-3)return null;if(x===2||x===w-3)return sp('k');
    const j=(y-4)%9===0;if(j)return sp('s');const r=(x-2)/(w-5);return sp(r<.3?'U':r<.65?'T':'S')}},
  leiter:{w:10,h:34,f:(x,y,w,h)=>{if(x===1||x===8)return sp(x===1?'L':'w');if(x===0||x===9)return sp('k');if(y%5===2&&x>1&&x<8)return sp('W');if(y%5===3&&x>1&&x<8)return sp('w');return null}},
- truemmer:{w:26,h:11,f:(x,y,w,h)=>{const top=11-(6*Math.exp(-(((x-13)/7)**2))+3*Math.exp(-(((x-5)/3)**2))+2*Math.exp(-(((x-21)/3)**2)));if(y<top)return null;const n=hsh(Math.floor(x/3),Math.floor(y/2.5)),edge=y<top+1;return sp(edge?'k':n>.7?'U':n>.35?'T':'S')}},
+ truemmer:{w:48,h:26,f:(x,y,w,h)=>{const top=26-(19*Math.exp(-(((x-23)/11)**2))+7*Math.exp(-(((x-8)/5)**2))+8*Math.exp(-(((x-39)/5)**2)));if(y<top)return null;
+   if(Math.abs((y-6)-(x-12)*.42)<1.3&&x>10&&x<40&&y>top+1)return sp(Math.abs((y-6)-(x-12)*.42)<.5?'L':'w');
+   const row=Math.floor(y/4),ox=(row%2)*3,cx=Math.floor((x+ox)/6),id=hsh(cx*7+3,row*5+1),fx=(x+ox)%6,fy=y%4;if(y<top+1)return sp('k');
+   if(fx===5||fy===3)return sp(id>.5?'k':'s');if(fx===0||fy===0)return sp(id>.7?'B':'U');return sp(id>.66?'T':id>.33?'S':'b')}},
  sarkophag:{w:24,h:12,f:(x,y,w,h)=>{if(x===0||x===w-1||y===0||y===h-1)return sp('k');if(y<3)return sp(y===1?'U':'T');if(y===3)return sp('s');if(x>=10&&x<=13&&y>=5&&y<=9||y===6&&x>=8&&x<=15)return sp('s');return sp(x<4?'U':x>w-5?'S':'T')}}};
 // Flamme (eigene Animation) für Fackel und Leuchter
 const igFlamme=(u,v,t)=>{const wob=Math.sin(t*1.9+v*7)*.08+Math.sin(t*3.7)*.04,fw=.42*Math.pow(1-v,.5)*(v>.85?(1-v)*6:1);const d=Math.abs(u-.5-wob*(1-v));if(d>fw)return null;return d<fw*.35&&v>.25?[255,246,200]:d<fw*.7?[255,200,80]:[255,140,40]};
@@ -110,10 +113,12 @@ function igEP(t,s,st,pos,besucht,first){
   igEPdreh();
   const yaw=GI.yaw,deko=igEPdeko(G,s),tm=performance.now()/1000,flk=k=>.86+.1*Math.sin(tm*7.3+k)+.06*Math.sin(tm*13.1+k*2.1)+.05*(hsh(Math.floor(tm*9)+k,5)-.5);
   const O=igOelIst();
-  const lam=[];if(IG_SEE&&s.irr>=igKr()&&O>.6)['P','Q','R'].forEach((k,i)=>lam.push([IG_N[k][0],IG_N[k][1],flk(i+7)*.9]));
+  const lam=[],rinne=(IG_SEE&&s.irr===igKr()&&s.irrNachgef)?igRinne():[];for(const [a,b,f] of rinne){const L=Math.hypot(b[0]-a[0],b[1]-a[1])*f;for(let q=.3;q<L;q+=.7)lam.push([a[0]+(b[0]-a[0])*q/Math.hypot(b[0]-a[0],b[1]-a[1]),a[1]+(b[1]-a[1])*q/Math.hypot(b[0]-a[0],b[1]-a[1]),flk(q*7)*.85])}
+  const RS=rinne.map(([a,b,f])=>{const dx=b[0]-a[0],dy=b[1]-a[1];return[a[0],a[1],dx,dy,dx*dx+dy*dy,f]}),KRV=!!(IG_SEE&&s.irr===igKr());
+  const rvz=GI.rev?(performance.now()-GI.rev)/1000:99,boost=rvz<.25?rvz/.25:Math.max(0,1-(rvz-.25)/3.2),vio=boost*boost;
   const fl=flk(0)*(1-(1-O)*.35*Math.abs(Math.sin(tm*17)+Math.sin(tm*5.3)*.6));
   const lqx=pos[0]+Math.cos(yaw)*.25+Math.sin(yaw)*.22,lqy=pos[1]+Math.sin(yaw)*.25-Math.cos(yaw)*.22;
-  const licht=(x,y,d0)=>{const d=Math.hypot(x-lqx,y-lqy)*.85+d0*.15;let l=Math.max(0,1-d/(4.6*fl*(.4+.6*O)));l=l*l*(3-2*l)*fl*O;for(const q of lam){const e=Math.hypot(x-q[0],y-q[1]);if(e<2.6){const k=1-e/2.6;l=Math.max(l,.95*q[2]*k*k*(3-2*k))}}return Math.min(1.15,Math.max(.006+.006*O,l))};
+  const licht=(x,y,d0)=>{const d=Math.hypot(x-lqx,y-lqy)*.85+d0*.15;let l=Math.max(0,1-d/(4.6*fl*(.4+.6*O)*(1+5*boost)));l=l*l*(3-2*l)*fl*O*(1+.4*boost);for(const q of lam){const e=Math.hypot(x-q[0],y-q[1]);if(e<3.4){const k=1-e/3.4;l=Math.max(l,.95*q[2]*k*k*(3-2*k))}}return Math.min(1.15,Math.max(lam.length?.05:.006+.006*O,l))};
   const c=SCN.irrgang.epc||(SCN.irrgang.epc=document.createElement('canvas'));if(c.width!==VW||c.height!==VH){c.width=VW;c.height=VH}const x2=c.getContext('2d'),im=(SCN.irrgang.epi&&SCN.irrgang.epi.width===VW)?SCN.irrgang.epi:(SCN.irrgang.epi=x2.createImageData(VW,VH)),D=im.data;
   const zb=new Float32Array(VW),geh=GI.anim&&performance.now()>GI.anim.t0,bob=geh?Math.sin(performance.now()/110)*1.5:0,shk=GI.wackel>0?Math.sin(t*3)*2:0,hz=hor+bob;
   for(let cx=0;cx<VW;cx++){const off=(cx/VW-.5)*2*tf,ra=yaw-Math.atan(off),dx=Math.cos(ra),dy=Math.sin(ra),cosr=Math.cos(ra-yaw);
@@ -123,12 +128,15 @@ function igEP(t,s,st,pos,besucht,first){
     const u=((hx*1.31+hy*1.73)%1+1)%1,balk=((hx+hy)*.5%1+1)%1<.06&&hsh(Math.floor((hx+hy)*.5),7)>.62&&eb!==2,L=hit?licht(hx,hy,tt):0,inKr=hit&&IG_SEE&&igInPoly([hx,hy],IG_SEE,.25);
     for(let y=0;y<VH;y++){const i=(y*VW+cx)*4;let col=[4,3,3];
       if(y>=top&&y<bot&&hit){const v=(y-top)/lh;const lv=lh>110?0:lh>55?1:lh>27?2:3;let w0=eb===2?igEPkata(u,v,hx,hy):inKr?igEPgew(u,v,hx,hy):balk?[92+20*hsh(cx,1),62,36]:igEPfels(u,v,hx,hy,t,lv);if(eb===2||inKr||balk){const kk=lv<2?igKorn((hx*1.31+hy*1.73)*.5,v*.5):1;w0=[w0[0]*kk,w0[1]*kk,w0[2]*kk]}if(balk&&v<.05)w0=[60,40,24];col=igTon(w0,L,cx,y)}
-      else if(y>=bot||(!hit&&y>hz)){const rd=VH*.36/(y-hz+.5),dd=rd/cosr,wx=pos[0]+dx*dd,wy=pos[1]+dy*dd;col=igTon(igBoden(wx,wy,dd,eb,IG_SEE&&igInPoly([wx,wy],IG_SEE),t),licht(wx,wy,dd),cx,y)}
-      else if(y<top){const rd=VH*.36/(hz-y+.5),dd=rd/cosr,wx=pos[0]+dx*dd,wy=pos[1]+dy*dd,n=igTexAt(igTexBoden(),dd<1.6?1:dd<3?2:3,wx/4+.37,wy/4+.61);col=igTon([n[0]*.6,n[1]*.58,n[2]*.56],licht(wx,wy,dd)*.6,cx,y)}
-      D[i]=col[0];D[i+1]=col[1];D[i+2]=col[2];D[i+3]=255}}
+      else if(y>=bot||(!hit&&y>hz)){const rd=VH*.36/(y-hz+.5),dd=rd/cosr,wx=pos[0]+dx*dd,wy=pos[1]+dy*dd;col=igTon(igBoden(wx,wy,dd,eb,IG_SEE&&igInPoly([wx,wy],IG_SEE),t),licht(wx,wy,dd),cx,y);
+        for(const r of RS){const ex=wx-r[0],ey=wy-r[1],tq=(ex*r[2]+ey*r[3])/r[4];if(tq<0||tq>1)continue;const dq=Math.abs(ex*r[3]-ey*r[2])/Math.sqrt(r[4]);if(dq<.1){if(tq<=r[5]){const fz=hsh(Math.floor(wx*24)+(t>>1),Math.floor(wy*24));col=fz>.78?[255,236,160]:fz>.45?[255,170,60]:fz>.18?[214,86,28]:[96,32,14]}else col=[col[0]*.4,col[1]*.4,col[2]*.4]}else if(dq<.2&&tq<=r[5])col=[Math.min(255,col[0]*1.5+40),Math.min(255,col[1]*1.3+18),col[2]]}}
+      else if(y<top){const rd=VH*.36/(hz-y+.5),dd=rd/cosr,wx=pos[0]+dx*dd,wy=pos[1]+dy*dd,n=igTexAt(igTexBoden(),dd<1.6?1:dd<3?2:3,wx/4+.37,wy/4+.61);let cc=[n[0]*.6,n[1]*.58,n[2]*.56];
+        if(KRV&&igInPoly([wx,wy],IG_SEE,.3)){const fa=((wx+wy)*.6%1+1)%1,fb=((wx-wy)*.6%1+1)%1,ra=Math.min(fa,1-fa),rb=Math.min(fb,1-fb);if(ra<.05&&rb<.05)cc=[150,128,96];else if(ra<.022||rb<.022)cc=[118,106,92];else if(ra<.04||rb<.04)cc=[70,62,54];else cc=[cc[0]*1.1,cc[1]*1.08,cc[2]*1.08]}
+        col=igTon(cc,licht(wx,wy,dd)*(KRV?.85:.6),cx,y)}
+      if(vio>.01){const w=vio*.55;col=[col[0]*(1-.1*w)+30*w,col[1]*(1-.16*w)+18*w,col[2]*(1+.2*w)+40*w]}D[i]=col[0];D[i+1]=col[1];D[i+2]=col[2];D[i+3]=255}}
   // Billboards: Leiter, Ausstattung, Pfeiler, Trümmer
   const bills=[];if(IG_N.S)bills.push({p:[IG_N.S[0]-.58,IG_N.S[1]-.58],h:1.05,w:.34,art:'leiter'});for(const d of deko){continue;if(d.art==='kreide'&&!besucht.has(d.k)&&d.k!==(st&&st.at))continue;bills.push(d)}
-  if(IG_SEE&&s.irr>=igKr()){for(const k of ['P','Q','R','E'])bills.push({p:IG_N[k],h:1.38,w:.4,art:'pfeiler',k});if(s.irr===igKr()){const E2=IG_N.E,D2=IG_N.D,L2=Math.hypot(E2[0]-D2[0],E2[1]-D2[1]);bills.push({p:[E2[0]+(D2[0]-E2[0])/L2*.45,E2[1]+(D2[1]-E2[1])/L2*.45],h:.42,w:.95,art:'truemmer'})}
+  if(IG_SEE&&s.irr>=igKr()){for(const k of ['P','Q','R'])bills.push({p:IG_N[k],h:1.38,w:.4,art:'pfeiler',k});if(s.irr===igKr()){bills.push({p:IG_N.E,h:.9,w:1.5,art:'truemmer'});for(const [a,b,f] of rinne){const L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let q=.15;q<L*f;q+=.32)bills.push({p:[a[0]+(b[0]-a[0])*q/L,a[1]+(b[1]-a[1])*q/L],h:.16+.08*hsh(Math.floor(q*10),3),w:.09,art:'flamm',ph:q*5})}}else bills.push({p:IG_N.E,h:1.38,w:.4,art:'pfeiler',k:'E'})
     const cxk=(IG_SEE[0][0]+IG_SEE[2][0])/2,cyk=(IG_SEE[0][1]+IG_SEE[2][1])/2;0}
   const fx=Math.cos(yaw),fy=Math.sin(yaw);bills.sort((a,b)=>Math.hypot(b.p[0]-pos[0],b.p[1]-pos[1])-Math.hypot(a.p[0]-pos[0],a.p[1]-pos[1]));
   for(const bl of bills){const rx=bl.p[0]-pos[0],ry=bl.p[1]-pos[1],dep=rx*fx+ry*fy,lat=rx*fy-ry*fx;if(dep<.15)continue;const sx=VW/2+lat/dep*(VW/2)/tf,sc=VH*.72/dep,wpx=bl.w*sc*1.4,hpx=bl.h*sc,base=hz+sc/2,b2=base-(bl.z0||0)*sc,L=licht(bl.p[0],bl.p[1],dep);
@@ -138,6 +146,7 @@ function igEP(t,s,st,pos,besucht,first){
     for(let cx=Math.max(0,x0);cx<Math.min(VW,x1);cx++){if(zb[cx]<dep-.05)continue;const u=(cx-(sx-wpx/2))/wpx;
       for(let y=Math.max(0,Math.floor(b2-hpx));y<Math.min(VH,b2);y++){const v=(y-(b2-hpx))/hpx;let col=null,em=false;
         if(spr){const px=spr.px[Math.min(spr.h-1,Math.floor(v*spr.h))*spr.w+Math.min(spr.w-1,Math.floor(u*spr.w))];if(px){col=px.c;em=px.e}
+          if(bl.art==='flamm'){const f=igFlamme(u,v,tm*7+bl.ph);if(f){col=f;em=true}}
           if(bl.art==='fackel'&&v<.36){const f=igFlamme(u,v/.36,tm*6+bl.p[0]);if(f){col=f;em=true}}
           if(bl.art==='leuchter'&&v<.16){const f=igFlamme(u,v/.16,tm*6+bl.p[1]);if(f){col=f;em=true}}
           if(bl.art==='pfeiler'&&bl.k!=='E'&&v>.3&&v<.4&&u>.66&&u<.9){col=v<.32?[40,30,22]:flk(bl.k.charCodeAt(0))>.9?[255,230,150]:[255,200,96];em=true}}
@@ -150,6 +159,7 @@ function igEP(t,s,st,pos,besucht,first){
   {if(eb===2){g.globalCompositeOperation='multiply';g.fillStyle='#d8e0ee';g.fillRect(0,0,600,540);g.globalCompositeOperation='source-over'}
    for(let i=0;i<26;i++){const a=hsh(i,1),b=hsh(i,2),x=((a*600+tm*(8+b*14)+Math.sin(tm*.7+i)*14)%600+600)%600,y=((b*540+Math.sin(tm*.4+i*2)*30+tm*(3+a*5))%540+540)%540,d=Math.hypot(x-300,y-300)/300,al=Math.max(0,.55-d*.5)*(.6+.4*Math.sin(tm*2+i));if(al<=0)continue;g.fillStyle=`rgba(255,236,190,${al.toFixed(3)})`;g.fillRect(x|0,y|0,3,3)}}
   {const gx=236*2.1,gy=200*2.1,gr=g.createRadialGradient(gx,gy,10,gx,gy,330);gr.addColorStop(0,`rgba(255,190,100,${(.2*fl*O).toFixed(3)})`);gr.addColorStop(.5,`rgba(255,170,80,${(.07*fl*O).toFixed(3)})`);gr.addColorStop(1,'rgba(255,170,80,0)');g.globalCompositeOperation='lighter';g.fillStyle=gr;g.fillRect(0,0,600,540);g.globalCompositeOperation='source-over'}
+  if(rvz<9){g.setTransform(2.1,0,0,2.1,0,0);const fa=Math.max(0,Math.min(1,(9-rvz)/3));for(let i=0;i<16;i++){const ag=((rvz*.35+i/16)%1),x=234+Math.sin(ag*5+i*2.3)*16*ag+Math.sin(rvz*1.1+i)*3,y=146-ag*110,a=(1-ag)*ag*.5*fa*Math.min(1,rvz*2),r=1+ag*3;g.fillStyle=`rgba(${190+i%3*15},${160+i%2*20},255,${a.toFixed(3)})`;g.fillRect(Math.round(x-r),Math.round(y-r*.7),Math.round(r*2),Math.round(r*1.4))}g.setTransform(1,0,0,1,0,0)}
   igArmLaterne(t,geh,fl,O);
   // Bussola: vorne ist oben, Achsen mit Pfeilspitzen
   g.setTransform(3,0,0,3,0,0);{const cx0=22,cy0=156;g.fillStyle='rgba(18,14,12,.88)';g.beginPath();g.arc(cx0,cy0,16,0,Math.PI*2);g.fill();g.strokeStyle='#c8a46e';g.lineWidth=1;g.stroke();
@@ -190,15 +200,18 @@ function igEPkarte(t,s,st,pos,besucht,yaw){g.setTransform(1,0,0,1,0,0);const X0=
   g.fillStyle='#7a5a36';g.font='15px "STIX Two Text",serif';for(const k of [-8,-4,4,8]){g.fillText(igN(k),M(k,0)[0]-6,M(0,0)[1]+16);g.fillText(igN(k),M(0,0)[0]+5,M(0,k)[1]+5)}
   // See: Ufer PQ und QR mit den Pfählen
   // Wasserfleck: die Karte ist am See verwischt
-  if(IG_SEE&&s.irr===igKr()){const xs=IG_SEE.map(q=>q[0]),ys=IG_SEE.map(q=>q[1]),mx=(Math.min(...xs)+Math.max(...xs))/2,my=(Math.min(...ys)+Math.max(...ys))/2,rx=(Math.max(...xs)-Math.min(...xs))/2+2.2,ry=(Math.max(...ys)-Math.min(...ys))/2+2.2,[ox,oy]=M(mx,my);
-    g.save();g.translate(ox,oy);for(let k=0;k<26;k++){const a=k/26*Math.PI*2,r1=1+.18*Math.sin(k*2.7)+.1*Math.cos(k*5.3);g.fillStyle=k%2?'rgba(96,74,52,.16)':'rgba(70,58,46,.14)';g.beginPath();g.ellipse(Math.cos(a)*rx*sc*.35*r1,Math.sin(a)*ry*sc*.35*r1,rx*sc*.75,ry*sc*.75,a,0,Math.PI*2);g.fill()}
-    g.fillStyle='rgba(120,96,66,.55)';g.beginPath();g.ellipse(0,0,rx*sc*.95,ry*sc*.95,0,0,Math.PI*2);g.fill();g.fillStyle='rgba(234,217,176,.35)';g.beginPath();g.ellipse(-rx*sc*.2,-ry*sc*.25,rx*sc*.45,ry*sc*.3,-.4,0,Math.PI*2);g.fill();g.restore()}
-  if(IG_SEE&&s.irr>igKr()){g.fillStyle='rgba(122,104,84,.35)';g.strokeStyle='#5a4632';g.lineWidth=3;g.beginPath();g.moveTo(...M(...IG_N.P));for(const k of ['Q','R','E','P'])g.lineTo(...M(...IG_N[k]));g.fill();g.stroke();
-    for(const k of ['P','Q','R']){const [qx,qy]=M(...IG_N[k]);g.fillStyle='#5a4632';g.beginPath();g.arc(qx,qy,6,0,Math.PI*2);g.fill();g.fillStyle='#3a2a18';g.font='16px "STIX Two Text",serif';g.fillText(`${k}(${igN(IG_N[k][0])}; ${igN(IG_N[k][1])})`,qx+8,qy-8)}}
+  const krFertig=IG_SEE&&(s.irr>igKr()||(s.irr===igKr()&&GI.arrow&&GI.arrow.zer));
+  if(krFertig){g.fillStyle='rgba(122,104,84,.35)';g.strokeStyle='#5a4632';g.lineWidth=3;g.beginPath();g.moveTo(...M(...IG_N.P));for(const k of ['Q','R','E','P'])g.lineTo(...M(...IG_N[k]));g.fill();g.stroke();
+    for(const k of ['P','Q','R','E']){const [qx,qy]=M(...IG_N[k]);g.fillStyle='#5a4632';g.beginPath();g.arc(qx,qy,6,0,Math.PI*2);g.fill();g.fillStyle='#3a2a18';g.font='16px "STIX Two Text",serif';g.fillText(`${k}(${igN(IG_N[k][0])}; ${igN(IG_N[k][1])})`,qx+8,qy-8)}}
   // bekannte Gänge und Stümpfe
   g.lineCap='round';g.strokeStyle='#7a5230';g.lineWidth=9;g.beginPath();for(const i of GI.known){const [a,b]=IG_SEG[i];g.moveTo(...M(...IG_N[a]));g.lineTo(...M(...IG_N[b]))}g.stroke();
   if(s.irr<IG_STEPS.length){g.strokeStyle='rgba(122,82,48,.45)';g.beginPath();for(const [i] of st.show){if(GI.known.has(i))continue;const [a,b]=IG_SEG[i],A=IG_N[a],B=IG_N[b],L=Math.hypot(B[0]-A[0],B[1]-A[1]),e=[A[0]+(B[0]-A[0])/L*1.1,A[1]+(B[1]-A[1])/L*1.1];g.moveTo(...M(...A));g.lineTo(...M(...e))}g.stroke()}
   g.lineCap='butt';
+  if(IG_SEE&&s.irr===igKr()&&!krFertig){const xs=IG_SEE.map(q=>q[0]),ys=IG_SEE.map(q=>q[1]),x0=Math.min(...xs)-.9,x1=Math.max(...xs)+.9,y0=Math.min(...ys)-.9,y1=Math.max(...ys)+.9,pts=[],sd=(s.irrSeed||1)%991;
+    const kante=(ax,ay,bx,by,n,o)=>{for(let k=0;k<n;k++){const u=k/n,j=(hsh(k*17+o,sd)-.5)*.7;pts.push(M(ax+(bx-ax)*u+(ay===by?0:j),ay+(by-ay)*u+(ay===by?j:0)))}};
+    kante(x0,y0,x1,y0,14,1);kante(x1,y0,x1,y1,14,2);kante(x1,y1,x0,y1,14,3);kante(x0,y1,x0,y0,14,4);
+    g.fillStyle='#4a3220';g.beginPath();pts.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.fill();for(let k=0;k<60;k++){g.fillStyle=k%2?'rgba(30,20,12,.35)':'rgba(110,80,50,.25)';const [qx,qy]=M(x0+hsh(k,5)*(x1-x0),y0+hsh(k,6)*(y1-y0));g.fillRect(qx,qy,8,1)}
+    g.strokeStyle='#fbf2dc';g.lineWidth=3;g.beginPath();pts.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.stroke();g.strokeStyle='rgba(150,120,80,.6)';g.lineWidth=1;g.stroke()}
   for(const k of besucht){if(!IG_N[k])continue;const [qx,qy]=M(...IG_N[k]);g.fillStyle='#7a5230';g.beginPath();g.arc(qx,qy,8,0,Math.PI*2);g.fill()}
   // Linearkombination: Pfeile a, b, c auf der Karte, Nummern an den Gängen
   const KF=['#c0392b','#2e7d3a','#2a5aa8'];
@@ -224,11 +237,18 @@ function igEPsteuer(){if(igEPsteuer.ok)return;igEPsteuer.ok=true;let ziehen=null
 function igOelSoll(){const s=igS();if((s.irrEb||1)!==1||s.irrNachgef)return 1;const k=igKr();return s.irr>=k?0:1-.55*s.irr/k}
 function igOelIst(){const z=igOelSoll();if(GI.oel==null)GI.oel=z;GI.oel+=(z-GI.oel)*(z>GI.oel?.12:.045);if(Math.abs(z-GI.oel)<.004)GI.oel=z;return GI.oel}
 function igLaterneAus(){const s=igS();$('task').classList.remove('show');
-  setTimeout(()=>{if(scene!=='irrgang')return;
-    const an=()=>{s.irrNachgef=true;save();typeof hud==='function'&&hud();quest&&quest();say(_`Erzähler`,_`Zischend fängt der Docht Feuer. Die Flamme brennt heller als zuvor und riecht nach Lavendel. Jetzt siehst du die Krypta.`,[[_`Weiter`,igAufgabe]])};
-    const opt=s.lotion?[_`Lotion in die Laterne giessen`,()=>{s.lotion=false;s.lotionWeg=true;save();typeof toast==='function'&&toast(ICON.lotion,_`Verbraucht`,_`Figaros Lotion`);say(me_(),_`Figaros Lotion... Essig und Lavendelöl. Öl brennt! Ich giesse sie in die Laterne.`,[[_`Anzünden`,an]])}]
-      :[_`Im Dunkeln tasten`,()=>say(_`Erzähler`,_`Du tastest dich an der Wand entlang. In einer Nische ertastest du ein Tongefäss mit altem Lampenöl.`,[[_`Nachfüllen und anzünden`,an]])];
-    say(_`Erzähler`,_`Kaum betrittst du die Krypta, wird die Flamme deiner Laterne immer kleiner. Dann erlischt sie. Stockdunkel. Das Öl ist verbraucht.`,[opt])},2600)}
+  setTimeout(()=>{if(scene!=='irrgang'||igS().irrNachgef)return;
+    const opt=s.lotion?[]:[[_`Im Dunkeln tasten`,()=>say(_`Erzähler`,_`Du tastest dich an der Wand entlang. In einer Nische ertastest du ein Tongefäss mit altem Lampenöl.`,[[_`Nachfüllen und anzünden`,igKryptaLicht]])]];
+    say(_`Erzähler`,_`Die Flamme deiner Laterne wird immer kleiner. Dann erlischt sie. Stockdunkel. Ohne Licht kommst du nicht weiter.`,opt)},2600)}
+// Lotion in die Laterne: Lavendelblitz, dann läuft das Feuer durch die Rinne im Boden
+if(typeof USE_ON!=='undefined')USE_ON.lotion=()=>{if(scene!=='irrgang'||igOelSoll()!==0)return false;const s=igS();s.lotion=false;s.lotionWeg=true;save();typeof hud==='function'&&hud();say(me_(),_`Essig und Lavendelöl... Öl brennt!`);igKryptaLicht();return true};
+function igKryptaLicht(){const s=igS();s.irrNachgef=true;save();quest&&quest();GI.rev=performance.now();GI.oel=1;
+  const Qn=IG_N.Q,Rn=IG_N.R,mx=Qn[0]*.7+Rn[0]*.3,my=Qn[1]*.7+Rn[1]*.3;GI.blick=Math.atan2(my-GI.pos[1],mx-GI.pos[0]);GI.blickFuer=s.irr+'/'+s.irrSeed;
+  if(typeof splay==='function')try{splay('feuer',.5)}catch(e){}
+  setTimeout(()=>{if(scene!=='irrgang')return;say(_`Erzähler`,_`Ein Tropfen fällt in eine Rinne im Boden. Das Feuer läuft die Rinne entlang, von Pfeiler zu Pfeiler. Jetzt siehst du die Krypta. Dort, wo der vierte Pfeiler stehen müsste, ist die Decke eingestürzt.`,[[_`Weiter`,igAufgabe]])},6800)}
+// Feuerrinne: von D nach P und Q, dann von Q nach R; Fortschritt je nach Zeit seit dem Anzünden
+function igRinne(){const D=IG_N.D,P=IG_N.P,Q=IG_N.Q,Rr=IG_N.R;if(!P||!Q||!Rr)return[];const rv=GI.rev?(performance.now()-GI.rev)/1000:99,tf=rv-2,f1=Math.max(0,Math.min(1,tf/1.3)),f2=Math.max(0,Math.min(1,(tf-1.3)/1.6));
+  return[[D,P,f1],[D,Q,f1],[Q,Rr,f2]]}
 
 // Hand, die den Laternenbügel von oben greift, mit einem Stück Ärmel; Pixelbild mit runder Schattierung
 const IGH={w:112,h:96,ox:26,oy:28};
