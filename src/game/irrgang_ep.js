@@ -365,8 +365,16 @@ const IGSPC={sarg2(){const w=120,h=66,c=document.createElement('canvas');c.width
   const d=g2.getImageData(0,0,w,h),D=d.data,A=i=>D[i*4+3]>127;const o=new Uint8ClampedArray(D);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(!A(i))continue;if(x===0||y===0||x===w-1||y===h-1||!A(i-1)||!A(i+1)||!A(i-w)||!A(i+w)){o[i*4]=36;o[i*4+1]=28;o[i*4+2]=22}}
   d.data.set(o);g2.putImageData(d,0,0);return c}};
 
-// Rahmen der Karte wie bei der Seekarte im Hafen: doppelte Linie und Gradleiste oben und unten
-function igKartenRahmen(){g.setTransform(1,0,0,1,0,0);const X0=600,BW=360,x0=X0+16,y0=10,w=BW-26,h=520;
-  g.strokeStyle='#8a6a3a';g.lineWidth=1;g.strokeRect(x0-4.5,y0-4.5,w+9,h+9);g.strokeStyle='#5a4020';g.lineWidth=2;g.strokeRect(x0,y0,w,h);
-  g.fillStyle='#5a4020';for(let x=x0;x<x0+w;x+=28){g.fillRect(x,y0-4,Math.min(14,x0+w-x),4);if(x+14<x0+w)g.fillRect(x+14,y0+h,Math.min(14,x0+w-x-14),4)}
-  for(let y=y0;y<y0+h;y+=28){if(y+14<y0+h)g.fillRect(x0-4,y+14,4,Math.min(14,y0+h-y-14));g.fillRect(x0+w,y,4,Math.min(14,y0+h-y))}}
+// Rand der Karte wie ein altes Pergament: unregelmässig, nach aussen dunkler, ohne Linien
+function igKartenRahmen(){g.setTransform(1,0,0,1,0,0);const X0=600,BW=360,H=540;
+  if(!igKartenRahmen.c){const c=document.createElement('canvas');c.width=BW;c.height=H;const q=c.getContext('2d'),pts=[],N=120,cx=BW/2,cy=H/2,ins=11;
+    const rnd=i=>{const a=Math.sin(i*12.9898)*43758.5453;return a-Math.floor(a)},jit=i=>(rnd(i)-.5)*7+Math.sin(i*.37)*3+Math.sin(i*1.31)*2;
+    for(let i=0;i<N;i++){const u=i/N,per=2*(BW+H)-8*ins;let d=u*per,x,y;const w=BW-2*ins,h=H-2*ins;
+      if(d<w){x=ins+d;y=ins+jit(i)}else if((d-=w)<h){x=BW-ins+jit(i);y=ins+d}else if((d-=h)<w){x=BW-ins-d;y=H-ins+jit(i)}else{d-=w;x=ins+jit(i);y=H-ins-d}pts.push([x,y])}
+    q.fillStyle='#2a1a10';q.fillRect(0,0,BW,H);q.globalCompositeOperation='destination-out';q.beginPath();pts.forEach((p,i)=>i?q.lineTo(...p):q.moveTo(...p));q.closePath();q.fill();q.globalCompositeOperation='source-over';
+    q.save();q.beginPath();pts.forEach((p,i)=>i?q.lineTo(...p):q.moveTo(...p));q.closePath();q.clip();
+    for(let k=0;k<16;k++){q.strokeStyle=`rgba(110,70,30,${(.22*(1-k/16)).toFixed(3)})`;q.lineWidth=3;q.beginPath();pts.forEach((p,i)=>{const x=p[0]+(cx-p[0])*k*.012,y=p[1]+(cy-p[1])*k*.006;i?q.lineTo(x,y):q.moveTo(x,y)});q.closePath();q.stroke()}
+    q.strokeStyle='rgba(70,40,15,.55)';q.lineWidth=2;q.beginPath();pts.forEach((p,i)=>i?q.lineTo(...p):q.moveTo(...p));q.closePath();q.stroke();
+    for(let i=0;i<70;i++){const x=rnd(i+300)*BW,y=rnd(i+500)*H;q.fillStyle=`rgba(120,80,40,${(.05+.08*rnd(i+700)).toFixed(3)})`;q.beginPath();q.ellipse(x,y,2+rnd(i+900)*9,1+rnd(i+950)*5,rnd(i)*3,0,Math.PI*2);q.fill()}
+    q.restore();igKartenRahmen.c=c}
+  g.drawImage(igKartenRahmen.c,X0,0)}
