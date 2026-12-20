@@ -6622,5 +6622,33 @@
 "Die Flamme brennt heller als je zuvor und riecht nach Lavendel. Jetzt siehst du die Krypta: Säulen, Bögen, und dort, wo die vierte Säule stehen müsste, ein Berg aus Trümmern. Bis hierher ist Elias gekommen.": [
 "The flame burns brighter than ever and smells of lavender. Now you can see the crypt: columns, arches, and where the fourth column should stand, a heap of rubble. This is as far as Elias got.",
 "La fiamma brucia più luminosa che mai e profuma di lavanda. Ora vedi la cripta: colonne, archi e, dove dovrebbe esserci la quarta colonna, un mucchio di macerie. Fin qui è arrivato Elias."
+],
+"Spitzhacke": [
+"Pickaxe",
+"Piccone"
+],
+"Aus den Trümmern in der Krypta. Elias hatte damit zu graben begonnen.": [
+"From the rubble in the crypt. Elias had started digging with it.",
+"Dalle macerie nella cripta. Elias aveva cominciato a scavare con questo."
+],
+"Unter den Steinen liegt eine alte Spitzhacke. Damit hatte Elias zu graben begonnen. Du räumst die Trümmer bei der vierten Säule zur Seite. Darunter öffnet sich ein Netz aus engen Schächten, die nach oben, unten und zur Seite führen. Hier brauchst du Vektoren mit drei Komponenten.": [
+"Under the stones lies an old pickaxe. Elias had started digging with it. You clear away the rubble at the fourth column. Beneath it opens a network of narrow shafts leading up, down and sideways. Here you need vectors with three components.",
+"Sotto le pietre c'è un vecchio piccone. Elias aveva cominciato a scavare con questo. Sposti le macerie presso la quarta colonna. Sotto si apre una rete di pozzi stretti che vanno in alto, in basso e di lato. Qui servono vettori con tre componenti."
+],
+"Über dir fällt ein dünner Lichtstrahl durch eine Ritze in der Decke. Dahinter ist es hohl.": [
+"Above you a thin ray of light falls through a crack in the ceiling. Behind it, it's hollow.",
+"Sopra di te un sottile raggio di luce entra da una fessura nel soffitto. Dietro è vuoto."
+],
+"Ich schlage mit der Spitzhacke gegen die Decke, genau dort, wo das Licht hereinfällt...": [
+"I strike the ceiling with the pickaxe, right where the light comes in...",
+"Colpisco il soffitto con il piccone, proprio dove entra la luce..."
+],
+"Hier ist überall fester Fels. Ich weiss nicht, wo ich hacken soll.": [
+"Solid rock everywhere here. I don't know where to dig.",
+"Qui è tutta roccia compatta. Non so dove scavare."
+],
+"Mit der Spitzhacke komme ich hier nicht weiter.": [
+"The pickaxe won't help me here.",
+"Il piccone qui non mi serve."
 ]
 }

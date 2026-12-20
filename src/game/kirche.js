@@ -33,7 +33,7 @@ function kirchePlatte(g2,ox,oy,crack){const R=(x,y,w,h,col)=>{g2.fillStyle=col;g
   for(let x=140;x<152;x+=3)R(x,159,2,1,'#5a5060');for(let x=168;x<180;x+=3)R(x,159,2,1,'#5a5060');
   if(crack>0){g2.strokeStyle='#1c1418';g2.lineWidth=1;g2.beginPath();const L=[[[146,151],[150,156],[147,160],[150,163]],[[171,151],[167,155],[172,158],[169,163]],[[136,157],[143,156],[150,158]],[[184,155],[177,157],[171,156]],[[158,151],[161,155],[158,159],[161,163]]];
     L.slice(0,Math.ceil(crack*L.length)).forEach(p=>{g2.moveTo(p[0][0]+ox+.5,p[0][1]+oy+.5);p.slice(1).forEach(q=>g2.lineTo(q[0]+ox+.5,q[1]+oy+.5))});g2.stroke()}}
-SCN.kirche=function(t){const first=t===undefined;t=t||0;if(!KIRCHE_BG)KIRCHE_BG=kircheMalen();g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(KIRCHE_BG,0,0);
+SCN.kirche=function(t){const first=t===undefined;t=t||0;if(bg.width!==320){bg.width=320;bg.height=180}if(!KIRCHE_BG)KIRCHE_BG=kircheMalen();g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(KIRCHE_BG,0,0);
   const el=(performance.now()-KI.t0)/1000,tm=performance.now()/1000;
   // Lichtstrahlen aus den Fenstern
   g.globalCompositeOperation='lighter';for(const [x0,cols] of [[46,['rgba(200,160,64,.10)','rgba(122,74,176,.08)']],[246,['rgba(58,106,176,.10)','rgba(176,64,64,.07)']]]){const dir=x0<160?1:-1;cols.forEach((c,i)=>{g.fillStyle=c;g.beginPath();g.moveTo(x0+i*12,84);g.lineTo(x0+16+i*12,84);g.lineTo(x0+16+i*12+dir*80,164);g.lineTo(x0+i*12+dir*64,164);g.closePath();g.fill()})}g.globalCompositeOperation='source-over';
@@ -50,13 +50,13 @@ SCN.kirche=function(t){const first=t===undefined;t=t||0;if(!KIRCHE_BG)KIRCHE_BG=
   for(const p of KI.parts){p.vy+=.12;p.x+=p.vx;p.y+=p.vy;if(p.y>166&&p.vy>0){p.vy*=-.25;p.vx*=.5;p.y=166}p.l--;g.fillStyle=p.c;g.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}KI.parts=KI.parts.filter(p=>p.l>0);
   if(el>6&&!KI.pl)kircheAufstieg();
   if(first&&!RM){clearInterval(SCN.kirche.tm);let k=0;SCN.kirche.tm=setInterval(()=>{if(scene!=='kirche'){clearInterval(SCN.kirche.tm);return}SCN.kirche(++k)},60)}};
-function kircheAufstieg(){KI.pl=true;PL=sprite(P()?P().eq:{},160,186,'big');PL.dataset.noanim=1;PL.style.clipPath='inset(0 0 100% 0)';layer.appendChild(PL);
+function kircheAufstieg(){KI.pl=true;layer.querySelectorAll('.spr').forEach(e=>e.remove());PL=sprite(P()?P().eq:{},160,186,'big');PL.dataset.noanim=1;PL.style.clipPath='inset(0 0 100% 0)';layer.appendChild(PL);
   const l=document.createElement('img');l.className='zLat';l.src=ICON.laterne;l.alt='';l.style.filter='hue-rotate(225deg) saturate(1.3) drop-shadow(0 0 4px #b48cff)';PL.appendChild(l);
   const T0=performance.now(),D=2600,y0=186,y1=160;
   const st=()=>{const u=Math.min(1,(performance.now()-T0)/D),e=u*u*(3-2*u),y=y0+(y1-y0)*e;PL.style.bottom=((180-y)/1.8)+'%';const r=PL.getBoundingClientRect(),stg=$('stage').getBoundingClientRect(),boden=stg.top+stg.height*(162/180),hid=Math.max(0,Math.min(1,(r.bottom-boden)/Math.max(1,r.height)));PL.style.clipPath=`inset(0 0 ${(hid*100).toFixed(1)}% 0)`;PL.style.filter=`brightness(${.5+.5*e})`;
     if(u<1)requestAnimationFrame(st);else{PL.style.clipPath='';PL.style.filter='';delete PL.dataset.noanim;setTimeout(()=>{if(typeof figWalk==='function'&&scene==='kirche')figWalk(PL,196,1100,()=>{PL.style.transform='';setTimeout(kircheEnde,400)});else kircheEnde()},700)}};requestAnimationFrame(st)}
 function kircheEnde(){if(scene!=='kirche'||KI.done)return;KI.done=true;const s=S();s.irrFrei=true;save();try{quest()}catch(e){}
   say(_`Erzähler`,_`Staub rieselt durch das bunte Licht der Fenster. Du stehst mitten in der Kirche über dem Gefängnis. Hinter dir liegt das Grab, durch das du gekommen bist. Niemand hat dich gesehen.`,[[_`Weiter`,()=>{if(typeof igEnde==='function')igEnde()}]])}
-ENTER.kirche=function(){layer.classList.remove('night');KI={t0:performance.now(),parts:[],pl:false,done:false,bruch:false};['dWho','dTxt','dOpts'].forEach(i=>{const e=$(i);if(e)e.innerHTML=''});try{quest()}catch(e){}
+ENTER.kirche=function(){layer.querySelectorAll('.spr').forEach(e=>e.style.display='none');layer.classList.remove('night');KI={t0:performance.now(),parts:[],pl:false,done:false,bruch:false};['dWho','dTxt','dOpts'].forEach(i=>{const e=$(i);if(e)e.innerHTML=''});try{quest()}catch(e){}
   hot(120,60,80,60,'Altar',()=>say(me_(),_`Ein Altar mit einem goldenen Kreuz. Die Kerzen brennen, also war vor kurzem jemand hier.`));
   hot(40,20,40,70,'Fenster',()=>say(me_(),_`Bunte Glasfenster. Draussen scheint die Sonne.`))};

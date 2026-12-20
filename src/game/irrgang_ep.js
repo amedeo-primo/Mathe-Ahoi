@@ -408,3 +408,9 @@ function igSargZeichnen(SARG,D,pos,fx,fy,VW,VH,tf,hz,zb,licht,_x,ton){if(!SARG.l
         else{if(Math.abs(along-.5)<.06&&v>.25&&v<.8||Math.abs(v-.42)<.05&&Math.abs(along-.5)<.2)c=[96,88,76]}
         const o=ton(c,L,cx,y),k=i*4;D[k]=o[0];D[k+1]=o[1];D[k+2]=o[2];ZP[i]=t1}}}
   return ZP}
+
+// Spitzhacke: am Ende des 3D-Labyrinths gegen die Decke, dann Finale in der Kirche
+if(typeof pix==='function')ICON.spitzhacke=pix(12,12,R=>{R(5,3,2,9,'#7a5234');R(6,3,1,9,'#9a6c44');R(1,1,10,2,'#8a8f98');R(1,1,10,1,'#c0c6d0');R(0,2,2,2,'#6a6e76');R(10,2,2,2,'#6a6e76');R(5,0,2,4,'#5a5e66')});
+if(typeof USE_ON!=='undefined')USE_ON.spitzhacke=Object.assign(()=>{if(scene!=='irrgang')return false;const s=igS();
+  if(s.irrEb===3&&s.irr>=IG_STEPS.length){GI.hack=performance.now();if(typeof splay==='function')try{splay('leiter',.6)}catch(e){}say(me_(),_`Ich schlage mit der Spitzhacke gegen die Decke, genau dort, wo das Licht hereinfällt...`);setTimeout(()=>{if(scene==='irrgang'){GI.hack=0;go('kirche')}},1800);return true}
+  say(me_(),s.irrEb===3?_`Hier ist überall fester Fels. Ich weiss nicht, wo ich hacken soll.`:_`Mit der Spitzhacke komme ich hier nicht weiter.`);return true},{nur:'irrgang'});
