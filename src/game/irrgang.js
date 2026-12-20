@@ -53,7 +53,7 @@ function igGen1(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pi
     if(!kfound)continue;
     N.F=add(N.A,KR);N.XK0=add(N.A,KD1);N.XK1=add(N.A,KD2);
     const KP=[];for(let i=0;i<3;i++){let got=null;for(let t3=0;t3<80&&!got;t3++){const p=[ri(-8,8),ri(-8,8)],q=[p[0]+KV[i][0],p[1]+KV[i][1]];if(!inB(q))continue;
-        if(segD(p,q,N.S,N.A)<1.6||segD(p,q,N.A,N.A)<2.2||KP.some(([a,b])=>segD(p,q,a,b)<1.4))continue;got=[p,q]}if(!got)break;KP.push(got)}if(KP.length<3)continue;
+        if(segD(p,q,N.S,N.A)<1.6||segD(p,q,N.A,N.A)<3.6||KP.some(([a,b])=>segD(p,q,a,b)<1.4))continue;got=[p,q]}if(!got)break;KP.push(got)}if(KP.length<3)continue;
     // 3: Verbindungsvektor zu einem Punkt aus Elias' Plan
     const far=q=>Object.values(N).every(pp=>Math.hypot(pp[0]-q[0],pp[1]-q[1])>=3);
     let v1=null;for(let r=0;r<120&&!v1;r++){const w=nz(-6,6);if(!lang(w))continue;const q=add(N.F,w);if(inB(q)&&far(q))v1=w}if(!v1)continue;N.B=add(N.F,v1);
