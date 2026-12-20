@@ -2,7 +2,7 @@
 let KIRCHE_BG=null,KI={t0:0,parts:[],pl:false,done:false};
 // Perspektive der Kirche: Kamera in Raumhöhe 2.2, Fluchtpunkt (160|78), Raum x ±4, Decke 6, Rückwand z = 6
 const KP_={f:65,vy:78,h:2.2},KPj=(X,Y,Z)=>[160+KP_.f*X/Z,KP_.vy+KP_.f*(KP_.h-Y)/Z];
-const KFENSTER=[[-4,3.3],[-4,4.9],[4,3.3],[4,4.9]];
+const KFENSTER=[[-4,2.575],[-4,3.9],[-4,5.2],[4,2.575],[4,3.9],[4,5.2]];
 function kircheMalen(){const W=320,H=180,c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d'),im=q.createImageData(W,H),D=im.data;
   const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],hs=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
   const gl=[[0,.6,1,['#3a6ab0','#b04040','#c8a040','#3a8a5a','#7a4ab0']]];
@@ -16,30 +16,41 @@ function kircheMalen(){const W=320,H=180,c=document.createElement('canvas');c.wi
       if(Math.abs(X)<.75&&Z>2.15){col=Math.abs(X)>.62?[176,140,60]:[122,30,36];if(Math.abs(X)<.62&&hs(Math.floor(X*30),Math.floor(Z*30))>.8)col=[134,40,44]}}
     else if(surf==='ceil'){const fa=((X+Z)*.7%1+1)%1,fb=((Z-X)*.7%1+1)%1,ra=Math.min(fa,1-fa),rb=Math.min(fb,1-fb),tz=(Z*.62%1+1)%1;col=[56,48,70];if(ra<.04||rb<.04||Math.min(tz,1-tz)<.03)col=[104,94,116];L=.3}
     else if(surf==='back'){const u=(X+4)/8;col=[84,76,92];const bx=Math.floor(X*2+(Math.floor(Y*3)%2)*.5),by=Math.floor(Y*3);col=col.map(c=>c*(.88+.24*hs(bx,by)));if(((X*2+(Math.floor(Y*3)%2)*.5)%1+1)%1<.06||(Y*3%1)<.07)col=[52,46,58];
-      const ap=Math.abs(X)<1.6&&Y<3.6+1.0*Math.sqrt(Math.max(0,1-(X/1.6)**2))*1;if(ap){col=[40,32,46];L=.5;if(Math.abs(X)<.36&&Y>2.1&&Y<3.9-Math.pow(Math.abs(X)/.36,1.5)*.25){col=glas((X+.36)/.72,(Y-2.1)/1.8,1);em=1}if(Math.abs(Math.abs(X)-1.6)<.12||Math.abs(Y-(3.6+Math.sqrt(Math.max(0,1-(X/1.6)**2))))<.12)col=[120,108,128]}
-      const rr=Math.hypot(X,Y-5.15);if(rr<.62){const a=Math.atan2(Y-5.15,X),sg=Math.floor((a+Math.PI)/(Math.PI/6));col=rr>.55||Math.abs(rr-.28)<.05?[30,24,34]:rr<.28?glas(.2,.3,sg):glas(sg/12,.5,sg+2);em=rr<.55?1:0}}
+      const AW=2.3,ab=X=>3.0+2.5*(1-Math.pow(Math.abs(X)/AW,1.6)),ap=Math.abs(X)<AW&&Y<ab(X);if(ap){col=[46,36,52];L=.55;for(const lx of [-1,0,1]){const w=.32,du=(X-lx)/w;if(Math.abs(du)<1&&Y>2.4&&Y<4.6-.35*Math.pow(Math.abs(du),1.4)){col=glas((du+1)/2,(Y-2.4)/2.2,lx+3);em=1}}}
+      const fr=Math.abs(X)<AW+.22&&Y<ab(Math.min(Math.abs(X),AW))+.22&&!ap;if(fr&&Math.abs(X)<AW+.22&&Y>0){col=[150,134,104];L=.7;if(((Y*5)%1)<.15)col=[120,104,80]}
+      const rr=Math.hypot(X,Y-5.15);if(rr<0){const a=Math.atan2(Y-5.15,X),sg=Math.floor((a+Math.PI)/(Math.PI/6));col=rr>.55||Math.abs(rr-.28)<.05?[30,24,34]:rr<.28?glas(.2,.3,sg):glas(sg/12,.5,sg+2);em=rr<.55?1:0}}
     else{const u=Z,v=Y,side=surf==='left'?0:1;const bx=Math.floor(u*2+(Math.floor(v*3)%2)*.5),by=Math.floor(v*3);col=[86,78,94].map(c=>c*(.86+.26*hs(bx+side*50,by)));if(((u*2+(Math.floor(v*3)%2)*.5)%1+1)%1<.06||(v*3%1)<.07)col=[50,44,56];
-      for(const az of [2.6,3.9,5.2]){const du=(u-az)/.55;if(Math.abs(du)<1&&v<2.5+.8*Math.sqrt(1-du*du)){col=[34,28,40];L=.35;break}if(Math.abs(Math.abs(du)-1)<.12&&v<2.5+.8*Math.sqrt(Math.max(0,1-Math.min(1,du*du))))col=[110,100,120]}
-      for(const [wx,wz] of KFENSTER){if((wx<0)!==(side===0))continue;const du=(u-wz)/.38;if(Math.abs(du)<1&&v>3.6&&v<5.1-.4*Math.pow(Math.abs(du),1.5)){col=glas((du+1)/2,(v-3.6)/1.5,Math.round(wz));em=1}}
+      for(const az of [2.575,3.9,5.2]){const du=(u-az)/.62,ar=3.3+1.1*(1-Math.pow(Math.abs(du),1.5));if(Math.abs(du)<1&&v<ar){col=[30,24,36];L=.35;break}if(Math.abs(du)<1.08&&v<ar+.22&&v>3.2){col=[132,120,140];if(v>ar+.12)col=[96,86,104];break}}
+      for(const [wx,wz] of KFENSTER){if((wx<0)!==(side===0))continue;const du=(u-wz)/.36;if(Math.abs(du)<1&&v>4.55&&v<5.85-.35*Math.pow(Math.abs(du),1.5)){col=glas((du+1)/2,(v-4.55)/1.3,Math.round(wz));em=1}}
       if(v<.9){col=col.map(c=>c*.8)}}
     // Licht: Altar, Fenster, Tiefe
-    const al=Math.max(0,1-Math.hypot(X,Z-5.6,Y-1.2)/3.2);L+=al*al*.55;if(surf==='floor'){for(const [wx,wz] of KFENSTER){const fx=wx*.15,fz=wz-1.1;const d=Math.hypot(X-fx*Math.sign(wx)*-1-(wx<0?-1.8:1.8),Z-fz);if(d<.7)L+=.18*(1-d/.7)}}
+    const al=Math.max(0,1-Math.hypot(X,Z-5.6,Y-1.2)/3.2);L+=al*al*.55;if(surf==='floor'){for(const [wx,wz] of KFENSTER){const cx0=wx*.25,cz=wz-1.2,d=Math.hypot((X-cx0)*.8,Z-cz);if(d<.75){const k=(1-d/.75)*.5,gc=hexc(['#c8a0ff','#ffb070','#80c0ff','#ff8080','#a0e0a0','#ffe080'][Math.floor((X*3+Z*2+20))%6]);col=col.map((c,j)=>c*(1-k*.6)+gc[j]*k*.6);L+=k*.5}}}
     L*=1-Math.min(.35,(Z-1.4)*.06);if(em)L=1.05;
     const d=(B4[(y&3)*4+(x&3)]/16-.5)*.08,i=(y*W+x)*4;for(let k=0;k<3;k++)D[i+k]=Math.max(0,Math.min(255,Math.round((col[k]*(L+d)+(em?0:al*al*[40,22,0][k]))/6)*6));D[i+3]=255}
   q.putImageData(im,0,0);
   const poly=(pts,f)=>{q.fillStyle=f;q.beginPath();pts.forEach((p,i)=>i?q.lineTo(...p):q.moveTo(...p));q.closePath();q.fill()};
   // Säulen an den Seitenwänden zwischen den Arkaden
-  for(const z of [1.9,3.25,4.55,5.85])for(const sx of [-1,1]){const X=sx*3.75,w=.32,a=KPj(X-w,0,z),b=KPj(X+w,0,z),t=KPj(X-w,3.3,z),cap=KPj(X+w,3.3,z);const x0=Math.min(a[0],b[0]),x1=Math.max(a[0],b[0]);
+  for(const z of [1.955,3.25,4.55,5.85])for(const sx of [-1,1]){const X=sx*3.75,w=.32,a=KPj(X-w,0,z),b=KPj(X+w,0,z),t=KPj(X-w,3.3,z),cap=KPj(X+w,3.3,z);const x0=Math.min(a[0],b[0]),x1=Math.max(a[0],b[0]);
     q.fillStyle='#6e6480';q.fillRect(Math.round(x0),Math.round(t[1]),Math.round(x1-x0),Math.round(a[1]-t[1]));q.fillStyle='#8a80a0';q.fillRect(Math.round(x0+(x1-x0)*.25),Math.round(t[1]),Math.max(1,Math.round((x1-x0)*.18)),Math.round(a[1]-t[1]));q.fillStyle='#4a4058';q.fillRect(Math.round(x1-(x1-x0)*.2),Math.round(t[1]),Math.max(1,Math.round((x1-x0)*.2)),Math.round(a[1]-t[1]));
     q.fillStyle='#9a90b0';q.fillRect(Math.round(x0-(x1-x0)*.15),Math.round(t[1]-2),Math.round((x1-x0)*1.3),3);q.fillStyle='#3a3248';q.fillRect(Math.round(x0-(x1-x0)*.1),Math.round(a[1]-2),Math.round((x1-x0)*1.2),2)}
-  // Bänke, von hinten nach vorne
-  for(let z=5.1;z>=2.35;z-=.55)for(const [xa,xb] of [[-3.3,-1],[1,3.3]]){const s0=KPj(xa,.45,z),s1=KPj(xb,.45,z),s2=KPj(xb,.45,z-.32),s3=KPj(xa,.45,z-.32);poly([s0,s1,s2,s3],'#7a4a2a');
-    const f0=KPj(xa,.45,z-.32),f1=KPj(xb,.45,z-.32),f2=KPj(xb,.12,z-.32),f3=KPj(xa,.12,z-.32);poly([f0,f1,f2,f3],'#5a3620');
-    const b0=KPj(xa,.45,z),b1=KPj(xb,.45,z),b2=KPj(xb,1.05,z),b3=KPj(xa,1.05,z);poly([b0,b1,b2,b3],'#6a4024');q.fillStyle='#9a6a40';q.fillRect(Math.round(Math.min(b3[0],b2[0])),Math.round(b3[1]),Math.round(Math.abs(b2[0]-b3[0])),1);
-    for(const xx of [xa,xb]){const l0=KPj(xx,0,z-.3),l1=KPj(xx,1.05,z);q.fillStyle='#3e2414';q.fillRect(Math.round(l0[0])-1,Math.round(l1[1]),2,Math.round(l0[1]-l1[1]))}}
-  // Altar mit Tuch, Kreuz, Kerzen
-  {const a=KPj(-.95,1,5.4),b=KPj(.95,0,5.4);q.fillStyle='#6a5a48';q.fillRect(Math.round(a[0]),Math.round(a[1]),Math.round(b[0]-a[0]),Math.round(b[1]-a[1]));q.fillStyle='#ece2cc';q.fillRect(Math.round(a[0]),Math.round(a[1]),Math.round(b[0]-a[0]),3);q.fillStyle='#c8a040';for(let x=Math.round(a[0])+2;x<b[0]-2;x+=3)q.fillRect(x,Math.round(a[1])+3,1,4);
-    const c0=KPj(0,1.75,5.5);q.fillStyle='#d8b048';q.fillRect(Math.round(c0[0])-1,Math.round(c0[1]),3,Math.round(a[1]-c0[1]));q.fillRect(Math.round(c0[0])-4,Math.round(c0[1])+3,9,2);q.fillStyle='#fff0a0';q.fillRect(Math.round(c0[0]),Math.round(c0[1]),1,Math.round(a[1]-c0[1]));
+  // Spitzbögen über den Säulen
+  for(const sx of [-1,1]){const zs=[1.955,3.25,4.55,5.85];for(let i=0;i<zs.length-1;i++){const pts=[];for(let k=0;k<=24;k++){const u=k/24,Z=zs[i]+(zs[i+1]-zs[i])*u,Y=3.3+1.15*(1-Math.pow(Math.abs(2*u-1),1.5));pts.push(KPj(sx*3.72,Y,Z))}
+      const lw=Math.max(1.5,7/zs[i]);q.lineJoin='round';q.strokeStyle='#4a4058';q.lineWidth=lw+2;q.beginPath();pts.forEach((p,i)=>i?q.lineTo(...p):q.moveTo(...p));q.stroke();q.strokeStyle='#9a90b0';q.lineWidth=lw;q.stroke();q.strokeStyle='#bcb2d0';q.lineWidth=Math.max(1,lw*.35);q.stroke()}
+    const top=[];for(const z of zs)top.push(KPj(sx*3.72,4.5,z));q.strokeStyle='#6e6484';q.lineWidth=2;q.beginPath();top.forEach((p,i)=>i?q.lineTo(...p):q.moveTo(...p));q.stroke()}
+  // Bänke, von hinten nach vorne: Sitz, dann die Rückenlehne auf der Seite zum Betrachter
+  for(let z=5.0;z>=2.35;z-=.55)for(const [xa,xb] of [[-3.3,-1],[1,3.3]]){const s0=KPj(xa,.45,z),s1=KPj(xb,.45,z),s2=KPj(xb,.45,z-.32),s3=KPj(xa,.45,z-.32);poly([s0,s1,s2,s3],'#8a5a34');
+    const r0=KPj(xa,.4,z-.32),r1=KPj(xb,.4,z-.32),r2=KPj(xb,1.1,z-.32),r3=KPj(xa,1.1,z-.32);poly([r0,r1,r2,r3],'#5e3a20');q.fillStyle='#8a5c36';q.fillRect(Math.round(Math.min(r3[0],r2[0])),Math.round(r3[1]),Math.round(Math.abs(r2[0]-r3[0])),2);
+    q.fillStyle='#4a2c16';const mid=KPj(xa,.75,z-.32),mid2=KPj(xb,.75,z-.32);q.fillRect(Math.round(Math.min(mid[0],mid2[0]))+2,Math.round(mid[1]),Math.round(Math.abs(mid2[0]-mid[0]))-4,1);
+    for(const xx of [xa,xb]){const l0=KPj(xx,0,z-.32),l1=KPj(xx,1.1,z-.32);q.fillStyle='#3e2414';q.fillRect(Math.round(l0[0])-1,Math.round(l1[1]),2,Math.round(l0[1]-l1[1]))}}
+  // Altar auf zwei Stufen, goldenes Retabel, hohe Leuchter
+  {const st=(y0,y1,xw,z0,z1,c1,c2)=>{const a=KPj(-xw,y1,z0),b=KPj(xw,y0,z0),t0=KPj(-xw,y1,z1),t1=KPj(xw,y1,z1);poly([t0,t1,KPj(xw,y1,z0),a],c1);q.fillStyle=c2;q.fillRect(Math.round(a[0]),Math.round(a[1]),Math.round(b[0]-a[0]),Math.round(b[1]-a[1]))};
+    st(0,.12,2.6,5.0,6,'#4e4858','#3a3444');st(.12,.24,2.0,5.3,6,'#56505f','#403a4a');
+    const rt=KPj(-1.15,2.9,5.9),rb=KPj(1.15,1.0,5.9);q.fillStyle='#8a6a24';q.fillRect(Math.round(rt[0]),Math.round(rt[1]),Math.round(rb[0]-rt[0]),Math.round(rb[1]-rt[1]));q.fillStyle='#d8b048';q.strokeStyle='#e8c860';
+    for(let k=0;k<3;k++){const x0=rt[0]+(rb[0]-rt[0])*(k/3)+2,w=(rb[0]-rt[0])/3-4,y0=rt[1]+4,h=rb[1]-rt[1]-8;q.fillStyle=k===1?'#3a5a9a':'#6a3a4a';q.fillRect(Math.round(x0),Math.round(y0),Math.round(w),Math.round(h));q.fillStyle='#e8c860';q.fillRect(Math.round(x0),Math.round(y0),Math.round(w),1);q.fillRect(Math.round(x0),Math.round(y0),1,Math.round(h));q.fillRect(Math.round(x0+w-1),Math.round(y0),1,Math.round(h));
+      q.fillStyle='#f0e0b0';q.fillRect(Math.round(x0+w/2)-1,Math.round(y0+h*.3),3,Math.round(h*.5));q.fillRect(Math.round(x0+w/2)-1,Math.round(y0+h*.2),3,3)}
+    const a=KPj(-1.05,1.05,5.45),b=KPj(1.05,.3,5.45);q.fillStyle='#6a5a48';q.fillRect(Math.round(a[0]),Math.round(a[1]),Math.round(b[0]-a[0]),Math.round(b[1]-a[1]));q.fillStyle='#ece2cc';q.fillRect(Math.round(a[0]),Math.round(a[1]),Math.round(b[0]-a[0]),4);q.fillStyle='#c8a040';for(let x=Math.round(a[0])+2;x<b[0]-2;x+=3)q.fillRect(x,Math.round(a[1])+4,1,5);
+    const c0=KPj(0,1.85,5.5);q.fillStyle='#d8b048';q.fillRect(Math.round(c0[0])-1,Math.round(c0[1]),3,Math.round(a[1]-c0[1]));q.fillRect(Math.round(c0[0])-4,Math.round(c0[1])+3,9,2);q.fillStyle='#fff0a0';q.fillRect(Math.round(c0[0]),Math.round(c0[1]),1,Math.round(a[1]-c0[1]));
+    for(const cx of [-1.5,1.5]){const f=KPj(cx,.3,5.3),k=KPj(cx,1.7,5.3);q.fillStyle='#b08a30';q.fillRect(Math.round(k[0])-1,Math.round(k[1]),2,Math.round(f[1]-k[1]));q.fillRect(Math.round(k[0])-3,Math.round(f[1])-2,6,2);q.fillStyle='#ece2cc';q.fillRect(Math.round(k[0])-1,Math.round(k[1])-6,2,6)}
     for(const cx of [-.7,.7]){const k=KPj(cx,1.3,5.45);q.fillStyle='#ece2cc';q.fillRect(Math.round(k[0])-1,Math.round(k[1]),2,Math.round(a[1]-k[1]))}}
   kirchePlatte(q,0,0,0,true);
   // Vignette
@@ -55,9 +66,12 @@ function kirchePlatte(g2,ox,oy,crack,stat){const P=kircheSlab().map(([x,y])=>[x+
 SCN.kirche=function(t){const first=t===undefined;t=t||0;if(bg.width!==320){bg.width=320;bg.height=180}if(!KIRCHE_BG)KIRCHE_BG=kircheMalen();g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(KIRCHE_BG,0,0);
   const el=(performance.now()-KI.t0)/1000,tm=performance.now()/1000;
   // Lichtstrahlen aus den Seitenfenstern auf den Boden
-  g.globalCompositeOperation='lighter';for(const [wx,wz] of KFENSTER){const sg=Math.sign(wx),w0=KPj(wx,5,wz-.35),w1=KPj(wx,5,wz+.35),w2=KPj(wx,3.7,wz+.35),f1=KPj(wx-sg*3.2,0,wz-1.0),f0=KPj(wx-sg*3.2,0,wz-1.7);const gr=g.createLinearGradient(w0[0],w0[1],f0[0],f0[1]);gr.addColorStop(0,'rgba(210,190,255,.16)');gr.addColorStop(1,'rgba(230,200,140,.03)');g.fillStyle=gr;g.beginPath();g.moveTo(...w0);g.lineTo(...w1);g.lineTo(...w2);g.lineTo(...f1);g.lineTo(...f0);g.closePath();g.fill()}g.globalCompositeOperation='source-over';
-  // Kerzen flackern
-  for(const cx of [-.7,.7]){const k=KPj(cx,1.3,5.45),h=2+Math.round(Math.sin(tm*9+cx*7)*1);g.fillStyle='#ffd27a';g.fillRect(Math.round(k[0])-1,Math.round(k[1])-h,2,h);g.fillStyle='#fff6d0';g.fillRect(Math.round(k[0])-1,Math.round(k[1])-1,1,1)}
+  g.globalCompositeOperation='lighter';const fc=['200,160,255','255,190,120','150,190,255','255,150,150','170,230,170','255,220,130'];KFENSTER.forEach(([wx,wz],i)=>{const sg=Math.sign(wx),w0=KPj(wx,5.7,wz-.3),w1=KPj(wx,5.7,wz+.3),w2=KPj(wx,4.6,wz+.3),w3=KPj(wx,4.6,wz-.3),f1=KPj(wx*.25,0,wz-.8),f0=KPj(wx*.25,0,wz-1.6);
+    const gr=g.createLinearGradient(w0[0],w0[1],f0[0],f0[1]),fl=.85+.15*Math.sin(tm*.7+i);gr.addColorStop(0,`rgba(${fc[i]},${(.22*fl).toFixed(3)})`);gr.addColorStop(1,`rgba(${fc[i]},${(.06*fl).toFixed(3)})`);g.fillStyle=gr;g.beginPath();g.moveTo(...w0);g.lineTo(...w1);g.lineTo(...w2);g.lineTo(...f1);g.lineTo(...f0);g.lineTo(...w3);g.closePath();g.fill()});
+  {const a=KPj(0,3.5,5.95),gr=g.createRadialGradient(a[0],a[1],2,a[0],a[1],60);gr.addColorStop(0,'rgba(255,220,170,.18)');gr.addColorStop(1,'rgba(255,220,170,0)');g.fillStyle=gr;g.fillRect(a[0]-60,a[1]-60,120,120)}
+  g.globalCompositeOperation='source-over';
+  // Kerzen: ruhiges Flackern der Farbe, nicht der Höhe
+  for(const [cx,cy,cz] of [[-.7,1.3,5.45],[.7,1.3,5.45],[-1.5,1.7,5.3],[1.5,1.7,5.3]]){const k=KPj(cx,cy,cz),f=Math.sin(tm*6+cx*9)>.2;g.fillStyle=f?'#ffd27a':'#ffbe5a';g.fillRect(Math.round(k[0])-1,Math.round(k[1])-(cy>1.5?9:3),2,3);g.fillStyle='#fff6d0';g.fillRect(Math.round(k[0])-1,Math.round(k[1])-(cy>1.5?8:2),1,1)}
   // Staub im Licht
   for(let i=0;i<26;i++){const x=(i*47+tm*3*(i%3+1))%320,y=(i*29+tm*2*(i%4+1))%140+10;g.fillStyle=`rgba(230,220,255,${.25+.2*Math.sin(tm+i)})`;g.fillRect(Math.round(x),Math.round(y),1,1)}
   // Grabplatte: Stösse, Risse, Bruch
