@@ -84,9 +84,11 @@ function igEP3(t,s,st,pos,besucht){if(bg.width!==960){bg.width=960;bg.height=540
     const i=(py*VW+px)*4;if(!hit){D[i]=4;D[i+1]=3;D[i+2]=3;D[i+3]=255;continue}
     let lo=tt-.045,hi=tt;for(let k=0;k<5;k++){const m=(lo+hi)/2;if(igFrei3(eye[0]+dx*m,eye[1]+dy*m,eye[2]+dz*m))lo=m;else hi=m}
     const hx=eye[0]+dx*hi,hy=eye[1]+dy*hi,hz=eye[2]+dz*hi,fx0=eye[0]+dx*lo,fy0=eye[1]+dy*lo,horiz=!igFrei3(fx0,fy0,hz),L=licht(hx,hy,hz,hi);let col;
-    if(horiz&&dz<0){col=igBoden(hx,hy,hi,1,false,t)}
+    if(horiz&&dz<0){col=igBoden(hx,hy,hi,1,false,t);const nose=[[.17,0],[-.17,0],[0,.17],[0,-.17]].some(([a,b])=>igFrei3(hx+a,hy+b,hz-.08));if(nose){const k=igKorn(hx,hy);col=[150*k,138*k,118*k];const ex=Math.min(((hx*6)%1+1)%1,1-((hx*6)%1+1)%1,((hy*6)%1+1)%1,1-((hy*6)%1+1)%1);if(ex<.12)col=[176,164,140]}}
     else if(horiz){const n=igTexAt(igTexBoden(),hi<1.6?1:hi<3?2:3,hx/4+.37,hy/4+.61);col=[n[0]*.6,n[1]*.58,n[2]*.56]}
-    else{const lv=hi<1.4?0:hi<2.8?1:hi<4.5?2:3;col=igTexAt(igTexWand(),lv,(hx*1.31+hy*1.73)/2,((hz%1)+1)%1*.999)}
+    else{const lv=hi<1.4?0:hi<2.8?1:hi<4.5?2:3,stufe=igFrei3(hx+dx*.04,hy+dy*.04,hz+.17)&&!igFrei3(hx+dx*.04,hy+dy*.04,hz);
+      if(stufe){const fv=((hz*6)%1+1)%1,k=igKorn((hx*1.31+hy*1.73)*.5,hz*.5);col=[128*k,116*k,98*k];if(fv>.82)col=[164,150,126];else if(fv<.14)col=[70,62,52]}
+      else{col=igTexAt(igTexWand(),lv,(hx*1.31+hy*1.73)/2,((hz%1)+1)%1*.999);col=[col[0]*1.04+4,col[1]*1.0+1,col[2]*.92];if(lv<3)col=igLoculi((hx*1.31+hy*1.73)/1.1,((hz%1)+1)%1,col,hi)}}
     if(LT&&horiz&&dz>0&&Math.hypot(hx-LT[0],hy-LT[1])<.16)col=[255,244,214];
     let o=igTon(col,L,px,py);if(LT){const wx=LT[0]-eye[0],wy=LT[1]-eye[1],d2=dx*dx+dy*dy;if(d2>1e-6){const ts=(wx*dx+wy*dy)/d2;if(ts>0&&ts<hi){const ds=Math.hypot(wx-dx*ts,wy-dy*ts);if(ds<.2){const zz=eye[2]+dz*ts,kk=(1-ds/.2)*Math.min(1,Math.max(0,(zz-LT[2]+.6)/1.2))*.55;o=[o[0]+(255-o[0])*kk,o[1]+(240-o[1])*kk,o[2]+(205-o[2])*kk]}}}}if(vio){const w=vio*.55;o=[o[0]*(1-.1*w)+30*w*L,o[1]*(1-.16*w)+18*w*L,o[2]*(1+.2*w)+40*w*L]}D[i]=o[0];D[i+1]=o[1];D[i+2]=o[2];D[i+3]=255}
   x2.putImageData(im,0,0);g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.fillStyle='#120e0c';g.fillRect(0,0,960,540);const hk=GI.hack?Math.max(0,1-(performance.now()-GI.hack)/1800):0;g.drawImage(c,0,0,VW,VH,(GI.wackel>0?Math.sin(t*3)*6:0)+(hk?Math.sin(performance.now()/30)*6*hk:0),hk?Math.cos(performance.now()/27)*4*hk:0,600,540);
@@ -129,3 +131,13 @@ function igEP3karte(t,s,st,pos,besucht,yaw){g.setTransform(1,0,0,1,0,0);const X0
 function igPruefenB(r){const s=igS(),st=IG_STEPS[s.irr];if(!st||GI.anim)return;const ok=r.every((x,i)=>Math.abs(x-st.rst[i])<1e-9);
   if(ok){$('igRes').innerHTML=_`<p class="verdict ok">Klick! Das Schloss springt auf.</p>`;igPruefen(st.v.slice())}
   else{$('igRes').innerHTML=_`<p class="verdict no">Das Schloss klemmt.</p>`;const w=[0,1,2].map(i=>r[0]*st.ba[i]+r[1]*st.bb[i]+r[2]*st.bc[i]);igPruefen(w.every(isFinite)?w:[1,1,0],true)}}
+
+// Loculi wie in den Katakomben: zwei Reihen Grabnischen in der Tuffwand, manche offen mit Knochen, manche verschlossen
+function igLoculi(u,v,base,d){const cell=Math.floor(u),fu=u-cell,row=v<.47?0:1,v0=row?.58:.2,v1=row?.76:.38;if(v<v0-.03||v>v1+.03)return base;const id=hsh(cell*3+row,Math.floor(u*.13)+17),w0=.22,w1=.78;
+  if(fu<w0-.04||fu>w1+.04)return base;const inn=fu>w0&&fu<w1&&v>v0&&v<v1;
+  if(!inn){const top=v>v1;return top?[base[0]*.55,base[1]*.55,base[2]*.55]:[base[0]*1.18,base[1]*1.16,base[2]*1.12]}
+  const nu=(fu-w0)/(w1-w0),nv=(v-v0)/(v1-v0);
+  if(id<.15){let c=[118,110,94];if(Math.abs(nv-.45)<.06&&nu>.3&&nu<.7)c=[96,66,54];if(nu<.05||nu>.95||nv<.08||nv>.92)c=[92,84,70];return c}
+  const dep=Math.min(nu,1-nu,nv)*2.2;let c=[38+dep*30,30+dep*24,24+dep*18];if(nv>.92)c=[c[0]*.6,c[1]*.6,c[2]*.6];
+  if(id>.72&&nv<.45){const sk=Math.hypot((nu-.3)*2.2,(nv-.25)*3)<.28;if(sk)c=nv>.2&&Math.abs(nu-.26)<.03?[40,32,26]:[200,188,160];else if(nv<.14&&nu>.4&&nu<.85)c=[184,172,146]}
+  return c}
