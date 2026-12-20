@@ -184,15 +184,29 @@ function zettelPapier(){if(ZPAP)return ZPAP;const W=560,H=400,c=document.createE
     if(hsh(Math.floor(x/3),Math.floor(y/3))>.996)v*=.7;
     const st=ring+inr*.25;const r=232*v*(1-.1*st),g=212*v*(1-.05*burn)*(1-.2*st),b=165*v*(1-.18*burn)*(1-.38*st);D[i]=r;D[i+1]=g;D[i+2]=b;D[i+3]=255}
   q.putImageData(im,0,0);ZPAP=c.toDataURL();return ZPAP}
-// Zettel von Knochen-Ben: Hinweis zur Lage der Platten, ohne die Rechnung zu verraten
+// Rückseite des Zettels: Bleistiftskizze der Zelle mit Kreuz auf der Pritsche und Stollen unter den Bodenplatten (keine Schrift)
+function zettelRueck(){const k='#3e352c';return `<svg viewBox="70 30 550 400" aria-label="${_`Bleistiftskizze der Zelle`}" fill="none" stroke="${k}" stroke-linecap="round" stroke-linejoin="round">
+<path d="M150 90 L382 88 L384 312 L148 314 Z" stroke-width="2.4"/><path d="M153 93 L379 92 L381 309 L151 311" stroke-width=".8" opacity=".45"/>
+<path d="M384 130 L402 130 M384 160 L402 160 M384 190 L402 190 M384 220 L402 220 M384 250 L402 250 M402 122 L402 258" stroke-width="1.7"/>
+<path d="M166 108 L246 106 L247 150 L167 152 Z" stroke-width="1.9"/><path d="M172 118 L240 117 M172 128 L240 127 M172 138 L240 137" stroke-width=".8" opacity=".55"/>
+<path d="M196 124 L216 142 M216 122 L195 143" stroke-width="2.8"/>
+<path d="M200 96 Q260 99 340 94" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/><path d="M330 90 q8 9 16 0" stroke-width="1.3" opacity=".6"/>
+<g transform="translate(0 26)"><path d="M212 214 L300 214 L300 262 L212 262 Z" stroke-width="1.5" stroke-dasharray="5 3"/>
+<path d="M300 238 Q360 236 410 232 L452 210 Q480 196 500 206 L540 186" stroke-width="2.1"/><path d="M300 246 Q360 246 414 242 L456 220 Q482 208 502 216 L542 196" stroke-width="2.1"/>
+<path d="M452 214 L470 262 L476 300 M462 222 L480 260 L488 296" stroke-width="1.9"/>
+<path d="M540 186 L562 176 M542 196 L566 188" stroke-width="1.6" opacity=".55"/><path d="M566 182 L588 172 M568 190 L590 182" stroke-width="1.2" opacity=".3"/>
+<path d="M476 300 L480 330 M488 296 L494 326" stroke-width="1.4" opacity=".45"/><path d="M480 330 L482 350 M494 326 L498 346" stroke-width="1" opacity=".22"/></g>
+<path d="M420 120 q30 -18 60 2 q14 10 -6 18" stroke-width=".8" opacity=".3"/><path d="M140 360 L220 356 M150 372 L196 370" stroke-width=".8" opacity=".25"/></svg>`}
+// Zettel von Elias Rook
 function zettelZeigen(){let o=$('zZet');if(o)o.remove();o=document.createElement('div');o.id='zZet';o.setAttribute('role','dialog');o.setAttribute('aria-label',_`Zettel`);
-  o.innerHTML=`<div class="zZp" style="background-image:url(${zettelPapier()})"><p style="rotate:-1deg">${_`Ich habe verstanden, was die Zeichen an der Wand bedeuten, die meine Vorgänger hinterlassen haben...`}</p><p style="rotate:.6deg;margin-left:.6em">${_`Nur das letzte Rätsel habe ich nie lösen können.`}</p><p style="rotate:-.4deg">${_`Ich hoffe, du machst es besser als ich. Wer auch immer du bist.`}</p><p class="zZs">Elias Rook</p></div><button class="zZb">${_`Zettel einstecken`}</button>`;
-  (document.getElementById('stage')||document.body).appendChild(o);const b=o.querySelector('.zZb');b.onclick=()=>o.remove();b.focus();
+  o.innerHTML=`<div class="zZp" style="background-image:url(${zettelPapier()})"><p style="rotate:-1deg">${_`Ich habe verstanden, was die Zeichen an der Wand bedeuten, die meine Vorgänger hinterlassen haben...`}</p><p style="rotate:.6deg;margin-left:.6em">${_`Nur das letzte Rätsel habe ich nie lösen können.`}</p><p style="rotate:-.4deg">${_`Ich hoffe, du machst es besser als ich. Wer auch immer du bist.`}</p><p class="zZs">Elias Rook</p></div><div class="zZp zZr" style="background-image:url(${zettelPapier()});display:none">${zettelRueck()}</div><div class="zZk">${S().ohnePlan||S().notizbuch?`<button class="zZb zZu">${_`Umdrehen`}</button>`:''}<button class="zZb zZe">${_`Zettel einstecken`}</button></div>`;
+  (document.getElementById('stage')||document.body).appendChild(o);const b=o.querySelector('.zZe');b.onclick=()=>o.remove();b.focus();
+  const u=o.querySelector('.zZu'),vs=o.querySelector('.zZp:not(.zZr)'),rs=o.querySelector('.zZr');if(u)u.onclick=()=>{const zur=rs.style.display==='none';const a=zur?vs:rs,n=zur?rs:vs;a.style.transition='transform .25s';a.style.transform='rotate(-2.5deg) scaleX(0)';setTimeout(()=>{a.style.display='none';a.style.transform='';n.style.display='';n.style.transform='rotate(-2.5deg) scaleX(0)';requestAnimationFrame(()=>{n.style.transition='transform .25s';n.style.transform=''});u.textContent=zur?_`Vorderseite`:_`Umdrehen`;if(typeof splay==='function')splay('schere',.08,.7)},250)};
   if(typeof splay==='function')splay('schere',.12,.6)}
 (function(){const st=document.createElement('style');st.textContent=`#zZet{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqh;background:#0009;container-type:size}
 .zZp{position:relative;width:min(60%,540px);aspect-ratio:560/400;box-sizing:border-box;background-size:100% 100%;color:#2a170a;padding:5.5cqh 5.5cqh 4cqh;transform:rotate(-2.5deg);font:400 3.2cqh/1.75 'Homemade Apple',cursive;filter:drop-shadow(0 5px 3px #000a);text-shadow:0 0 .5px #2a170aaa}
 .zZp p:nth-child(2){color:#33200f}
-.zZp p{margin:.35em 0;position:relative}.zZs{text-align:right;font-size:1.15em;rotate:-4deg;margin-top:.6em!important}#zZet .zZb{font:400 2.6cqh/1.2 var(--px);padding:1.4cqh 2.4cqh;min-height:0;background:#d8a840;color:#2a1408;border:2px solid #8a6a30;border-radius:4px;box-shadow:none;cursor:pointer}
+.zZp p{margin:.35em 0;position:relative}.zZk{display:flex;gap:2cqh}.zZr svg{position:absolute;inset:6% 5%;width:90%;height:88%}.zZs{text-align:right;font-size:1.15em;rotate:-4deg;margin-top:.6em!important}#zZet .zZb{font:400 2.6cqh/1.2 var(--px);padding:1.4cqh 2.4cqh;min-height:0;background:#d8a840;color:#2a1408;border:2px solid #8a6a30;border-radius:4px;box-shadow:none;cursor:pointer}
 .zSch{position:absolute;left:50%;bottom:-1%;width:62%;height:6%;transform:translateX(-78%) skewX(35deg);background:radial-gradient(ellipse at center,rgba(0,0,0,.5),rgba(0,0,0,0) 70%);pointer-events:none;z-index:-1}
 #stage.zshake{animation:shk .22s infinite}
 #stage .quest{z-index:9}#stage .tag{z-index:8}
@@ -247,7 +261,7 @@ ENTER.zelle=function(){const s=S();layer.classList.add('night');
   {const P4=[wP(-ZR.W,1.16,.84),wP(-ZR.W,1.36,.84),wP(-ZR.W,1.36,.62),wP(-ZR.W,1.16,.62)],xs=P4.map(p=>p[0]),ys=P4.map(p=>p[1]);ZFEN=[Math.floor(Math.min(...xs))-2,Math.floor(Math.min(...ys))-2,Math.ceil(Math.max(...xs)-Math.min(...xs))+4,Math.ceil(Math.max(...ys)-Math.min(...ys))+4]}
   hot(ZFEN[0],ZFEN[1],ZFEN[2],ZFEN[3],'Fenster',()=>say(me_(),_`Ein kleines vergittertes Fenster. Draussen scheint der Mond, und das Meer rauscht.`));
   hot(14,144,24,26,'Eimer',()=>say(me_(),_`Igitt. Darüber denke ich lieber nicht nach.`));
-  hot(36,86,52,64,'Pritsche',()=>say(me_(),_`Eine harte Pritsche mit einem Strohsack. Mein Bett für heute Nacht. Es piekst.`));
+  hot(36,86,52,64,'Pritsche',()=>{const s=S();if(s.notizbuch||!TESTLAUF||!s.ohnePlan){say(me_(),s.notizbuch?_`Die harte Pritsche. Hier hatte Elias sein Notizbuch versteckt.`:_`Eine harte Pritsche mit einem Strohsack. Mein Bett für heute Nacht. Es piekst.`);return}say(me_(),_`Eine harte Pritsche mit einem Strohsack. Es piekst... und es raschelt. Da steckt etwas im Stroh!`,[[_`Nachsehen`,()=>{s.notizbuch=true;save();hud();toast(ICON.notizbuch,_`Eingesteckt`,_`Elias' Notizbuch`);say(me_(),_`Ein abgegriffenes <b>Notizbuch</b>. Auf dem Umschlag steht: <i>Elias Rook</i>. Darin: eine Karte von Stollen unter dem Gefängnis, Pfeile, Rechnungen. Die letzten Seiten sind voller durchgestrichener Zahlen.`)}],[_`Lieber nicht`,()=>say(me_(),_`Wer weiss, was da drin wohnt.`)]])});
   hot(42,150,34,22,'Teller und Krug',()=>say(me_(),_`Eine Brotkruste, hart wie Stein, und ein Krug mit abgestandenem Wasser. Na, guten Appetit.`));
   hot(226,56,24,34,'Fesseln',()=>say(me_(),_`Rostige Fussfesseln. Zum Glück hat man mir die erspart.`));
   hot(198,34,46,16,'Strichkalender',()=>say(me_(),_`Jemand hat hier die Tage gezählt. Siebzehn Striche... und dann nicht mehr.`));
@@ -417,7 +431,7 @@ function rueckBild(cb){const p=P();if(!p||!LPC.ok){cb(null);return}const e=Objec
     for(let y=top;y<Math.min(60,top+19);y++)for(let x=8;x<40;x++){const i=px(x,y);if(D[i+3]<200)continue;const l=D[i]+D[i+1]+D[i+2];if(l<70)continue;const f=.82+.28*(1-(y-top)/19)+(hsh(x,y)-.5)*.12;D[i]=hair[0]*f;D[i+1]=hair[1]*f;D[i+2]=hair[2]*f}
     q.putImageData(d,0,0);const u=c.toDataURL();RUECK.set(key,u);cb(u)};
   const e2=Object.assign({},DEF,p.eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e2[cat]))e2[cat]=DEF[cat];im.src=strip(e2)}
-function labyrinthRein(){if(busy||!PL)return;busy=true;const lx=GHOLE.x0+15;
+function labyrinthRein(){if(busy||!PL)return;if(TESTLAUF&&typeof igAufgabe==='function'&&!S().notizbuch){S().ohnePlan=true;save();say(me_(),_`Unten zweigen die Stollen in alle Richtungen ab. Ohne Plan verirre ich mich hier unten.`);return}busy=true;const lx=GHOLE.x0+15;
   gGehe(lx,()=>rueckBild(rb=>{say(me_(),_`Also los. Die Leiter knarrt... hoffentlich hält sie.`);PL.style.transform='translateX(-50%)';PL.dataset.noanim=1;PL.classList.remove('walk');if(rb){PL.style.backgroundImage=`url(${rb})`;PL.style.backgroundSize='100% 100%';PL.style.backgroundPosition='0 0'}const l=$('gLat'),y0=GL.py,T0=performance.now(),D=4200;
     if(typeof splay==='function')splay('leiter',.38);
     // Sprosse für Sprosse hinab, die Kamera schwenkt mit nach unten in den Schacht
@@ -438,3 +452,5 @@ if(typeof TRACKS!=='undefined'){TRACKS.geheimgang={bpm:40,spb:2,echo:true,parts:
   {inst:'drone',vol:.06,...parse(['. . . . 45 - - -','- - - - - - - -','- - - - - - - -','- - - - - - . .','. . . . 41 - - -','- - - - - - . .','. . . . 40 - - -','- - - - - - . .'])},
   {inst:'musicbox',vol:.11,drips:true,...parse(['. . . . . . . .','. . 81 . 77 . 76 .','73 - - . . . . .','. . . . . . . .','. . . . . . . .','. . 74 . 77 . 82 .','81 - - . . . . .','. . . . . . . .'])},
   {kicks:[0],bar:16,vol:.05,len:64}]}}
+
+if(typeof pix==='function')ICON.notizbuch=pix(12,12,R=>{R(2,1,8,10,'#5a3420');R(3,2,6,8,'#7a4a2c');R(2,1,1,10,'#3a2010');R(9,2,1,8,'#e8dcc0');R(4,4,4,1,'#c8a878');R(4,6,3,1,'#c8a878');R(7,9,2,3,'#a02a24')});

@@ -65,7 +65,7 @@ function igEPdeko(G,s){if(igEPdeko.k===IG_N)return igEPdeko.L;const L=[],eb=s.ir
   igEPdeko.k=IG_N;igEPdeko.L=L;return L}
 // Pixel-Sprites für die Ich-Perspektive (einmal erzeugt): Farbe je Pixel, 0 = durchsichtig, e = leuchtet selbst
 const IGSP={};
-function igSpr(name){if(IGSP[name])return IGSP[name];const def=IGSPDEF[name];const w=def.w,h=def.h,px=new Array(w*h).fill(null);
+function igSpr(name){if(IGSP[name])return IGSP[name];if(IGSPC[name]){const c=IGSPC[name](),w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data,px=new Array(w*h).fill(null);for(let i=0;i<w*h;i++)if(d[i*4+3]>127)px[i]={c:[d[i*4],d[i*4+1],d[i*4+2]],e:false};return IGSP[name]={w,h,px,frames:1}}const def=IGSPDEF[name];const w=def.w,h=def.h,px=new Array(w*h).fill(null);
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)px[y*w+x]=def.f(x,y,w,h);return IGSP[name]={w,h,px,frames:def.frames||1}}
 const IGP={k:[24,16,12],w:[72,46,26],W:[112,72,40],L:[150,100,56],l:[184,132,78],i:[44,44,52],I:[84,84,96],J:[132,132,146],s:[58,52,46],S:[96,88,78],T:[132,122,108],U:[166,156,140],b:[170,160,136],B:[214,204,178],c:[96,52,30],C:[140,80,44],D:[182,112,62],g:[200,160,70],f:[255,140,40],F:[255,200,80],G:[255,246,200],h:[200,168,140],H:[226,196,166],r:[110,40,30]};
 const sp=c=>c?{c:IGP[c],e:'fFG'.includes(c)}:null;
@@ -83,14 +83,18 @@ const IGSPDEF={
    const bones=[[1,7,9,5],[3,8,10,8],[0,4,6,7],[5,6,14,8]];for(const [x0,y0,x1,y1] of bones){const L=Math.hypot(x1-x0,y1-y0),u=Math.max(0,Math.min(1,((x-x0)*(x1-x0)+(y-y0)*(y1-y0))/(L*L))),d=Math.hypot(x0+u*(x1-x0)-x,y0+u*(y1-y0)-y);if(d<.7||((u===0||u===1)&&d<1.2))return sp(u<.5?'B':'b')}return null}},
  leuchter:{w:9,h:20,frames:3,f:(x,y,w,h)=>{if(y>=17)return (x>=1&&x<=7)?sp(y===17?'J':'I'):null;if(y>=7&&x===4)return sp('I');if(y===7&&x>=2&&x<=6)return sp('I');if(y>=3&&y<7&&x>=3&&x<=5)return sp(x===3?'B':'b');if(y<3&&x===4)return sp(y===0?'G':'F');return null}},
  fackel:{w:7,h:20,frames:3,f:(x,y,w,h)=>{if(y>=17&&y<19&&x>=1&&x<=5)return sp('i');if(y>=9&&y<17&&(x===3||x===4))return sp(x===3?'L':'w');if(y>=7&&y<9&&x>=2&&x<=5)return sp('i');return null}},
- pfeiler:{w:12,h:42,f:(x,y,w,h)=>{const kap=y<4,bas=y>h-5;if(kap||bas){if(y===0||y===h-1)return sp('k');return sp(y===1||y===h-4?'U':'T')}if(x<2||x>w-3)return null;if(x===2||x===w-3)return sp('k');
-   const j=(y-4)%9===0;if(j)return sp('s');const r=(x-2)/(w-5);return sp(r<.3?'U':r<.65?'T':'S')}},
+ pfeiler:{w:16,h:58,f:(x,y,w,h)=>{const c=x+.5-w/2;
+   if(y<8){const hw=y<2?8:y<4?7.4:6-(y-4)*.6;if(Math.abs(c)>hw)return null;if(y===0||Math.abs(c)>hw-1)return sp('k');if(y<2)return sp(c<0?'U':'T');const lf=(Math.floor((x+y)/2)%2);return sp(lf?'T':'S')}
+   if(y>h-7){const hw=y>h-3?8:y>h-5?7:5.6;if(Math.abs(c)>hw)return null;if(y===h-1||Math.abs(c)>hw-1)return sp('k');return sp(y===h-6||y===h-4?'U':c<0?'T':'S')}
+   if(Math.abs(c)>5)return null;if(Math.abs(c)>4.2)return sp('k');const f=c/4.2,sh=[-.62,0,.62].map(m=>Math.abs(f-m));const m=Math.min(...sh);if(m>.25)return sp('s');return sp(f<-.3?'U':f<.2?'T':'S')}},
  leiter:{w:10,h:34,f:(x,y,w,h)=>{if(x===1||x===8)return sp(x===1?'L':'w');if(x===0||x===9)return sp('k');if(y%5===2&&x>1&&x<8)return sp('W');if(y%5===3&&x>1&&x<8)return sp('w');return null}},
  truemmer:{w:48,h:26,f:(x,y,w,h)=>{const top=26-(19*Math.exp(-(((x-23)/11)**2))+7*Math.exp(-(((x-8)/5)**2))+8*Math.exp(-(((x-39)/5)**2)));if(y<top)return null;
    if(Math.abs((y-6)-(x-12)*.42)<1.3&&x>10&&x<40&&y>top+1)return sp(Math.abs((y-6)-(x-12)*.42)<.5?'L':'w');
    const row=Math.floor(y/4),ox=(row%2)*3,cx=Math.floor((x+ox)/6),id=hsh(cx*7+3,row*5+1),fx=(x+ox)%6,fy=y%4;if(y<top+1)return sp('k');
    if(fx===5||fy===3)return sp(id>.5?'k':'s');if(fx===0||fy===0)return sp(id>.7?'B':'U');return sp(id>.66?'T':id>.33?'S':'b')}},
- sarkophag:{w:24,h:12,f:(x,y,w,h)=>{if(x===0||x===w-1||y===0||y===h-1)return sp('k');if(y<3)return sp(y===1?'U':'T');if(y===3)return sp('s');if(x>=10&&x<=13&&y>=5&&y<=9||y===6&&x>=8&&x<=15)return sp('s');return sp(x<4?'U':x>w-5?'S':'T')}}};
+ sarkophag:{w:34,h:16,f:(x,y,w,h)=>{if(y<6){if(y===0&&(x<2||x>w-3))return null;if(y===0||x===0||x===w-1)return sp('k');
+     const body=y>=1&&y<=3&&x>8&&x<w-6,head=Math.hypot(x-6.5,y-2.2)<2.1;if(head)return sp(x<7?'B':'b');if(body){if(Math.abs(x-w/2)<1)return sp('T');return sp(y===1?'B':'b')}if(x>w-6&&x<w-2&&y>=1&&y<=3)return sp('U');return sp(y===5?'s':y===1?'U':'T')}
+   if(x===0||x===w-1||y===h-1)return sp('k');if(y===6)return sp('s');const ax=(x-2)%8,ar=y-8;if(x>=2&&x<w-2&&ar>=0&&ar<6){const cx=ax-3.5;if(ax===0||ax===7)return sp('T');const top=Math.abs(cx)*.9;if(ar>top&&Math.abs(cx)<3)return sp(ar>4?'s':'S');if(Math.abs(ar-top)<.8&&Math.abs(cx)<3.5)return sp('U')}return sp(x<3?'U':x>w-4?'S':'T')}}};
 // Flamme (eigene Animation) für Fackel und Leuchter
 const igFlamme=(u,v,t)=>{const wob=Math.sin(t*1.9+v*7)*.08+Math.sin(t*3.7)*.04,fw=.42*Math.pow(1-v,.5)*(v>.85?(1-v)*6:1);const d=Math.abs(u-.5-wob*(1-v));if(d>fw)return null;return d<fw*.35&&v>.25?[255,246,200]:d<fw*.7?[255,200,80]:[255,140,40]};
 // Bodenstruktur: Felsboden, Katakombenpflaster, Kryptaplatten; Details verschwinden mit der Entfernung
@@ -130,17 +134,21 @@ function igEP(t,s,st,pos,besucht,first){
       if(y>=top&&y<bot&&hit){const v=(y-top)/lh;const lv=lh>110?0:lh>55?1:lh>27?2:3;let w0=eb===2?igEPkata(u,v,hx,hy):inKr?igEPgew(u,v,hx,hy):balk?[92+20*hsh(cx,1),62,36]:igEPfels(u,v,hx,hy,t,lv);if(eb===2||inKr||balk){const kk=lv<2?igKorn((hx*1.31+hy*1.73)*.5,v*.5):1;w0=[w0[0]*kk,w0[1]*kk,w0[2]*kk]}if(balk&&v<.05)w0=[60,40,24];col=igTon(w0,L,cx,y)}
       else if(y>=bot||(!hit&&y>hz)){const rd=VH*.36/(y-hz+.5),dd=rd/cosr,wx=pos[0]+dx*dd,wy=pos[1]+dy*dd;col=igTon(igBoden(wx,wy,dd,eb,IG_SEE&&igInPoly([wx,wy],IG_SEE),t),licht(wx,wy,dd),cx,y);
         for(const r of RS){const ex=wx-r[0],ey=wy-r[1],tq=(ex*r[2]+ey*r[3])/r[4];if(tq<0||tq>1)continue;const dq=Math.abs(ex*r[3]-ey*r[2])/Math.sqrt(r[4]);if(dq<.1){if(tq<=r[5]){const fz=hsh(Math.floor(wx*24)+(t>>1),Math.floor(wy*24));col=fz>.78?[255,236,160]:fz>.45?[255,170,60]:fz>.18?[214,86,28]:[96,32,14]}else col=[col[0]*.4,col[1]*.4,col[2]*.4]}else if(dq<.2&&tq<=r[5])col=[Math.min(255,col[0]*1.5+40),Math.min(255,col[1]*1.3+18),col[2]]}}
-      else if(y<top){const rd=VH*.36/(hz-y+.5),dd=rd/cosr,wx=pos[0]+dx*dd,wy=pos[1]+dy*dd,n=igTexAt(igTexBoden(),dd<1.6?1:dd<3?2:3,wx/4+.37,wy/4+.61);let cc=[n[0]*.6,n[1]*.58,n[2]*.56];
-        if(KRV&&igInPoly([wx,wy],IG_SEE,.3)){const fa=((wx+wy)*.6%1+1)%1,fb=((wx-wy)*.6%1+1)%1,ra=Math.min(fa,1-fa),rb=Math.min(fb,1-fb);if(ra<.05&&rb<.05)cc=[150,128,96];else if(ra<.022||rb<.022)cc=[118,106,92];else if(ra<.04||rb<.04)cc=[70,62,54];else cc=[cc[0]*1.1,cc[1]*1.08,cc[2]*1.08]}
-        col=igTon(cc,licht(wx,wy,dd)*(KRV?.85:.6),cx,y)}
+      else if(y<top){const rd=VH*.36/(hz-y+.5),dd=rd/cosr,wx=pos[0]+dx*dd,wy=pos[1]+dy*dd;let vd=null;
+        if(KRV&&igInPoly([wx,wy],IG_SEE,.3)){const sl=1/rd,rmax=Math.min(hit?perp:9,1.9/sl);let r0=rd,r1=null;for(let r=rd;r<rmax;r+=.07){const q=r/cosr;if(r*sl>=igGewZ(pos[0]+dx*q,pos[1]+dy*q)){r1=r;break}r0=r}
+          if(r1!==null){for(let k=0;k<4;k++){const m=(r0+r1)/2,q=m/cosr;if(m*sl>=igGewZ(pos[0]+dx*q,pos[1]+dy*q))r1=m;else r0=m}const q=r1/cosr,px=pos[0]+dx*q,py=pos[1]+dy*q;vd=igTon(igGewF(px,py),licht(px,py,q)*.92,cx,y)}
+          else if(hit){const hh=(1/sl>0?(perp*sl-1):0),w=igEPgew(u,.03,hx,hy),k2=Math.max(.35,1-hh*.5);vd=igTon([w[0]*k2,w[1]*k2,w[2]*k2],L*.9,cx,y)}}
+        if(vd)col=vd;else{const n=igTexAt(igTexBoden(),dd<1.6?1:dd<3?2:3,wx/4+.37,wy/4+.61);col=igTon([n[0]*.6,n[1]*.58,n[2]*.56],licht(wx,wy,dd)*.6,cx,y)}}
       if(vio>.01){const w=vio*.55;col=[col[0]*(1-.1*w)+30*w,col[1]*(1-.16*w)+18*w,col[2]*(1+.2*w)+40*w]}D[i]=col[0];D[i+1]=col[1];D[i+2]=col[2];D[i+3]=255}}
   // Billboards: Leiter, Ausstattung, Pfeiler, Trümmer
   const bills=[];if(IG_N.S)bills.push({p:[IG_N.S[0]-.58,IG_N.S[1]-.58],h:1.05,w:.34,art:'leiter'});for(const d of deko){continue;if(d.art==='kreide'&&!besucht.has(d.k)&&d.k!==(st&&st.at))continue;bills.push(d)}
-  if(IG_SEE&&s.irr>=igKr()){for(const k of ['P','Q','R'])bills.push({p:IG_N[k],h:1.38,w:.4,art:'pfeiler',k});if(s.irr===igKr()){bills.push({p:IG_N.E,h:.9,w:1.5,art:'truemmer'});for(const [a,b,f] of rinne){const L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let q=.15;q<L*f;q+=.32)bills.push({p:[a[0]+(b[0]-a[0])*q/L,a[1]+(b[1]-a[1])*q/L],h:.16+.08*hsh(Math.floor(q*10),3),w:.09,art:'flamm',ph:q*5})}}else bills.push({p:IG_N.E,h:1.38,w:.4,art:'pfeiler',k:'E'})
+  if(IG_SEE&&s.irr>=igKr()){for(const k of ['P','Q','R'])bills.push({p:IG_N[k],h:1.2,w:.42,art:'pfeiler',k});
+    {const P=IG_N.P,Q=IG_N.Q,Rr=IG_N.R,E=IG_N.E,D=IG_N.D,mx=(P[0]+Rr[0])/2,my=(P[1]+Rr[1])/2,ux=Q[0]-P[0],uy=Q[1]-P[1],L=Math.hypot(ux,uy),vx=Rr[0]-Q[0],vy=Rr[1]-Q[1],L2=Math.hypot(vx,vy);
+      for(const [a,b] of [[-.22,0],[.22,0],[0,-.22],[0,.22]]){const sx=mx+ux*a+vx*b,sy=my+uy*a+vy*b,t2=Math.max(0,Math.min(1,((sx-D[0])*(E[0]-D[0])+(sy-D[1])*(E[1]-D[1]))/((E[0]-D[0])**2+(E[1]-D[1])**2))),dd2=Math.hypot(D[0]+(E[0]-D[0])*t2-sx,D[1]+(E[1]-D[1])*t2-sy);if(dd2>.75&&igInPoly([sx,sy],IG_SEE,-0)&&!igInPoly([sx,sy],[[P[0],P[1]],[P[0]+ux*.05,P[1]+uy*.05],[P[0],P[1]]]))bills.push({p:[sx,sy],h:.5,w:.9,art:'sarg2'})}}if(s.irr===igKr()){bills.push({p:IG_N.E,h:.9,w:1.5,art:'truemmer'});for(const [a,b,f] of rinne){const L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let q=.15;q<L*f;q+=.32)bills.push({p:[a[0]+(b[0]-a[0])*q/L,a[1]+(b[1]-a[1])*q/L],h:.16+.08*hsh(Math.floor(q*10),3),w:.09,art:'flamm',ph:q*5})}}else bills.push({p:IG_N.E,h:1.38,w:.4,art:'pfeiler',k:'E'})
     const cxk=(IG_SEE[0][0]+IG_SEE[2][0])/2,cyk=(IG_SEE[0][1]+IG_SEE[2][1])/2;0}
   const fx=Math.cos(yaw),fy=Math.sin(yaw);bills.sort((a,b)=>Math.hypot(b.p[0]-pos[0],b.p[1]-pos[1])-Math.hypot(a.p[0]-pos[0],a.p[1]-pos[1]));
   for(const bl of bills){const rx=bl.p[0]-pos[0],ry=bl.p[1]-pos[1],dep=rx*fx+ry*fy,lat=rx*fy-ry*fx;if(dep<.15)continue;const sx=VW/2+lat/dep*(VW/2)/tf,sc=VH*.72/dep,wpx=bl.w*sc*1.4,hpx=bl.h*sc,base=hz+sc/2,b2=base-(bl.z0||0)*sc,L=licht(bl.p[0],bl.p[1],dep);
-    const spr=IGSPDEF[bl.art]?igSpr(bl.art):null,x0=Math.floor(sx-wpx/2),x1=Math.ceil(sx+wpx/2);
+    const spr=(IGSPDEF[bl.art]||IGSPC[bl.art])?igSpr(bl.art):null,x0=Math.floor(sx-wpx/2),x1=Math.ceil(sx+wpx/2);
     // Schatten am Boden unter stehenden Dingen
     if(spr&&!bl.z0&&bl.art!=='leiter'){for(let cx=Math.max(0,x0);cx<Math.min(VW,x1);cx++){if(zb[cx]<dep-.05)continue;const uu=(cx-x0)/(x1-x0);const sh=1-Math.pow(Math.abs(uu-.5)*2,2);for(let y=Math.floor(b2-1);y<Math.min(VH,b2+Math.max(1,sc*.05));y++){if(y<0)continue;const i=(y*VW+cx)*4,k=1-.55*sh;D[i]*=k;D[i+1]*=k;D[i+2]*=k}}}
     for(let cx=Math.max(0,x0);cx<Math.min(VW,x1);cx++){if(zb[cx]<dep-.05)continue;const u=(cx-(sx-wpx/2))/wpx;
@@ -210,8 +218,11 @@ function igEPkarte(t,s,st,pos,besucht,yaw){g.setTransform(1,0,0,1,0,0);const X0=
   if(IG_SEE&&s.irr===igKr()&&!krFertig){const xs=IG_SEE.map(q=>q[0]),ys=IG_SEE.map(q=>q[1]),x0=Math.min(...xs)-.9,x1=Math.max(...xs)+.9,y0=Math.min(...ys)-.9,y1=Math.max(...ys)+.9,pts=[],sd=(s.irrSeed||1)%991;
     const kante=(ax,ay,bx,by,n,o)=>{for(let k=0;k<n;k++){const u=k/n,j=(hsh(k*17+o,sd)-.5)*.7;pts.push(M(ax+(bx-ax)*u+(ay===by?0:j),ay+(by-ay)*u+(ay===by?j:0)))}};
     kante(x0,y0,x1,y0,14,1);kante(x1,y0,x1,y1,14,2);kante(x1,y1,x0,y1,14,3);kante(x0,y1,x0,y0,14,4);
-    g.fillStyle='#4a3220';g.beginPath();pts.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.fill();for(let k=0;k<60;k++){g.fillStyle=k%2?'rgba(30,20,12,.35)':'rgba(110,80,50,.25)';const [qx,qy]=M(x0+hsh(k,5)*(x1-x0),y0+hsh(k,6)*(y1-y0));g.fillRect(qx,qy,8,1)}
-    g.strokeStyle='#fbf2dc';g.lineWidth=3;g.beginPath();pts.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.stroke();g.strokeStyle='rgba(150,120,80,.6)';g.lineWidth=1;g.stroke()}
+    g.fillStyle='#e6d4a6';g.beginPath();pts.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.fill();
+    const [ax,ay]=M(x0,y1),[bx,by]=M(x1,y0);g.save();g.beginPath();pts.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.clip();
+    g.font='italic 15px "STIX Two Text",serif';const zl=['P + QR = ?','E = Q + ?','x = 3 ... 4?','PE = QR ?','D → E ?','2·PQ ...','E = ( ? ; ? )'];
+    for(let r=0;r*20<by-ay+20;r++){const y=ay+14+r*20,x=ax+6+(r%3)*14+hsh(r,sd)*20;g.fillStyle='rgba(58,40,24,.75)';g.fillText(zl[(r+sd)%zl.length],x,y);g.strokeStyle='rgba(58,40,24,.8)';g.lineWidth=1.6;g.beginPath();g.moveTo(x-4,y-5+hsh(r,3)*3);g.lineTo(x+g.measureText(zl[(r+sd)%zl.length]).width+4,y-4-hsh(r,4)*3);g.stroke();if(r%2){g.beginPath();g.moveTo(x-2,y-1);g.lineTo(x+60,y-9);g.stroke()}}
+    g.restore();g.strokeStyle='rgba(110,80,50,.55)';g.lineWidth=1.5;g.setLineDash([4,3]);g.beginPath();pts.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.stroke();g.setLineDash([])}
   for(const k of besucht){if(!IG_N[k])continue;const [qx,qy]=M(...IG_N[k]);g.fillStyle='#7a5230';g.beginPath();g.arc(qx,qy,8,0,Math.PI*2);g.fill()}
   // Linearkombination: Pfeile a, b, c auf der Karte, Nummern an den Gängen
   const KF=['#c0392b','#2e7d3a','#2a5aa8'];
@@ -245,7 +256,7 @@ if(typeof USE_ON!=='undefined')USE_ON.lotion=()=>{if(scene!=='irrgang'||igOelSol
 function igKryptaLicht(){const s=igS();s.irrNachgef=true;save();quest&&quest();GI.rev=performance.now();GI.oel=1;
   const Qn=IG_N.Q,Rn=IG_N.R,mx=Qn[0]*.7+Rn[0]*.3,my=Qn[1]*.7+Rn[1]*.3;GI.blick=Math.atan2(my-GI.pos[1],mx-GI.pos[0]);GI.blickFuer=s.irr+'/'+s.irrSeed;
   if(typeof splay==='function')try{splay('feuer',.5)}catch(e){}
-  setTimeout(()=>{if(scene!=='irrgang')return;say(_`Erzähler`,_`Die Flamme brennt heller als je zuvor und riecht nach Lavendel. Jetzt siehst du die Krypta. Dort, wo der vierte Pfeiler stehen müsste, ist die Decke eingestürzt.`,[[_`Weiter`,igAufgabe]])},4200)}
+  setTimeout(()=>{if(scene!=='irrgang')return;say(_`Erzähler`,_`Die Flamme brennt heller als je zuvor und riecht nach Lavendel. Jetzt siehst du die Krypta: Pfeiler, Bögen, und dort, wo der vierte Pfeiler stehen müsste, ein Berg aus Trümmern. Bis hierher ist Elias gekommen.`,[[_`Weiter`,igAufgabe]])},4200)}
 // Feuerrinne: von D nach P und Q, dann von Q nach R; Fortschritt je nach Zeit seit dem Anzünden
 function igRinne(){const D=IG_N.D,P=IG_N.P,Q=IG_N.Q,Rr=IG_N.R;if(!P||!Q||!Rr)return[];const rv=GI.rev?(performance.now()-GI.rev)/1000:99,tf=rv-2,f1=Math.max(0,Math.min(1,tf/1.3)),f2=Math.max(0,Math.min(1,(tf-1.3)/1.6));
   return[[D,P,f1],[D,Q,f1],[Q,Rr,f2]]}
@@ -307,3 +318,50 @@ function igLatSpr(){if(igLatSpr.c)return igLatSpr.c;const {w,h,ox,oy}=IGL,c=docu
     if(nb.some(n=>n===0)&&!inGlas)c=[16,11,8];else if(nb.some((n,j)=>n>0&&n!==id[i]&&j%2===1))c=c.map(v=>v*.7);
     const o=i*4;D[o]=c[0];D[o+1]=c[1];D[o+2]=c[2];D[o+3]=255}
   x2.putImageData(im,0,0);return igLatSpr.c=c}
+
+// Gegenstände im Irrgang ausprobieren: jede Antwort passt zur Lage (dunkel oder hell)
+(function(){if(typeof USE_ON==='undefined')return;const dunkel=()=>igOelSoll()===0&&!igS().irrNachgef;
+  const IGU={
+    laterne:()=>dunkel()?_`Die Laterne ist leer. Ohne Brennstoff nützt sie mir nichts.`:_`Die Laterne brennt doch schon.`,
+    fernrohr:()=>dunkel()?_`Ein Fernrohr im Stockdunkeln? Was soll das bringen.`:_`Hier unten sehe ich keine fünf Schritte weit. Das Fernrohr hilft mir nicht.`,
+    karte:()=>_`Die Schatzkarte hat nichts mit diesen Stollen zu tun.`,
+    kompass:()=>dunkel()?_`Ich sehe nicht einmal die Nadel.`:_`Die Nadel zittert. Unter so viel Fels hilft mir der Kompass nicht.`,
+    zirkel:()=>dunkel()?_`Im Dunkeln steche ich mich höchstens damit.`:_`Mit dem Zirkel kann ich Kreise ziehen, aber hier hilft er mir nicht weiter.`,
+    lineal:()=>dunkel()?_`Im Dunkeln nützt mir das Lineal nichts.`:_`Ein Lineal hilft mir hier nicht. Rechnen muss ich selbst.`,
+    fackel:()=>_`Die Fackel ist längst ausgebrannt.`,
+    notizbuch:()=>dunkel()?_`Zu dunkel. Ich kann keine einzige Zeile lesen.`:_`Ich halte mich doch schon an Elias' Notizbuch.`,
+    kamm:()=>_`Ein Läusekamm hilft mir hier unten nicht weiter.`};
+  for(const k in IGU){const alt=USE_ON[k];const f=(t,e)=>{if(scene==='irrgang'){say(me_(),IGU[k]());return true}return alt?alt(t,e):false};if(!alt)f.nur='irrgang';USE_ON[k]=f}
+  const lo=USE_ON.lotion;USE_ON.lotion=(t,e)=>{if(scene==='irrgang'&&!(igOelSoll()===0&&!igS().irrNachgef)){say(me_(),igS().irrNachgef?_`Die Flasche ist leer. Die Lotion brennt jetzt in meiner Laterne.`:_`Die Laterne brennt noch. Die Lotion spare ich mir auf.`);return true}return lo(t,e)}})();
+
+// Gotisches Kreuzrippengewölbe über der Krypta: Höhe (Wand = 1) und Farbe mit Rippen und Schlusssteinen
+const IGB=1.35;
+function igGewUV(x,y){const o=IG_N.P||[0,0];return[(((x-o[0])/IGB)%1+1)%1,(((y-o[1])/IGB)%1+1)%1]}
+const igGewG=t=>1-Math.pow(Math.abs(2*t-1),1.55);
+function igGewZ(x,y){const [u,v]=igGewUV(x,y);return 1+.85*Math.min(igGewG(u),igGewG(v))}
+function igGewF(x,y){const [u,v]=igGewUV(x,y),gu=igGewG(u),gv=igGewG(v),dom=gu<gv?u:v,gd=Math.min(gu,gv),kk=igKorn(x*.5,y*.5);
+  if(gu>.9&&gv>.9){const r=Math.hypot(u-.5,v-.5);return r<.045?[196,166,104]:r<.07?[90,74,52]:[150,132,104]}
+  if(Math.abs(gu-gv)<.045)return[156*kk,140*kk,114*kk];if(Math.abs(gu-gv)<.075)return[70,62,52];
+  if(gd<.06)return[150*kk,136*kk,110*kk];if(gd<.1)return[72,64,54];
+  const sh=.32+.68*gd+(dom<.5?.1:-.1);return[112*sh*kk,102*sh*kk,90*sh*kk]}
+
+// Sarkophag mit Liegefigur, als Pixelbild gezeichnet (Stein, Blendarkaden, Profil)
+const IGSPC={sarg2(){const w=120,h=66,c=document.createElement('canvas');c.width=w;c.height=h;const g2=c.getContext('2d');
+  const L=(x,y,ww,hh,a,b)=>{const gr=g2.createLinearGradient(0,y,0,y+hh);gr.addColorStop(0,a);gr.addColorStop(1,b);g2.fillStyle=gr;g2.fillRect(x,y,ww,hh)};
+  // Sockel und Truhe
+  L(2,58,116,8,'#6e6252','#4a4034');L(6,30,108,29,'#a89a80','#7a6e5a');L(4,27,112,4,'#c4b698','#9a8c72');L(4,56,112,3,'#8a7c64','#5e5444');
+  for(let i=0;i<5;i++){const x0=11+i*20.5,ww=16;g2.fillStyle='#5a5042';g2.beginPath();g2.moveTo(x0,55);g2.lineTo(x0,42);g2.quadraticCurveTo(x0+1,35,x0+ww/2,33);g2.quadraticCurveTo(x0+ww-1,35,x0+ww,42);g2.lineTo(x0+ww,55);g2.closePath();g2.fill();
+    g2.strokeStyle='#c8bb9c';g2.lineWidth=1;g2.beginPath();g2.moveTo(x0-.5,55);g2.lineTo(x0-.5,42);g2.quadraticCurveTo(x0+.5,34.5,x0+ww/2,32.5);g2.stroke();g2.fillStyle='#463e34';g2.fillRect(x0+ww-2,42,2,13);
+    g2.fillStyle='#8e826c';g2.fillRect(x0+5,46,ww-10,1);g2.fillRect(x0+ww/2-.5,40,1,15)}
+  // Deckel
+  L(0,22,120,6,'#bcae90','#8e8068');g2.fillStyle='#d6c8a8';g2.fillRect(0,22,120,1);g2.fillStyle='#5e5444';g2.fillRect(0,27,120,1);
+  // Liegefigur: Kissen, Kopf, Körper mit gefalteten Händen, Füsse
+  g2.fillStyle='#a89878';g2.fillRect(8,14,16,8);g2.fillStyle='#c4b494';g2.fillRect(8,14,16,2);
+  g2.fillStyle='#cabc9c';g2.beginPath();g2.ellipse(18,13,6,6.5,0,0,Math.PI*2);g2.fill();g2.fillStyle='#9a8a6c';g2.beginPath();g2.ellipse(19.5,14,4.5,5.5,0,0,Math.PI*2);g2.fill();g2.fillStyle='#d8caa8';g2.beginPath();g2.ellipse(16.5,11.5,3,3.5,0,0,Math.PI*2);g2.fill();
+  const bg=g2.createLinearGradient(0,8,0,22);bg.addColorStop(0,'#d4c6a6');bg.addColorStop(1,'#8e8068');g2.fillStyle=bg;g2.beginPath();g2.moveTo(24,22);g2.quadraticCurveTo(30,10,50,11);g2.quadraticCurveTo(70,9,88,13);g2.quadraticCurveTo(100,15,106,12);g2.lineTo(110,22);g2.closePath();g2.fill();
+  g2.fillStyle='#e0d2b2';g2.beginPath();g2.ellipse(52,9,6,4,-.3,0,Math.PI*2);g2.fill();g2.fillStyle='#8a7c62';g2.fillRect(50,9,5,1);
+  g2.strokeStyle='#7a6c56';g2.lineWidth=1;for(let x=62;x<100;x+=7){g2.beginPath();g2.moveTo(x,14);g2.quadraticCurveTo(x+3,18,x+1,22);g2.stroke()}
+  g2.fillStyle='#c0b292';g2.fillRect(104,8,5,8);g2.fillRect(109,10,4,6);g2.fillStyle='#8a7c62';g2.fillRect(108,8,1,8);
+  // Umriss
+  const d=g2.getImageData(0,0,w,h),D=d.data,A=i=>D[i*4+3]>127;const o=new Uint8ClampedArray(D);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(!A(i))continue;if(x===0||y===0||x===w-1||y===h-1||!A(i-1)||!A(i+1)||!A(i-w)||!A(i+w)){o[i*4]=36;o[i*4+1]=28;o[i*4+2]=22}}
+  d.data.set(o);g2.putImageData(d,0,0);return c}};
