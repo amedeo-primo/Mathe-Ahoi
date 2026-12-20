@@ -61,13 +61,12 @@ function igEP3(t,s,st,pos,besucht){if(bg.width!==960){bg.width=960;bg.height=540
     const i=(py*VW+px)*4;if(!hit){D[i]=4;D[i+1]=3;D[i+2]=3;D[i+3]=255;continue}
     let lo=tt-.045,hi=tt;for(let k=0;k<5;k++){const m=(lo+hi)/2;if(igFrei3(eye[0]+dx*m,eye[1]+dy*m,eye[2]+dz*m))lo=m;else hi=m}
     const hx=eye[0]+dx*hi,hy=eye[1]+dy*hi,hz=eye[2]+dz*hi,fx0=eye[0]+dx*lo,fy0=eye[1]+dy*lo,horiz=!igFrei3(fx0,fy0,hz),L=licht(hx,hy,hz,hi);let col;
-    if(horiz&&dz<0){const gx=Math.round(hx),gy=Math.round(hy),fx=hx+.5-Math.floor(hx+.5),fy=hy+.5-Math.floor(hy+.5),hc=hsh(Math.floor(hx+.5)*13,Math.floor(hy+.5)*7);col=[170+hc*24,150+hc*20,122+hc*16];if(fx<.05||fy<.05)col=[col[0]*.55,col[1]*.55,col[2]*.55];
-      if(Math.hypot(hx-gx,hy-gy)<.07+hi*.01&&Math.abs(hz-Math.round(hz))<.08){col=[255,240,190];D[i]=255;D[i+1]=240;D[i+2]=190;D[i+3]=255;continue}}
+    if(horiz&&dz<0){col=igBoden(hx,hy,hi,1,false,t)}
     else if(horiz){const nn=hsh(Math.floor(hx*4),Math.floor(hy*4));col=[60+nn*16,52+nn*14,46+nn*12]}
     else{const u=((hx*1.7+hy*1.3)%1+1)%1,v=((hz*2.2)%1+1)%1,bu=Math.floor(u*5),nn=hsh(bu*7+Math.floor(hx*2),Math.floor(hz*3)*5+Math.floor(hy*2)),n2=hsh(Math.floor(u*30),Math.floor(v*30));col=[104+nn*30,92+nn*24,80+nn*18];if((u*5)%1<.06||v<.06)col=[col[0]*.6,col[1]*.6,col[2]*.6];if(n2>.93)col=[64,88,52]}
-    D[i]=col[0]*L;D[i+1]=col[1]*L;D[i+2]=col[2]*L;D[i+3]=255}
+    const o=igTon(col,L,px,py);D[i]=o[0];D[i+1]=o[1];D[i+2]=o[2];D[i+3]=255}
   x2.putImageData(im,0,0);g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.fillStyle='#120e0c';g.fillRect(0,0,960,540);g.drawImage(c,0,0,VW,VH,(GI.wackel>0?Math.sin(t*3)*6:0),0,600,540);
-  g.setTransform(3,0,0,3,0,0);{const bob=GI.anim&&performance.now()>GI.anim.t0?Math.sin(performance.now()/110)*1.5:0,lx=168,ly=150+(bob|0),P=(a,b,w,h,cc)=>{g.fillStyle=cc;g.fillRect(a,b,w,h)};P(lx-2,ly-6,14,3,'#2a1f16');P(lx,ly-3,10,14,'#3a2a1c');P(lx+2,ly-1,6,9,(t%4<2)?'#ffe08a':'#ffc860');P(lx+3,ly,2,6,'#fff3c4');P(lx-1,ly+11,12,3,'#2a1f16');P(lx+3,ly+14,4,20,'#c8a27c')}
+  igArmLaterne(t,GI.anim&&performance.now()>GI.anim.t0,1);g.setTransform(3,0,0,3,0,0);
   // Höhenanzeige
   g.fillStyle='rgba(18,14,12,.85)';g.fillRect(6,162,36,13);g.strokeStyle='#c8a46e';g.lineWidth=.6;g.strokeRect(6,162,36,13);g.fillStyle='#8ab0ff';g.font='7px "Pixelify Sans",monospace';g.fillText('z = '+igN(Math.round(pos[2]*10)/10),10,171);
   igEP3karte(t,s,st,pos,besucht,yaw)}
