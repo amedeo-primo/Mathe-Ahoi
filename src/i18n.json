@@ -6274,5 +6274,13 @@
 "Kaum betrittst du die Krypta, wird die Flamme deiner Laterne immer kleiner. Dann erlischt sie. Stockdunkel. Das Öl ist verbraucht.": [
 "As soon as you enter the crypt, the flame of your lantern grows smaller and smaller. Then it goes out. Pitch dark. The oil is used up.",
 "Appena entri nella cripta, la fiamma della lanterna si fa sempre più piccola. Poi si spegne. Buio pesto. L'olio è finito."
+],
+"Auf Elias' Karte sind drei Pfeile {0}, {1} und {2} eingezeichnet. Daneben steht: «Mein Weg: {3}». Drei Gänge führen von hier weiter. Konstruiere den Vektor auf der Karte: Welcher Gang ist der richtige?": [
+"Elias' map shows three arrows {0}, {1} and {2}. Next to them he wrote: «My way: {3}». Three tunnels lead on from here. Construct the vector on the map: which tunnel is the right one?",
+"Sulla mappa di Elias sono disegnate tre frecce {0}, {1} e {2}. Accanto c'è scritto: «La mia strada: {3}». Da qui partono tre cunicoli. Costruisci il vettore sulla mappa: qual è il cunicolo giusto?"
+],
+"Gang": [
+"Tunnel",
+"Cunicolo"
 ]
 }

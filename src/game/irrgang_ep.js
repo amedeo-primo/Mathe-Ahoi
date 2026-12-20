@@ -110,7 +110,7 @@ function igEP(t,s,st,pos,besucht,first){
   igEPdreh();
   const yaw=GI.yaw,deko=igEPdeko(G,s),tm=performance.now()/1000,flk=k=>.86+.1*Math.sin(tm*7.3+k)+.06*Math.sin(tm*13.1+k*2.1)+.05*(hsh(Math.floor(tm*9)+k,5)-.5);
   const O=igOelIst();
-  const lam=[];if(IG_SEE&&s.irr>=4&&O>.6)['P','Q','R'].forEach((k,i)=>lam.push([IG_N[k][0],IG_N[k][1],flk(i+7)*.9]));
+  const lam=[];if(IG_SEE&&s.irr>=igKr()&&O>.6)['P','Q','R'].forEach((k,i)=>lam.push([IG_N[k][0],IG_N[k][1],flk(i+7)*.9]));
   const fl=flk(0)*(1-(1-O)*.35*Math.abs(Math.sin(tm*17)+Math.sin(tm*5.3)*.6));
   const lqx=pos[0]+Math.cos(yaw)*.25+Math.sin(yaw)*.22,lqy=pos[1]+Math.sin(yaw)*.25-Math.cos(yaw)*.22;
   const licht=(x,y,d0)=>{const d=Math.hypot(x-lqx,y-lqy)*.85+d0*.15;let l=Math.max(0,1-d/(4.6*fl*(.4+.6*O)));l=l*l*(3-2*l)*fl*O;for(const q of lam){const e=Math.hypot(x-q[0],y-q[1]);if(e<2.6){const k=1-e/2.6;l=Math.max(l,.95*q[2]*k*k*(3-2*k))}}return Math.min(1.15,Math.max(.006+.006*O,l))};
@@ -128,7 +128,7 @@ function igEP(t,s,st,pos,besucht,first){
       D[i]=col[0];D[i+1]=col[1];D[i+2]=col[2];D[i+3]=255}}
   // Billboards: Leiter, Ausstattung, Pfeiler, Trümmer
   const bills=[];if(IG_N.S)bills.push({p:[IG_N.S[0]-.58,IG_N.S[1]-.58],h:1.05,w:.34,art:'leiter'});for(const d of deko){continue;if(d.art==='kreide'&&!besucht.has(d.k)&&d.k!==(st&&st.at))continue;bills.push(d)}
-  if(IG_SEE&&s.irr>=4){for(const k of ['P','Q','R','E'])bills.push({p:IG_N[k],h:1.38,w:.4,art:'pfeiler',k});if(s.irr===4){const E2=IG_N.E,D2=IG_N.D,L2=Math.hypot(E2[0]-D2[0],E2[1]-D2[1]);bills.push({p:[E2[0]+(D2[0]-E2[0])/L2*.45,E2[1]+(D2[1]-E2[1])/L2*.45],h:.42,w:.95,art:'truemmer'})}
+  if(IG_SEE&&s.irr>=igKr()){for(const k of ['P','Q','R','E'])bills.push({p:IG_N[k],h:1.38,w:.4,art:'pfeiler',k});if(s.irr===igKr()){const E2=IG_N.E,D2=IG_N.D,L2=Math.hypot(E2[0]-D2[0],E2[1]-D2[1]);bills.push({p:[E2[0]+(D2[0]-E2[0])/L2*.45,E2[1]+(D2[1]-E2[1])/L2*.45],h:.42,w:.95,art:'truemmer'})}
     const cxk=(IG_SEE[0][0]+IG_SEE[2][0])/2,cyk=(IG_SEE[0][1]+IG_SEE[2][1])/2;0}
   const fx=Math.cos(yaw),fy=Math.sin(yaw);bills.sort((a,b)=>Math.hypot(b.p[0]-pos[0],b.p[1]-pos[1])-Math.hypot(a.p[0]-pos[0],a.p[1]-pos[1]));
   for(const bl of bills){const rx=bl.p[0]-pos[0],ry=bl.p[1]-pos[1],dep=rx*fx+ry*fy,lat=rx*fy-ry*fx;if(dep<.15)continue;const sx=VW/2+lat/dep*(VW/2)/tf,sc=VH*.72/dep,wpx=bl.w*sc*1.4,hpx=bl.h*sc,base=hz+sc/2,b2=base-(bl.z0||0)*sc,L=licht(bl.p[0],bl.p[1],dep);
@@ -190,22 +190,27 @@ function igEPkarte(t,s,st,pos,besucht,yaw){g.setTransform(1,0,0,1,0,0);const X0=
   g.fillStyle='#7a5a36';g.font='13px "Pixelify Sans",monospace';for(const k of [-8,-4,4,8]){g.fillText(igN(k),M(k,0)[0]-6,M(0,0)[1]+16);g.fillText(igN(k),M(0,0)[0]+5,M(0,k)[1]+5)}
   // See: Ufer PQ und QR mit den Pfählen
   // Wasserfleck: die Karte ist am See verwischt
-  if(IG_SEE&&s.irr===4){const xs=IG_SEE.map(q=>q[0]),ys=IG_SEE.map(q=>q[1]),mx=(Math.min(...xs)+Math.max(...xs))/2,my=(Math.min(...ys)+Math.max(...ys))/2,rx=(Math.max(...xs)-Math.min(...xs))/2+2.2,ry=(Math.max(...ys)-Math.min(...ys))/2+2.2,[ox,oy]=M(mx,my);
+  if(IG_SEE&&s.irr===igKr()){const xs=IG_SEE.map(q=>q[0]),ys=IG_SEE.map(q=>q[1]),mx=(Math.min(...xs)+Math.max(...xs))/2,my=(Math.min(...ys)+Math.max(...ys))/2,rx=(Math.max(...xs)-Math.min(...xs))/2+2.2,ry=(Math.max(...ys)-Math.min(...ys))/2+2.2,[ox,oy]=M(mx,my);
     g.save();g.translate(ox,oy);for(let k=0;k<26;k++){const a=k/26*Math.PI*2,r1=1+.18*Math.sin(k*2.7)+.1*Math.cos(k*5.3);g.fillStyle=k%2?'rgba(96,74,52,.16)':'rgba(70,58,46,.14)';g.beginPath();g.ellipse(Math.cos(a)*rx*sc*.35*r1,Math.sin(a)*ry*sc*.35*r1,rx*sc*.75,ry*sc*.75,a,0,Math.PI*2);g.fill()}
     g.fillStyle='rgba(120,96,66,.55)';g.beginPath();g.ellipse(0,0,rx*sc*.95,ry*sc*.95,0,0,Math.PI*2);g.fill();g.fillStyle='rgba(234,217,176,.35)';g.beginPath();g.ellipse(-rx*sc*.2,-ry*sc*.25,rx*sc*.45,ry*sc*.3,-.4,0,Math.PI*2);g.fill();g.restore()}
-  if(IG_SEE&&s.irr>=5){g.fillStyle='rgba(122,104,84,.35)';g.strokeStyle='#5a4632';g.lineWidth=3;g.beginPath();g.moveTo(...M(...IG_N.P));for(const k of ['Q','R','E','P'])g.lineTo(...M(...IG_N[k]));g.fill();g.stroke();
+  if(IG_SEE&&s.irr>igKr()){g.fillStyle='rgba(122,104,84,.35)';g.strokeStyle='#5a4632';g.lineWidth=3;g.beginPath();g.moveTo(...M(...IG_N.P));for(const k of ['Q','R','E','P'])g.lineTo(...M(...IG_N[k]));g.fill();g.stroke();
     for(const k of ['P','Q','R']){const [qx,qy]=M(...IG_N[k]);g.fillStyle='#5a4632';g.beginPath();g.arc(qx,qy,6,0,Math.PI*2);g.fill();g.fillStyle='#3a2a18';g.font='15px "Pixelify Sans",monospace';g.fillText(`${k}(${igN(IG_N[k][0])}; ${igN(IG_N[k][1])})`,qx+8,qy-8)}}
   // bekannte Gänge und Stümpfe
   g.lineCap='round';g.strokeStyle='#7a5230';g.lineWidth=9;g.beginPath();for(const i of GI.known){const [a,b]=IG_SEG[i];g.moveTo(...M(...IG_N[a]));g.lineTo(...M(...IG_N[b]))}g.stroke();
   if(s.irr<IG_STEPS.length){g.strokeStyle='rgba(122,82,48,.45)';g.beginPath();for(const [i] of st.show){if(GI.known.has(i))continue;const [a,b]=IG_SEG[i],A=IG_N[a],B=IG_N[b],L=Math.hypot(B[0]-A[0],B[1]-A[1]),e=[A[0]+(B[0]-A[0])/L*1.1,A[1]+(B[1]-A[1])/L*1.1];g.moveTo(...M(...A));g.lineTo(...M(...e))}g.stroke()}
   g.lineCap='butt';
   for(const k of besucht){if(!IG_N[k])continue;const [qx,qy]=M(...IG_N[k]);g.fillStyle='#7a5230';g.beginPath();g.arc(qx,qy,8,0,Math.PI*2);g.fill()}
+  // Linearkombination: Pfeile a, b, c auf der Karte, Nummern an den Gängen
+  const KF=['#c0392b','#2e7d3a','#2a5aa8'];
+  if(st&&st.art==='kombiG'&&!GI.arrow&&!GI.anim){g.font='bold 17px "Pixelify Sans",monospace';st.KP.forEach(([p,q],i)=>{pfeil([...p,0],[...q,0],KF[i],3);const [mx,my]=M((p[0]+q[0])/2,(p[1]+q[1])/2),an=Math.atan2(q[1]-p[1],q[0]-p[0]),ox=-Math.sin(an)*14,oy=-Math.cos(an)*14;g.fillStyle=KF[i];g.fillText('abc'[i],mx+ox-5,my+oy+6);g.fillRect(mx+ox-5,my+oy-9,10,2)});
+}
   // Kreidepfeil zum Ablesen
   if(st&&st.art==='ablesen'&&s.irr===0&&!GI.arrow&&!GI.anim)pfeil(IG_N[st.at],IG_N[st.to],'#2b2b2b',3);
   // Vektor beim Gehen: erst x, dann y gestrichelt, dann ganz
-  if(GI.arrow){const [a,b]=GI.arrow,el=(performance.now()-(GI.arrow.t0||0))/600;if(GI.arrow.zer){const p1=[b[0],a[1]],gl=(u,v,f)=>[u[0]+(v[0]-u[0])*f,u[1]+(v[1]-u[1])*f];if(el>0)pfeil(a,gl(a,p1,Math.min(1,el)),'#d0503c',3,[7,6]);if(el>1)pfeil(p1,gl(p1,b,Math.min(1,el-1)),'#3d8a44',3,[7,6]);if(el>2)pfeil(a,b,'#c99a1e',4)}else pfeil(a,b,'#c0392b',4)}
+  if(GI.arrow){const [a,b]=GI.arrow,el=(performance.now()-(GI.arrow.t0||0))/600;if(GI.arrow.zer&&st&&st.art==='kombiG'){let p=a.slice();for(let i=0;i<3;i++){const q=[p[0]+st.K[i]*st.V[i][0],p[1]+st.K[i]*st.V[i][1],0],f=Math.min(1,el-i);if(f>0)pfeil(p,[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f,0],KF[i],3,[7,6]);p=q}if(el>3)pfeil(a,b,'#c99a1e',4)}else if(GI.arrow.zer){const p1=[b[0],a[1]],gl=(u,v,f)=>[u[0]+(v[0]-u[0])*f,u[1]+(v[1]-u[1])*f];if(el>0)pfeil(a,gl(a,p1,Math.min(1,el)),'#d0503c',3,[7,6]);if(el>1)pfeil(p1,gl(p1,b,Math.min(1,el-1)),'#3d8a44',3,[7,6]);if(el>2)pfeil(a,b,'#c99a1e',4)}else pfeil(a,b,'#c0392b',4)}
   // Beschriftung der besuchten Kammern
   g.font='15px "Pixelify Sans",monospace';for(const k of besucht){if(!IG_N[k])continue;const [qx,qy]=M(...IG_N[k]),tx=`${k}(${igN(IG_N[k][0])}; ${igN(IG_N[k][1])})`,w=g.measureText(tx).width;g.fillStyle='rgba(234,217,176,.85)';g.fillRect(qx+9,qy-25,w+6,18);g.fillStyle='#3a2410';g.fillText(tx,qx+12,qy-11)}
+  if(st&&st.art==='kombiG'&&!GI.arrow&&!GI.anim)st.opt.forEach((v,i)=>{const A=IG_N[st.at],L=Math.hypot(v[0],v[1]),[ax,ay]=M(A[0]+v[0]/L*1.1,A[1]+v[1]/L*1.1),[qx,qy]=M(A[0]+v[0]/L*2.5,A[1]+v[1]/L*2.5);g.strokeStyle='#3a2410';g.lineWidth=2;g.setLineDash([3,3]);g.beginPath();g.moveTo(ax,ay);g.lineTo(qx,qy);g.stroke();g.setLineDash([]);g.fillStyle='#3a2410';g.beginPath();g.arc(qx,qy,11,0,Math.PI*2);g.fill();g.fillStyle='#ead9b0';g.font='bold 16px "Pixelify Sans",monospace';g.fillText(String(i+1),qx-4,qy+6)});
   // eigene Position und Blickrichtung
   {const [qx,qy]=M(pos[0],pos[1]);g.fillStyle='rgba(200,60,40,.18)';g.beginPath();g.moveTo(qx,qy);g.arc(qx,qy,40,-yaw-EPV.fov/2,-yaw+EPV.fov/2);g.closePath();g.fill();g.fillStyle='#c0392b';g.beginPath();g.arc(qx,qy,6,0,Math.PI*2);g.fill();g.strokeStyle='#fff3dc';g.lineWidth=2;g.stroke()}
   g.fillStyle='#6a4a28';g.font='14px "Pixelify Sans",monospace';g.fillText(_`Ziehen oder ← → : umschauen`,X0+24,518)}
@@ -216,7 +221,7 @@ function igEPsteuer(){if(igEPsteuer.ok)return;igEPsteuer.ok=true;let ziehen=null
   document.addEventListener('keydown',e=>{if(!an()||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;GI.blick=null;if(e.key==='ArrowLeft'){GI.yaw+=.12;e.preventDefault()}if(e.key==='ArrowRight'){GI.yaw-=.12;e.preventDefault()}})}
 
 // Ölstand der Laterne: auf Ebene 1 wird sie schwächer und erlischt in der Krypta, bis sie mit Lotion nachgefüllt ist
-function igOelSoll(){const s=igS();if((s.irrEb||1)!==1||s.irrNachgef)return 1;return[1,.8,.62,.45,0][Math.min(s.irr,4)]}
+function igOelSoll(){const s=igS();if((s.irrEb||1)!==1||s.irrNachgef)return 1;const k=igKr();return s.irr>=k?0:1-.55*s.irr/k}
 function igOelIst(){const z=igOelSoll();if(GI.oel==null)GI.oel=z;GI.oel+=(z-GI.oel)*(z>GI.oel?.12:.045);if(Math.abs(z-GI.oel)<.004)GI.oel=z;return GI.oel}
 function igLaterneAus(){const s=igS();$('task').classList.remove('show');
   setTimeout(()=>{if(scene!=='irrgang')return;
