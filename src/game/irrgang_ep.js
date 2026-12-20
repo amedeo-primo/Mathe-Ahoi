@@ -329,7 +329,6 @@ function igLatSpr(){if(igLatSpr.c)return igLatSpr.c;const {w,h,ox,oy}=IGL,c=docu
     zirkel:()=>dunkel()?_`Im Dunkeln steche ich mich höchstens damit.`:_`Mit dem Zirkel kann ich Kreise ziehen, aber hier hilft er mir nicht weiter.`,
     lineal:()=>dunkel()?_`Im Dunkeln nützt mir das Lineal nichts.`:_`Ein Lineal hilft mir hier nicht. Rechnen muss ich selbst.`,
     fackel:()=>_`Die Fackel ist längst ausgebrannt.`,
-    notizbuch:()=>dunkel()?_`Zu dunkel. Ich kann keine einzige Zeile lesen.`:_`Ich halte mich doch schon an Elias' Notizbuch.`,
     kamm:()=>_`Ein Läusekamm hilft mir hier unten nicht weiter.`};
   for(const k in IGU){const alt=USE_ON[k];const f=(t,e)=>{if(scene==='irrgang'){say(me_(),IGU[k]());return true}return alt?alt(t,e):false};if(!alt)f.nur='irrgang';USE_ON[k]=f}
   const lo=USE_ON.lotion;USE_ON.lotion=(t,e)=>{if(scene==='irrgang'&&!(igOelSoll()===0&&!igS().irrNachgef)){say(me_(),igS().irrNachgef?_`Die Flasche ist leer. Die Lotion brennt jetzt in meiner Laterne.`:_`Die Laterne brennt noch. Die Lotion spare ich mir auf.`);return true}return lo(t,e)}})();

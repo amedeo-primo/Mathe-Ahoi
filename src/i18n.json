@@ -6454,5 +6454,29 @@
 "Die Laterne brennt noch. Die Lotion spare ich mir auf.": [
 "The lantern is still burning. I'll save the lotion.",
 "La lanterna è ancora accesa. La lozione la tengo da parte."
+],
+"<b>Auftrag:</b> Finde mit Elias' Zettel den Weg aus dem Irrgang.": [
+"<b>Task:</b> Use Elias' note to find your way out of the maze.",
+"<b>Missione:</b> trova la via d'uscita dal labirinto con il biglietto di Elias."
+],
+"Auf der Rückseite... ein Plan! Die Zelle, die Platten im Boden und darunter die Stollen. Elias war schon unten.": [
+"On the back... a plan! The cell, the slabs in the floor and the tunnels beneath. Elias has been down there.",
+"Sul retro... una mappa! La cella, le lastre del pavimento e sotto i cunicoli. Elias è già stato laggiù."
+],
+"Unten an der Leiter: ein Netz aus niedrigen Stollen. Hier war Elias schon. Auf der Rückseite seines Zettels hat er die Stollen gezeichnet und den Weg mit Vektoren beschrieben. Aber Vorsicht: Wer sich verrechnet, landet im Fels und muss zurück zum Eingang.": [
+"At the foot of the ladder: a network of low tunnels. Elias has been here before. On the back of his note he drew the tunnels and described the way with vectors. But careful: if you miscalculate, you end up in the rock and must go back to the entrance.",
+"In fondo alla scala: una rete di cunicoli bassi. Elias è già stato qui. Sul retro del suo biglietto ha disegnato i cunicoli e descritto la strada con i vettori. Ma attenzione: chi sbaglia i calcoli finisce nella roccia e deve tornare all'ingresso."
+],
+"Klein daneben auf Elias' Zettel: «{0}, {1}, {2}. Von hier aus: {3}.» Welcher Vektor ist das?": [
+"In small writing next to it on Elias' note: «{0}, {1}, {2}. From here: {3}.» Which vector is that?",
+"Accanto, in piccolo, sul biglietto di Elias: «{0}, {1}, {2}. Da qui: {3}.» Quale vettore è?"
+],
+"In der Ecke des Zettels hat Elias viel gerechnet und alles wieder durchgestrichen. Lesbar ist nur noch: «Die Krypta ist ein Parallelogramm PQR{0}, an jeder Ecke steht ein Pfeiler. Pfeiler {1}, Pfeiler {2}. Von Q zum Pfeiler R: {3}. Beim vierten Pfeiler {4} beginnt die Treppe nach oben, aber die Decke ist eingestürzt. Wo genau muss ich graben?» Mit welchem Vektor gelangst du von {5} zum Pfeiler {6}?": [
+"In the corner of the note Elias calculated a lot and crossed everything out again. Only this is still legible: «The crypt is a parallelogram PQR{0}, with a pillar at every corner. Pillar {1}, pillar {2}. From Q to pillar R: {3}. At the fourth pillar {4} the stairs lead up, but the ceiling has collapsed. Where exactly must I dig?» Which vector takes you from {5} to pillar {6}?",
+"Nell'angolo del biglietto Elias ha fatto molti calcoli e li ha cancellati tutti. Si legge solo: «La cripta è un parallelogramma PQR{0}, a ogni angolo c'è un pilastro. Pilastro {1}, pilastro {2}. Da Q al pilastro R: {3}. Al quarto pilastro {4} comincia la scala verso l'alto, ma il soffitto è crollato. Dove devo scavare esattamente?» Con quale vettore vai da {5} al pilastro {6}?"
+],
+"Sackgasse! Du tastest dich durch die Stollen zurück zum Eingang. Auf dem Zettel findest du einen anderen Weg.": [
+"Dead end! You feel your way back through the tunnels to the entrance. On the note you find another way.",
+"Vicolo cieco! Torni a tentoni lungo i cunicoli fino all'ingresso. Sul biglietto trovi un'altra strada."
 ]
 }
