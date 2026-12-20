@@ -159,16 +159,18 @@ function igEP(t,s,st,pos,besucht,first){
 // Arm mit Ärmel, die Hand hält die Laterne am Bügel; sie pendelt beim Gehen
 function igArmLaterne(t,geh,fl,O){if(O==null)O=1;const Z=2.1;g.setTransform(Z,0,0,Z,0,0);g.imageSmoothingEnabled=false;const P=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(a,b,w,h)},tm=performance.now()/1000,sw=Math.sin(tm*(geh?5.6:1.3))*(geh?.16:.04),
     bobY=geh?Math.abs(Math.sin(tm*5.6))*4:Math.sin(tm*1.1)*1,hx=236,hy=Math.round(140+bobY),k=Math.max(.75,Math.min(1.12,fl)),an=Math.atan2(200-hy,330-hx);
-  // Laterne am Bügel
+  // Laterne am Bügel: Glas und Flamme jedes Bild neu, Gehäuse als schattiertes Pixelbild wie Hand und Ärmel
   g.save();g.translate(hx-2,hy+6);g.rotate(sw);
-  g.strokeStyle='#2a1f16';g.lineWidth=2;g.beginPath();g.arc(0,8,9,Math.PI*1.05,Math.PI*1.95);g.stroke();g.strokeStyle='#6a5a48';g.lineWidth=1;g.beginPath();g.arc(0,8,9,Math.PI*1.15,Math.PI*1.45);g.stroke();
-  P(-10,8,20,3,'#2a1f16');P(-8,6,16,2,'#3e3024');P(-13,11,26,5,'#3a2c20');P(-13,11,26,1,'#6a5440');P(-12,13,1,1,'#9a8466');P(11,13,1,1,'#9a8466');
-  const gl0=g.createLinearGradient(0,16,0,50);gl0.addColorStop(0,k>.95?'#fff0b0':'#ffe29a');gl0.addColorStop(.55,'#ffc860');gl0.addColorStop(1,'#e08a30');g.fillStyle='#1c1a1a';g.fillRect(-11,16,22,34);g.globalAlpha=Math.min(1,.08+O*1.1);g.fillStyle=gl0;g.fillRect(-11,16,22,34);g.globalAlpha=1;
-  const fh=(12+Math.sin(tm*9)*1.5+Math.sin(tm*14)*1)*Math.min(1,O*1.15);if(O>.03){g.fillStyle='#ff9a30';g.beginPath();g.ellipse(0,40-fh/2,4,fh/2,0,0,Math.PI*2);g.fill();g.fillStyle='#ffd870';g.beginPath();g.ellipse(0,41-fh/2.6,2.6,fh/2.8,0,0,Math.PI*2);g.fill();g.fillStyle='#fffbe6';g.beginPath();g.ellipse(0,42-fh/4,1.3,fh/5,0,0,Math.PI*2);g.fill()}
-  P(-2,42,4,5,'#e8e0d0');P(-2,42,1,5,'#fffaf0');
-  for(const x of [-12,-5,4,11])P(x,16,x<0?2:1,34,'#2a1f16');P(-12,16,1,34,'#5a4630');P(-9,18,2,12,'rgba(255,255,255,.35)');P(6,20,1,8,'rgba(255,255,255,.25)');
-  P(-12,28,24,1,'#2a1f16');P(-14,50,28,4,'#2a1f16');P(-14,50,28,1,'#6a5440');P(-11,54,22,3,'#3a2c20');P(-4,57,8,2,'#2a1f16');
-  const gl=g.createRadialGradient(0,34,2,0,34,60);gl.addColorStop(0,`rgba(255,200,110,${(.24*k*O).toFixed(3)})`);gl.addColorStop(1,'rgba(255,200,110,0)');g.fillStyle=gl;g.fillRect(-60,-26,120,120);g.restore();
+  P(-11,17,22,33,'#1a1614');g.globalAlpha=Math.min(1,.06+O*1.1);
+  {const gl0=g.createLinearGradient(0,17,0,50);gl0.addColorStop(0,k>.95?'#fff0b0':'#ffe29a');gl0.addColorStop(.55,'#ffc860');gl0.addColorStop(1,'#d8802a');g.fillStyle=gl0;g.fillRect(-11,17,22,33);
+    for(let y=17;y<50;y++)for(let x=-11;x<11;x++){const r=Math.hypot(x*.9,(y-40)*.7)/22,b=IGBAY[((y&3)*4)+(x&3)];if(r+b*.12>.62){P(x,y,1,1,'rgba(150,70,20,.35)')}}}
+  g.globalAlpha=1;
+  P(-3,41,6,8,'#d8ccb4');P(-3,41,2,8,'#f4ecdc');P(2,41,1,8,'#a89a80');P(-3,48,6,1,'#8a7c64');P(-1,40,2,1,'#3a2a1a');
+  if(O>.03){const fh=(11+Math.sin(tm*9)*1.5+Math.sin(tm*14)*1)*Math.min(1,O*1.15);g.fillStyle='#ff9a30';g.beginPath();g.ellipse(0,40-fh/2,3.6,fh/2,0,0,Math.PI*2);g.fill();g.fillStyle='#ffd870';g.beginPath();g.ellipse(0,40.5-fh/2.6,2.3,fh/2.8,0,0,Math.PI*2);g.fill();g.fillStyle='#fffbe6';g.beginPath();g.ellipse(0,41-fh/4,1.1,fh/5,0,0,Math.PI*2);g.fill()}
+  P(-9,19,1,13,'rgba(255,255,255,.28)');P(-8,19,1,6,'rgba(255,255,255,.18)');P(6,34,1,10,'rgba(255,255,255,.16)');
+  {const L=igLatSpr(),q=igLatSpr.tmp||(igLatSpr.tmp=document.createElement('canvas'));q.width=L.width;q.height=L.height;const qx=q.getContext('2d');qx.drawImage(L,0,0);
+    const hell=Math.max(.07,Math.min(1,.15+.85*O*Math.min(1.05,fl)));qx.globalCompositeOperation='source-atop';qx.fillStyle=`rgba(8,5,4,${(1-hell).toFixed(3)})`;qx.fillRect(0,0,q.width,q.height);g.drawImage(q,-IGL.ox,-IGL.oy)}
+  const gl=g.createRadialGradient(0,34,2,0,34,60);gl.addColorStop(0,`rgba(255,200,110,${(.2*k*O).toFixed(3)})`);gl.addColorStop(1,'rgba(255,200,110,0)');g.fillStyle=gl;g.fillRect(-60,-26,120,120);g.restore();
   // Hand und Ärmel (einmal als Pixelbild gerechnet), mit dem Laternenlicht abgedunkelt
   {const H=igHandSpr(),q=igHandSpr.tmp||(igHandSpr.tmp=document.createElement('canvas'));q.width=H.width;q.height=H.height;const qx=q.getContext('2d');qx.drawImage(H,0,0);
     const hell=Math.max(.06,Math.min(1,.12+.88*O*Math.min(1.05,fl)));qx.globalCompositeOperation='source-atop';qx.fillStyle=`rgba(8,5,4,${(1-hell).toFixed(3)})`;qx.fillRect(0,0,q.width,q.height);
@@ -257,3 +259,26 @@ function igHandSpr(){if(igHandSpr.c)return igHandSpr.c;const {w,h,ox,oy}=IGH,c=d
     else if(nb.some((n,j)=>n>0&&n!==id[i]&&j%2===1&&!(id[i]===9&&n===1)&&!(id[i]===1&&n===9)))c=c.map(v=>v*.72);
     const o=i*4;D[o]=c[0];D[o+1]=c[1];D[o+2]=c[2];D[o+3]=255}
   x2.putImageData(im,0,0);return igHandSpr.c=c}
+
+// Laternengehäuse: Bügel, Haube, Rahmen, Sockel; runde Schattierung, Licht von innen auf die Kanten am Glas
+const IGL={w:36,h:66,ox:18,oy:4};
+function igLatSpr(){if(igLatSpr.c)return igLatSpr.c;const {w,h,ox,oy}=IGL,c=document.createElement('canvas');c.width=w;c.height=h;const x2=c.getContext('2d'),im=x2.createImageData(w,h),D=im.data;
+  const pal=[[22,16,12],[40,30,22],[60,46,32],[86,66,44],[118,92,60],[154,122,80],[190,156,104]],id=new Int8Array(w*h),col=new Array(w*h);
+  const glas=(x,y)=>x>=-11&&x<11&&y>=17&&y<50;
+  const teil=(x,y)=>{const r=Math.hypot(x,y-8);if(y<8.5&&r>=8&&r<10.3)return{n:1,nx:x/9,ny:(y-8)/9,rund:true};
+    if(y>=4&&y<8&&Math.abs(x)<3+(y-4)*.3)return{n:2,hw:3+(y-4)*.3};
+    if(y>=8&&y<15){const hw=5+(y-8)*1.25;if(Math.abs(x)<hw)return{n:2,hw}}
+    if(y>=15&&y<17.5&&Math.abs(x)<14)return{n:3,hw:14};
+    if(y>=17.5&&y<49.5){if(Math.abs(x)>=10.5&&Math.abs(x)<13)return{n:4,hw:13,post:true};if(Math.abs(Math.abs(x)-4)<.6||(y>=32&&y<33.2&&Math.abs(x)<10.5))return{n:5,hw:11,bar:true};return null}
+    if(y>=49.5&&y<53.5&&Math.abs(x)<14)return{n:3,hw:14};if(y>=53.5&&y<57.5&&Math.abs(x)<11.5)return{n:6,hw:11.5};if(y>=57.5&&y<60&&Math.abs(x)<6.5)return{n:7,hw:6.5};return null};
+  for(let y=0;y<h;y++)for(let X=0;X<w;X++){const x=X-ox+.5,yy=y-oy+.5,t=teil(x,yy);if(!t)continue;let nx,ny=0;
+    if(t.rund){nx=t.nx;ny=t.ny}else{nx=x/t.hw;if(t.n===2)ny=-.55;if(t.n===6||t.n===7)ny=.35}
+    const nz=Math.sqrt(Math.max(.05,1-nx*nx*.85)),dif=Math.max(0,-nx*.5-ny*.35+nz*.75);let v=.18+.62*dif;
+    if(t.n===3&&(Math.abs(yy-15.5)<.6||Math.abs(yy-50)<.6))v+=.12;if(t.n===3&&(Math.abs(yy-17)<.7||Math.abs(yy-49.8)<.7))v+=.2;
+    if((t.post||t.bar)&&[-1,1].some(d=>glas(x+d,yy)||glas(x,yy+d)))v+=.22;if(t.n===2&&yy>12&&hsh(X,y)>.8)v-=.08;
+    v=Math.max(0,Math.min(.999,v+(IGBAY[(y&3)*4+(X&3)]-.5)*.1));id[y*w+X]=t.n;col[y*w+X]=pal[Math.floor(v*pal.length)]}
+  for(let y=0;y<h;y++)for(let X=0;X<w;X++){const i=y*w+X;if(!id[i])continue;let c=col[i];const nb=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>{const A=X+a,B=y+b;return A<0||B<0||A>=w||B>=h?0:id[B*w+A]});
+    const inGlas=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>glas(X+a-ox+.5,y+b-oy+.5));
+    if(nb.some(n=>n===0)&&!inGlas)c=[16,11,8];else if(nb.some((n,j)=>n>0&&n!==id[i]&&j%2===1))c=c.map(v=>v*.7);
+    const o=i*4;D[o]=c[0];D[o+1]=c[1];D[o+2]=c[2];D[o+3]=255}
+  x2.putImageData(im,0,0);return igLatSpr.c=c}
