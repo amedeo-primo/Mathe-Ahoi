@@ -6535,10 +6535,6 @@
 "<b>Done!</b> You escaped from the maze.",
 "<b>Ce l'hai fatta!</b> Sei uscito dal labirinto."
 ],
-"Staub rieselt durch das bunte Licht der Fenster. Du stehst mitten in der Kirche über dem Gefängnis. Hinter dir liegt das Grab, durch das du gekommen bist. Niemand hat dich gesehen.": [
-"Dust drifts through the colourful light of the windows. You are standing in the middle of the church above the prison. Behind you lies the grave you came through. Nobody saw you.",
-"La polvere scende nella luce colorata delle vetrate. Sei in mezzo alla chiesa sopra la prigione. Dietro di te c'è la tomba da cui sei uscito. Nessuno ti ha visto."
-],
 "Ein Altar mit einem goldenen Kreuz. Die Kerzen brennen, also war vor kurzem jemand hier.": [
 "An altar with a golden cross. The candles are burning, so someone was here not long ago.",
 "Un altare con una croce d'oro. Le candele sono accese: qualcuno è stato qui da poco."
@@ -6650,5 +6646,9 @@
 "Mit der Spitzhacke komme ich hier nicht weiter.": [
 "The pickaxe won't help me here.",
 "Il piccone qui non mi serve."
+],
+"Staub rieselt durch das bunte Licht der Fenster. Du stehst mitten in der Kirche über dem Gefängnis. Deine Laterne ist beim Durchbruch zerbrochen. Hinter dir liegt das Grab, durch das du gekommen bist. Niemand hat dich gesehen.": [
+"Dust drifts through the colourful light of the windows. You are standing in the middle of the church above the prison. Your lantern broke as you broke through. Behind you lies the grave you came through. Nobody saw you.",
+"La polvere scende nella luce colorata delle vetrate. Sei in mezzo alla chiesa sopra la prigione. La tua lanterna si è rotta quando hai sfondato la lastra. Dietro di te c'è la tomba da cui sei uscito. Nessuno ti ha visto."
 ]
 }

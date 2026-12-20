@@ -1,6 +1,6 @@
 // Finale von Kapitel 7: Die Grabplatte im Boden der Kirche bricht auf, die Spielfigur steigt heraus.
 // Seitenansicht des Langhauses (wie eine Bühne): Arkaden, Triforium, Obergaden mit Glasfenstern, rechts die Apsis.
-let KIRCHE_BG=null,KI={t0:0,parts:[],pl:false,done:false};
+let KIRCHE_BG=null,KI={t0:0,parts:[],staub:[],pl:false,done:false};
 const KPF=[54,109,164],KBAY=[[6,47],[61,102],[116,157],[171,212]],KSLAB=[[140,150],[180,150],[185,165],[135,165]];
 const KFL=[[54,85,1],[109,85,1],[164,85,1],[258,88,1],[285,88,1],[236,77,2],[308,77,2]];
 const KIB4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],kdth=(x,y)=>KIB4[(y&3)*4+(x&3)]/16;
@@ -8,11 +8,18 @@ const KGLAS=['#4a7ac8','#c04a40','#d8b048','#4a9a62','#8a5ac0','#d8843a'];
 function kircheSlab(){return KSLAB.map(p=>p.slice())}
 // Spitzbogen: füllt die Fläche über der Kämpferlinie yb mit der Höhe H
 function kSpitz(x0,x1,yb,H,col){const w=x1-x0;for(let x=x0;x<x1;x++){const u=(x+.5-x0)/w,uu=Math.min(u,1-u),h=Math.sqrt(Math.max(0,1-(1-uu)*(1-uu)))/.866;const t=Math.round(yb-H*h);R(x,t,1,yb-t+1,col)}}
-// Glasfenster: Lanzette mit Bleiruten; k wählt die Farbfolge
-function kFenster(x0,y0,w,h,k,dunkel){const H=Math.round(w*.75),yb=y0+H;kSpitz(x0-2,x0+w+2,yb,H+2,'#2a2228');R(x0-2,yb,w+4,h-H+1,'#2a2228');
-  for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){if(y<yb){const u=(x+.5-x0)/w,uu=Math.min(u,1-u),hh=Math.sqrt(Math.max(0,1-(1-uu)*(1-uu)))/.866;if(y<yb-H*hh)continue}
-    const cu=Math.floor((x-x0)*3/w),cv=Math.floor((y-y0)/5),lead=((x-x0)*3%w)<3&&x>x0||(y-y0)%5===4||x===x0+Math.floor(w/2)&&y<yb;
-    let col=lead?'#1c1620':KGLAS[(cu+cv*2+k)%6];if(!lead&&(y-y0)%5===0&&hsh(x,y)<.5)col='#f6eed8';R(x,y,1,1,col);if(dunkel&&!lead){G.fillStyle='rgba(20,14,24,.55)';G.fillRect(x,y,1,1)}}}
+// Glasfenster mit Figuren: Heilige mit Nimbus (Obergaden), zwei Medaillons übereinander (Apsis); Bleiruten an den Farbgrenzen
+const KGF=[['#2a4a9a','#c04a40','#4a9a62'],['#9a2a2a','#4a7ac8','#d8b048'],['#2a4a9a','#8a5ac0','#d8843a'],['#3a6a3a','#c04a40','#4a7ac8'],['#9a2a2a','#4a9a62','#8a5ac0'],['#2a4a9a','#d8b048','#c04a40']];
+function kFenster(x0,y0,w,h,k,dunkel){const H=Math.round(w*.75),yb=y0+H,F=KGF[k%6],n=h>34?2:1;kSpitz(x0-2,x0+w+2,yb,H+2,'#2a2228');R(x0-2,yb,w+4,h-H+1,'#2a2228');
+  const inn=(x,y)=>{if(x<x0||x>=x0+w||y<y0||y>=y0+h)return false;if(y<yb){const u=(x+.5-x0)/w,uu=Math.min(u,1-u),hh=Math.sqrt(Math.max(0,1-(1-uu)*(1-uu)))/.866;if(y<yb-H*hh)return false}return true};
+  const cx=x0+w/2,reg=(x,y)=>{if(!inn(x,y))return 0;if(x===x0||x===x0+w-1||!inn(x-1,y-1)||!inn(x+1,y-1))return 1;if(y<yb+1){const d=Math.hypot(x+.5-cx,y+.5-(yb-H*.35));return d<w*.16?2:d<w*.26?3:4}
+    const fh=(h-H)/n,t=Math.floor((y-yb)/fh),fy=yb+t*fh,v=(y-fy)/fh,dx=(x+.5-cx)/w;if(v>.92)return 5;
+    const hy=fy+fh*(n>1?.32:.2),dh=Math.hypot(x+.5-cx,(y+.5-hy)*1.1);if(dh<w*.13)return 6;if(dh<w*.24&&y<hy+1)return 7;
+    const rw=.14+.2*Math.max(0,(v-(n>1?.4:.3)))/(1-(n>1?.4:.3));if(v>(n>1?.4:.3)&&Math.abs(dx)<rw)return Math.abs(dx)<rw*.45?9:8;if(n>1&&Math.hypot(dx,(v-.55)*fh/w)>.46)return 10;return 4};
+  const COL={1:'#d8b048',2:'#d8b048',3:F[1],4:F[0],5:'#4a9a62',6:'#e8c8a0',7:'#f0d070',8:F[1],9:F[2],10:'#c04a40'};
+  for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){const r=reg(x,y);if(!r)continue;let col=COL[r];if(r===1&&(y%4<2))col='#c04a40';if(r===4&&((x-x0+y)%6===0||(x-x0-y+60)%6===0))col='#1c1620';
+    const r2=reg(x+1,y),r3=reg(x,y+1);if((r2&&r2!==r&&!(r===8&&r2===9||r===9&&r2===8))||(r3&&r3!==r&&r3!==1))col='#1c1620';if(r===6&&y===Math.round(y0)+0)col='#1c1620';R(x,y,1,1,col);
+    if(dunkel){G.fillStyle='rgba(20,14,24,.55)';G.fillRect(x,y,1,1)}}}
 function kircheMalen(){const c=document.createElement('canvas');c.width=320;c.height=180;G=c.getContext('2d');
   // Mauerwerk: Quader 12×6 im Verband, Farbe je Stein leicht verschieden
   for(let y=0;y<128;y++)for(let x=0;x<320;x++){const row=Math.floor(y/6),bx=Math.floor((x+(row%2)*6)/12),n=hsh(bx,row),m=y%6===5||(x+(row%2)*6)%12===11;R(x,y,1,1,m?'#3a2e34':hsh(x,y)<.06?'#443840':n<.33?'#4a3c44':n<.66?'#4e4048':'#54464e')}
@@ -60,15 +67,21 @@ function kircheMalen(){const c=document.createElement('canvas');c.width=320;c.he
     for(const v of [.1,.95]){const y=Math.round(A[1]+(D[1]-A[1])*v),[l,r]=ins(v,2);R(l,y,r-l,1,'#6e624f')}for(let y=Math.round(A[1]+(D[1]-A[1])*.1);y<Math.round(A[1]+(D[1]-A[1])*.95);y++){const v=(y-A[1])/(D[1]-A[1]),[l,r]=ins(v,2);R(l,y,1,1,'#6e624f');R(r-1,y,1,1,'#6e624f')}
     // Zeilen: oben (weiter weg) klein und gedrängt, unten grösser
     [[.28,1,1.6,.22],[.47,2,1.9,.14],[.66,2,2.2,.1],[.84,2,2.4,.28]].forEach(([v,hh,st,mar],r)=>{const y=Math.round(A[1]+(D[1]-A[1])*v),[l,rr]=ins(v,2),w=rr-l,x0=l+w*mar,x1=rr-w*mar;let k=0;for(let x=x0;x<x1;x+=st,k++){if(hsh(k,r*13)<.16)continue;R(x,y-hh+1,1,hh,'#4a4034');if(hh>1&&hsh(k,r)<.35)R(x+1,y-hh+1,1,1,'#4a4034')}})}
-  // Bänke in Seitenansicht: Wangen mit Rückenpfosten (zum Altar gerichtet)
-  const bank=(x,base,s)=>{const pw=Math.max(2,Math.round(s*.14)),bw=Math.round(s*.6),seat=Math.round(base-s*.5);
-    G.fillStyle='rgba(20,12,14,.45)';G.fillRect(x+1,base-1,bw+2,2);
-    R(x-1,base-s-1,pw+2,s+1,'#2e1a0e');R(x,base-s,pw,s,'#8a5a34');R(x,base-s,1,s,'#a8703e');R(x,base-s,pw,1,'#a8703e');
-    R(x-1,seat-1,bw+2,base-seat+1,'#2e1a0e');R(x,seat,bw,base-seat,'#8a5a34');R(x,seat,bw,1,'#a8703e');R(x+bw-2,seat+1,1,base-seat-1,'#5e3820');R(x+pw+1,seat+3,bw-pw-4,1,'#5e3820');R(x+pw+1,base-3,bw-pw-4,1,'#5e3820');
-    R(x+bw-1,seat-2,2,2,'#5e3820');R(x+pw,base-s+Math.round(s*.2),Math.round(s*.18),2,'#5e3820')};
-  for(const x of [10,29,48,67,86,105])bank(x,135,20);bank(190,135,20);for(const x of [-8,20,48,76])bank(x,181,30);for(const x of [224,252,280,308])bank(x,181,30);
+  // Bänke in Perspektive wie der Boden (Fluchtpunkt 160|80): Wange vorne, Lehne und Sitz laufen in die Tiefe
+  const KP3=(X,h,sv)=>[160+(X-160)*sv,80+(100-h)*sv],kPoly=(pts,col)=>{const ys=pts.map(p=>p[1]),y0=Math.max(0,Math.ceil(Math.min(...ys))),y1=Math.min(179,Math.floor(Math.max(...ys)));for(let y=y0;y<=y1;y++){const yc=y+.5,xs=[];for(let i=0;i<pts.length;i++){const [ax,ay]=pts[i],[bx,by]=pts[(i+1)%pts.length];if((ay<=yc&&by>yc)||(by<=yc&&ay>yc))xs.push(ax+(yc-ay)/(by-ay)*(bx-ax))}xs.sort((a,b)=>a-b);for(let k=0;k+1<xs.length;k+=2){const a=Math.round(xs[k]),b=Math.round(xs[k+1]);if(b>a)R(a,y,b-a,1,col)}}};
+  const bank=(X,s0,s1)=>{const Hh=30,pw=4,bw=19,sh=Hh*.45,re=X<160;const q=(dx,h)=>[KP3(X+dx,h,s0),KP3(X+dx,h,s1)];
+    // Lehne (Rückseite zum Eingang), dann Sitzfläche, Sitzkante, vordere Wange
+    const [l0,l1]=q(re?pw:0,Hh),[l2,l3]=q(re?pw:0,sh*.9);kPoly([l0,l1,l3,l2],re?'#7a4a28':'#5e3820');const [t0,t1]=q(0,Hh),[t2,t3]=q(pw,Hh);kPoly([t0,t1,t3,t2],'#b07840');
+    const [a0,a1]=q(0,sh),[b0,b1]=q(bw,sh);kPoly([a0,a1,b1,b0],'#a8703e');const [c0,c1]=q(re?bw:0,sh),[d0,d1]=q(re?bw:0,sh-3);kPoly([c0,c1,d1,d0],'#6a4024');
+    const [e0,e1]=q(re?bw:0,sh-3),[f0,f1]=q(re?bw:0,2);kPoly([e0,e1,f1,f0],'#3a2214');
+    const W=[KP3(X,Hh,s1),KP3(X+pw,Hh,s1),KP3(X+pw,sh,s1),KP3(X+bw,sh,s1),KP3(X+bw,0,s1),KP3(X,0,s1)];kPoly(W.map(([x,y])=>[x-1,y]),'#2e1a0e');kPoly(W.map(([x,y])=>[x+1,y+1]),'#2e1a0e');kPoly(W,'#8a5a34');
+    const [w0]=[KP3(X,Hh,s1)];R(w0[0],w0[1],Math.max(1,pw*s1),1,'#c08048');const sm=KP3(X+pw,sh,s1),se=KP3(X+bw,sh,s1);R(sm[0],sm[1],se[0]-sm[0],1,'#c08048');
+    const m0=KP3(X+pw+2,sh-4,s1),m1=KP3(X+bw-2,4,s1);R(m0[0],m0[1],1,m1[1]-m0[1],'#5e3820');R(m1[0],m0[1],1,m1[1]-m0[1],'#5e3820');R(m0[0],m0[1],m1[0]-m0[0],1,'#5e3820');R(m0[0],m1[1],m1[0]-m0[0]+1,1,'#5e3820')};
+  const hinten=[-110,-80,-50,-20,10,40,70,100,130,160,190,220],vorne=[[-20,10,40,70,100],[320,290,260,230]];
+  hinten.filter(X=>X<160).forEach(X=>bank(X,.52,.64));hinten.filter(X=>X>=160).reverse().forEach(X=>bank(X,.52,.64));
+  vorne[0].forEach(X=>bank(X,.9,1.25));vorne[1].forEach(X=>bank(X,.9,1.25));
   // Lichtdurchgang wie in der Barbierstube: Punktquellen, gestufte Helligkeit, Bayer-Raster
-  {const im=G.getImageData(0,0,320,180),D=im.data,B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],SRC=[[26,30,.3,44],[81,30,.3,44],[136,30,.34,48],[191,30,.3,44],[160,156,.55,60],[272,92,.55,62],[54,88,.28,26],[109,88,.28,26],[164,88,.28,26],[236,80,.22,22],[308,80,.22,22]];
+  {const im=G.getImageData(0,0,320,180),D=im.data,B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],SRC=[[26,30,.3,44],[81,30,.3,44],[136,30,.34,48],[191,30,.3,44],[50,157,.38,34],[105,157,.38,34],[160,157,.42,38],[215,157,.3,30],[272,92,.55,62],[54,88,.28,26],[109,88,.28,26],[164,88,.28,26],[236,80,.22,22],[308,80,.22,22]];
     for(let y=0;y<180;y++)for(let x=0;x<320;x++){let L=.4;for(const [sx,sy,I,Rr] of SRC){const d=Math.hypot(x-sx,(y-sy)*1.25);if(d<Rr)L+=I*Math.pow(1-d/Rr,1.5)}
       if(y<15)L*=.8;if(y>128)L-=(y-128)*.001;const vg=Math.hypot((x-160)/210,(y-95)/130);if(vg>.85)L-=(vg-.85)*.6;
       L=Math.max(.15,Math.min(1.2,L));const q=.12,lv=Math.floor(L/q+B4[(y&3)*4+(x&3)]/16)*q,i=(y*320+x)*4;D[i]=Math.min(255,D[i]*lv*1.03);D[i+1]=Math.min(255,D[i+1]*lv*.98);D[i+2]=Math.min(255,D[i+2]*lv*.95)}
@@ -84,7 +97,7 @@ function kirchePlatte(g2,ox,oy,crack){const P=KSLAB.map(([x,y])=>[x+ox,y+oy]);g2
 SCN.kirche=function(t){const first=t===undefined;t=t||0;if(bg.width!==320){bg.width=320;bg.height=180}if(!KIRCHE_BG)KIRCHE_BG=kircheMalen();g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(KIRCHE_BG,0,0);
   const el=(performance.now()-KI.t0)/1000,tm=performance.now()/1000;
   // Lichtbahnen der Obergaden-Fenster als Lichtvolumen bis zur Grabplatte
-  const BAHN=[[26,124,12,'255,220,200'],[81,142,12,'220,230,255'],[136,160,20,'255,240,200'],[191,178,12,'230,210,255']];
+  const BAHN=[[26,50,17,'255,225,205'],[81,105,17,'225,232,255'],[136,160,17,'255,240,200'],[191,215,17,'235,215,255']];
   for(const [wx,fx,fw,cl] of BAHN){const gr=g.createLinearGradient(0,40,0,165);gr.addColorStop(0,`rgba(${cl},.13)`);gr.addColorStop(1,`rgba(${cl},.05)`);g.fillStyle=gr;g.beginPath();g.moveTo(wx-8,40);g.lineTo(wx+8,40);g.lineTo(fx+fw,165);g.lineTo(fx-fw,165);g.closePath();g.fill()}
   // Flammen der Kerzen mit kleinem Schein
   for(const [x,y,s2] of KFL){const fl=.85+Math.sin(tm*6+x)*.1,gr=g.createRadialGradient(x,y,0,x,y,9*s2*fl);gr.addColorStop(0,'rgba(255,200,110,.28)');gr.addColorStop(1,'rgba(255,200,110,0)');g.fillStyle=gr;g.fillRect(x-12*s2,y-12*s2,24*s2,24*s2);
@@ -95,18 +108,19 @@ SCN.kirche=function(t){const first=t===undefined;t=t||0;if(bg.width!==320){bg.wi
   const stoss=[1.6,2.8,3.8].some(s=>el>s&&el<s+.28);[1.6,2.8,3.8].forEach((s0,i)=>{if(el>s0&&!KI['t'+i]){KI['t'+i]=1;if(typeof splay==='function')try{splay('kerkertuer',.55+.1*i,.45)}catch(e){};if(i===2&&typeof splay==='function')setTimeout(()=>{try{splay('steine',.5,.7)}catch(e){}},200)}});const ox=stoss?(Math.sin(el*90)>0?1:-1):0,oy=stoss?-1:0;
   if(el<4.8){kirchePlatte(g,ox,oy,el<2.8?0:el<3.8?.4:1);const SP=kircheSlab();if(stoss&&Math.random()<.9)for(let i=0;i<3;i++)KI.parts.push({x:SP[0][0]+Math.random()*(SP[1][0]-SP[0][0]),y:SP[0][1],vx:(Math.random()-.5)*.4,vy:-Math.random()*.8,l:30,c:'#8a7c70',s:1})}
   else{const SP=kircheSlab();g.fillStyle='#0c080c';g.beginPath();SP.forEach((p,i)=>i?g.lineTo(Math.round(p[0]),Math.round(p[1])):g.moveTo(Math.round(p[0]),Math.round(p[1])));g.closePath();g.fill();
-    const gl=Math.min(1,(el-4.8)/1.2),fade=el>9?Math.max(0,1-(el-9)/3):1,amt=gl*fade;if(amt>.02){for(let y=140;y<172;y++)for(let x=124;x<196;x++){const r=Math.hypot((x-160)/32,(y-158)/11);if(r<1&&kdth(x,y)<(1-r)*amt*.8){g.fillStyle=r<.45?'#d8c4ff':'#a888e8';g.fillRect(x,y,1,1)}}}
-    if(!KI.bruch){KI.bruch=true;if(typeof splay==='function'){try{splay('steine',.9,.85)}catch(e){}setTimeout(()=>{try{splay('steine',.6,.7)}catch(e){}},900)}for(let i=0;i<42;i++)KI.parts.push({x:SP[0][0]+Math.random()*(SP[1][0]-SP[0][0]),y:SP[0][1]+Math.random()*(SP[3][1]-SP[0][1]),vx:(Math.random()-.5)*2.2,vy:-1.5-Math.random()*2.5,l:50+Math.random()*30,c:['#988266','#7c6854','#b49c7c','#625046'][i%4],s:1+(i%3===0)})}}
+    g.fillStyle='#4e4038';for(const [x,y,w] of [[136,164,5],[150,165,4],[171,164,6],[181,163,3],[142,149,4],[166,149,5]])g.fillRect(x,y,w,2);g.fillStyle='#6e6050';for(const [x,y] of [[138,163],[152,164],[173,163],[144,148],[168,148]])g.fillRect(x,y,2,1);
+    if(el<9.5&&Math.random()<.5)KI.staub.push({x:140+Math.random()*40,y:160+Math.random()*4,vx:(Math.random()-.5)*.25,vy:-.15-Math.random()*.25,r:2+Math.random()*3,l:70,l0:70})
+    if(!KI.bruch){KI.bruch=true;if(typeof splay==='function'){try{splay('steine',.9,.85)}catch(e){}setTimeout(()=>{try{splay('steine',.6,.7)}catch(e){}},900)}for(let i=0;i<34;i++)KI.staub.push({x:138+Math.random()*44,y:152+Math.random()*12,vx:(Math.random()-.5)*.9,vy:-.3-Math.random()*.7,r:3+Math.random()*4,l:90+Math.random()*40,l0:120});for(let i=0;i<42;i++)KI.parts.push({x:SP[0][0]+Math.random()*(SP[1][0]-SP[0][0]),y:SP[0][1]+Math.random()*(SP[3][1]-SP[0][1]),vx:(Math.random()-.5)*2.2,vy:-1.5-Math.random()*2.5,l:50+Math.random()*30,c:['#988266','#7c6854','#b49c7c','#625046'][i%4],s:1+(i%3===0)})}}
   for(const p of KI.parts){p.vy+=.12;p.x+=p.vx;p.y+=p.vy;if(p.y>170&&p.vy>0){p.vy*=-.25;p.vx*=.5;p.y=170}p.l--;g.fillStyle=p.c;g.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}KI.parts=KI.parts.filter(p=>p.l>0);
+  for(const d of KI.staub){d.x+=d.vx;d.y+=d.vy;d.vx*=.985;d.vy*=.985;d.r+=.04;d.l--;const a=Math.max(0,d.l/d.l0)*.35;g.fillStyle=`rgba(168,152,136,${a.toFixed(3)})`;const r=Math.round(d.r);g.fillRect(Math.round(d.x-r/2),Math.round(d.y-r/2),r,r)}KI.staub=KI.staub.filter(d=>d.l>0);
   if(el>6&&!KI.pl)kircheAufstieg();
   if(first&&!RM){clearInterval(SCN.kirche.tm);let k=0;SCN.kirche.tm=setInterval(()=>{if(scene!=='kirche'){clearInterval(SCN.kirche.tm);return}SCN.kirche(++k)},60)}};
 function kircheAufstieg(){KI.pl=true;layer.querySelectorAll('.spr').forEach(e=>e.remove());PL=sprite(P()?P().eq:{},160,186,'big');PL.dataset.noanim=1;PL.style.clipPath='inset(0 0 100% 0)';layer.appendChild(PL);
-  const l=document.createElement('img');l.className='zLat';l.src=ICON.laterne;l.alt='';l.style.filter='hue-rotate(225deg) saturate(1.3) drop-shadow(0 0 4px #b48cff)';PL.appendChild(l);
   const T0=performance.now(),D=2600,y0=186,y1=160;
   const st=()=>{const u=Math.min(1,(performance.now()-T0)/D),e=u*u*(3-2*u),y=y0+(y1-y0)*e;PL.style.bottom=((180-y)/1.8)+'%';const r=PL.getBoundingClientRect(),stg=$('stage').getBoundingClientRect(),boden=stg.top+stg.height*(164/180),hid=Math.max(0,Math.min(1,(r.bottom-boden)/Math.max(1,r.height)));PL.style.clipPath=`inset(0 0 ${(hid*100).toFixed(1)}% 0)`;PL.style.filter=`brightness(${.5+.5*e})`;
     if(u<1)requestAnimationFrame(st);else{PL.style.clipPath='';PL.style.filter='';delete PL.dataset.noanim;setTimeout(()=>{if(typeof figWalk==='function'&&scene==='kirche')figWalk(PL,196,1100,()=>{PL.style.transform='';setTimeout(kircheEnde,400)});else kircheEnde()},700)}};requestAnimationFrame(st)}
 function kircheEnde(){if(scene!=='kirche'||KI.done)return;KI.done=true;const s=S();s.irrFrei=true;save();try{quest()}catch(e){}
-  say(_`Erzähler`,_`Staub rieselt durch das bunte Licht der Fenster. Du stehst mitten in der Kirche über dem Gefängnis. Hinter dir liegt das Grab, durch das du gekommen bist. Niemand hat dich gesehen.`,[[_`Weiter`,()=>{if(typeof igEnde==='function')igEnde()}]])}
-ENTER.kirche=function(){layer.querySelectorAll('.spr').forEach(e=>e.style.display='none');layer.classList.remove('night');KI={t0:performance.now(),parts:[],pl:false,done:false,bruch:false};['dWho','dTxt','dOpts'].forEach(i=>{const e=$(i);if(e)e.innerHTML=''});try{quest()}catch(e){}
+  say(_`Erzähler`,_`Staub rieselt durch das bunte Licht der Fenster. Du stehst mitten in der Kirche über dem Gefängnis. Deine Laterne ist beim Durchbruch zerbrochen. Hinter dir liegt das Grab, durch das du gekommen bist. Niemand hat dich gesehen.`,[[_`Weiter`,()=>{if(typeof igEnde==='function')igEnde()}]])}
+ENTER.kirche=function(){layer.querySelectorAll('.spr').forEach(e=>e.style.display='none');layer.classList.remove('night');KI={t0:performance.now(),parts:[],staub:[],pl:false,done:false,bruch:false};['dWho','dTxt','dOpts'].forEach(i=>{const e=$(i);if(e)e.innerHTML=''});try{quest()}catch(e){}
   hot(236,70,76,58,'Altar',()=>say(me_(),_`Ein Altar mit einem goldenen Kreuz. Die Kerzen brennen, also war vor kurzem jemand hier.`));
   hot(10,14,196,28,'Fenster',()=>say(me_(),_`Bunte Glasfenster. Draussen scheint die Sonne.`))};
