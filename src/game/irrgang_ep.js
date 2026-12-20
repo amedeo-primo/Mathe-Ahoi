@@ -1,5 +1,5 @@
 // Irrgang in der Ich-Perspektive: links der Blick durch die Stollen (Raycaster in Pixel-Art), rechts Elias' Karte mit dem Koordinatensystem.
-const EPV={W:200,H:180,fov:1.15};
+const EPV={W:300,H:270,fov:1.15};
 function igEPyawZiel(){if(GI.anim){const a=GI.anim.a,b=GI.anim.b;if(Math.hypot(b[0]-a[0],b[1]-a[1])>.01)return Math.atan2(b[1]-a[1],b[0]-a[0])}if(GI.arrow){const [a,b]=GI.arrow;if(Math.hypot(b[0]-a[0],b[1]-a[1])>.01)return Math.atan2(b[1]-a[1],b[0]-a[0])}return GI.blick!=null?GI.blick:null}
 function igEPdreh(){const z=igEPyawZiel();if(z===null)return;let d=z-GI.yaw;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;GI.yaw+=d*.18}
 // Felstextur und Licht
@@ -79,10 +79,11 @@ function igEP(t,s,st,pos,besucht,first){
   if(!GI.anim&&!GI.arrow&&st&&GI.blickFuer!==s.irr+'/'+s.irrSeed){GI.blickFuer=s.irr+'/'+s.irrSeed;const vor=s.irr>0?IG_STEPS[s.irr-1].at:null,c0=IG_N[st.at];let sx=0,sy=0;for(const [a,b] of IG_SEG){if(a!==st.at&&b!==st.at)continue;const o=a===st.at?b:a;if(o===vor)continue;const q=IG_N[o],L=Math.hypot(q[0]-c0[0],q[1]-c0[1]);sx+=(q[0]-c0[0])/L;sy+=(q[1]-c0[1])/L}if(Math.hypot(sx,sy)>.05)GI.blick=Math.atan2(sy,sx)}
   igEPdreh();
   const yaw=GI.yaw,deko=igEPdeko(G,s),tm=performance.now()/1000,flk=k=>.86+.1*Math.sin(tm*7.3+k)+.06*Math.sin(tm*13.1+k*2.1)+.05*(hsh(Math.floor(tm*9)+k,5)-.5);
-  const lam=deko.filter(d=>d.art==='fackel'&&besucht.has(d.k)).map((d,i)=>[d.p[0],d.p[1],flk(i+1)]);if(IG_SEE&&s.irr>=4)['P','Q','R'].forEach((k,i)=>lam.push([IG_N[k][0],IG_N[k][1],flk(i+7)*.9]));
+  const lam=[];if(IG_SEE&&s.irr>=4)['P','Q','R'].forEach((k,i)=>lam.push([IG_N[k][0],IG_N[k][1],flk(i+7)*.9]));
   const fl=flk(0);
-  const licht=(x,y,d)=>{let l=Math.max(0,1-d/(5.2*fl));l=l*l*(3-2*l)*fl;for(const q of lam){const e=Math.hypot(x-q[0],y-q[1]);if(e<2.6){const k=1-e/2.6;l=Math.max(l,.95*q[2]*k*k*(3-2*k))}}return Math.min(1.15,Math.max(.012,l))};
-  const c=SCN.irrgang.epc||(SCN.irrgang.epc=document.createElement('canvas'));if(c.width!==VW){c.width=VW;c.height=VH}const x2=c.getContext('2d'),im=SCN.irrgang.epi||(SCN.irrgang.epi=x2.createImageData(VW,VH)),D=im.data;
+  const lqx=pos[0]+Math.cos(yaw)*.25+Math.sin(yaw)*.22,lqy=pos[1]+Math.sin(yaw)*.25-Math.cos(yaw)*.22;
+  const licht=(x,y,d0)=>{const d=Math.hypot(x-lqx,y-lqy)*.85+d0*.15;let l=Math.max(0,1-d/(4.6*fl));l=l*l*(3-2*l)*fl;for(const q of lam){const e=Math.hypot(x-q[0],y-q[1]);if(e<2.6){const k=1-e/2.6;l=Math.max(l,.95*q[2]*k*k*(3-2*k))}}return Math.min(1.15,Math.max(.012,l))};
+  const c=SCN.irrgang.epc||(SCN.irrgang.epc=document.createElement('canvas'));if(c.width!==VW||c.height!==VH){c.width=VW;c.height=VH}const x2=c.getContext('2d'),im=(SCN.irrgang.epi&&SCN.irrgang.epi.width===VW)?SCN.irrgang.epi:(SCN.irrgang.epi=x2.createImageData(VW,VH)),D=im.data;
   const zb=new Float32Array(VW),geh=GI.anim&&performance.now()>GI.anim.t0,bob=geh?Math.sin(performance.now()/110)*1.5:0,shk=GI.wackel>0?Math.sin(t*3)*2:0,hz=hor+bob;
   for(let cx=0;cx<VW;cx++){const off=(cx/VW-.5)*2*tf,ra=yaw-Math.atan(off),dx=Math.cos(ra),dy=Math.sin(ra),cosr=Math.cos(ra-yaw);
     let tt=.05,hit=false;for(;tt<9;tt+=.03){if(!igFrei(G,pos[0]+dx*tt,pos[1]+dy*tt)){hit=true;break}}
@@ -95,7 +96,7 @@ function igEP(t,s,st,pos,besucht,first){
       else if(y<top){const rd=VH*.36/(hz-y+.5),dd=rd/cosr,wx=pos[0]+dx*dd,wy=pos[1]+dy*dd,n=hsh(Math.floor(wx*4),Math.floor(wy*4));col=igTon([52+n*14,46+n*12,40+n*10],licht(wx,wy,dd)*.55,cx,y)}
       D[i]=col[0];D[i+1]=col[1];D[i+2]=col[2];D[i+3]=255}}
   // Billboards: Leiter, Ausstattung, Pfeiler, Trümmer
-  const bills=[];if(IG_N.S)bills.push({p:[IG_N.S[0]-.58,IG_N.S[1]-.58],h:1.05,w:.34,art:'leiter'});for(const d of deko){if(d.art==='fackel'&&!besucht.has(d.k))continue;if(d.art==='kreide'&&!besucht.has(d.k)&&d.k!==(st&&st.at))continue;bills.push(d)}
+  const bills=[];if(IG_N.S)bills.push({p:[IG_N.S[0]-.58,IG_N.S[1]-.58],h:1.05,w:.34,art:'leiter'});for(const d of deko){if(d.art==='fackel')continue;if(d.art==='kreide'&&!besucht.has(d.k)&&d.k!==(st&&st.at))continue;bills.push(d)}
   if(IG_SEE&&s.irr>=4){for(const k of ['P','Q','R','E'])bills.push({p:IG_N[k],h:1.38,w:.4,art:'pfeiler',k});if(s.irr===4){const E2=IG_N.E,D2=IG_N.D,L2=Math.hypot(E2[0]-D2[0],E2[1]-D2[1]);bills.push({p:[E2[0]+(D2[0]-E2[0])/L2*.45,E2[1]+(D2[1]-E2[1])/L2*.45],h:.42,w:.95,art:'truemmer'})}
     const cxk=(IG_SEE[0][0]+IG_SEE[2][0])/2,cyk=(IG_SEE[0][1]+IG_SEE[2][1])/2;bills.push({p:[cxk,cyk],h:.36,w:.9,art:'sarkophag'})}
   const fx=Math.cos(yaw),fy=Math.sin(yaw);bills.sort((a,b)=>Math.hypot(b.p[0]-pos[0],b.p[1]-pos[1])-Math.hypot(a.p[0]-pos[0],a.p[1]-pos[1]));
@@ -117,6 +118,7 @@ function igEP(t,s,st,pos,besucht,first){
   g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.fillStyle='#120e0c';g.fillRect(0,0,960,540);g.drawImage(c,0,0,VW,VH,shk*3,0,600,540);
   {if(eb===2){g.globalCompositeOperation='multiply';g.fillStyle='#d8e0ee';g.fillRect(0,0,600,540);g.globalCompositeOperation='source-over'}
    for(let i=0;i<26;i++){const a=hsh(i,1),b=hsh(i,2),x=((a*600+tm*(8+b*14)+Math.sin(tm*.7+i)*14)%600+600)%600,y=((b*540+Math.sin(tm*.4+i*2)*30+tm*(3+a*5))%540+540)%540,d=Math.hypot(x-300,y-300)/300,al=Math.max(0,.55-d*.5)*(.6+.4*Math.sin(tm*2+i));if(al<=0)continue;g.fillStyle=`rgba(255,236,190,${al.toFixed(3)})`;g.fillRect(x|0,y|0,3,3)}}
+  {const gx=236*2.1,gy=200*2.1,gr=g.createRadialGradient(gx,gy,10,gx,gy,330);gr.addColorStop(0,`rgba(255,190,100,${(.2*fl).toFixed(3)})`);gr.addColorStop(.5,`rgba(255,170,80,${(.07*fl).toFixed(3)})`);gr.addColorStop(1,'rgba(255,170,80,0)');g.globalCompositeOperation='lighter';g.fillStyle=gr;g.fillRect(0,0,600,540);g.globalCompositeOperation='source-over'}
   igArmLaterne(t,geh,fl);
   // Bussola: vorne ist oben, Achsen mit Pfeilspitzen
   g.setTransform(3,0,0,3,0,0);{const cx0=22,cy0=156;g.fillStyle='rgba(18,14,12,.88)';g.beginPath();g.arc(cx0,cy0,16,0,Math.PI*2);g.fill();g.strokeStyle='#c8a46e';g.lineWidth=1;g.stroke();
@@ -124,14 +126,29 @@ function igEP(t,s,st,pos,besucht,first){
    for(const [th,col,lb] of [[0,'#e05a4a','x'],[Math.PI/2,'#5ab05a','y']]){const a=-Math.PI/2-(th-yaw),ex=cx0+Math.cos(a)*10,ey=cy0+Math.sin(a)*10;g.strokeStyle=col;g.lineWidth=1.6;g.beginPath();g.moveTo(cx0,cy0);g.lineTo(ex,ey);g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(cx0+Math.cos(a)*13,cy0+Math.sin(a)*13);g.lineTo(ex+Math.cos(a+2.2)*2.6,ey+Math.sin(a+2.2)*2.6);g.lineTo(ex+Math.cos(a-2.2)*2.6,ey+Math.sin(a-2.2)*2.6);g.closePath();g.fill();g.font='6px "Pixelify Sans",monospace';g.fillText(lb,cx0+Math.cos(a)*14.5-1.6,cy0+Math.sin(a)*14.5+2.2)}}
   igEPkarte(t,s,st,pos,besucht,yaw)}
 // Arm mit Ärmel, die Hand hält die Laterne am Bügel; sie pendelt beim Gehen
-function igArmLaterne(t,geh,fl){g.setTransform(3,0,0,3,0,0);const P=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(a,b,w,h)},tm=performance.now()/1000,sw=Math.sin(tm*(geh?5.6:1.3))*(geh?.2:.05),hx=146,hy=120+(geh?Math.abs(Math.sin(tm*5.6))*2:0)|0,k=Math.max(.75,Math.min(1.1,fl)),an=Math.atan2(158-hy,232-hx);
-  // Ärmel von rechts unten
-  g.save();g.translate(hx,hy);g.rotate(an);P(6,-7,90,15,'#c9bca6');P(6,-7,90,3,'#e2d6c0');P(6,5,90,3,'#a8997f');P(6,-7,4,15,'#b3a48c');P(26,-7,1,15,'#b8aa92');P(48,-7,1,15,'#b8aa92');g.restore();
-  // Laterne hängt am Bügel unter der Hand
-  g.save();g.translate(hx,hy+3);g.rotate(sw);P(-4,0,1,5,'#2a1f16');P(3,0,1,5,'#2a1f16');P(-6,5,12,2,'#2a1f16');P(-5,7,10,14,'#3a2a1c');P(-3,8,6,11,k>.95?'#ffe08a':'#ffcf6a');P(-2,10,2,7,'#fff3c4');P(-1,15,2,3,'#ff9a30');P(-5,7,1,14,'#5a4430');P(4,7,1,14,'#20160e');P(-6,21,12,2,'#2a1f16');P(-2,23,4,1,'#2a1f16');
-  const gl=g.createRadialGradient(0,14,1,0,14,28);gl.addColorStop(0,`rgba(255,200,110,${(.22*k).toFixed(3)})`);gl.addColorStop(1,'rgba(255,200,110,0)');g.fillStyle=gl;g.fillRect(-28,-14,56,56);g.restore();
-  // Hand greift den Bügel
-  g.save();g.translate(hx,hy);g.rotate(an);P(-5,-6,12,12,'#c99d74');P(-5,-6,12,3,'#ddb488');P(-5,3,12,3,'#a97f58');P(-7,-3,3,7,'#c99d74');P(-7,-3,1,7,'#a97f58');P(-2,-1,8,1,'#a97f58');g.restore()}
+function igArmLaterne(t,geh,fl){const Z=2.1;g.setTransform(Z,0,0,Z,0,0);g.imageSmoothingEnabled=false;const P=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(a,b,w,h)},tm=performance.now()/1000,sw=Math.sin(tm*(geh?5.6:1.3))*(geh?.16:.04),
+    bobY=geh?Math.abs(Math.sin(tm*5.6))*4:Math.sin(tm*1.1)*1,hx=236,hy=Math.round(140+bobY),k=Math.max(.75,Math.min(1.12,fl)),an=Math.atan2(200-hy,330-hx);
+  // Ärmel mit Falten
+  g.save();g.translate(hx,hy);g.rotate(an);
+  for(let x=10;x<120;x++){const fold=Math.sin(x*.21)*1.4+Math.sin(x*.07)*2,top=-17+fold*.3,bot=17+fold*.2;for(let y=Math.round(top);y<Math.round(bot);y++){const v=(y-top)/(bot-top),f=Math.sin(x*.21+1)>.86?.86:1;let c=v<.12?[232,222,204]:v<.4?[214,204,186]:v<.75?[196,184,164]:[160,148,128];if(Math.abs(Math.sin(x*.21))<.12&&v>.2)c=[c[0]*.88,c[1]*.88,c[2]*.88];P(x,y,1,1,`rgb(${c[0]*f|0},${c[1]*f|0},${c[2]*f|0})`)}}
+  P(10,-18,1,36,'#6a5e4c');P(10,-17,7,34,'#a8987e');P(11,-17,5,3,'#c8b89c');P(13,-2,3,3,'#4a3e30');P(13,-2,1,1,'#8a7a60');
+  g.restore();
+  // Laterne am Bügel
+  g.save();g.translate(hx-2,hy+6);g.rotate(sw);
+  g.strokeStyle='#2a1f16';g.lineWidth=2;g.beginPath();g.arc(0,8,9,Math.PI*1.05,Math.PI*1.95);g.stroke();g.strokeStyle='#6a5a48';g.lineWidth=1;g.beginPath();g.arc(0,8,9,Math.PI*1.15,Math.PI*1.45);g.stroke();
+  P(-10,8,20,3,'#2a1f16');P(-8,6,16,2,'#3e3024');P(-13,11,26,5,'#3a2c20');P(-13,11,26,1,'#6a5440');P(-12,13,1,1,'#9a8466');P(11,13,1,1,'#9a8466');
+  const gl0=g.createLinearGradient(0,16,0,50);gl0.addColorStop(0,k>.95?'#fff0b0':'#ffe29a');gl0.addColorStop(.55,'#ffc860');gl0.addColorStop(1,'#e08a30');g.fillStyle=gl0;g.fillRect(-11,16,22,34);
+  const fh=12+Math.sin(tm*9)*1.5+Math.sin(tm*14)*1;g.fillStyle='#ff9a30';g.beginPath();g.ellipse(0,40-fh/2,4,fh/2,0,0,Math.PI*2);g.fill();g.fillStyle='#ffd870';g.beginPath();g.ellipse(0,41-fh/2.6,2.6,fh/2.8,0,0,Math.PI*2);g.fill();g.fillStyle='#fffbe6';g.beginPath();g.ellipse(0,42-fh/4,1.3,fh/5,0,0,Math.PI*2);g.fill();
+  P(-2,42,4,5,'#e8e0d0');P(-2,42,1,5,'#fffaf0');
+  for(const x of [-12,-5,4,11])P(x,16,x<0?2:1,34,'#2a1f16');P(-12,16,1,34,'#5a4630');P(-9,18,2,12,'rgba(255,255,255,.35)');P(6,20,1,8,'rgba(255,255,255,.25)');
+  P(-12,28,24,1,'#2a1f16');P(-14,50,28,4,'#2a1f16');P(-14,50,28,1,'#6a5440');P(-11,54,22,3,'#3a2c20');P(-4,57,8,2,'#2a1f16');
+  const gl=g.createRadialGradient(0,34,2,0,34,60);gl.addColorStop(0,`rgba(255,200,110,${(.24*k).toFixed(3)})`);gl.addColorStop(1,'rgba(255,200,110,0)');g.fillStyle=gl;g.fillRect(-60,-26,120,120);g.restore();
+  // Hand: Handgelenk, Finger um den Bügel, Daumen
+  g.save();g.translate(hx,hy);g.rotate(an);
+  P(-2,-12,14,24,'#c99d74');P(-2,-12,14,4,'#ddb488');P(-2,8,14,4,'#a97f58');
+  for(let f=0;f<4;f++){const y=-12+f*6;P(-12,y,11,5,'#c99d74');P(-12,y,11,1,'#e0ba90');P(-12,y+4,11,1,'#9e7650');P(-13,y+1,2,3,'#b88c64');P(-4,y+1,1,3,'#9e7650')}
+  P(0,-17,12,6,'#c99d74');P(0,-17,12,2,'#ddb488');P(-3,-16,4,4,'#b88c64');P(0,-12,10,1,'#9e7650');
+  g.restore();g.setTransform(3,0,0,3,0,0)}
 // Schrift 5×7 für Kreide (mit Kreis) und Inschriften
 const IGF7={A:['01110','10001','10001','11111','10001','10001','10001'],B:['11110','10001','11110','10001','10001','10001','11110'],C:['01111','10000','10000','10000','10000','10000','01111'],D:['11110','10001','10001','10001','10001','10001','11110'],E:['11111','10000','11110','10000','10000','10000','11111'],F:['11111','10000','11110','10000','10000','10000','10000'],G:['01111','10000','10000','10011','10001','10001','01111'],I:['11111','00100','00100','00100','00100','00100','11111'],L:['10000','10000','10000','10000','10000','10000','11111'],M:['10001','11011','10101','10001','10001','10001','10001'],N:['10001','11001','10101','10011','10001','10001','10001'],O:['01110','10001','10001','10001','10001','10001','01110'],P:['11110','10001','10001','11110','10000','10000','10000'],Q:['01110','10001','10001','10001','10101','10010','01101'],R:['11110','10001','10001','11110','10100','10010','10001'],S:['01111','10000','10000','01110','00001','00001','11110'],T:['11111','00100','00100','00100','00100','00100','00100'],U:['10001','10001','10001','10001','10001','10001','01110'],V:['10001','10001','10001','10001','01010','01010','00100'],X:['10001','01010','00100','00100','00100','01010','10001'],'.':['00000','00000','00000','00000','00000','01100','01100'],' ':['00000','00000','00000','00000','00000','00000','00000']};
 const igGlyph7=(txt,u,v,ring)=>{if(ring){const r=Math.hypot(u-.5,(v-.5)*1.05);if(Math.abs(r-.44)<.045)return true;const s=.62;u=(u-.5)/s+.5;v=(v-.5)/s+.5}if(u<0||u>=1||v<0||v>=1)return false;const n=txt.length,cw=1/n,ci=Math.floor(u/cw),ch=IGF7[txt[ci]];if(!ch)return false;const gx=Math.floor((u-ci*cw)/cw*6),gy=Math.floor(v*7);if(gx>4||gy>6)return false;return ch[gy][gx]==='1'};

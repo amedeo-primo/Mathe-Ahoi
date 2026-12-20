@@ -53,9 +53,9 @@ function igEP3(t,s,st,pos,besucht){if(bg.width!==960){bg.width=960;bg.height=540
   const VW=150,VH=135,tf=Math.tan(.6);igFrei3(0,0,0);if(GI.yaw===undefined)GI.yaw=0;igEPdreh();
   let pz=0;if(!GI.anim&&GI.blick!=null&&st){const v=igV(st.at,st.to),hl=Math.hypot(v[0],v[1]);pz=Math.atan2(v[2],hl)*.6}if(GI.anim){const a=GI.anim.a,b=GI.anim.b,hl=Math.hypot(b[0]-a[0],b[1]-a[1]);if(hl>.01)pz=Math.atan2(b[2]-a[2],hl)*.7}GI.pitch=(GI.pitch||0)+(pz-(GI.pitch||0))*.15;
   const yaw=GI.yaw,pit=GI.pitch,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit),fw=[cy*cp,sy*cp,sp],rt=[sy,-cy,0],up=[-cy*sp,-sy*sp,cp];
-  const eye=[pos[0],pos[1],pos[2]+.5],lam=[...besucht].filter(k=>IG_N[k]).map(k=>IG_N[k]),fl=Math.sin(t*.9)*.05;
+  const eye=[pos[0],pos[1],pos[2]+.5],lam=[],fl=Math.sin(t*.9)*.05;
   const licht=(x,y,z,d)=>{let l=Math.max(0,1-d/(4.8+fl*2));l=l*l*(3-2*l);for(const q of lam){const e=Math.hypot(x-q[0],y-q[1],(z-q[2]-.5)*1.3);if(e<2)l=Math.max(l,.65*(1-e/2))}return Math.max(.015,l)};
-  const c=SCN.irrgang.ep3||(SCN.irrgang.ep3=document.createElement('canvas'));if(c.width!==VW){c.width=VW;c.height=VH}const x2=c.getContext('2d'),im=SCN.irrgang.ep3i||(SCN.irrgang.ep3i=x2.createImageData(VW,VH)),D=im.data;
+  const c=SCN.irrgang.ep3||(SCN.irrgang.ep3=document.createElement('canvas'));if(c.width!==VW||c.height!==VH){c.width=VW;c.height=VH}const x2=c.getContext('2d'),im=SCN.irrgang.ep3i||(SCN.irrgang.ep3i=x2.createImageData(VW,VH)),D=im.data;
   for(let py=0;py<VH;py++)for(let px=0;px<VW;px++){const ox=(px/VW-.5)*2*tf,oy=(.5-py/VH)*2*tf*VH/VW;let dx=fw[0]+rt[0]*ox+up[0]*oy,dy=fw[1]+rt[1]*ox+up[1]*oy,dz=fw[2]+rt[2]*ox+up[2]*oy;const n=Math.hypot(dx,dy,dz);dx/=n;dy/=n;dz/=n;
     let tt=.05,hit=false;for(;tt<7.5;tt+=.045){if(!igFrei3(eye[0]+dx*tt,eye[1]+dy*tt,eye[2]+dz*tt)){hit=true;break}}
     const i=(py*VW+px)*4;if(!hit){D[i]=4;D[i+1]=3;D[i+2]=3;D[i+3]=255;continue}
