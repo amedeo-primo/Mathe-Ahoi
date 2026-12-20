@@ -6546,5 +6546,33 @@
 "Bunte Glasfenster. Draussen scheint die Sonne.": [
 "Stained glass windows. The sun is shining outside.",
 "Vetrate colorate. Fuori splende il sole."
+],
+"Auf Elias' Karte ist ein Vektor {0} eingezeichnet. Er führt vom Eingang {1} bis zur ersten Kammer {2}. Lies die Komponenten von {3} ab.": [
+"Elias' map shows a vector {0}. It leads from the entrance {1} to the first chamber {2}. Read off the components of {3}.",
+"Sulla mappa di Elias è disegnato un vettore {0}. Va dall'ingresso {1} fino alla prima camera {2}. Leggi le componenti di {3}."
+],
+"Auf Elias' Karte sind drei Vektoren {0}, {1} und {2} eingezeichnet. Daneben steht: «Von {3} bis zur nächsten Kammer {4}: {5}». Drei Gänge führen von hier weiter. Konstruiere den Vektor auf der Karte: Welcher Gang führt bis zur Kammer {6}?": [
+"Elias' map shows three vectors {0}, {1} and {2}. Next to them he wrote: «From {3} to the next chamber {4}: {5}». Three tunnels lead on from here. Construct the vector on the map: which tunnel leads to chamber {6}?",
+"Sulla mappa di Elias sono disegnati tre vettori {0}, {1} e {2}. Accanto c'è scritto: «Da {3} fino alla prossima camera {4}: {5}». Da qui partono tre cunicoli. Costruisci il vettore sulla mappa: quale cunicolo porta alla camera {6}?"
+],
+"Klein daneben auf Elias' Zettel: «{0}, {1}, {2}. Von {3} bis zur nächsten Kammer {4}: {5}.» Welcher Vektor ist das?": [
+"In small writing next to it on Elias' note: «{0}, {1}, {2}. From {3} to the next chamber {4}: {5}.» Which vector is that?",
+"Accanto, in piccolo, sul biglietto di Elias: «{0}, {1}, {2}. Da {3} fino alla prossima camera {4}: {5}.» Quale vettore è?"
+],
+"Den nächsten Gang hat Elias als Rätsel notiert: «{0}, mit {1}, {2}, {3}. Der Vektor {4} führt von {5} bis zur nächsten Kammer {6}.» Bestimme {7}.": [
+"Elias wrote down the next tunnel as a riddle: «{0}, with {1}, {2}, {3}. The vector {4} leads from {5} to the next chamber {6}.» Find {7}.",
+"Elias ha annotato il prossimo cunicolo come un enigma: «{0}, con {1}, {2}, {3}. Il vettore {4} va da {5} fino alla prossima camera {6}.» Determina {7}."
+],
+"Unter der Krypta führt ein Schacht weiter nach oben. Am Rand von Elias' Zettel ist er als Vektor {0} skizziert, vom Fuss der Treppe {1} bis zur Kammer {2}. Die gestrichelten Linien zeigen, wie hoch er steigt. Lies die drei Komponenten von {3} ab.": [
+"Beneath the crypt a shaft leads further up. On the edge of Elias' note it is sketched as a vector {0}, from the foot of the stairs {1} to chamber {2}. The dashed lines show how high it rises. Read off the three components of {3}.",
+"Sotto la cripta un pozzo sale più in alto. Sul bordo del biglietto di Elias è abbozzato come vettore {0}, dai piedi della scala {1} fino alla camera {2}. Le linee tratteggiate mostrano quanto sale. Leggi le tre componenti di {3}."
+],
+"Daneben hat Elias drei Vektoren {0}, {1} und {2} gezeichnet, mit ihren Schatten am Boden. Darunter steht: «Von {3} bis zur Kammer {4}: {5}». Drei Schächte führen von hier weiter. Welcher führt bis zur Kammer {6}?": [
+"Next to it Elias drew three vectors {0}, {1} and {2}, with their shadows on the floor. Below it says: «From {3} to chamber {4}: {5}». Three shafts lead on from here. Which one leads to chamber {6}?",
+"Accanto Elias ha disegnato tre vettori {0}, {1} e {2}, con le loro ombre sul pavimento. Sotto c'è scritto: «Da {3} fino alla camera {4}: {5}». Da qui partono tre pozzi. Quale porta alla camera {6}?"
+],
+"Eine alte Gittertür der Mönche mit einem Zahlenschloss aus drei Rädern r, s, t. In den Rahmen geritzt: «Der Gang hinter der Tür führt von {0} bis zur Kammer {1}: {2}. Es gilt {3} = r·{4} + s·{5} + t·{6} mit {7}, {8}, {9}.» Stelle das Schloss ein.": [
+"An old iron gate of the monks with a combination lock of three wheels r, s, t. Carved into the frame: «The passage behind the gate leads from {0} to chamber {1}: {2}. It holds that {3} = r·{4} + s·{5} + t·{6} with {7}, {8}, {9}.» Set the lock.",
+"Un vecchio cancello dei monaci con un lucchetto a tre rotelle r, s, t. Inciso sulla cornice: «Il passaggio dietro il cancello va da {0} fino alla camera {1}: {2}. Vale {3} = r·{4} + s·{5} + t·{6} con {7}, {8}, {9}.» Imposta il lucchetto."
 ]
 }
