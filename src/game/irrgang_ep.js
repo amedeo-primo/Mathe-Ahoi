@@ -201,10 +201,10 @@ const igGlyph7=(txt,u,v,ring)=>{if(ring){const r=Math.hypot(u-.5,(v-.5)*1.05);if
 function igEPkarte(t,s,st,pos,besucht,yaw){g.setTransform(1,0,0,1,0,0);const X0=600,BW=360;
   g.fillStyle='#ead9b0';g.fillRect(X0,0,BW,540);g.fillStyle='#6a4424';g.fillRect(X0,0,6,540);
   g.fillStyle='#4a3018';g.font='bold 26px "STIX Two Text",serif';g.fillText(_`Elias' Karte`+(s.irrEb===2?' · '+_`Ebene 2`:''),X0+24,40);
-  const sc=18.4,cx=X0+186,cy=250,M=(x,y)=>[cx+x*sc,cy-y*sc];
+  const sc=17.2,cx=X0+180,cy=250,M=(x,y)=>[cx+x*sc,cy-y*sc];
   g.lineWidth=1;g.strokeStyle='rgba(150,120,80,.35)';g.beginPath();for(let k=-9;k<=9;k++){g.moveTo(...M(k,-9));g.lineTo(...M(k,9));g.moveTo(...M(-9,k));g.lineTo(...M(9,k))}g.stroke();
   const pfeil=(a,b,col,w,dash)=>{const [x0,y0]=M(...a),[x1,y1]=M(...b),an=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<2)return;g.strokeStyle=g.fillStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1-Math.cos(an)*w*2.5,y1-Math.sin(an)*w*2.5);g.stroke();g.setLineDash([]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-Math.cos(an-.42)*w*4.5,y1-Math.sin(an-.42)*w*4.5);g.lineTo(x1-Math.cos(an+.42)*w*4.5,y1-Math.sin(an+.42)*w*4.5);g.fill()};
-  pfeil([-9.3,0],[9.4,0],'#b0402e',2);pfeil([0,-9.3],[0,9.4],'#3d8a44',2);g.font='italic 21px "STIX Two Text",serif';g.fillStyle='#b0402e';g.fillText('x',M(9.2,0)[0]-4,M(0,0)[1]+22);g.fillStyle='#3d8a44';g.fillText('y',M(0,9)[0]+8,M(0,9.2)[1]+6);
+  pfeil([-9.3,0],[9.4,0],'#b0402e',2);pfeil([0,-9.3],[0,9.4],'#3d8a44',2);g.font='italic 21px "STIX Two Text",serif';g.fillStyle='#b0402e';g.fillText('x',M(8.7,0)[0]-4,M(0,0)[1]+24);g.fillStyle='#3d8a44';g.fillText('y',M(0,9)[0]+8,M(0,9.2)[1]+6);
   g.fillStyle='#7a5a36';g.font='15px "STIX Two Text",serif';for(const k of [-8,-4,4,8]){g.fillText(igN(k),M(k,0)[0]-6,M(0,0)[1]+16);g.fillText(igN(k),M(0,0)[0]+5,M(0,k)[1]+5)}
   // See: Ufer PQ und QR mit den Pfählen
   // Wasserfleck: die Karte ist am See verwischt
@@ -233,7 +233,7 @@ function igEPkarte(t,s,st,pos,besucht,yaw){g.setTransform(1,0,0,1,0,0);const X0=
   // Vektor beim Gehen: erst x, dann y gestrichelt, dann ganz
   if(GI.arrow){const [a,b]=GI.arrow,el=(performance.now()-(GI.arrow.t0||0))/600;if(GI.arrow.zer&&st&&st.art==='kombiG'){let p=a.slice();for(let i=0;i<3;i++){const q=[p[0]+st.K[i]*st.V[i][0],p[1]+st.K[i]*st.V[i][1],0],f=Math.min(1,el-i);if(f>0)pfeil(p,[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f,0],KF[i],3,[7,6]);p=q}if(el>3)pfeil(a,b,'#c99a1e',4)}else if(GI.arrow.zer){const p1=[b[0],a[1]],gl=(u,v,f)=>[u[0]+(v[0]-u[0])*f,u[1]+(v[1]-u[1])*f];if(el>0)pfeil(a,gl(a,p1,Math.min(1,el)),'#d0503c',3,[7,6]);if(el>1)pfeil(p1,gl(p1,b,Math.min(1,el-1)),'#3d8a44',3,[7,6]);if(el>2)pfeil(a,b,'#c99a1e',4)}else pfeil(a,b,'#c0392b',4)}
   // Beschriftung der besuchten Kammern
-  g.font='16px "STIX Two Text",serif';for(const k of besucht){if(!IG_N[k])continue;const [qx,qy]=M(...IG_N[k]),tx=`${k==='S'?_`Start`+' ':k}(${igN(IG_N[k][0])}; ${igN(IG_N[k][1])})`,w=g.measureText(tx).width;g.fillStyle='rgba(234,217,176,.85)';g.fillRect(qx+9,qy-25,w+6,18);g.fillStyle='#3a2410';g.fillText(tx,qx+12,qy-11)}
+  g.font='16px "STIX Two Text",serif';for(const k of besucht){if(!IG_N[k])continue;const [qx,qy]=M(...IG_N[k]),tx=`${igLbl(k)}${k==='S'?' ':''}(${igN(IG_N[k][0])}; ${igN(IG_N[k][1])})`,w=g.measureText(tx).width,lx=qx+12+w>X0+330?qx-w-14:qx+12;g.fillStyle='rgba(234,217,176,.85)';g.fillRect(lx-3,qy-25,w+6,18);g.fillStyle='#3a2410';g.fillText(tx,lx,qy-11)}
   if(st&&st.art==='kombiG'&&!GI.arrow&&!GI.anim)st.opt.forEach((v,i)=>{const A=IG_N[st.at],L=Math.hypot(v[0],v[1]),[ax,ay]=M(A[0]+v[0]/L*1.1,A[1]+v[1]/L*1.1),[qx,qy]=M(A[0]+v[0]/L*2.5,A[1]+v[1]/L*2.5);g.strokeStyle='#3a2410';g.lineWidth=2;g.setLineDash([3,3]);g.beginPath();g.moveTo(ax,ay);g.lineTo(qx,qy);g.stroke();g.setLineDash([]);g.fillStyle='#3a2410';g.beginPath();g.arc(qx,qy,11,0,Math.PI*2);g.fill();g.fillStyle='#ead9b0';g.font='bold 17px "STIX Two Text",serif';g.fillText(String(i+1),qx-4,qy+6)});
   // eigene Position und Blickrichtung
   {const [qx,qy]=M(pos[0],pos[1]);g.fillStyle='rgba(200,60,40,.18)';g.beginPath();g.moveTo(qx,qy);g.arc(qx,qy,40,-yaw-EPV.fov/2,-yaw+EPV.fov/2);g.closePath();g.fill();g.fillStyle='#c0392b';g.beginPath();g.arc(qx,qy,6,0,Math.PI*2);g.fill();g.strokeStyle='#fff3dc';g.lineWidth=2;g.stroke()}

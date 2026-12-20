@@ -191,11 +191,14 @@ function zettelRueck(){const k='#3e352c';return `<svg viewBox="70 30 550 400" ar
 <path d="M166 108 L246 106 L247 150 L167 152 Z" stroke-width="1.9"/><path d="M172 118 L240 117 M172 128 L240 127 M172 138 L240 137" stroke-width=".8" opacity=".55"/>
 
 <path d="M200 96 Q260 99 340 94" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/><path d="M330 90 q8 9 16 0" stroke-width="1.3" opacity=".6"/>
-<g transform="translate(0 26)"><path d="M212 214 L300 214 L300 262 L212 262 Z" stroke-width="1.5" stroke-dasharray="5 3"/>
-<path d="M300 238 Q360 236 410 232 L452 210 Q480 196 500 206 L540 186" stroke-width="2.1"/><path d="M300 246 Q360 246 414 242 L456 220 Q482 208 502 216 L542 196" stroke-width="2.1"/>
-<path d="M452 214 L470 262 L476 300 M462 222 L480 260 L488 296" stroke-width="1.9"/>
-<path d="M540 186 L562 176 M542 196 L566 188" stroke-width="1.6" opacity=".55"/><path d="M566 182 L588 172 M568 190 L590 182" stroke-width="1.2" opacity=".3"/>
-<path d="M476 300 L480 330 M488 296 L494 326" stroke-width="1.4" opacity=".45"/><path d="M480 330 L482 350 M494 326 L498 346" stroke-width="1" opacity=".22"/></g>
+<path d="M212 240 L300 240 L300 288 L212 288 Z" stroke-width="1.5" stroke-dasharray="5 3"/><path d="M226 250 L286 250 M230 260 L282 260 M234 270 L278 270 M238 280 L274 280" stroke-width="1" opacity=".55"/>
+<circle cx="256" cy="264" r="4" stroke-width="1.6"/>
+<path d="M256 264 L560 264" stroke-width="1.4"/><path d="M560 264 L548 258 M560 264 L548 270" stroke-width="1.4"/><path d="M256 264 L256 60" stroke-width="1.4"/><path d="M256 60 L250 72 M256 60 L262 72" stroke-width="1.4"/>
+<path d="M296 260 V268 M336 260 V268 M376 260 V268 M416 260 V268 M456 260 V268 M496 260 V268 M252 224 H260 M252 184 H260 M252 144 H260 M252 104 H260" stroke-width="1.2"/>
+<g stroke-width=".6" opacity=".32"><path d="M296 70 V400 M336 70 V400 M376 70 V400 M416 70 V400 M456 70 V400 M496 70 V400 M536 70 V400"/><path d="M180 104 H550 M180 144 H550 M180 184 H550 M180 224 H550 M180 304 H550 M180 344 H550 M180 384 H550"/></g>
+<path d="M568 262 q4 -10 10 0 q-6 8 -10 0 M552 270 l14 12 M566 270 l-14 12" stroke-width="1.3" opacity="0"/>
+<path d="M560 276 l10 12 m0 -12 l-10 12" stroke-width="1.6"/><path d="M262 52 l6 8 l6 -8 m-6 8 v10" stroke-width="1.6"/>
+<path d="M300 300 L340 300 M300 296 V304 M340 296 V304" stroke-width="1.3"/><path d="M318 312 v10" stroke-width="1.3"/>
 <path d="M420 120 q30 -18 60 2 q14 10 -6 18" stroke-width=".8" opacity=".3"/><path d="M140 360 L220 356 M150 372 L196 370" stroke-width=".8" opacity=".25"/></svg>`}
 // Zettel von Elias Rook
 function zettelZeigen(){let o=$('zZet');if(o)o.remove();o=document.createElement('div');o.id='zZet';o.setAttribute('role','dialog');o.setAttribute('aria-label',_`Zettel`);
