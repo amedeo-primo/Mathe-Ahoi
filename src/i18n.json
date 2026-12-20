@@ -6234,5 +6234,45 @@
 "<p class=\"verdict no\">Das Schloss klemmt.</p>": [
 "<p class=\"verdict no\">The lock is stuck.</p>",
 "<p class=\"verdict no\">Il lucchetto non si apre.</p>"
+],
+"Zischend fängt der Docht Feuer. Die Flamme brennt heller als zuvor und riecht nach Lavendel. Jetzt siehst du die Krypta.": [
+"With a hiss the wick catches fire. The flame burns brighter than before and smells of lavender. Now you can see the crypt.",
+"Con un sibilo lo stoppino prende fuoco. La fiamma brucia più luminosa di prima e profuma di lavanda. Ora vedi la cripta."
+],
+"Lotion in die Laterne giessen": [
+"Pour the lotion into the lantern",
+"Versare la lozione nella lanterna"
+],
+"Verbraucht": [
+"Used up",
+"Consumata"
+],
+"Figaros Lotion": [
+"Figaro's lotion",
+"La lozione di Figaro"
+],
+"Figaros Lotion... Essig und Lavendelöl. Öl brennt! Ich giesse sie in die Laterne.": [
+"Figaro's lotion... vinegar and lavender oil. Oil burns! I'll pour it into the lantern.",
+"La lozione di Figaro... aceto e olio di lavanda. L'olio brucia! La verso nella lanterna."
+],
+"Anzünden": [
+"Light it",
+"Accendere"
+],
+"Im Dunkeln tasten": [
+"Feel around in the dark",
+"Tastare nel buio"
+],
+"Du tastest dich an der Wand entlang. In einer Nische ertastest du ein Tongefäss mit altem Lampenöl.": [
+"You feel your way along the wall. In a niche your fingers find a clay jar of old lamp oil.",
+"Avanzi tastando lungo la parete. In una nicchia trovi a tentoni un vaso di terracotta con del vecchio olio per lampade."
+],
+"Nachfüllen und anzünden": [
+"Refill and light",
+"Riempire e accendere"
+],
+"Kaum betrittst du die Krypta, wird die Flamme deiner Laterne immer kleiner. Dann erlischt sie. Stockdunkel. Das Öl ist verbraucht.": [
+"As soon as you enter the crypt, the flame of your lantern grows smaller and smaller. Then it goes out. Pitch dark. The oil is used up.",
+"Appena entri nella cripta, la fiamma della lanterna si fa sempre più piccola. Poi si spegne. Buio pesto. L'olio è finito."
 ]
 }

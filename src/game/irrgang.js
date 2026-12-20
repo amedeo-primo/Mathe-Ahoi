@@ -282,7 +282,7 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
 
 ENTER.irrgang=function(){igBereit();const s=igS();PL=sprite(P()?P().eq:{},160,100,'iso');PL._eq=P()?P().eq:{};layer.appendChild(PL);if(typeof zLatHand==='function'){const l=document.createElement('img');l.className='zLat';l.src=ICON.laterne;l.alt='';PL.appendChild(l)}igCss();layer.classList.add('night');try{quest()}catch(e){}GI.known=new Set();for(let i=0;i<Math.min(s.irr,IG_STEPS.length);i++){const st=IG_STEPS[i],k=IG_SEG.findIndex(([a,b])=>a===st.at&&b===st.to);GI.known.add(k)}
   const cur=IG_STEPS[Math.min(s.irr,IG_STEPS.length-1)];GI.pos=s.irr>=IG_STEPS.length?IG_N[IG_STEPS[IG_STEPS.length-1].to].slice():IG_N[cur.at].slice();GI.anim=null;GI.arrow=null;GI.hover=null;
-  GI.yaw=Math.PI/4;GI.blick=null;igEPsteuer();{const c0=IG_STEPS[Math.min(s.irr,IG_STEPS.length-1)];if(s.irr===0&&c0)GI.blick=Math.atan2(IG_N[c0.to][1]-IG_N[c0.at][1],IG_N[c0.to][0]-IG_N[c0.at][0])}
+  GI.yaw=Math.PI/4;GI.blick=null;GI.oel=null;if(igOelSoll()===0)GI.oel=.45;igEPsteuer();{const c0=IG_STEPS[Math.min(s.irr,IG_STEPS.length-1)];if(s.irr===0&&c0)GI.blick=Math.atan2(IG_N[c0.to][1]-IG_N[c0.at][1],IG_N[c0.to][0]-IG_N[c0.at][0])}
   if(s.irr===0){const S0=IG_N.S,a=[S0[0]-.4,S0[1]-.4,S0[2]];GI.pos=a;GI.anim={a,b:S0.slice(),t0:performance.now()+500,d:1300,cb:()=>{GI.pos=S0.slice()}}}
   // Klickfläche fürs Zeigen eines Vektors
   const hz=document.createElement('div');hz.className='igKlick';hz.style.cssText='position:absolute;inset:0;z-index:2';layer.appendChild(hz);
@@ -292,7 +292,7 @@ ENTER.irrgang=function(){igBereit();const s=igS();PL=sprite(P()?P().eq:{},160,10
   hz.addEventListener('click',e=>{const st=IG_STEPS[igS().irr];if(!st||st.art!=='zeichnen'||GI.anim)return;const q=toGrid(e);igPruefen(q.map((v,i)=>v-GI.pos[i]))});
   if(s.irr>=IG_STEPS.length){say(_`Erzähler`,_`Hier fällt Tageslicht in den Stollen. Der Ausgang!`,[[_`Hinaus`,igEnde]]);return}
   if(s.irr===0)say(_`Erzähler`,_`Unten an der Leiter: ein Netz aus niedrigen Stollen. An den Wänden stehen Kreidezeichen. Elias Rook hat hier Vektoren notiert. Mit ihnen findest du den Weg hinaus. Aber Vorsicht: Wer sich verrechnet, landet im Fels und muss zurück zum Eingang.`,[[_`Los geht's`,igAufgabe]]);
-  else igAufgabe()};
+  else if(igOelSoll()===0)igLaterneAus();else igAufgabe()};
 
 function igAufgabe(){const s=igS(),st=IG_STEPS[s.irr];if(!st)return;['dWho','dTxt','dOpts'].forEach(i=>{const e=$(i);if(e)e.innerHTML=''});
   const at=st.at,von=IG_N[at],t=$('task');t.classList.add('show');let txt='';
@@ -323,7 +323,7 @@ function igPruefen(v,still){const s=igS(),st=IG_STEPS[s.irr];if(!st||GI.anim)ret
   const ziel=GI.pos.map((p,i)=>p+(v[i]||0));
   if(ok){$('igRes')&&($('igRes').innerHTML=_`<p class="verdict ok">Richtig! Der Gang führt dich weiter.</p>`);GI.arrow=[GI.pos.slice(),ziel];GI.arrow.zer=true;GI.arrow.t0=performance.now();
     const k=IG_SEG.findIndex(([a,b])=>a===st.at&&b===st.to);GI.known.add(k);if(soll[2]&&typeof splay==='function')splay('leiter',.3);
-    GI.anim={a:GI.pos.slice(),b:ziel,t0:performance.now()+500,d:900+Math.hypot(...soll)*260,cb:()=>{GI.pos=ziel;GI.arrow=null;s.irr++;save();quest&&quest();if(s.irr>=IG_STEPS.length){$('task').classList.remove('show');igEbeneFertig()}else igAufgabe()}};
+    GI.anim={a:GI.pos.slice(),b:ziel,t0:performance.now()+500,d:900+Math.hypot(...soll)*260,cb:()=>{GI.pos=ziel;GI.arrow=null;s.irr++;save();quest&&quest();if(s.irr>=IG_STEPS.length){$('task').classList.remove('show');igEbeneFertig()}else if(igOelSoll()===0)igLaterneAus();else igAufgabe()}};
     GI.anim.t0=performance.now()+(soll[2]?2600:2000)}
   else{save();GI.arrow=[GI.pos.slice(),ziel];GI.arrow.t0=performance.now();{const a0=GI.pos.slice(),G0=igFreiGrid(),dx=ziel[0]-a0[0],dy=ziel[1]-a0[1],L0=Math.hypot(dx,dy)||1;const dz0=ziel[2]-a0[2],L3=Math.hypot(dx,dy,dz0)||1,frei=(q)=>s.irrEb===3?igFrei3(a0[0]+dx/L3*q,a0[1]+dy/L3*q,a0[2]+dz0/L3*q+.3):igFrei(G0,a0[0]+dx/L0*q,a0[1]+dy/L0*q);let tt=0;const LL=s.irrEb===3?L3:L0;while(tt<LL&&frei(tt+.35))tt+=.05;const e0=s.irrEb===3?[a0[0]+dx/L3*tt,a0[1]+dy/L3*tt,a0[2]+dz0/L3*tt]:[a0[0]+dx/L0*tt,a0[1]+dy/L0*tt,a0[2]];GI.anim={a:a0,b:e0,t0:performance.now()+700,d:300+tt*300,cb:()=>{GI.pos=e0;GI.wackel=8}}}setTimeout(()=>{GI.arrow=null},1900);
     const t=v.slice(0,st.dim||2);
