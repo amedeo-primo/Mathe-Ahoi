@@ -113,9 +113,9 @@ function igEP(t,s,st,pos,besucht,first){
   igEPdreh();
   const yaw=GI.yaw,deko=igEPdeko(G,s),tm=performance.now()/1000,flk=k=>.86+.1*Math.sin(tm*7.3+k)+.06*Math.sin(tm*13.1+k*2.1)+.05*(hsh(Math.floor(tm*9)+k,5)-.5);
   const O=igOelIst();
-  const lam=[],rinne=(IG_SEE&&s.irr===igKr()&&s.irrNachgef)?igRinne():[];for(const [a,b,f] of rinne){const L=Math.hypot(b[0]-a[0],b[1]-a[1])*f;for(let q=.3;q<L;q+=.7)lam.push([a[0]+(b[0]-a[0])*q/Math.hypot(b[0]-a[0],b[1]-a[1]),a[1]+(b[1]-a[1])*q/Math.hypot(b[0]-a[0],b[1]-a[1]),flk(q*7)*.85])}
+  const lam=[],rinne=[];for(const [a,b,f] of rinne){const L=Math.hypot(b[0]-a[0],b[1]-a[1])*f;for(let q=.3;q<L;q+=.7)lam.push([a[0]+(b[0]-a[0])*q/Math.hypot(b[0]-a[0],b[1]-a[1]),a[1]+(b[1]-a[1])*q/Math.hypot(b[0]-a[0],b[1]-a[1]),flk(q*7)*.85])}
   const RS=rinne.map(([a,b,f])=>{const dx=b[0]-a[0],dy=b[1]-a[1];return[a[0],a[1],dx,dy,dx*dx+dy*dy,f]}),KRV=!!(IG_SEE&&s.irr===igKr());
-  const rvz=GI.rev?(performance.now()-GI.rev)/1000:99,boost=rvz<.25?rvz/.25:Math.max(0,1-(rvz-.25)/3.2),vio=boost*boost;
+  const rvz=GI.rev?(performance.now()-GI.rev)/1000:99,boost=rvz<.25?rvz/.25:Math.max((IG_SEE&&s.irr===igKr()&&s.irrNachgef)?.12:0,1-(rvz-.25)/3.2),vio=rvz<4?boost*boost:0;
   const fl=flk(0)*(1-(1-O)*.35*Math.abs(Math.sin(tm*17)+Math.sin(tm*5.3)*.6));
   const lqx=pos[0]+Math.cos(yaw)*.25+Math.sin(yaw)*.22,lqy=pos[1]+Math.sin(yaw)*.25-Math.cos(yaw)*.22;
   const licht=(x,y,d0)=>{const d=Math.hypot(x-lqx,y-lqy)*.85+d0*.15;let l=Math.max(0,1-d/(4.6*fl*(.4+.6*O)*(1+5*boost)));l=l*l*(3-2*l)*fl*O*(1+.4*boost);for(const q of lam){const e=Math.hypot(x-q[0],y-q[1]);if(e<3.4){const k=1-e/3.4;l=Math.max(l,.95*q[2]*k*k*(3-2*k))}}return Math.min(1.15,Math.max(lam.length?.05:.006+.006*O,l))};
@@ -171,12 +171,12 @@ function igArmLaterne(t,geh,fl,O){if(O==null)O=1;const Z=2.1;g.setTransform(Z,0,
     bobY=geh?Math.abs(Math.sin(tm*5.6))*4:Math.sin(tm*1.1)*1,hx=236,hy=Math.round(140+bobY),k=Math.max(.75,Math.min(1.12,fl)),an=Math.atan2(200-hy,330-hx);
   // Laterne am Bügel: Glas und Flamme jedes Bild neu, Gehäuse als schattiertes Pixelbild wie Hand und Ärmel
   g.save();g.translate(hx-2,hy+6);g.rotate(sw);
-  P(-11,17,22,33,'#1a1614');g.globalAlpha=Math.min(1,.06+O*1.1);
+  P(-11,17,22,33,'#1a1614');g.globalAlpha=Math.min(1,.04+O*.96);
   {const gl0=g.createLinearGradient(0,17,0,50);gl0.addColorStop(0,k>.95?'#fff0b0':'#ffe29a');gl0.addColorStop(.55,'#ffc860');gl0.addColorStop(1,'#d8802a');g.fillStyle=gl0;g.fillRect(-11,17,22,33);
     for(let y=17;y<50;y++)for(let x=-11;x<11;x++){const r=Math.hypot(x*.9,(y-40)*.7)/22,b=IGBAY[((y&3)*4)+(x&3)];if(r+b*.12>.62){P(x,y,1,1,'rgba(150,70,20,.35)')}}}
   g.globalAlpha=1;
   P(-3,41,6,8,'#d8ccb4');P(-3,41,2,8,'#f4ecdc');P(2,41,1,8,'#a89a80');P(-3,48,6,1,'#8a7c64');P(-1,40,2,1,'#3a2a1a');
-  if(O>.03){const fh=(11+Math.sin(tm*9)*1.5+Math.sin(tm*14)*1)*Math.min(1,O*1.15);g.fillStyle='#ff9a30';g.beginPath();g.ellipse(0,40-fh/2,3.6,fh/2,0,0,Math.PI*2);g.fill();g.fillStyle='#ffd870';g.beginPath();g.ellipse(0,40.5-fh/2.6,2.3,fh/2.8,0,0,Math.PI*2);g.fill();g.fillStyle='#fffbe6';g.beginPath();g.ellipse(0,41-fh/4,1.1,fh/5,0,0,Math.PI*2);g.fill()}
+  if(O>.03){const fh=(11+Math.sin(tm*9)*1.5+Math.sin(tm*14)*1)*(.22+.78*Math.min(1,O));g.fillStyle='#ff9a30';g.beginPath();g.ellipse(0,40-fh/2,1.4+2.2*Math.min(1,O),fh/2,0,0,Math.PI*2);g.fill();g.fillStyle='#ffd870';g.beginPath();g.ellipse(0,40.5-fh/2.6,2.3,fh/2.8,0,0,Math.PI*2);g.fill();g.fillStyle='#fffbe6';g.beginPath();g.ellipse(0,41-fh/4,1.1,fh/5,0,0,Math.PI*2);g.fill()}
   P(-9,19,1,13,'rgba(255,255,255,.28)');P(-8,19,1,6,'rgba(255,255,255,.18)');P(6,34,1,10,'rgba(255,255,255,.16)');
   {const L=igLatSpr(),q=igLatSpr.tmp||(igLatSpr.tmp=document.createElement('canvas'));q.width=L.width;q.height=L.height;const qx=q.getContext('2d');qx.drawImage(L,0,0);
     const hell=Math.max(.07,Math.min(1,.15+.85*O*Math.min(1.05,fl)));qx.globalCompositeOperation='source-atop';qx.fillStyle=`rgba(8,5,4,${(1-hell).toFixed(3)})`;qx.fillRect(0,0,q.width,q.height);g.drawImage(q,-IGL.ox,-IGL.oy)}
@@ -234,7 +234,7 @@ function igEPsteuer(){if(igEPsteuer.ok)return;igEPsteuer.ok=true;let ziehen=null
   document.addEventListener('keydown',e=>{if(!an()||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;GI.blick=null;if(e.key==='ArrowLeft'){GI.yaw+=.12;e.preventDefault()}if(e.key==='ArrowRight'){GI.yaw-=.12;e.preventDefault()}})}
 
 // Ölstand der Laterne: auf Ebene 1 wird sie schwächer und erlischt in der Krypta, bis sie mit Lotion nachgefüllt ist
-function igOelSoll(){const s=igS();if((s.irrEb||1)!==1||s.irrNachgef)return 1;const k=igKr();return s.irr>=k?0:1-.55*s.irr/k}
+function igOelSoll(){const s=igS();if((s.irrEb||1)!==1||s.irrNachgef)return 1;const k=igKr();return s.irr>=k?0:Math.max(.22,Math.pow(1-s.irr/k,1.25))}
 function igOelIst(){const z=igOelSoll();if(GI.oel==null)GI.oel=z;GI.oel+=(z-GI.oel)*(z>GI.oel?.12:.045);if(Math.abs(z-GI.oel)<.004)GI.oel=z;return GI.oel}
 function igLaterneAus(){const s=igS();$('task').classList.remove('show');
   setTimeout(()=>{if(scene!=='irrgang'||igS().irrNachgef)return;
@@ -245,7 +245,7 @@ if(typeof USE_ON!=='undefined')USE_ON.lotion=()=>{if(scene!=='irrgang'||igOelSol
 function igKryptaLicht(){const s=igS();s.irrNachgef=true;save();quest&&quest();GI.rev=performance.now();GI.oel=1;
   const Qn=IG_N.Q,Rn=IG_N.R,mx=Qn[0]*.7+Rn[0]*.3,my=Qn[1]*.7+Rn[1]*.3;GI.blick=Math.atan2(my-GI.pos[1],mx-GI.pos[0]);GI.blickFuer=s.irr+'/'+s.irrSeed;
   if(typeof splay==='function')try{splay('feuer',.5)}catch(e){}
-  setTimeout(()=>{if(scene!=='irrgang')return;say(_`Erzähler`,_`Ein Tropfen fällt in eine Rinne im Boden. Das Feuer läuft die Rinne entlang, von Pfeiler zu Pfeiler. Jetzt siehst du die Krypta. Dort, wo der vierte Pfeiler stehen müsste, ist die Decke eingestürzt.`,[[_`Weiter`,igAufgabe]])},6800)}
+  setTimeout(()=>{if(scene!=='irrgang')return;say(_`Erzähler`,_`Die Flamme brennt heller als je zuvor und riecht nach Lavendel. Jetzt siehst du die Krypta. Dort, wo der vierte Pfeiler stehen müsste, ist die Decke eingestürzt.`,[[_`Weiter`,igAufgabe]])},4200)}
 // Feuerrinne: von D nach P und Q, dann von Q nach R; Fortschritt je nach Zeit seit dem Anzünden
 function igRinne(){const D=IG_N.D,P=IG_N.P,Q=IG_N.Q,Rr=IG_N.R;if(!P||!Q||!Rr)return[];const rv=GI.rev?(performance.now()-GI.rev)/1000:99,tf=rv-2,f1=Math.max(0,Math.min(1,tf/1.3)),f2=Math.max(0,Math.min(1,(tf-1.3)/1.6));
   return[[D,P,f1],[D,Q,f1],[Q,Rr,f2]]}
