@@ -343,10 +343,11 @@ function igAufgabe(){const s=igS(),st=IG_STEPS[s.irr];if(!st)return;['dWho','dTx
 
 function igBruch(t){t=String(t).trim().replace('−','-');const m=t.match(/^(-?\d+(?:[.,]\d+)?)\s*\/\s*(-?\d+(?:[.,]\d+)?)$/);if(m)return parseNum(m[1])/parseNum(m[2]);return parseNum(t)}
 function igPruefen(v,still){const s=igS(),st=IG_STEPS[s.irr];if(!st||GI.anim)return;const soll=igV(st.at,st.to),ok=v.length===3&&v.every((x,i)=>Math.abs(x-soll[i])<1e-9);
-  const ziel=GI.pos.map((p,i)=>p+(v[i]||0));
+  let ziel=GI.pos.map((p,i)=>p+(v[i]||0));
+  if(ok&&st.art==='parallelogramm'){const L=Math.hypot(v[0],v[1])||1,k=Math.max(0,(L-2.1)/L);ziel=GI.pos.map((p,i)=>p+(v[i]||0)*k)}
   if(ok){$('igRes')&&($('igRes').innerHTML=_`<p class="verdict ok">Richtig! Der Gang führt dich weiter.</p>`);GI.arrow=[GI.pos.slice(),ziel];GI.arrow.zer=true;GI.arrow.t0=performance.now();
     const k=IG_SEG.findIndex(([a,b])=>a===st.at&&b===st.to);GI.known.add(k);if(soll[2]&&typeof splay==='function')splay('leiter',.3);
-    GI.anim={a:GI.pos.slice(),b:ziel,t0:performance.now()+500,d:900+Math.hypot(...soll)*260,cb:()=>{GI.pos=ziel;GI.arrow=null;s.irr++;save();quest&&quest();if(s.irr>=IG_STEPS.length){$('task').classList.remove('show');igEbeneFertig()}else if(igOelSoll()===0)igLaterneAus();else igAufgabe()}};
+    GI.anim={a:GI.pos.slice(),b:ziel,t0:performance.now()+500,d:900+Math.hypot(...soll)*260,cb:()=>{GI.pos=ziel;GI.arrow=null;s.irr++;if(st.art==='parallelogramm'){const E=IG_N[st.to];GI.blick=Math.atan2(E[1]-ziel[1],E[0]-ziel[0]);GI.blickFuer=s.irr+'/'+s.irrSeed}save();quest&&quest();if(s.irr>=IG_STEPS.length){$('task').classList.remove('show');igEbeneFertig()}else if(igOelSoll()===0)igLaterneAus();else igAufgabe()}};
     GI.anim.t0=performance.now()+(st.art==='kombiG'||st.art==='kombiG3'?3300:soll[2]?2600:2000)}
   else{save();GI.arrow=[GI.pos.slice(),ziel];GI.arrow.t0=performance.now();{const a0=GI.pos.slice(),G0=igFreiGrid(),dx=ziel[0]-a0[0],dy=ziel[1]-a0[1],L0=Math.hypot(dx,dy)||1;const dz0=ziel[2]-a0[2],L3=Math.hypot(dx,dy,dz0)||1,frei=(q)=>s.irrEb===3?igFrei3(a0[0]+dx/L3*q,a0[1]+dy/L3*q,a0[2]+dz0/L3*q+.3):igFrei(G0,a0[0]+dx/L0*q,a0[1]+dy/L0*q);let tt=0;const LL=s.irrEb===3?L3:L0;while(tt<LL&&frei(tt+.35))tt+=.05;const e0=s.irrEb===3?[a0[0]+dx/L3*tt,a0[1]+dy/L3*tt,a0[2]+dz0/L3*tt]:[a0[0]+dx/L0*tt,a0[1]+dy/L0*tt,a0[2]];GI.anim={a:a0,b:e0,t0:performance.now()+700,d:300+tt*300,cb:()=>{GI.pos=e0;GI.wackel=8}}}setTimeout(()=>{GI.arrow=null},1900);
     const t=v.slice(0,st.dim||2);
