@@ -6598,5 +6598,9 @@
 "Durch zwei Ritzen {0} und {1} fällt Licht. T ist von M und N gleich weit entfernt. Mit welchem Vektor gelangst du von {2} zur Grabplatte T?": [
 "Light falls through two cracks {0} and {1}. T is equally far from M and N. Which vector takes you from {2} to the grave slab T?",
 "Da due fessure {0} e {1} entra luce. T è alla stessa distanza da M e da N. Con quale vettore vai da {2} alla lastra tombale T?"
+],
+"Auf Elias' Plan ist die nächste Kammer bei {0} eingezeichnet. Welcher Vektor {1} führt dich von {2} dorthin?": [
+"On Elias' map the next chamber is marked at {0}. Which vector {1} takes you there from {2}?",
+"Sulla mappa di Elias la camera successiva è segnata in {0}. Quale vettore {1} ti porta lì da {2}?"
 ]
 }
