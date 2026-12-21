@@ -96,6 +96,7 @@ function igEP3(t,s,st,pos,besucht){if(bg.width!==960){bg.width=960;bg.height=540
   igArmLaterne(t,GI.anim&&performance.now()>GI.anim.t0,flk,1);g.setTransform(3,0,0,3,0,0);
   // Höhenanzeige
   g.fillStyle='rgba(18,14,12,.85)';g.fillRect(6,148,36,13);g.strokeStyle='#c8a46e';g.lineWidth=.6;g.strokeRect(6,148,36,13);g.fillStyle='#c8d8ff';g.font='italic 8px "STIX Two Text",serif';g.fillText('z = '+igN(Math.round(pos[2]*10)/10),11,157.5);igDrehPfeile();
+  if(IGSTAUB){const a=1-(performance.now()-IGSTAUB)/1800;if(a<=0)IGSTAUB=0;else igStaubDecke(a,(performance.now()-IGSTAUB)/1000);g.setTransform(3,0,0,3,0,0)}
   igEP3karte(t,s,st,pos,besucht,yaw);igKartenRahmen()}
 // Karte in Kavalierperspektive: x schräg nach vorne, y nach rechts, z nach oben
 function igEP3karte(t,s,st,pos,besucht,yaw){IGLB=[];g.setTransform(1,0,0,1,0,0);const X0=600,BW=360;g.fillStyle='#ead9b0';g.fillRect(X0,0,BW,540);g.fillStyle='#6a4424';g.fillRect(X0,0,6,540);

@@ -312,7 +312,8 @@ ENTER.irrgang=function(){GI.schwarz=false;igBereit();const s=igS();PL=sprite(P()
   hz.addEventListener('mouseleave',()=>GI.hover=null);
   hz.addEventListener('click',e=>{const st=IG_STEPS[igS().irr];if(!st||st.art!=='zeichnen'||GI.anim)return;const q=toGrid(e);igPruefen(q.map((v,i)=>v-GI.pos[i]))});
   if(s.irr>=IG_STEPS.length){igEbeneFertig();return}
-  if(s.irr===0)say(_`Erzähler`,_`Unten an der Leiter: ein Netz aus niedrigen Stollen. Hier war Elias schon. Auf der Rückseite seines Zettels hat er die Stollen gezeichnet und den Weg mit Vektoren beschrieben. Aber Vorsicht: Wer sich verrechnet, landet im Fels und muss zurück zum Eingang.`,[[_`Los geht's`,igAufgabe]]);
+  if(s.irr===0&&s.irrEb===3&&s.irrSchacht){setTimeout(()=>{if(scene!=='irrgang')return;s.irrSchacht=false;save();say(_`Erzähler`,_`Unter den Trümmern öffnet sich ein enger Schacht. Er führt nach oben, nach unten und zur Seite. Hier brauchst du Vektoren mit drei Komponenten.`,[[_`Los geht's`,igAufgabe]])},IGSTAUB?1500:0)}
+  else if(s.irr===0)say(_`Erzähler`,_`Unten an der Leiter: ein Netz aus niedrigen Stollen. Hier war Elias schon. Auf der Rückseite seines Zettels hat er die Stollen gezeichnet und den Weg mit Vektoren beschrieben. Aber Vorsicht: Wer sich verrechnet, landet im Fels und muss zurück zum Eingang.`,[[_`Los geht's`,igAufgabe]]);
   else if(igOelSoll()===0)igLaterneAus();else igAufgabe()};
 
 function igAufgabe(){const s=igS(),st=IG_STEPS[s.irr];if(!st)return;['dWho','dTxt','dOpts'].forEach(i=>{const e=$(i);if(e)e.innerHTML=''});
