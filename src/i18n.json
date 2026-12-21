@@ -6083,10 +6083,6 @@
 "Angle at K",
 "Angolo in K"
 ],
-"Copyright 2026 Amedeo Primo, Kantonsschule Wiedikon · Alle Rechte vorbehalten · erstellt mit Claude (Anthropic)": [
-"Copyright 2026 Amedeo Primo, Kantonsschule Wiedikon · All rights reserved · made with Claude (Anthropic)",
-"Copyright 2026 Amedeo Primo, Kantonsschule Wiedikon · Tutti i diritti riservati · realizzato con Claude (Anthropic)"
-],
 "In {0} führt eine steile Treppe nach oben in die nächste Ebene des Irrgangs. Elias' Notizen werden dort schwieriger... (Ebene 2 folgt)": [
 "At {0} a steep staircase leads up to the next level of the maze. Elias' notes get harder there... (level 2 coming soon)",
 "In {0} una ripida scala sale al livello successivo del labirinto. Lì gli appunti di Elias diventano più difficili... (livello 2 in arrivo)"
@@ -6782,5 +6778,9 @@
 "Der Gang von {0} nach {1} ist eingestürzt. Nach zwei Dritteln des Weges von U nach W weht frische Luft durch ein Loch in der Decke. Dieser Punkt heisst {2}. Berechne die Koordinaten von {3}.": [
 "The passage from {0} to {1} has collapsed. Two thirds of the way from U to W fresh air blows through a hole in the ceiling. This point is called {2}. Calculate the coordinates of {3}.",
 "Il passaggio da {0} a {1} è crollato. A due terzi del percorso da U a W entra aria fresca da un buco nel soffitto. Questo punto si chiama {2}. Calcola le coordinate di {3}."
+],
+"© 2026 Amedeo Primo · erstellt mit Claude (Anthropic) · Drittinhalte siehe Credits": [
+"© 2026 Amedeo Primo · made with Claude (Anthropic) · third-party content see Credits",
+"© 2026 Amedeo Primo · creato con Claude (Anthropic) · contenuti di terzi vedi Crediti"
 ]
 }
