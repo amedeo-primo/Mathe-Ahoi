@@ -6774,5 +6774,13 @@
 "In der Kirche bleiben": [
 "Stay in the church",
 "Resta in chiesa"
+],
+"<p class=\"verdict no\">Bei ({0}) ist kein Loch.</p>": [
+"<p class=\"verdict no\">There is no hole at ({0}).</p>",
+"<p class=\"verdict no\">In ({0}) non c'è nessun buco.</p>"
+],
+"Der Gang von {0} nach {1} ist eingestürzt. Nach zwei Dritteln des Weges von U nach W weht frische Luft durch ein Loch in der Decke. Dieser Punkt heisst {2}. Berechne die Koordinaten von {3}.": [
+"The passage from {0} to {1} has collapsed. Two thirds of the way from U to W fresh air blows through a hole in the ceiling. This point is called {2}. Calculate the coordinates of {3}.",
+"Il passaggio da {0} a {1} è crollato. A due terzi del percorso da U a W entra aria fresca da un buco nel soffitto. Questo punto si chiama {2}. Calcola le coordinate di {3}."
 ]
 }

@@ -1,6 +1,6 @@
 // Irrgang in der Ich-Perspektive: links der Blick durch die Stollen (Raycaster in Pixel-Art), rechts Elias' Karte mit dem Koordinatensystem.
 const EPV={W:300,H:270,fov:1.15};
-function igEPyawZiel(){if(GI.anim){const a=GI.anim.a,b=GI.anim.b;if(Math.hypot(b[0]-a[0],b[1]-a[1])>.01)return Math.atan2(b[1]-a[1],b[0]-a[0])}if(GI.arrow){const [a,b]=GI.arrow.weg?GI.arrow.weg.slice(0,2).map(k=>IG_N[k]):GI.arrow;if(Math.hypot(b[0]-a[0],b[1]-a[1])>.01)return Math.atan2(b[1]-a[1],b[0]-a[0])}return GI.blick!=null?GI.blick:null}
+function igEPyawZiel(){if(GI.anim){const rw=GI.anim.seil&&performance.now()>GI.anim.t0-900,a=rw?GI.anim.b:GI.anim.a,b=rw?GI.anim.a:GI.anim.b;if(Math.hypot(b[0]-a[0],b[1]-a[1])>.01)return Math.atan2(b[1]-a[1],b[0]-a[0])}if(GI.arrow){const [a,b]=GI.arrow.weg?GI.arrow.weg.slice(0,2).map(k=>IG_N[k]):GI.arrow;if(Math.hypot(b[0]-a[0],b[1]-a[1])>.01)return Math.atan2(b[1]-a[1],b[0]-a[0])}return GI.blick!=null?GI.blick:null}
 function igEPdreh(){const z=igEPyawZiel();if(z===null)return;let d=z-GI.yaw;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;GI.yaw+=d*.18}
 // Felstextur und Licht: vorberechnete, kachelbare Pixeltexturen (Fels, Felsboden, Steinkorn) mit Mip-Stufen
 function igRausch(x,y,px,py,sd){const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),H=(a,b)=>hsh(((a%px)+px)%px+sd*1013,((b%py)+py)%py+sd*7919);
@@ -219,6 +219,10 @@ function igArmLaterne(t,geh,fl,O){if(O==null)O=1;const LAV=!!igS().irrNachgef;co
     const hell=Math.max(.06,Math.min(1,.12+.88*O*Math.min(1.05,fl)));qx.globalCompositeOperation='source-atop';qx.fillStyle=`rgba(8,5,4,${(1-hell).toFixed(3)})`;qx.fillRect(0,0,q.width,q.height);
     g.drawImage(q,Math.round(hx-2-IGH.ox),Math.round(hy+5-IGH.oy))}
 g.setTransform(3,0,0,3,0,0)}
+// Linker Ärmel mit Faust, die Faust liegt bei (190; 130)
+function igArmLinksSpr(){if(igArmLinksSpr.c)return igArmLinksSpr.c;const W=300,H=330,FX=190,FY=130,c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d');
+  {const dx2=-.84,dy2=.54,nx=-dy2,ny=dx2,s0=70,s1=260;for(let s=s0;s<s1;s++){const r=15+((s-s0)/(s1-s0))*7,cx=FX+dx2*s,cy=FY+dy2*s;for(let o=-r;o<=r;o++){const x=Math.round(cx+nx*o),y=Math.round(cy+ny*o),f=o/r;let col=Math.abs(f)>.88?'#3a3026':f<-.45?'#d4c4a0':f<.1?'#b4a482':f<.55?'#968766':'#6e6248';if(hsh(Math.floor(s/9),Math.floor((o+30)/5))>.9&&Math.abs(f)<.8)col='#8a7c5e';q.fillStyle=col;q.fillRect(x,y,1,1);q.fillRect(x+1,y,1,1)}}}
+  q.save();q.translate(FX,FY);q.scale(-1,1);q.drawImage(igHandSpr(),-IGH.ox,-IGH.oy);q.restore();return igArmLinksSpr.c=c}
 // Linke Hand mit Spitzhacke: Stiel durch die Faust, Kopf oben; schwingt um die Schulter unten links
 function igHackeSpr(){if(igHackeSpr.c)return igHackeSpr.c;const W=300,H=330,FX=190,FY=130,c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d'),P=(a,b,w,h,col)=>{q.fillStyle=col;q.fillRect(a,b,w,h)};
   const ax=FX-4,ay=FY+22,hx=FX+16,hy=FY-92,n=Math.ceil(Math.hypot(hx-ax,hy-ay)),dx=(hx-ax)/n,dy=(hy-ay)/n;
@@ -228,8 +232,7 @@ function igHackeSpr(){if(igHackeSpr.c)return igHackeSpr.c;const W=300,H=330,FX=1
   for(let k=-27;k<=27;k++){const [x,y]=T(k),h=th(k);P(x,y-2,1,h+4,'#141418')}
   for(let k=-26;k<=26;k++){const [x,y]=T(k),h=th(k);for(let r=0;r<h;r++)P(x,y+r,1,1,r===0?(Math.abs(k)<16?'#f2f6fc':'#c8ced8'):r>=h-1&&h>2?'#4e525c':r>=h-2&&h>3?'#7a808c':'#a2aab6')}
   P(hx-4,hy-7,9,16,'#141418');P(hx-3,hy-6,7,14,'#4a4e58');P(hx-3,hy-6,2,14,'#8a909a');P(hx-1,hy-7,3,2,'#94602f');
-  {const dx2=-.84,dy2=.54,nx=-dy2,ny=dx2,s0=70,s1=260;for(let s=s0;s<s1;s++){const r=15+((s-s0)/(s1-s0))*7,cx=FX+dx2*s,cy=FY+dy2*s;for(let o=-r;o<=r;o++){const x=Math.round(cx+nx*o),y=Math.round(cy+ny*o),f=o/r;let col=Math.abs(f)>.88?'#3a3026':f<-.45?'#d4c4a0':f<.1?'#b4a482':f<.55?'#968766':'#6e6248';if(hsh(Math.floor(s/9),Math.floor((o+30)/5))>.9&&Math.abs(f)<.8)col='#8a7c5e';q.fillStyle=col;q.fillRect(x,y,1,1);q.fillRect(x+1,y,1,1)}}}
-  q.save();q.translate(FX,FY);q.scale(-1,1);q.drawImage(igHandSpr(),-IGH.ox,-IGH.oy);q.restore();igHackeSpr.c=c;igHackeSpr.f=[FX,FY];return c}
+  q.drawImage(igArmLinksSpr(),0,0);igHackeSpr.c=c;igHackeSpr.f=[FX,FY];return c}
 function igArmHacke(O,fl){const el=IGDIG.t0?(performance.now()-IGDIG.t0)/1000:-1;if(el<0)return;const S=igHackeSpr(),[FX,FY]=igHackeSpr.f,q=igHackeSpr.tmp||(igHackeSpr.tmp=document.createElement('canvas'));q.width=S.width;q.height=S.height;const qx=q.getContext('2d');qx.drawImage(S,0,0);
   const hell=Math.max(.08,Math.min(1,.14+.86*O*Math.min(1.05,fl)));qx.globalCompositeOperation='source-atop';qx.fillStyle=`rgba(8,5,4,${(1-hell).toFixed(3)})`;qx.fillRect(0,0,q.width,q.height);
   let an=0;for(const h of IGDIG.hits){const a=el-h;if(a>-.5&&a<=-.12)an=-.55*Math.sin((a+.5)/.38*Math.PI/2);else if(a>-.12&&a<=0)an=-.55+1.15*((a+.12)/.12);else if(a>0&&a<.55)an=.6*(1-a/.55)}
