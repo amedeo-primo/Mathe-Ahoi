@@ -195,7 +195,8 @@ function igEP(t,s,st,pos,besucht,first){
    g.fillStyle='#f2d48a';g.beginPath();g.moveTo(cx0,cy0-17.5);g.lineTo(cx0-3,cy0-21.5);g.lineTo(cx0+3,cy0-21.5);g.closePath();g.fill();
    for(const [th,col,lb] of [[0,'#e05a4a','x'],[Math.PI/2,'#5ab05a','y']]){const a=-Math.PI/2-(th-yaw),ex=cx0+Math.cos(a)*10,ey=cy0+Math.sin(a)*10;g.strokeStyle=col;g.lineWidth=1.6;g.beginPath();g.moveTo(cx0,cy0);g.lineTo(ex,ey);g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(cx0+Math.cos(a)*13,cy0+Math.sin(a)*13);g.lineTo(ex+Math.cos(a+2.2)*2.6,ey+Math.sin(a+2.2)*2.6);g.lineTo(ex+Math.cos(a-2.2)*2.6,ey+Math.sin(a-2.2)*2.6);g.closePath();g.fill();g.font='6px "Pixelify Sans",monospace';g.fillText(lb,cx0+Math.cos(a)*14.5-1.6,cy0+Math.sin(a)*14.5+2.2)}}
   if(IGDIG.t0){const el=(performance.now()-IGDIG.t0)/1000;g.setTransform(1,0,0,1,0,0);
-    for(const h0 of IGDIG.hits){const a=el-h0;if(a<0||a>2.4)continue;for(let i=0;i<14;i++){const ang=i*2.4+h0,rr=30+a*120*(.6+.4*hsh(i,h0*10)),x=300+Math.cos(ang)*rr*1.4,y=400-a*60+Math.sin(ang)*rr*.4,R0=26+a*60,al=Math.max(0,.32*(1-a/2.4));const gr=g.createRadialGradient(x,y,0,x,y,R0);gr.addColorStop(0,`rgba(176,164,146,${al.toFixed(3)})`);gr.addColorStop(1,'rgba(176,164,146,0)');g.fillStyle=gr;g.fillRect(x-R0,y-R0,2*R0,2*R0)}}
+    for(const h0 of IGDIG.hits){const a=el-h0;if(a<0)continue;if(a<.7)for(let i=0;i<22;i++){const an=hsh(i,h0*7)*3.14+3.14,v0=120+hsh(i,h0*9)*220,x=300+Math.cos(an)*v0*a,y=380+Math.sin(an)*v0*a*.8+260*a*a,sz=2+Math.floor(hsh(i,h0*3)*4);g.fillStyle=i%3?'#8a7c68':'#b0a088';g.fillRect(x|0,y|0,sz,sz)}
+      if(a>3.2)continue;for(let i=0;i<24;i++){const ang=i*2.4+h0,rr=30+a*150*(.6+.4*hsh(i,h0*10)),x=300+Math.cos(ang)*rr*1.5,y=390-a*70+Math.sin(ang)*rr*.45,R0=34+a*80,al=Math.max(0,.4*(1-a/3.2));const gr=g.createRadialGradient(x,y,0,x,y,R0);gr.addColorStop(0,`rgba(176,164,146,${al.toFixed(3)})`);gr.addColorStop(1,'rgba(176,164,146,0)');g.fillStyle=gr;g.fillRect(x-R0,y-R0,2*R0,2*R0)}}
     if(el>IGDIG.hits[2]+.2)igStaubDecke(Math.min(1,(el-IGDIG.hits[2]-.2)/1.1),el)}
   igDrehPfeile();igEPkarte(t,s,st,pos,besucht,yaw);igKartenRahmen()}
 // Arm mit Ärmel, die Hand hält die Laterne am Bügel; sie pendelt beim Gehen
@@ -219,7 +220,7 @@ function igArmLaterne(t,geh,fl,O){if(O==null)O=1;const LAV=!!igS().irrNachgef;co
     g.drawImage(q,Math.round(hx-2-IGH.ox),Math.round(hy+5-IGH.oy))}
 g.setTransform(3,0,0,3,0,0)}
 // Linke Hand mit Spitzhacke: Stiel durch die Faust, Kopf oben; schwingt um die Schulter unten links
-function igHackeSpr(){if(igHackeSpr.c)return igHackeSpr.c;const W=170,H=190,FX=70,FY=120,c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d'),P=(a,b,w,h,col)=>{q.fillStyle=col;q.fillRect(a,b,w,h)};
+function igHackeSpr(){if(igHackeSpr.c)return igHackeSpr.c;const W=300,H=330,FX=190,FY=130,c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d'),P=(a,b,w,h,col)=>{q.fillStyle=col;q.fillRect(a,b,w,h)};
   const ax=FX-4,ay=FY+22,hx=FX+16,hy=FY-92,n=Math.ceil(Math.hypot(hx-ax,hy-ay)),dx=(hx-ax)/n,dy=(hy-ay)/n;
   for(let k=-2;k<=n+4;k++){const x=Math.round(ax+dx*k),y=Math.round(ay+dy*k);P(x-4,y,9,1,'#1e120a')}
   for(let k=-2;k<=n+4;k++){const x=Math.round(ax+dx*k),y=Math.round(ay+dy*k),gr=hsh(k>>2,5)>.7;P(x-3,y,2,1,'#c48a52');P(x-1,y,3,1,gr?'#6e4626':'#94602f');P(x+2,y,2,1,'#5a3a1c')}
@@ -227,6 +228,7 @@ function igHackeSpr(){if(igHackeSpr.c)return igHackeSpr.c;const W=170,H=190,FX=7
   for(let k=-27;k<=27;k++){const [x,y]=T(k),h=th(k);P(x,y-2,1,h+4,'#141418')}
   for(let k=-26;k<=26;k++){const [x,y]=T(k),h=th(k);for(let r=0;r<h;r++)P(x,y+r,1,1,r===0?(Math.abs(k)<16?'#f2f6fc':'#c8ced8'):r>=h-1&&h>2?'#4e525c':r>=h-2&&h>3?'#7a808c':'#a2aab6')}
   P(hx-4,hy-7,9,16,'#141418');P(hx-3,hy-6,7,14,'#4a4e58');P(hx-3,hy-6,2,14,'#8a909a');P(hx-1,hy-7,3,2,'#94602f');
+  {const dx2=-.84,dy2=.54,nx=-dy2,ny=dx2,s0=70,s1=260;for(let s=s0;s<s1;s++){const r=15+((s-s0)/(s1-s0))*7,cx=FX+dx2*s,cy=FY+dy2*s;for(let o=-r;o<=r;o++){const x=Math.round(cx+nx*o),y=Math.round(cy+ny*o),f=o/r;let col=Math.abs(f)>.88?'#3a3026':f<-.45?'#d4c4a0':f<.1?'#b4a482':f<.55?'#968766':'#6e6248';if(hsh(Math.floor(s/9),Math.floor((o+30)/5))>.9&&Math.abs(f)<.8)col='#8a7c5e';q.fillStyle=col;q.fillRect(x,y,1,1);q.fillRect(x+1,y,1,1)}}}
   q.save();q.translate(FX,FY);q.scale(-1,1);q.drawImage(igHandSpr(),-IGH.ox,-IGH.oy);q.restore();igHackeSpr.c=c;igHackeSpr.f=[FX,FY];return c}
 function igArmHacke(O,fl){const el=IGDIG.t0?(performance.now()-IGDIG.t0)/1000:-1;if(el<0)return;const S=igHackeSpr(),[FX,FY]=igHackeSpr.f,q=igHackeSpr.tmp||(igHackeSpr.tmp=document.createElement('canvas'));q.width=S.width;q.height=S.height;const qx=q.getContext('2d');qx.drawImage(S,0,0);
   const hell=Math.max(.08,Math.min(1,.14+.86*O*Math.min(1.05,fl)));qx.globalCompositeOperation='source-atop';qx.fillStyle=`rgba(8,5,4,${(1-hell).toFixed(3)})`;qx.fillRect(0,0,q.width,q.height);
