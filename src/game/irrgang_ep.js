@@ -1,6 +1,16 @@
 // Irrgang in der Ich-Perspektive: links der Blick durch die Stollen (Raycaster in Pixel-Art), rechts Elias' Karte mit dem Koordinatensystem.
 const EPV={W:300,H:270,fov:1.15};
 function igEPyawZiel(){if(GI.anim){const rw=GI.anim.seil&&performance.now()>GI.anim.t0-900,a=rw?GI.anim.b:GI.anim.a,b=rw?GI.anim.a:GI.anim.b;if(Math.hypot(b[0]-a[0],b[1]-a[1])>.01)return Math.atan2(b[1]-a[1],b[0]-a[0])}if(GI.arrow){const [a,b]=GI.arrow.weg?GI.arrow.weg.slice(0,2).map(k=>IG_N[k]):GI.arrow;if(Math.hypot(b[0]-a[0],b[1]-a[1])>.01)return Math.atan2(b[1]-a[1],b[0]-a[0])}return GI.blick!=null?GI.blick:null}
+// Schritte im Takt der Bewegung: einzelne Tritte aus treppe.mp3, auf die Zeitpunkte gelegt, in denen der Fuss aufsetzt
+const IGTRITT=[[.28,.036],[.855,.024],[1.385,.032],[1.935,.024],[2.505,.035],[3.705,.058],[4.265,.029],[4.815,.084],[5.405,.035],[5.965,.076],[6.53,.032],[7.14,.064]];
+// Anzahl Schritte je Gang und Zeitpunkte (ms nach t0); der letzte Tritt fällt auf das Ende der Bewegung
+function igTritte(A){if(!A.n)A.n=Math.max(2,Math.round(A.d/430));if(A.seil){const r=[];for(let t=250;t<A.d;t+=800)r.push(t);r.push(A.d);return r}
+  return[...Array(A.n)].map((_,i)=>{const e=(i+.6)/(A.n-.4);return A.d*(e<.5?Math.sqrt(e/2):1-Math.sqrt(Math.max(0,1-e)/2))})}
+// 1, wenn der Fuss aufsetzt, 0 in der Mitte des Schritts
+function igTakt(){const A=GI.anim,x=performance.now();if(!A||A.seil||x<A.t0)return null;if(!A.n)igTritte(A);const u=Math.min(1,(x-A.t0)/A.d),e=u<.5?2*u*u:1-2*(1-u)*(1-u);return Math.abs(Math.cos(Math.PI*(e*(A.n-.4)+.4)))}
+function igSchrittTon(){const A=GI.anim,x=performance.now();if(!A||A.ton||x<A.t0-160)return;A.ton=true;const c=MUS.ctx,b=SBUF.treppe;if(!c||!b||x>A.t0+A.d)return;let last=-1;
+  for(const t of igTritte(A)){const w=(A.t0+t-x)/1000;if(w<0)continue;let k;do k=Math.floor(Math.random()*IGTRITT.length);while(k===last);last=k;const [o,p]=IGTRITT[k],q=c.createBufferSource(),v=c.createGain(),z=c.currentTime+w;q.buffer=b;q.playbackRate.value=.94+Math.random()*.12;
+    v.gain.setValueAtTime((A.seil?.32:.55)*.045/p,z);v.gain.setTargetAtTime(0,z+.26,.05);q.connect(v).connect(c.destination);q.start(z,o,.46)}}
 function igEPdreh(){const z=igEPyawZiel();if(z===null)return;let d=z-GI.yaw;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;GI.yaw+=d*.18}
 // Felstextur und Licht: vorberechnete, kachelbare Pixeltexturen (Fels, Felsboden, Steinkorn) mit Mip-Stufen
 function igRausch(x,y,px,py,sd){const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),H=(a,b)=>hsh(((a%px)+px)%px+sd*1013,((b%py)+py)%py+sd*7919);
@@ -140,7 +150,7 @@ function igEP(t,s,st,pos,besucht,first){
   const lqx=pos[0]+Math.cos(yaw)*.25+Math.sin(yaw)*.22,lqy=pos[1]+Math.sin(yaw)*.25-Math.cos(yaw)*.22;
   const KRD=IG_SEE&&s.irr>=igKr()&&eb===1&&boost<.05?.78:1,licht=(x,y,d0)=>{const d=Math.hypot(x-lqx,y-lqy)*.85+d0*.15;let l=Math.max(0,1-d/(4.6*fl*(.4+.6*O)*(1+5*boost)*(KRD<1?.82:1)));l=l*l*(3-2*l)*fl*O*(1+.4*boost)*KRD;for(const q of lam){const e=Math.hypot(x-q[0],y-q[1]);if(e<3.4){const k=1-e/3.4;l=Math.max(l,.95*q[2]*k*k*(3-2*k))}}return Math.min(1.15,Math.max(lam.length?.05:.006+.006*O,l))};
   const c=SCN.irrgang.epc||(SCN.irrgang.epc=document.createElement('canvas'));if(c.width!==VW||c.height!==VH){c.width=VW;c.height=VH}const x2=c.getContext('2d'),im=(SCN.irrgang.epi&&SCN.irrgang.epi.width===VW)?SCN.irrgang.epi:(SCN.irrgang.epi=x2.createImageData(VW,VH)),D=im.data;
-  const zb=new Float32Array(VW),geh=GI.anim&&performance.now()>GI.anim.t0,bob=geh?Math.sin(performance.now()/110)*1.5:0,shk=GI.wackel>0?Math.sin(t*3)*2:IGDIG.t0?(()=>{const el=(performance.now()-IGDIG.t0)/1000;return IGDIG.hits.some(h=>el>h&&el<h+.3)?Math.sin(performance.now()/22)*3:0})():0,hz=hor+bob;
+  const zb=new Float32Array(VW),geh=GI.anim&&performance.now()>GI.anim.t0,bob=geh?(igTakt()||0)*2.2-1.1:0,shk=GI.wackel>0?Math.sin(t*3)*2:IGDIG.t0?(()=>{const el=(performance.now()-IGDIG.t0)/1000;return IGDIG.hits.some(h=>el>h&&el<h+.3)?Math.sin(performance.now()/22)*3:0})():0,hz=hor+bob;
   for(let cx=0;cx<VW;cx++){const off=(cx/VW-.5)*2*tf,ra=yaw-Math.atan(off),dx=Math.cos(ra),dy=Math.sin(ra),cosr=Math.cos(ra-yaw);
     let tt=.05,hit=false;for(;tt<9;tt+=.03){if(!igFrei(G,pos[0]+dx*tt,pos[1]+dy*tt)){hit=true;break}}
     if(hit){let lo=tt-.03,hi=tt;for(let k=0;k<6;k++){const m=(lo+hi)/2;if(igFrei(G,pos[0]+dx*m,pos[1]+dy*m))lo=m;else hi=m}tt=hi}
@@ -201,7 +211,7 @@ function igEP(t,s,st,pos,besucht,first){
   igDrehPfeile();igEPkarte(t,s,st,pos,besucht,yaw);igKartenRahmen()}
 // Arm mit Ärmel, die Hand hält die Laterne am Bügel; sie pendelt beim Gehen
 function igArmLaterne(t,geh,fl,O){if(O==null)O=1;const LAV=!!igS().irrNachgef;const Z=2.1;g.setTransform(Z,0,0,Z,0,0);g.imageSmoothingEnabled=false;const P=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(a,b,w,h)},tm=performance.now()/1000,sw=Math.sin(tm*(geh?5.6:1.3))*(geh?.16:.04),
-    bobY=geh?Math.abs(Math.sin(tm*5.6))*4:Math.sin(tm*1.1)*1,hx=236,hy=Math.round(140+bobY),k=Math.max(.75,Math.min(1.12,fl)),an=Math.atan2(200-hy,330-hx);
+    bobY=geh&&igTakt()!==null?igTakt()*4:Math.sin(tm*1.1)*1,hx=236,hy=Math.round(140+bobY),k=Math.max(.75,Math.min(1.12,fl)),an=Math.atan2(200-hy,330-hx);
   // Laterne am Bügel: Glas und Flamme jedes Bild neu, Gehäuse als schattiertes Pixelbild wie Hand und Ärmel
   g.save();g.translate(hx-2,hy+6);g.rotate(sw);
   P(-11,17,22,33,'#1a1614');g.globalAlpha=Math.min(1,.04+O*.96);
@@ -396,7 +406,7 @@ function igLatSpr(){if(igLatSpr.c)return igLatSpr.c;const {w,h,ox,oy}=IGL,c=docu
     fackel:()=>_`Die Fackel ist längst ausgebrannt.`,
     kamm:()=>_`Ein Läusekamm hilft mir hier unten nicht weiter.`,
     seil:()=>(igS().irrEb||1)===1&&igS().irr>=IG_STEPS.length?_`Mit dem Seil räume ich keine Steine weg.`:dunkel()?_`Im Dunkeln weiss ich nicht einmal, wo ich das Seil festmachen soll.`:_`Hier gibt es nichts, wo ich das Seil festmachen könnte.`};
-  for(const k in IGU){const alt=USE_ON[k];const f=(t,e)=>{if(scene==='irrgang'&&k==='seil'&&igSeilFehlt()&&!GI.anim&&!busy){GI.seil=true;if(typeof splay==='function')try{splay('leiter',.4)}catch(x){}igAufgabe();return true}if(scene==='irrgang'){say(me_(),IGU[k]());return true}return alt?alt(t,e):false};if(!alt)f.nur='irrgang';USE_ON[k]=f}
+  for(const k in IGU){const alt=USE_ON[k];const f=(t,e)=>{if(scene==='irrgang'&&k==='seil'&&igSeilFehlt()&&!GI.anim&&!busy){GI.seil=true;igAufgabe();return true}if(scene==='irrgang'){say(me_(),IGU[k]());return true}return alt?alt(t,e):false};if(!alt)f.nur='irrgang';USE_ON[k]=f}
   const lo=USE_ON.lotion;USE_ON.lotion=(t,e)=>{if(scene==='irrgang'&&!(igOelSoll()===0&&!igS().irrNachgef)){say(me_(),igS().irrNachgef?_`Die Flasche ist leer. Die Lotion brennt jetzt in meiner Laterne.`:_`Die Laterne brennt noch. Die Lotion spare ich mir auf.`);return true}return lo(t,e)}})();
 
 // Gotisches Kreuzrippengewölbe über der Krypta: Höhe (Wand = 1) und Farbe mit Rippen und Schlusssteinen

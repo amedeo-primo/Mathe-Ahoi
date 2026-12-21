@@ -125,7 +125,7 @@ function igWand(M,sx,sy){if(!M)return[sx-12,sy-30];sx=Math.round(sx);sy=Math.rou
 function igRequisit(k){const h=hsh(k.charCodeAt(0)*7,(igS().irrSeed||1)%997);return k==='S'?'bogen':k==='G'?'licht':h<.2?'kiste':h<.4?'fass':h<.6?'knochen':h<.8?'lore':'pickel'}
 SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(),st=IG_STEPS[Math.min(s.irr,IG_STEPS.length-1)];
   const P=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(a|0,b|0,w|0,h|0)};
-  let pos=GI.pos;if(GI.anim){const u=Math.max(0,Math.min(1,(performance.now()-GI.anim.t0)/GI.anim.d));const e=u<.5?2*u*u:1-2*(1-u)*(1-u);pos=GI.anim.a.map((v,i)=>v+(GI.anim.b[i]-v)*e);if(u>=1){const cb=GI.anim.cb;GI.anim=null;cb&&cb()}}
+  igSchrittTon();let pos=GI.pos;if(GI.anim){const u=Math.max(0,Math.min(1,(performance.now()-GI.anim.t0)/GI.anim.d));const e=u<.5?2*u*u:1-2*(1-u)*(1-u);pos=GI.anim.a.map((v,i)=>v+(GI.anim.b[i]-v)*e);if(u>=1){const cb=GI.anim.cb;GI.anim=null;cb&&cb()}}
   const cz=(st&&st.art==='ablesen'&&s.irr===0&&!GI.anim&&!(GI.arrow&&GI.arrow.zer))?IG_N[st.at].map((v,i)=>(v+IG_N[st.to][i])/2):(st&&st.art==='parallelogramm'&&s.irr===igKr()&&IG_SEE&&!GI.anim&&!(GI.arrow&&GI.arrow.zer))?[0,1].map(i=>(IG_SEE[0][i]+IG_SEE[1][i]+IG_SEE[2][i]+IG_SEE[3][i])/4).concat(0):pos;igCam.x+=(cz[0]-igCam.x)*.22;igCam.y+=(cz[1]-igCam.y)*.22;igCam.z+=(cz[2]-igCam.z)*.22;if(first){igCam.x=cz[0];igCam.y=cz[1];igCam.z=cz[2]}
   const [px,py]=igQ(...pos),ebene=Math.round(pos[2]);
   const vis=[];for(const i of GI.known)vis.push([i,1]);if(s.irr<IG_STEPS.length)for(const [i,m] of st.show)if(!GI.known.has(i))vis.push([i,m==='voll'?1:.4]);
@@ -350,7 +350,7 @@ function igPruefen(v,still){const s=igS(),st=IG_STEPS[s.irr];if(!st||GI.anim)ret
   let ziel=GI.pos.map((p,i)=>p+(v[i]||0));
   if(ok&&(st.art==='parallelogramm'||st.art==='bedingung3')){const L=st.art==='bedingung3'?Math.hypot(v[0],v[1],v[2]):Math.hypot(v[0],v[1])||1,k=Math.max(0,(L-(st.art==='bedingung3'?1.6:2.1))/L);ziel=GI.pos.map((p,i)=>p+(v[i]||0)*k)}
   if(ok){$('igRes')&&($('igRes').innerHTML=_`<p class="verdict ok">Richtig! Der Gang führt dich weiter.</p>`);GI.arrow=[GI.pos.slice(),ziel];GI.arrow.zer=true;GI.arrow.t0=performance.now();
-    igSegVon(st).forEach(k=>GI.known.add(k));if(soll[2]&&typeof splay==='function')splay('leiter',.3);
+    igSegVon(st).forEach(k=>GI.known.add(k));
     GI.anim={a:GI.pos.slice(),b:ziel,t0:performance.now()+500,d:900+Math.hypot(...soll)*260,cb:()=>{GI.pos=ziel;GI.arrow=null;s.irr++;if(st.art==='parallelogramm'||st.art==='bedingung3'){const E=IG_N[st.to];GI.blick=Math.atan2(E[1]-ziel[1],E[0]-ziel[0]);GI.blickFuer=s.irr+'/'+s.irrSeed}save();quest&&quest();if(s.irr>=IG_STEPS.length){$('task').classList.remove('show');igEbeneFertig()}else if(igOelSoll()===0)igLaterneAus();else igAufgabe()}};
     GI.anim.t0=performance.now()+(st.art==='kombiG'?3300:soll[2]?2600:2000);
     // Seil: hinablassen, umdrehen, rückwärts absteigen, unten wieder nach vorne schauen
