@@ -337,14 +337,33 @@ function gangMalen(){const c=document.createElement('canvas');c.width=GW;c.heigh
 // Gegenstände im Stollen, hinter denen die Figur vorbeigeht (eigene Ebene vor ihr)
 let gangOB=null;
 function gangObjMalen(){const c=document.createElement('canvas');c.width=GW;c.height=180;const keep=G;G=c.getContext('2d');
+  // Spitzhacke schräg in der Lore (wird vor der Lore gemalt, damit die Wand den Stiel verdeckt) und aufgerolltes Seil daneben
+  {const s=S(),lx=408,fy=GG.flr(lx);
+   if(!s.spitzhacke){const ax=lx+7,ay=fy-9,hx=lx+22,hy=fy-31,n=Math.ceil(Math.hypot(hx-ax,hy-ay)),dx=(hx-ax)/n,dy=(hy-ay)/n;
+     // Stiel: Umriss, Schatten, Holz, Glanzkante, Maserung; oben ragt er ein Stück über den Kopf hinaus
+     for(let k=-2;k<=n+3;k++){const x=Math.round(ax+dx*k),y=Math.round(ay+dy*k);R(x-2,y,5,1,'#24160c')}
+     for(let k=-2;k<=n+3;k++){const x=Math.round(ax+dx*k),y=Math.round(ay+dy*k),gr=hsh(k>>1,3)>.72;R(x-1,y,1,1,'#c89058');R(x,y,1,1,gr?'#6a4424':'#966236');R(x+1,y,1,1,'#5e3a1e')}
+     R(Math.round(hx+dx*3)-1,Math.round(hy+dy*3)-1,3,1,'#24160c');R(Math.round(ax-dx*2)-1,Math.round(ay-dy*2),3,2,'#5e3a1e');
+     // Kopf: gebogene Doppelspitze (links Pickel, rechts Flachmeissel), oben blank, unten dunkel
+     const T=k=>{const t=k/10;return[hx+k,hy+Math.round(3.2*t*t)-1]},th=k=>Math.abs(k)>9?1:Math.abs(k)>6?2:3;
+     for(let k=-11;k<=10;k++){const [x,y]=T(k),h=th(k);R(x,y-1,1,h+2,'#18181e')}
+     for(let k=-10;k<=9;k++){const [x,y]=T(k),h=th(k);for(let r=0;r<h;r++)R(x,y+r,1,1,r===0?(Math.abs(k)<7?'#f2f6fc':'#c8ced8'):r===h-1&&h>1?'#5a5e68':'#9aa2ae')}
+     R(hx+9,T(9)[1],2,2,'#7a808a');R(hx+10,T(10)[1],1,1,'#dfe5ee');R(hx-10,T(-10)[1]+1,1,1,'#c8ced8');
+     // Öhr mit Keil, wo der Stiel durch den Kopf geht
+     R(hx-2,hy-3,5,7,'#18181e');R(hx-1,hy-2,3,5,'#4a4e58');R(hx-1,hy-2,1,5,'#7a808a');R(hx,hy-3,1,1,'#966236')}
+   if(!s.seil){const sx=382,sy=GG.flr(sx)-1;
+     // Schatten, dann drei Windungen von unten nach oben; jede Windung erst hinten, dann vorne, mit gedrehter Litze
+     for(let x=-11;x<=11;x++){const h=Math.round(2*Math.sqrt(1-(x/11.5)**2));R(sx+x,sy-h+1,1,h+1,'rgba(10,6,4,.45)')}
+     const lit=['#e2c27e','#c09a58','#8e6a34','#5e4220'];
+     const ring=(cy,rx,ry,front)=>{for(let a=0;a<6.283;a+=.035){const sn=Math.sin(a);if(front!==(sn>0))continue;const x=Math.round(sx+rx*Math.cos(a)),y=Math.round(cy+ry*sn),tw=Math.floor(a*rx/1.6)%3,sh=sn>0?0:2;
+       R(x,y-1,1,3,'#3a2810');R(x,y,1,1,lit[Math.min(3,tw+sh*.5|0)]);if(sn>0)R(x,y-1,1,1,tw===0?'#f0d898':lit[1])}};
+     const L=[[sy-3,10,3.4],[sy-6,9,3.1],[sy-9,7.5,2.7]];for(const [cy,rx,ry] of L){ring(cy,rx,ry,false)}for(let k=0;k<3;k++){const [cy,rx,ry]=L[k];ring(cy,rx,ry,true)}
+     R(sx-3,sy-10,7,2,'#24180a');R(sx-2,sy-10,5,1,'#3a2810');
+     // loses Ende über den Rand, ausgefranst
+     for(let k=0;k<14;k++){const x=sx+9+k,y=Math.round(sy-4+k*.28+Math.sin(k/2.2)*1.2),tw=k%3;R(x,y-1,1,3,'#3a2810');R(x,y,1,1,tw===0?'#e2c27e':tw===1?'#c09a58':'#8e6a34')}
+     const ex=sx+23,ey=Math.round(sy-4+14*.28+Math.sin(14/2.2)*1.2);R(ex,ey-1,2,1,'#c09a58');R(ex+1,ey+1,2,1,'#a8844a');R(ex+2,ey,1,1,'#e2c27e')}}
   {const lx=408,fy=GG.flr(lx);R(lx,fy-16,26,11,'#4a4a52');R(lx,fy-16,26,1,'#7a7a84');R(lx+1,fy-15,24,2,'#2a2a30');for(let k=0;k<5;k++)R(lx+3+k*5,fy-13,1,7,'#3a3a42');R(lx+2,fy-17,22,2,'#6a5e5c');R(lx+5,fy-18,6,2,'#7a6e6a');
    for(const wx of [lx+5,lx+19]){R(wx-2,fy-5,5,5,'#2a2a30');R(wx-1,fy-4,3,3,'#5a5a62');R(wx,fy-3,1,1,'#1a1a1e')}}
-  // Spitzhacke in der Lore (Stiel schräg heraus, Kopf aus blankem Stahl) und Seil daneben, solange nicht aufgehoben
-  {const s=S(),lx=408,fy=GG.flr(lx);if(!s.spitzhacke){for(let k=0;k<18;k++){const x=lx+9+Math.round(k*.62),y=fy-14-k;R(x,y,2,1,k%5===0?'#5a3a20':'#8a5a30');R(x+1,y,1,1,'#b07a44')}
-     const hx=lx+20,hy=fy-33;R(hx-8,hy,17,2,'#8a8f98');R(hx-8,hy,17,1,'#e0e6f0');R(hx-10,hy+1,3,2,'#6a6e76');R(hx-11,hy+2,2,2,'#5a5e66');R(hx+8,hy+1,3,1,'#c0c6d0');R(hx+10,hy+1,2,1,'#e8eef8');R(hx-1,hy-1,3,4,'#4a4e56');R(hx-8,hy+2,17,1,'#2a2a30');
-     R(lx+1,fy-15,24,2,'#2a2a30')}
-   if(!s.seil){const sx=384,sy=GG.flr(sx);for(let r=0;r<4;r++){const rx=8-r*1.4,ry=3.4-r*.5;for(let a=0;a<6.3;a+=.12){const x=Math.round(sx+rx*Math.cos(a)),y=Math.round(sy-4-r*1.2+ry*Math.sin(a));R(x,y,1,1,(Math.floor(a*3)+r)%2?'#b08a4a':'#8a6a34')}}
-     for(let k=0;k<12;k++)R(sx+8+k,sy-2+Math.round(Math.sin(k/2)),1,1,k%2?'#b08a4a':'#8a6a34');R(sx+19,sy-2,2,2,'#6a4e28')}}
   for(const [cx,w,h] of [[500,12,10],[352,10,8]]){const fy=GG.flr(cx);R(cx,fy-h,w,h,'#6a4428');R(cx,fy-h,w,1,'#8a5a34');R(cx,fy-h+Math.floor(h/2),w,1,'#4a2e1a');R(cx+2,fy-h,1,h,'#4a2e1a');R(cx+w-3,fy-h,1,h,'#4a2e1a')}
   R(438,140,12,12,'#4a2e1a');R(438,140,12,1,'#6a4428');R(440,138,3,3,'#4a2e1a');R(447,142,4,2,'#2a1a0e');for(let k=0;k<4;k++)R(435+k*5,151,3,1,'#5a3a22');
   G=keep;return c}
@@ -404,7 +423,7 @@ SCN.geheimgang=function(t){const first=t===undefined;t=t||0;if(!gangBG)gangBG=ga
   if(GL.on)for(let i=0;i<34;i++){const wx=GSX+10+hsh(i,201)*(GSTURZ-GSX-20),wy=GG.ceil(wx)+8+hsh(201,i)*60,sx=Math.round(W(wx)),sy=Math.round(wy-cy);if(sx<0||sx>319)continue;const d=Math.hypot(sx-lx,sy-ly);if(d<r*.8&&(t+i*7)%23<5)R(sx,sy,1,1,(t+i)%2?'#e8f0ff':'#a8c0e0')}
   gVorne(t);
   // Glitzern am Kopf der Spitzhacke, sobald Licht da ist
-  if(GL.on&&!S().spitzhacke){const c=$('gFG'),q=c&&c.getContext('2d');if(q){const fy=GG.flr(408),k=t%16,sx=W(428+(t>>4)%2*2-2),sy=fy-33-cy;if(sx>-6&&sx<326&&k<9){const a=k<5?k:9-k;q.fillStyle='#fffbe8';q.fillRect(sx,sy-a,1,2*a+1);q.fillRect(sx-a,sy,2*a+1,1);q.fillStyle='#ffffff';q.fillRect(sx,sy,1,1);if(a>2){q.fillStyle='rgba(255,250,220,.6)';q.fillRect(sx-1,sy-1,3,3)}}}}
+  if(GL.on&&!S().spitzhacke){const c=$('gFG'),q=c&&c.getContext('2d');if(q){const fy=GG.flr(408),k=t%16,sx=W([424,433][(t>>4)%2]),sy=fy-32-cy;if(sx>-6&&sx<326&&k<9){const a=k<5?k:9-k;q.fillStyle='#fffbe8';q.fillRect(sx,sy-a,1,2*a+1);q.fillRect(sx-a,sy,2*a+1,1);q.fillStyle='#ffffff';q.fillRect(sx,sy,1,1);if(a>2){q.fillStyle='rgba(255,250,220,.6)';q.fillRect(sx-1,sy-1,3,3)}}}}
   if(first&&!RM){clearInterval(SCN.geheimgang.tm);let k=0;SCN.geheimgang.tm=setInterval(()=>{if(scene!=='geheimgang'){clearInterval(SCN.geheimgang.tm);return}SCN.geheimgang(++k)},90)}};
 // Figur im Stollen bewegen (Klick auf den Boden), Kamera folgt
 function gFigurBild(walk){if(!PL||!LPC.ok||!LPC.okR||!P())return;const e=Object.assign({},DEF,P().eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];PL.style.backgroundImage=`url(${stripR(e)})`;PL.classList.toggle('walk',!!walk);if(!walk)PL.style.backgroundPosition='0 0'}
@@ -420,8 +439,8 @@ function gangHots(){if(document.querySelector('[data-k="Leiter nach unten"]'))re
 // Spitzhacke in der Lore und Seil am Boden aufheben
 function gStollenFunde(){const s=S(),fy=GG.flr(408);
   const nimm=(key,k,icon,txt,hs)=>gGehe(key==='spitzhacke'?400:376,()=>{s[key]=true;save();try{hud()}catch(e){}gangOB=null;const i=GL.hs.findIndex(h=>h.el===hs);if(i>=0)GL.hs.splice(i,1);hs.remove();if(typeof toast==='function'&&ICON[icon])toast(ICON[icon],_`Gefunden`,k);say(me_(),txt)});
-  if(!s.spitzhacke){const h=gHot(408,fy-40,30,26,'Spitzhacke',()=>{if(!busy)nimm('spitzhacke',_`Spitzhacke`,'spitzhacke',_`Eine Spitzhacke! Der Stiel ist alt, aber der Kopf ist noch scharf. Die nehme ich mit.`,h)});h.style.zIndex=5}
-  if(!s.seil){const h=gHot(374,fy-14,32,16,'Seil',()=>{if(!busy)nimm('seil',_`Seil`,'seil',_`Ein aufgerolltes Seil, dick und noch fest. Das kann ich bestimmt brauchen.`,h)});h.style.zIndex=5}}
+  if(!s.spitzhacke){const h=gHot(408,fy-40,36,26,'Spitzhacke',()=>{if(!busy)nimm('spitzhacke',_`Spitzhacke`,'spitzhacke',_`Eine Spitzhacke! Der Stiel ist alt, aber der Kopf ist noch scharf. Die nehme ich mit.`,h)});h.style.zIndex=5}
+  if(!s.seil){const h=gHot(369,fy-16,38,18,'Seil',()=>{if(!busy)nimm('seil',_`Seil`,'seil',_`Ein aufgerolltes Seil, dick und noch fest. Das kann ich bestimmt brauchen.`,h)});h.style.zIndex=5}}
 function gangLaterne(){zLatHand();return;const l=document.createElement('img');l.id='gLat';l.src=ICON.laterne;l.alt='';l.style.cssText=`position:absolute;width:3.6%;image-rendering:pixelated;z-index:5;pointer-events:none;top:${(GL.py-26)/1.8}%;transform:translate(-50%,-50%)`;layer.appendChild(l);gKamera();
   l.animate([{transform:'translate(-50%,-50%) rotate(-6deg)'},{transform:'translate(-50%,-50%) rotate(6deg)'}],{duration:1400,iterations:Infinity,direction:'alternate',easing:'ease-in-out'})}
 ENTER.geheimgang=function(){const s=S();GL.on=!!s.gangLicht;GL.t0=performance.now()-9999;GL.mk='';GL.hs=[];GL.dir=1;layer.classList.add('night');
