@@ -6810,5 +6810,13 @@
 "Eisenhaken": [
 "Iron hook",
 "Gancio di ferro"
+],
+"<p class=\"verdict no\">In ({0}) trifft der Lichtstrahl nicht auf die Wand.</p>": [
+"<p class=\"verdict no\">The ray of light does not hit the wall at ({0}).</p>",
+"<p class=\"verdict no\">In ({0}) il raggio di luce non colpisce la parete.</p>"
+],
+"Ein dünner Lichtstrahl fällt durch eine Ritze. Er streift die Punkte {0} und {1} und läuft geradeaus weiter, bis er die Wand {2} = {3} trifft. Dieser Punkt heisst {4}. Berechne die Koordinaten von {5}.": [
+"A thin ray of light falls through a crack. It touches the points {0} and {1} and runs straight on until it hits the wall {2} = {3}. This point is called {4}. Calculate the coordinates of {5}.",
+"Un sottile raggio di luce entra da una fessura. Sfiora i punti {0} e {1} e prosegue dritto finché colpisce la parete {2} = {3}. Questo punto si chiama {4}. Calcola le coordinate di {5}."
 ]
 }
