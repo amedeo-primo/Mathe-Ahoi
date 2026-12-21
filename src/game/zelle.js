@@ -351,7 +351,7 @@ function gangObjMalen(){const c=document.createElement('canvas');c.width=GW;c.he
      R(hx+9,T(9)[1],2,2,'#7a808a');R(hx+10,T(10)[1],1,1,'#dfe5ee');R(hx-10,T(-10)[1]+1,1,1,'#c8ced8');
      // Öhr mit Keil, wo der Stiel durch den Kopf geht
      R(hx-2,hy-3,5,7,'#18181e');R(hx-1,hy-2,3,5,'#4a4e58');R(hx-1,hy-2,1,5,'#7a808a');R(hx,hy-3,1,1,'#966236')}
-   if(!s.seil){const sx=382,sy=GG.flr(sx)-1;
+   if(!s.seil&&!s.seilWeg){const sx=382,sy=GG.flr(sx)-1;
      // Schatten, dann drei Windungen von unten nach oben; jede Windung erst hinten, dann vorne, mit gedrehter Litze
      for(let x=-11;x<=11;x++){const h=Math.round(2*Math.sqrt(1-(x/11.5)**2));R(sx+x,sy-h+1,1,h+1,'rgba(10,6,4,.45)')}
      const lit=['#e2c27e','#c09a58','#8e6a34','#5e4220'];
@@ -440,7 +440,7 @@ function gangHots(){if(document.querySelector('[data-k="Leiter nach unten"]'))re
 function gStollenFunde(){const s=S(),fy=GG.flr(408);
   const nimm=(key,k,icon,txt,hs)=>gGehe(key==='spitzhacke'?400:376,()=>{s[key]=true;save();try{hud()}catch(e){}gangOB=null;const i=GL.hs.findIndex(h=>h.el===hs);if(i>=0)GL.hs.splice(i,1);hs.remove();if(typeof toast==='function'&&ICON[icon])toast(ICON[icon],_`Gefunden`,k);say(me_(),txt)});
   if(!s.spitzhacke){const h=gHot(408,fy-40,36,26,'Spitzhacke',()=>{if(!busy)nimm('spitzhacke',_`Spitzhacke`,'spitzhacke',_`Eine Spitzhacke! Der Stiel ist alt, aber der Kopf ist noch scharf. Die nehme ich mit.`,h)});h.style.zIndex=5}
-  if(!s.seil){const h=gHot(369,fy-16,38,18,'Seil',()=>{if(!busy)nimm('seil',_`Seil`,'seil',_`Ein aufgerolltes Seil, dick und noch fest. Das kann ich bestimmt brauchen.`,h)});h.style.zIndex=5}}
+  if(!s.seil&&!s.seilWeg){const h=gHot(369,fy-16,38,18,'Seil',()=>{if(!busy)nimm('seil',_`Seil`,'seil',_`Ein aufgerolltes Seil, dick und noch fest. Das kann ich bestimmt brauchen.`,h)});h.style.zIndex=5}}
 function gangLaterne(){zLatHand();return;const l=document.createElement('img');l.id='gLat';l.src=ICON.laterne;l.alt='';l.style.cssText=`position:absolute;width:3.6%;image-rendering:pixelated;z-index:5;pointer-events:none;top:${(GL.py-26)/1.8}%;transform:translate(-50%,-50%)`;layer.appendChild(l);gKamera();
   l.animate([{transform:'translate(-50%,-50%) rotate(-6deg)'},{transform:'translate(-50%,-50%) rotate(6deg)'}],{duration:1400,iterations:Infinity,direction:'alternate',easing:'ease-in-out'})}
 ENTER.geheimgang=function(){const s=S();GL.on=!!s.gangLicht;GL.t0=performance.now()-9999;GL.mk='';GL.hs=[];GL.dir=1;layer.classList.add('night');
@@ -474,11 +474,11 @@ function labyrinthRein(){if(busy||!PL)return;if(TESTLAUF&&typeof igAufgabe==='fu
       PL.style.bottom=((180-(yy-GL.camY))/1.8)+'%';PL.style.left=((gScreenX(GL.px)+(step%2?-1:1))/3.2)+'%';PL.style.transform=`translateX(-50%)${step%2?' scaleX(-1)':''}`;PL.style.filter=`brightness(${1-.35*u})`;if(l){l.style.top=((yy-GL.camY-26)/1.8)+'%'}
       
       if(u<1)requestAnimationFrame(st);else{const d=$('dark');d.style.transition='background 1.4s';d.style.background='#000';setTimeout(()=>{d.style.transition='';busy=false;GL.camY=0;const s=S();s.gangDrin=true;save();quest();if(TESTLAUF&&typeof igAufgabe==='function'){go('irrgang')}else{GL.unten=true;go('geheimgang');fluchtEnde()}},1500)}};requestAnimationFrame(st)}))}
-function fluchtEnde(){['dWho','dTxt','dOpts'].forEach(i=>{const e=$(i);if(e)e.innerHTML=''});let o=$('endOv');if(!o){o=document.createElement('div');o.id='endOv';o.className='ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}
+function fluchtEnde(){const ki=scene==='kirche';['dWho','dTxt','dOpts'].forEach(i=>{const e=$(i);if(e)e.innerHTML=''});let o=$('endOv');if(!o){o=document.createElement('div');o.id='endOv';o.className='ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}
   o.innerHTML=`<div class="dlg" style="max-width:480px;text-align:center"><h2 style="margin-top:0">${_`Fortsetzung folgt!`}</h2>
-   <p>${_`Unter dir liegt ein dunkler <b>Stollen</b>. Hier endet das Abenteuer vorläufig. <b>Neue Kapitel kommen bald.</b>`}</p>
-   <p>${_`Bis dahin kannst du im <b>Logbuch</b> alle gelösten Kapitel wieder öffnen und weiter üben. An der Wand deiner Zelle warten weitere Inschriften. Jede richtige Aufgabe bringt eine Dublone.`}</p>
-   <div class="row" style="justify-content:center;gap:10px;margin-top:14px"><button class="main" id="endLog">${_`Logbuch öffnen`}</button><button id="endOk">${_`Im Gang bleiben`}</button></div></div>`;
+   <p>${ki?_`Hier endet das Abenteuer vorläufig. <b>Neue Kapitel kommen bald.</b>`:_`Unter dir liegt ein dunkler <b>Stollen</b>. Hier endet das Abenteuer vorläufig. <b>Neue Kapitel kommen bald.</b>`}</p>
+   <p>${ki?_`Bis dahin kannst du im <b>Logbuch</b> weiter üben.`:_`Bis dahin kannst du im <b>Logbuch</b> alle gelösten Kapitel wieder öffnen und weiter üben. An der Wand deiner Zelle warten weitere Inschriften. Jede richtige Aufgabe bringt eine Dublone.`}</p>
+   <div class="row" style="justify-content:center;gap:10px;margin-top:14px"><button class="main" id="endLog">${_`Logbuch öffnen`}</button><button id="endOk">${ki?_`In der Kirche bleiben`:_`Im Gang bleiben`}</button></div></div>`;
   o.classList.add('show');const close=()=>o.classList.remove('show');$('endOk').onclick=close;$('endLog').onclick=()=>{close();openLog()};$('endOk').focus()}
 
 // Musik im Geheimgang: tiefer Bordun, Tropfen mit Echo, ab und zu ein paar schiefe Spieldosen-Töne

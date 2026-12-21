@@ -6691,52 +6691,88 @@
 "I can't clear stones away with the rope.",
 "Con la corda non sposto le pietre."
 ],
-"<b>Auftrag:</b> Finde mit deiner eigenen Karte den Weg nach oben.": [
-"<b>Task:</b> Use your own map to find the way up.",
-"<b>Missione:</b> trova la via verso l'alto con la tua carta."
+"<b>Auftrag:</b> Finde den Weg nach oben.": [
+"<b>Task:</b> Find the way up.",
+"<b>Missione:</b> trova la via verso l'alto."
 ],
-"Der Staub legt sich. Unter den Trümmern hat sich ein enger Schacht geöffnet. So weit ist Elias nie gekommen, sein Zettel hilft dir hier nicht mehr. Ab jetzt zeichnest du deine eigene Karte. Die Schächte führen auch nach oben und nach unten: Du brauchst Vektoren mit drei Komponenten.": [
-"The dust settles. Beneath the rubble a narrow shaft has opened up. Elias never got this far, his note won't help you here any more. From now on you draw your own map. The shafts also lead up and down: you need vectors with three components.",
-"La polvere si posa. Sotto le macerie si è aperto un pozzo stretto. Elias non è mai arrivato fin qui, il suo biglietto non ti aiuta più. Da adesso disegni la tua carta. I pozzi vanno anche verso l'alto e verso il basso: ti servono vettori con tre componenti."
+"Der Staub legt sich. Unter den Trümmern hat sich ein enger Schacht geöffnet. So weit ist Elias nie gekommen. Ab hier musst du dich auf deine Augen und Ohren verlassen. Die Schächte führen auch nach oben und nach unten: Du brauchst Vektoren mit drei Komponenten.": [
+"The dust settles. Beneath the rubble a narrow shaft has opened up. Elias never got this far. From here on you have to rely on your eyes and ears. The shafts also lead up and down: you need vectors with three components.",
+"La polvere si posa. Sotto le macerie si è aperto un pozzo stretto. Elias non è mai arrivato fin qui. Da qui in poi devi fidarti dei tuoi occhi e delle tue orecchie. I pozzi vanno anche verso l'alto e verso il basso: ti servono vettori con tre componenti."
 ],
-"Sackgasse! Du tastest dich durch die Schächte zurück zum Start. Du nimmst ein neues Blatt und zeichnest eine neue Karte.": [
-"Dead end! You feel your way back through the shafts to the start. You take a fresh sheet and draw a new map.",
-"Vicolo cieco! Torni a tentoni attraverso i pozzi fino alla partenza. Prendi un foglio nuovo e disegni un'altra carta."
+"Sackgasse! Du tastest dich durch die Schächte zurück zum Start und suchst einen anderen Weg.": [
+"Dead end! You feel your way back through the shafts to the start and look for another way.",
+"Vicolo cieco! Torni a tentoni attraverso i pozzi fino alla partenza e cerchi un'altra strada."
 ],
-"Du leuchtest den ersten Schacht aus und zeichnest ihn als Vektor {0} in deine Karte, vom Start bis zur Kammer {1}. Die gestrichelten Linien zeigen, wie hoch er steigt. Lies die drei Komponenten von {2} ab.": [
-"You light up the first shaft and draw it on your map as a vector {0}, from the start to chamber {1}. The dashed lines show how high it rises. Read off the three components of {2}.",
-"Illumini il primo pozzo e lo disegni sulla tua carta come vettore {0}, dalla partenza fino alla camera {1}. Le linee tratteggiate mostrano quanto sale. Leggi le tre componenti di {2}."
+"Der Staub zieht durch einen schrägen Schacht ab, vom Start bis zur Kammer A. Dort oben muss es frische Luft geben. Lies die drei Komponenten des Vektors {0} ab.": [
+"The dust drifts away through a slanting shaft, from the start to chamber A. There must be fresh air up there. Read off the three components of the vector {0}.",
+"La polvere se ne va attraverso un pozzo inclinato, dalla partenza fino alla camera A. Lassù deve esserci aria fresca. Leggi le tre componenti del vettore {0}."
 ],
-"Die Flamme deiner Laterne flackert: Durch Ritzen im Fels zieht Luft. Du zeichnest die drei Luftzüge als Vektoren {0}, {1} und {2} in deine Karte, mit ihren Schatten am Boden. Daraus schliesst du: Ins Freie geht es in Richtung {3}. Drei Schächte führen von hier weiter. Welcher ist der richtige?": [
-"The flame of your lantern flickers: air is drifting through cracks in the rock. You draw the three draughts on your map as vectors {0}, {1} and {2}, with their shadows on the floor. From this you conclude: the way out lies in the direction of {3}. Three shafts lead on from here. Which is the right one?",
-"La fiamma della tua lanterna tremola: dalle fessure nella roccia passa aria. Disegni le tre correnti d'aria sulla tua carta come vettori {0}, {1} e {2}, con le loro ombre sul pavimento. Ne deduci che l'uscita è nella direzione di {3}. Da qui partono tre pozzi. Qual è quello giusto?"
+"Die Mönche haben hier acht Kammern A bis H angelegt. Gegenüberliegende Gänge sind parallel und gleich lang. Du stehst in A. Weiter geht es bei K, genau in der Mitte des Gangs von {0} nach {1}. Drücke den Vektor {2} durch {3}, {4} und {5} aus.": [
+"Here the monks laid out eight chambers, A to H. Opposite tunnels are parallel and equally long. You are standing in A. The way on is at K, exactly in the middle of the tunnel from {0} to {1}. Express the vector {2} in terms of {3}, {4} and {5}.",
+"Qui i monaci hanno scavato otto camere, da A a H. I cunicoli opposti sono paralleli e della stessa lunghezza. Ti trovi in A. Si prosegue da K, esattamente a metà del cunicolo da {0} a {1}. Esprimi il vettore {2} mediante {3}, {4} e {5}."
 ],
-"Drei Schächte führen weiter: {0}. Die Lotion in deiner Laterne geht zur Neige: Das Licht reicht nur noch für einen Schacht, der kürzer als 5 ist. Wie lang ist dieser Schacht? (auf zwei Dezimalen)": [
-"Three shafts lead on: {0}. The lotion in your lantern is running out: the light only lasts for a shaft shorter than 5. How long is this shaft? (two decimals)",
-"Tre pozzi proseguono: {0}. La lozione nella tua lanterna sta finendo: la luce basta solo per un pozzo più corto di 5. Quanto è lungo questo pozzo? (due decimali)"
+"Hinter K fällt der Schacht steil ab. Ohne Hilfsmittel kommst du hier nicht hinunter.": [
+"Behind K the shaft drops steeply. You can't get down here without some help.",
+"Dopo K il pozzo scende ripido. Senza un aiuto da qui non scendi."
 ],
-"Vor dir ist ein Gang eingestürzt. Du trägst seine beiden Enden in deine Karte ein: {0} und {1}. Nach zwei Dritteln des Weges von U nach W spürst du einen Luftzug: Dort ist ein Loch in der Decke. Mit welchem Vektor gelangst du von {2} zu diesem Loch?": [
-"A passage in front of you has collapsed. You mark both its ends on your map: {0} and {1}. Two thirds of the way from U to W you feel a draught: there is a hole in the ceiling. Which vector takes you from {2} to this hole?",
-"Davanti a te un passaggio è crollato. Segni le sue due estremità sulla tua carta: {0} e {1}. A due terzi del percorso da U a W senti una corrente d'aria: lì c'è un buco nel soffitto. Con quale vettore vai da {2} a quel buco?"
+"Du machst das Seil fest und lässt es hinab. Es ist 3 Einheiten lang und reicht genau bis zur nächsten Kammer L, die 2 Einheiten tiefer liegt als K.": [
+"You fasten the rope and let it down. It is 3 units long and reaches exactly to the next chamber L, which lies 2 units lower than K.",
+"Fissi la corda e la cali giù. È lunga 3 unità e arriva esattamente alla camera successiva L, che si trova 2 unità più in basso di K."
 ],
-"Ein dünner Lichtstrahl fällt durch eine Ritze. Du hältst auf deiner Karte zwei Punkte fest, durch die er geht: {0} und {1}. Er läuft geradeaus weiter, bis er die Wand {2} = {3} trifft. Dort entdeckst du den nächsten Durchgang. Mit welchem Vektor gelangst du von {4} dorthin?": [
-"A thin ray of light falls through a crack. On your map you mark two points it passes through: {0} and {1}. It runs straight on until it hits the wall {2} = {3}. There you discover the next passage. Which vector takes you from {4} there?",
-"Un sottile raggio di luce entra da una fessura. Segni sulla tua carta due punti per cui passa: {0} e {1}. Prosegue dritto finché colpisce la parete {2} = {3}. Lì scopri il prossimo passaggio. Con quale vettore ci arrivi da {4}?"
+"Die y-Komponente des Schachts ist um 1 grösser als die x-Komponente.": [
+"The y-component of the shaft is 1 greater than the x-component.",
+"La componente y del pozzo è maggiore di 1 rispetto alla componente x."
 ],
-"Eine alte Gittertür der Mönche versperrt dir den Weg. Ihr Zahlenschloss hat drei Räder r, s, t. Durch das Gitter siehst du die Kammer {0} und trägst den Gang dorthin in deine Karte ein: {1}. In den Rahmen geritzt sind die Vektoren {2}, {3}, {4} und der Satz: «Dein Weg ist r·{5} + s·{6} + t·{7}.» Stelle das Schloss ein.": [
-"An old iron gate of the monks blocks your way. Its combination lock has three wheels r, s, t. Through the bars you see chamber {0} and mark the passage to it on your map: {1}. Carved into the frame are the vectors {2}, {3}, {4} and the sentence: «Your way is r·{5} + s·{6} + t·{7}.» Set the lock.",
-"Un vecchio cancello dei monaci ti sbarra la strada. Il suo lucchetto ha tre rotelle r, s, t. Attraverso le sbarre vedi la camera {0} e segni sulla tua carta il passaggio che ci porta: {1}. Sulla cornice sono incisi i vettori {2}, {3}, {4} e la frase: «La tua strada è r·{5} + s·{6} + t·{7}.» Imposta il lucchetto."
+"Die y-Komponente des Schachts ist um 1 kleiner als die x-Komponente.": [
+"The y-component of the shaft is 1 less than the x-component.",
+"La componente y del pozzo è minore di 1 rispetto alla componente x."
 ],
-"Du vergleichst deine Karte mit der Lage der Kirche: Ihr Boden liegt direkt über dir. Die Grabplatte T liegt auf der Kante zwischen der Wand y = {0} und der Decke z = {1}.": [
-"You compare your map with the position of the church: its floor is right above you. The grave slab T lies on the edge between the wall y = {0} and the ceiling z = {1}.",
-"Confronti la tua carta con la posizione della chiesa: il suo pavimento è proprio sopra di te. La lastra tombale T si trova sullo spigolo tra la parete y = {0} e il soffitto z = {1}."
+"Die x-Komponente ist positiv.": [
+"The x-component is positive.",
+"La componente x è positiva."
 ],
-"Du vergleichst deine Karte mit der Lage der Kirche: Ihr Boden liegt direkt über dir. Du markierst zwei Ritzen, durch die Licht fällt: {0} und {1}. Für die Grabplatte T gilt {2} = 2·{3}. Mit welchem Vektor gelangst du von {4} zur Grabplatte T?": [
-"You compare your map with the position of the church: its floor is right above you. You mark two cracks that let in light: {0} and {1}. For the grave slab T it holds that {2} = 2·{3}. Which vector takes you from {4} to the grave slab T?",
-"Confronti la tua carta con la posizione della chiesa: il suo pavimento è proprio sopra di te. Segni due fessure da cui entra luce: {0} e {1}. Per la lastra tombale T vale {2} = 2·{3}. Con quale vettore vai da {4} alla lastra tombale T?"
+"Die x-Komponente ist negativ.": [
+"The x-component is negative.",
+"La componente x è negativa."
 ],
-"Deine Karte": [
-"Your map",
-"La tua carta"
+"Bestimme den Vektor {0} von K nach L.": [
+"Determine the vector {0} from K to L.",
+"Determina il vettore {0} da K a L."
+],
+"<p class=\"verdict no\">Dieser Vektor führt nicht nach K.</p>": [
+"<p class=\"verdict no\">This vector does not lead to K.</p>",
+"<p class=\"verdict no\">Questo vettore non porta a K.</p>"
+],
+"<p class=\"verdict no\">Gib alle drei Zahlen ein. Brüche wie 1/2 sind erlaubt.</p>": [
+"<p class=\"verdict no\">Enter all three numbers. Fractions such as 1/2 are allowed.</p>",
+"<p class=\"verdict no\">Inserisci tutti e tre i numeri. Sono ammesse frazioni come 1/2.</p>"
+],
+"<p class=\"verdict no\">Die Länge stimmt, aber die x-Komponente muss positiv sein.</p>": [
+"<p class=\"verdict no\">The length is right, but the x-component must be positive.</p>",
+"<p class=\"verdict no\">La lunghezza è giusta, ma la componente x deve essere positiva.</p>"
+],
+"<p class=\"verdict no\">Die Länge stimmt, aber die x-Komponente muss negativ sein.</p>": [
+"<p class=\"verdict no\">The length is right, but the x-component must be negative.</p>",
+"<p class=\"verdict no\">La lunghezza è giusta, ma la componente x deve essere negativa.</p>"
+],
+"Durch zwei Ritzen {0} und {1} fällt Licht. T ist von V und W gleich weit entfernt. Mit welchem Vektor gelangst du von {2} zur Grabplatte T?": [
+"Light falls through two cracks {0} and {1}. T is equally far from V and W. Which vector takes you from {2} to the grave slab T?",
+"Da due fessure {0} e {1} entra luce. T è alla stessa distanza da V e da W. Con quale vettore vai da {2} alla lastra tombale T?"
+],
+"Warte... aus dem Gefängnis direkt in die Kirche? Ach so! Das waren die alten Gräber der Mönche da unten.": [
+"Wait... from the prison straight into the church? Oh, I see! Those were the monks' old graves down there.",
+"Aspetta... dalla prigione dritto in chiesa? Ah, ecco! Quelle là sotto erano le vecchie tombe dei monaci."
+],
+"Hier endet das Abenteuer vorläufig. <b>Neue Kapitel kommen bald.</b>": [
+"The adventure ends here for now. <b>New chapters are coming soon.</b>",
+"Per ora l'avventura finisce qui. <b>Presto arrivano nuovi capitoli.</b>"
+],
+"Bis dahin kannst du im <b>Logbuch</b> weiter üben.": [
+"Until then you can keep practising in the <b>logbook</b>.",
+"Fino ad allora puoi continuare ad allenarti nel <b>diario di bordo</b>."
+],
+"In der Kirche bleiben": [
+"Stay in the church",
+"Resta in chiesa"
 ]
 }

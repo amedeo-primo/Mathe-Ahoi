@@ -1,6 +1,6 @@
 // Irrgang in der Ich-Perspektive: links der Blick durch die Stollen (Raycaster in Pixel-Art), rechts Elias' Karte mit dem Koordinatensystem.
 const EPV={W:300,H:270,fov:1.15};
-function igEPyawZiel(){if(GI.anim){const a=GI.anim.a,b=GI.anim.b;if(Math.hypot(b[0]-a[0],b[1]-a[1])>.01)return Math.atan2(b[1]-a[1],b[0]-a[0])}if(GI.arrow){const [a,b]=GI.arrow;if(Math.hypot(b[0]-a[0],b[1]-a[1])>.01)return Math.atan2(b[1]-a[1],b[0]-a[0])}return GI.blick!=null?GI.blick:null}
+function igEPyawZiel(){if(GI.anim){const a=GI.anim.a,b=GI.anim.b;if(Math.hypot(b[0]-a[0],b[1]-a[1])>.01)return Math.atan2(b[1]-a[1],b[0]-a[0])}if(GI.arrow){const [a,b]=GI.arrow.weg?GI.arrow.weg.slice(0,2).map(k=>IG_N[k]):GI.arrow;if(Math.hypot(b[0]-a[0],b[1]-a[1])>.01)return Math.atan2(b[1]-a[1],b[0]-a[0])}return GI.blick!=null?GI.blick:null}
 function igEPdreh(){const z=igEPyawZiel();if(z===null)return;let d=z-GI.yaw;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;GI.yaw+=d*.18}
 // Felstextur und Licht: vorberechnete, kachelbare Pixeltexturen (Fels, Felsboden, Steinkorn) mit Mip-Stufen
 function igRausch(x,y,px,py,sd){const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),H=(a,b)=>hsh(((a%px)+px)%px+sd*1013,((b%py)+py)%py+sd*7919);
@@ -393,7 +393,7 @@ function igLatSpr(){if(igLatSpr.c)return igLatSpr.c;const {w,h,ox,oy}=IGL,c=docu
     fackel:()=>_`Die Fackel ist längst ausgebrannt.`,
     kamm:()=>_`Ein Läusekamm hilft mir hier unten nicht weiter.`,
     seil:()=>(igS().irrEb||1)===1&&igS().irr>=IG_STEPS.length?_`Mit dem Seil räume ich keine Steine weg.`:dunkel()?_`Im Dunkeln weiss ich nicht einmal, wo ich das Seil festmachen soll.`:_`Hier gibt es nichts, wo ich das Seil festmachen könnte.`};
-  for(const k in IGU){const alt=USE_ON[k];const f=(t,e)=>{if(scene==='irrgang'){say(me_(),IGU[k]());return true}return alt?alt(t,e):false};if(!alt)f.nur='irrgang';USE_ON[k]=f}
+  for(const k in IGU){const alt=USE_ON[k];const f=(t,e)=>{if(scene==='irrgang'&&k==='seil'&&igSeilFehlt()&&!GI.anim&&!busy){GI.seil=true;if(typeof splay==='function')try{splay('leiter',.4)}catch(x){}igAufgabe();return true}if(scene==='irrgang'){say(me_(),IGU[k]());return true}return alt?alt(t,e):false};if(!alt)f.nur='irrgang';USE_ON[k]=f}
   const lo=USE_ON.lotion;USE_ON.lotion=(t,e)=>{if(scene==='irrgang'&&!(igOelSoll()===0&&!igS().irrNachgef)){say(me_(),igS().irrNachgef?_`Die Flasche ist leer. Die Lotion brennt jetzt in meiner Laterne.`:_`Die Laterne brennt noch. Die Lotion spare ich mir auf.`);return true}return lo(t,e)}})();
 
 // Gotisches Kreuzrippengewölbe über der Krypta: Höhe (Wand = 1) und Farbe mit Rippen und Schlusssteinen
