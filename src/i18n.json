@@ -6810,5 +6810,37 @@
 "Eisenhaken": [
 "Iron hook",
 "Gancio di ferro"
+],
+"Das Licht fällt jetzt direkt vor dir durch den Spalt. Hinter der Decke ist es hohl.": [
+"The light now falls through the gap right in front of you. Behind the ceiling it's hollow.",
+"La luce entra ora dalla crepa proprio davanti a te. Dietro il soffitto è vuoto."
+],
+"Vor dir fällt Licht durch einen Spalt in der Decke. Er liegt im Punkt {0}.": [
+"In front of you light falls through a gap in the ceiling. It is at the point {0}.",
+"Davanti a te entra luce da una crepa nel soffitto. Si trova nel punto {0}."
+],
+"Mit welchem Vektor gelangst du von {0} zu T?": [
+"Which vector takes you from {0} to T?",
+"Con quale vettore vai da {0} a T?"
+],
+"T ist von {0} und {1} gleich weit entfernt.": [
+"T is equally far from {0} and {1}.",
+"T è alla stessa distanza da {0} e {1}."
+],
+"T ist genau {0} Einheiten von {1} entfernt.": [
+"T is exactly {0} units away from {1}.",
+"T dista esattamente {0} unità da {1}."
+],
+"Die x-Koordinate von T ist grösser als die von V.": [
+"The x-coordinate of T is greater than that of V.",
+"La coordinata x di T è maggiore di quella di V."
+],
+"Die x-Koordinate von T ist kleiner als die von V.": [
+"The x-coordinate of T is less than that of V.",
+"La coordinata x di T è minore di quella di V."
+],
+"Vor dir fällt Licht durch einen Spalt T in der Decke. Für {0} und {1} gilt {2} = 2·{3}.": [
+"In front of you light falls through a gap T in the ceiling. For {0} and {1} it holds that {2} = 2·{3}.",
+"Davanti a te entra luce da una crepa T nel soffitto. Per {0} e {1} vale {2} = 2·{3}."
 ]
 }

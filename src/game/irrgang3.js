@@ -72,10 +72,10 @@ function igText3(st){const P3=(n,p)=>`<b>${n}(${igN(p[0])}; ${igN(p[1])}; ${igN(
     return _`Das Seil ist 3 Einheiten lang und reicht genau bis zur nächsten Kammer L, die 2 Einheiten tiefer liegt als K.`+' '+(gr?_`Die y-Komponente des Schachts ist um 1 grösser als die x-Komponente.`:_`Die y-Komponente des Schachts ist um 1 kleiner als die x-Komponente.`)+' '+(pos?_`Die x-Komponente ist positiv.`:_`Die x-Komponente ist negativ.`)+' '+_`Bestimme den Vektor ${igVn('v')} von K nach L.`}
   if(st.art==='teilung3')return _`Der Gang von ${P3('U',st.U)} nach ${P3('W',st.W)} ist eingestürzt. Nach zwei Dritteln des Weges von U nach W weht frische Luft durch ein Loch in der Decke. Dieser Punkt heisst ${igLbl(st.to)}. Berechne die Koordinaten von ${igLbl(st.to)}.`;
   if(st.art==='kolli3')return _`Ein dünner Lichtstrahl fällt durch eine Ritze. Er streift die Punkte ${P3('P',st.K)} und ${P3('Q',st.L)} und läuft geradeaus weiter, bis er die Wand ${st.ax===0?'x':'y'} = ${igN(st.c)} trifft. Dort ist der nächste Durchgang. Mit welchem Vektor gelangst du von ${von} dorthin?`;
-  if(st.art==='bedingung3'){const b=st.bd,T=b.T,kante=_`Über dir liegt der Boden der Kirche. Die Grabplatte T liegt auf der Kante zwischen der Wand y = ${igN(T[1])} und der Decke z = ${igN(T[2])}.`;
-    if(b.art===0)return kante+' '+_`Durch zwei Ritzen ${P3('V',b.F)} und ${P3('W',b.G)} fällt Licht. T ist von V und W gleich weit entfernt. Mit welchem Vektor gelangst du von ${von} zur Grabplatte T?`;
-    if(b.art===1)return kante+' '+_`T ist genau ${b.r} Einheiten von der Ritze ${P3('V',b.F)} entfernt, und zwar ${b.gross?_`auf der Seite mit dem grösseren x-Wert`:_`auf der Seite mit dem kleineren x-Wert`}. Mit welchem Vektor gelangst du von ${von} zur Grabplatte T?`;
-    return _`Über dir liegt der Boden der Kirche. Für die Grabplatte T gilt ${igVn('TV')} = 2·${igVn('TW')}, mit ${P3('V',b.F)} und ${P3('W',b.G)}. Mit welchem Vektor gelangst du von ${von} zur Grabplatte T?`}
+  if(st.art==='bedingung3'){const b=st.bd,T=b.T,P0=`<b>T(x; ${igN(T[1])}; ${igN(T[2])})</b>`,licht=_`Vor dir fällt Licht durch einen Spalt in der Decke. Er liegt im Punkt ${P0}.`,frage=_`Mit welchem Vektor gelangst du von ${von} zu T?`;
+    if(b.art===0)return licht+' '+_`T ist von ${P3('V',b.F)} und ${P3('W',b.G)} gleich weit entfernt.`+' '+frage;
+    if(b.art===1)return licht+' '+_`T ist genau ${b.r} Einheiten von ${P3('V',b.F)} entfernt.`+' '+(b.gross?_`Die x-Koordinate von T ist grösser als die von V.`:_`Die x-Koordinate von T ist kleiner als die von V.`)+' '+frage;
+    return _`Vor dir fällt Licht durch einen Spalt T in der Decke. Für ${P3('V',b.F)} und ${P3('W',b.G)} gilt ${igVn('TV')} = 2·${igVn('TW')}.`+' '+frage}
   return ''}
 // Schritt 3 geht erst, wenn das Seil aus dem Beutel benutzt wurde (wer es nie mitgenommen hat, kommt trotzdem weiter)
 function igSeilFehlt(){const s=igS(),st=IG_STEPS[s.irr];return s.irrEb===3&&!!st&&st.art==='seil3'&&!!s.seil&&!GI.seil}
@@ -92,7 +92,7 @@ function igEP3(t,s,st,pos,besucht){if(bg.width!==960){bg.width=960;bg.height=540
   let pz=0;if(!GI.anim&&GI.blick!=null&&st){const v=igV(st.at,st.to),hl=Math.hypot(v[0],v[1]);pz=st.art==='seil3'?-.32:Math.atan2(v[2],hl)*.6}if(GI.anim){const a=GI.anim.a,b=GI.anim.b,hl=Math.hypot(b[0]-a[0],b[1]-a[1]);if(hl>.01)pz=Math.atan2(b[2]-a[2],hl)*.7;if(GI.anim.seil&&performance.now()>GI.anim.t0-900)pz=-pz*.95}GI.pitch=(GI.pitch||0)+(pz-(GI.pitch||0))*.15;
   const yaw=GI.yaw,pit=GI.pitch,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit),fw=[cy*cp,sy*cp,sp],rt=[sy,-cy,0],up=[-cy*sp,-sy*sp,cp];
   const eye=[pos[0],pos[1],pos[2]+.5-(igTakt()||0)*.022],tm=performance.now()/1000,flk=.88+.08*Math.sin(tm*7.3)+.05*Math.sin(tm*13.1),LAV=!!s.irrNachgef,vio=LAV?.35:0;
-  const LT=(s.irrLicht&&IG_N.T)?IG_N.T:null;
+  const LT=((s.irrLicht||st&&st.art==='bedingung3')&&IG_N.T)?IG_N.T:null;
   const licht=(x,y,z,d)=>{let l=Math.max(0,1-d/(3.9*flk));l=l*l*(3-2*l)*flk*.82;if(LT){const e=Math.hypot(x-LT[0],y-LT[1]);if(e<1.6)l=Math.max(l,.9*(1-e/1.6)**2)}return Math.max(.012,l)};
   const c=SCN.irrgang.ep3||(SCN.irrgang.ep3=document.createElement('canvas'));if(c.width!==VW||c.height!==VH){c.width=VW;c.height=VH}const x2=c.getContext('2d'),im=SCN.irrgang.ep3i||(SCN.irrgang.ep3i=x2.createImageData(VW,VH)),D=im.data;
   // Schacht K–L: roher Fels statt Stufen (dort kommt man nur am Seil hinab)
