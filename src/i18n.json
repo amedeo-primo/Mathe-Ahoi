@@ -6287,10 +6287,6 @@
 "Vinegar and lavender oil... oil burns!",
 "Aceto e olio di lavanda... l'olio brucia!"
 ],
-"Die Flamme brennt heller als je zuvor und riecht nach Lavendel. Jetzt siehst du die Krypta. Dort, wo der vierte Pfeiler stehen müsste, ist die Decke eingestürzt.": [
-"The flame burns brighter than ever and smells of lavender. Now you can see the crypt. Where the fourth pillar should stand, the ceiling has collapsed.",
-"La fiamma brucia più luminosa che mai e profuma di lavanda. Ora vedi la cripta. Dove dovrebbe esserci il quarto pilastro, il soffitto è crollato."
-],
 "<b>Auftrag:</b> Finde mit Elias' Notizbuch den Weg aus dem Irrgang.": [
 "<b>Task:</b> Use Elias' notebook to find your way out of the maze.",
 "<b>Missione:</b> trova la via d'uscita dal labirinto con il taccuino di Elias."
@@ -6374,10 +6370,6 @@
 "Du räumst die Trümmer beim vierten Pfeiler zur Seite. Darunter beginnt eine steile Treppe nach oben. Sie endet in den Katakomben unter der Kapelle: Nischen voller Knochen und alte Grabplatten.": [
 "You clear away the rubble at the fourth pillar. Beneath it a steep staircase leads up. It ends in the catacombs beneath the chapel: niches full of bones and old grave slabs.",
 "Sposti le macerie presso il quarto pilastro. Sotto comincia una ripida scala verso l'alto. Finisce nelle catacombe sotto la cappella: nicchie piene di ossa e vecchie lapidi."
-],
-"Die Flamme brennt heller als je zuvor und riecht nach Lavendel. Jetzt siehst du die Krypta: Pfeiler, Bögen, und dort, wo der vierte Pfeiler stehen müsste, ein Berg aus Trümmern. Bis hierher ist Elias gekommen.": [
-"The flame burns brighter than ever and smells of lavender. Now you can see the crypt: pillars, arches, and where the fourth pillar should stand, a heap of rubble. This is as far as Elias got.",
-"La fiamma brucia più luminosa che mai e profuma di lavanda. Ora vedi la cripta: pilastri, archi e, dove dovrebbe esserci il quarto pilastro, un mucchio di macerie. Fin qui è arrivato Elias."
 ],
 "Die Laterne ist leer. Ohne Brennstoff nützt sie mir nichts.": [
 "The lantern is empty. Without fuel it's no use to me.",
@@ -6595,10 +6587,6 @@
 "You clear away the rubble at the fourth column. Beneath it opens a network of narrow shafts leading up, down and sideways. Here you need vectors with three components.",
 "Sposti le macerie presso la quarta colonna. Sotto si apre una rete di pozzi stretti che vanno in alto, in basso e di lato. Qui servono vettori con tre componenti."
 ],
-"Die Flamme brennt heller als je zuvor und riecht nach Lavendel. Jetzt siehst du die Krypta: Säulen, Bögen, und dort, wo die vierte Säule stehen müsste, ein Berg aus Trümmern. Bis hierher ist Elias gekommen.": [
-"The flame burns brighter than ever and smells of lavender. Now you can see the crypt: columns, arches, and where the fourth column should stand, a heap of rubble. This is as far as Elias got.",
-"La fiamma brucia più luminosa che mai e profuma di lavanda. Ora vedi la cripta: colonne, archi e, dove dovrebbe esserci la quarta colonna, un mucchio di macerie. Fin qui è arrivato Elias."
-],
 "Spitzhacke": [
 "Pickaxe",
 "Piccone"
@@ -6694,5 +6682,9 @@
 "Auf Elias' Karte sind drei Vektoren {0}, {1} und {2} eingezeichnet. Daneben steht: «Der richtige Gang zeigt in Richtung {3}.» Drei Gänge führen von hier weiter. Ermittle den Vektor grafisch: Welcher Gang ist der richtige?": [
 "Elias' map shows three vectors {0}, {1} and {2}. Next to them he wrote: «The right tunnel points in the direction of {3}.» Three tunnels lead on from here. Determine the vector graphically: which tunnel is the right one?",
 "Sulla mappa di Elias sono disegnati tre vettori {0}, {1} e {2}. Accanto c'è scritto: «Il cunicolo giusto punta nella direzione di {3}.» Da qui partono tre cunicoli. Determina il vettore graficamente: qual è il cunicolo giusto?"
+],
+"Die Flamme brennt heller als je zuvor und riecht nach Lavendel. Jetzt siehst du eine Krypta mit Spitzbögen und steinernen Särgen. Drei Säulen stehen noch. Wo die vierte stehen müsste, liegt ein Berg aus Trümmern. Bis hierher ist Elias gekommen.": [
+"The flame burns brighter than ever and smells of lavender. Now you can see a crypt with pointed arches and stone coffins. Three columns are still standing. Where the fourth should stand lies a heap of rubble. This is as far as Elias got.",
+"La fiamma brucia più luminosa che mai e profuma di lavanda. Ora vedi una cripta con archi a sesto acuto e sarcofagi di pietra. Tre colonne sono ancora in piedi. Dove dovrebbe esserci la quarta c'è un mucchio di macerie. Fin qui è arrivato Elias."
 ]
 }
