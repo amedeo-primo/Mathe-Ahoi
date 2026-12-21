@@ -179,7 +179,7 @@ function igSeilBild(eye,fw,rt,up,tf,VW,VH,flk){const A=GI.anim&&GI.anim.seil?GI.
     igSeilStrang(hx-2,hy,12,hak[0],hak[1],Math.max(1.6,Math.min(9,4/hz)),ph,hell);if(da)schling(3);igSeilStrang(hx-2,hy,12,hx-12+Math.sin(s*2.6)*3,H+4,13,ph+3,hell);arm(hx+ax/l2*griff,hy+ay/l2*griff)}
   g.setTransform(1,0,0,1,0,0)}
 // Karte in Kavalierperspektive: x schräg nach vorne, y nach rechts, z nach oben
-function igEP3karte(t,s,st,pos,besucht,yaw){IGLB=[];g.setTransform(1,0,0,1,0,0);const X0=600,BW=360;g.fillStyle='#ead9b0';g.fillRect(X0,0,BW,540);g.fillStyle='#6a4424';g.fillRect(X0,0,6,540);
+function igEP3karte(t,s,st,pos,besucht,yaw){IGLB=[];IGLBX=[];g.setTransform(1,0,0,1,0,0);const X0=600,BW=360;g.fillStyle='#ead9b0';g.fillRect(X0,0,BW,540);g.fillStyle='#6a4424';g.fillRect(X0,0,6,540);
   g.fillStyle='#4a3018';g.font='bold 26px "STIX Two Text",serif';g.fillText(_`Ebene 2`,X0+24,40);
   const k=.5*Math.SQRT1_2,pr=(x,y,z)=>[y-x*k,-z+x*k],pts=[[0,0,0],pos];for(const kk of besucht)if(IG_N[kk])pts.push(IG_N[kk]);
   const SPAT=!!st&&st.art==='spat3';if(SPAT)pts.length=0;
@@ -188,7 +188,7 @@ function igEP3karte(t,s,st,pos,besucht,yaw){IGLB=[];g.setTransform(1,0,0,1,0,0);
     sc=Math.max(14,Math.min(SPAT?52:36,300/(bx1-bx0),390/(by1-by0))),ox=X0+180-(bx0+bx1)/2*sc,oy=290-(by0+by1)/2*sc,M=(x,y,z)=>[ox+y*sc-x*sc*k,oy-z*sc+x*sc*k];
   g.save();g.beginPath();g.rect(X0+8,60,BW-14,440);g.clip();
   if(!SPAT){g.strokeStyle='rgba(150,120,80,.35)';g.lineWidth=1;g.beginPath();for(let v=-6;v<=6;v++){g.moveTo(...M(v,-6,0));g.lineTo(...M(v,6,0));g.moveTo(...M(-6,v,0));g.lineTo(...M(6,v,0))}g.stroke();}
-  const pfeil=(a,b,col,w,dash)=>{const [x0,y0]=M(...a),[x1,y1]=M(...b),an=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<2)return;g.strokeStyle=g.fillStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1-Math.cos(an)*w*2.5,y1-Math.sin(an)*w*2.5);g.stroke();g.setLineDash([]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-Math.cos(an-.42)*w*4.5,y1-Math.sin(an-.42)*w*4.5);g.lineTo(x1-Math.cos(an+.42)*w*4.5,y1-Math.sin(an+.42)*w*4.5);g.fill()};
+  const pfeil=(a,b,col,w,dash)=>{const [x0,y0]=M(...a),[x1,y1]=M(...b),an=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<2)return;if(w>=3)for(let f=0;f<=1;f+=Math.min(1,8/L))IGLBX.push([x0+(x1-x0)*f,y0+(y1-y0)*f]);g.strokeStyle=g.fillStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1-Math.cos(an)*w*2.5,y1-Math.sin(an)*w*2.5);g.stroke();g.setLineDash([]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-Math.cos(an-.42)*w*4.5,y1-Math.sin(an-.42)*w*4.5);g.lineTo(x1-Math.cos(an+.42)*w*4.5,y1-Math.sin(an+.42)*w*4.5);g.fill()};
   if(!SPAT){pfeil([0,0,0],[7.5,0,0],'#b0402e',2);pfeil([0,0,0],[0,7,0],'#3d8a44',2);pfeil([0,0,0],[0,0,7],'#2f5aa8',2);  // Achsen mit Strichen und Zahlen; Achsennamen bleiben auf der Karte, auch wenn die Achse über den Rand läuft
   {const cl=(p,lo,hi)=>Math.max(lo,Math.min(hi,p)),edge=(a,b)=>{const [x0,y0]=M(...a),[x1,y1]=M(...b);let f=1;for(let i=0;i<40;i++){const x=x0+(x1-x0)*f,y=y0+(y1-y0)*f;if(x>X0+24&&x<X0+334&&y>76&&y<486)break;f-=.025}return[x0+(x1-x0)*f,y0+(y1-y0)*f]};
    g.font='13px "STIX Two Text",serif';g.lineWidth=1.5;

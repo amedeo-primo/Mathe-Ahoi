@@ -463,7 +463,12 @@ function rueckBild(cb){const p=P();if(!p||!LPC.ok){cb(null);return}const e=Objec
     let top=60;for(let y=0;y<60&&top===60;y++)for(let x=0;x<48;x++)if(D[px(x,y)+3]>0){top=y;break}
     const cnt=new Map();for(let y=top;y<top+5;y++)for(let x=12;x<36;x++){const i=px(x,y);if(D[i+3]<200)continue;const l=D[i]+D[i+1]+D[i+2];if(l<90)continue;const k=D[i]+','+D[i+1]+','+D[i+2];cnt.set(k,(cnt.get(k)||0)+1)}
     let hair=[60,40,30],best=0;for(const [k,v] of cnt)if(v>best){best=v;hair=k.split(',').map(Number)}
-    for(let y=top;y<Math.min(60,top+19);y++)for(let x=8;x<40;x++){const i=px(x,y);if(D[i+3]<200)continue;const l=D[i]+D[i+1]+D[i+2];if(l<70)continue;const f=.82+.28*(1-(y-top)/19)+(hsh(x,y)-.5)*.12;D[i]=hair[0]*f;D[i+1]=hair[1]*f;D[i+2]=hair[2]*f}
+    const op=(x,y)=>x>=0&&x<48&&y>=0&&y<60&&D[px(x,y)+3]>=200,O=D.slice();let H=Math.min(60,top+19);
+    // Gesicht über die Hautfarben finden: die erste zusammenhängende Reihe von Zeilen mit Haut in der Mitte, bis zum Kinn
+    {const pal=(LPC.pal.body||{})[e.haut]||[],SK=new Set(pal.map(h=>h.toLowerCase())),hx2=(i)=>'#'+[D[i],D[i+1],D[i+2]].map(v=>v.toString(16).padStart(2,'0')).join('');let mx=0,last=-1,low=0;
+     for(let y=top;y<Math.min(58,top+44);y++){let n=0;for(let x=14;x<34;x++){const i=px(x,y);if(D[i+3]>=200&&SK.has(hx2(i)))n++}if(n>mx)mx=n;if(n>=3&&n>=mx*.62){last=y;low=0}else if(last>0&&++low>=3)break}if(last>0)H=last+1}
+    for(let y=top;y<H;y++)for(let x=8;x<40;x++){const i=px(x,y);if(D[i+3]<200)continue;const rand=!op(x-1,y)||!op(x+1,y)||!op(x,y-1);
+      if(rand&&O[i]+O[i+1]+O[i+2]<120)continue;const f=(.8+.3*(1-(y-top)/Math.max(1,H-top)))*((x%3===0&&y>top+2)?.86:1)+(hsh(x,y)-.5)*.1,dn=y>H-4?.85:1;D[i]=hair[0]*f*dn;D[i+1]=hair[1]*f*dn;D[i+2]=hair[2]*f*dn}
     q.putImageData(d,0,0);const u=c.toDataURL();RUECK.set(key,u);cb(u)};
   const e2=Object.assign({},DEF,p.eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e2[cat]))e2[cat]=DEF[cat];im.src=strip(e2)}
 function labyrinthRein(){if(busy||!PL)return;if(K7_ON&&typeof igAufgabe==='function'&&!S().zettelRueck){S().ohnePlan=true;save();say(me_(),_`Unten zweigen die Stollen in alle Richtungen ab. Ohne Plan verirre ich mich hier unten.`);return}busy=true;const lx=GHOLE.x0+15;

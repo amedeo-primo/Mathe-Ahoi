@@ -262,17 +262,17 @@ function igPfad(M){const ks=[...GI.known];g.lineCap='round';ks.forEach((i,n)=>{c
 function igKnoten(qx,qy){g.fillStyle='#ead9b0';g.strokeStyle='rgba(70,40,18,.9)';g.lineWidth=2;g.beginPath();g.arc(qx,qy,4.5,0,Math.PI*2);g.fill();g.stroke()}
 function igHalo(tx,x,y,col){g.lineJoin='round';g.strokeStyle='rgba(234,217,176,.95)';g.lineWidth=5;g.strokeText(tx,x,y);g.fillStyle=col;g.fillText(tx,x,y)}
 // Beschriftungen auf der Karte: jede bekommt die erste freie Lage um ihren Punkt (rechts oben, rechts unten, links oben, ...), damit sich nichts überdeckt
-let IGLB=[];const igLabel=(tx,qx,qy,col,font)=>IGLB.push({tx,qx,qy,col,font});
-function igLabelsDraw(x0,x1,y0,y1,extra){const boxes=[],dots=[...IGLB.map(l=>[l.qx,l.qy]),...(extra||[])];const hit=(b,c)=>b[0]<c[0]+c[2]&&c[0]<b[0]+b[2]&&b[1]<c[1]+c[3]&&c[1]<b[1]+b[3];
+let IGLB=[],IGLBX=[];const igLabel=(tx,qx,qy,col,font)=>IGLB.push({tx,qx,qy,col,font});
+function igLabelsDraw(x0,x1,y0,y1,extra){const boxes=[],dots=[...IGLB.map(l=>[l.qx,l.qy]),...(extra||[]),...IGLBX];const hit=(b,c)=>b[0]<c[0]+c[2]&&c[0]<b[0]+b[2]&&b[1]<c[1]+c[3]&&c[1]<b[1]+b[3];
   for(const l of IGLB){g.font=l.font;const w=g.measureText(l.tx).width,h=17,C=[[10,-24],[10,4],[-w-10,-24],[-w-10,4],[-w/2,-30],[-w/2,10],[14,-10],[-w-14,-10],[10,-40],[-w-10,-40],[10,20],[-w-10,20]];let best=null,bs=1e9;
     for(const [dx,dy] of C){const b=[l.qx+dx-2,l.qy+dy,w+4,h];let sc=0;if(b[0]<x0||b[0]+b[2]>x1||b[1]<y0||b[1]+b[3]>y1)sc+=1000;for(const c of boxes)if(hit(b,c))sc+=100;for(const [px,py] of dots)if(hit(b,[px-6,py-6,12,12]))sc+=10;if(sc<bs){bs=sc;best=b}if(sc===0)break}
-    boxes.push(best);igHalo(l.tx,best[0]+2,best[1]+13,l.col)}IGLB=[]}
-function igEPkarte(t,s,st,pos,besucht,yaw){IGLB=[];g.setTransform(1,0,0,1,0,0);const X0=600,BW=360;
+    boxes.push(best);igHalo(l.tx,best[0]+2,best[1]+13,l.col)}IGLB=[];IGLBX=[]}
+function igEPkarte(t,s,st,pos,besucht,yaw){IGLB=[];IGLBX=[];g.setTransform(1,0,0,1,0,0);const X0=600,BW=360;
   g.fillStyle='#ead9b0';g.fillRect(X0,0,BW,540);g.fillStyle='#6a4424';g.fillRect(X0,0,6,540);
   g.fillStyle='#4a3018';g.font='bold 26px "STIX Two Text",serif';g.fillText(_`Elias' Karte`+(s.irrEb===2?' · '+_`Ebene 2`:''),X0+24,40);
   const sc=17.2,cx=X0+180,cy=250,M=(x,y)=>[cx+x*sc,cy-y*sc];
   g.lineWidth=1;g.strokeStyle='rgba(150,120,80,.35)';g.beginPath();for(let k=-9;k<=9;k++){g.moveTo(...M(k,-9));g.lineTo(...M(k,9));g.moveTo(...M(-9,k));g.lineTo(...M(9,k))}g.stroke();
-  const pfeil=(a,b,col,w,dash)=>{const [x0,y0]=M(...a),[x1,y1]=M(...b),an=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<2)return;g.strokeStyle=g.fillStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1-Math.cos(an)*w*2.5,y1-Math.sin(an)*w*2.5);g.stroke();g.setLineDash([]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-Math.cos(an-.42)*w*4.5,y1-Math.sin(an-.42)*w*4.5);g.lineTo(x1-Math.cos(an+.42)*w*4.5,y1-Math.sin(an+.42)*w*4.5);g.fill()};
+  const pfeil=(a,b,col,w,dash)=>{const [x0,y0]=M(...a),[x1,y1]=M(...b),an=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<2)return;if(w>=3)for(let f=0;f<=1;f+=Math.min(1,8/L))IGLBX.push([x0+(x1-x0)*f,y0+(y1-y0)*f]);g.strokeStyle=g.fillStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1-Math.cos(an)*w*2.5,y1-Math.sin(an)*w*2.5);g.stroke();g.setLineDash([]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-Math.cos(an-.42)*w*4.5,y1-Math.sin(an-.42)*w*4.5);g.lineTo(x1-Math.cos(an+.42)*w*4.5,y1-Math.sin(an+.42)*w*4.5);g.fill()};
   pfeil([-9.3,0],[9.4,0],'#b0402e',2);pfeil([0,-9.3],[0,9.4],'#3d8a44',2);g.font='italic 21px "STIX Two Text",serif';g.fillStyle='#b0402e';g.fillText('x',M(8.7,0)[0]-4,M(0,0)[1]+24);g.fillStyle='#3d8a44';g.fillText('y',M(0,9)[0]+8,M(0,9.2)[1]+6);
   g.fillStyle='#7a5a36';g.font='15px "STIX Two Text",serif';for(const k of [-8,-4,4,8]){g.fillText(igN(k),M(k,0)[0]-6,M(0,0)[1]+16);g.fillText(igN(k),M(0,0)[0]+5,M(0,k)[1]+5)}
   // See: Ufer PQ und QR mit den Pfählen
