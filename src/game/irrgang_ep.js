@@ -46,6 +46,8 @@ const igEPgew=(u,v,hx,hy)=>{const a=(u*2)%1,ai=Math.floor(u*2),row=Math.floor(v*
     }
   else if((v>=.42&&ax<.34)||(spitz&&ax<.34))c=[164*kk,140*kk,114*kk];
   if(v>.9)c=v>.97?[70,58,48]:[156*kk,134*kk,108*kk];if(v<.05)c=v<.02?[70,58,48]:[160*kk,138*kk,112*kk];
+  {const wk=Math.floor(hx*1.7)*31+Math.floor(hy*1.9)*17+ai*7,k1=hsh(wk,77);if(k1>.3){const v0=.08+.35*hsh(wk,79),uc=.12+.76*hsh(wk,78)+.06*Math.sin(v*19+k1*9)+.03*Math.sin(v*47+k1*3)+(v-v0)*(k1-.65)*.5,d=Math.abs(a-uc);if(v>v0&&v<v0+.55&&d<.014)c=c.map(q=>q*.38);else if(v>v0&&v<v0+.55&&d<.024)c=c.map(q=>q*.82);
+    if(k1>.66){const ub=uc+(v-v0-.2)*.9,d2=Math.abs(a-ub);if(v>v0+.2&&v<v0+.42&&d2<.012)c=c.map(q=>q*.45)}}}
   const st=hsh(Math.floor(u*23),Math.floor(hx*2+hy*3));if(st>.8&&v>.08){const k2=.62+.3*v;c=[c[0]*k2,c[1]*k2,c[2]*(k2+.04)]}
   if(v>.84&&hsh(Math.floor(u*40),Math.floor(v*30))<(v-.84)*2.2)c=[c[0]*.55,c[1]*.68,c[2]*.45];if(hsh(bq*3+ai,row*7+1)>.93&&fu>.6&&fv<.4)c=[c[0]*.45,c[1]*.45,c[2]*.45];
   const sl=igKorn(u*.7+hx*.05,v*.4);if(sl<.85)c=c.map(q=>q*.85);return c};
@@ -111,7 +113,9 @@ const igFlamme=(u,v,t)=>{const wob=Math.sin(t*1.9+v*7)*.08+Math.sin(t*3.7)*.04,f
 function igBoden(wx,wy,dd,eb,krypta,t){let base,det;
   if(krypta){const G=igKrGeo(),ux=G?G.U[0]/G.LU:1,uy=G?G.U[1]/G.LU:0,xr=wx*ux+wy*uy,yr=-wx*uy+wy*ux,rw=Math.floor(yr/.62),xs=xr/.86+(rw%2)*.5,cl=Math.floor(xs),qx=xs-cl,qy=yr/.62-rw,hc=hsh(cl*3+7,rw*5);
     base=[(104+hc*22),(96+hc*18),(86+hc*14)];const fl=igKorn(wx*.11+.3,wy*.11+.7),fl2=igKorn(wx*.31+.1,wy*.29+.4);base=base.map(q=>q*(.55+.5*fl)*(fl2<.8?.82:1));det=(qx<.035||qy<.05)?.45:(qx<.07||qy<.1)?1.1:1;
-    if((qx<.05||qy<.07)&&hsh(Math.floor(wx*9),Math.floor(wy*9))>.7)base=[64,72,50];const ec=Math.min(qx,1-qx)+Math.min(qy,1-qy);if(ec<.12&&hsh(cl*5+1,rw*9+2)>.6)det*=.6;if(hsh(cl*7,rw*11)>.88&&Math.hypot(qx-.5,qy-.5)<.22){const r2=Math.hypot(qx-.5,qy-.5);det*=r2>.2?.6:.82}if(hsh(cl*11,rw*3)>.8){const cr=Math.abs((qx-.2)-(qy*.7+.15*Math.sin(qy*9)));if(cr<.015)det*=.55}if(hsh(Math.floor(wx*18),Math.floor(wy*18))>.95)det*=.8}
+    if((qx<.05||qy<.07)&&hsh(Math.floor(wx*9),Math.floor(wy*9))>.7)base=[64,72,50];const ec=Math.min(qx,1-qx)+Math.min(qy,1-qy);if(ec<.12&&hsh(cl*5+1,rw*9+2)>.6)det*=.6;if(hsh(cl*7,rw*11)>.88&&Math.hypot(qx-.5,qy-.5)<.22){const r2=Math.hypot(qx-.5,qy-.5);det*=r2>.2?.6:.82}{const k1=hsh(cl*11,rw*3),k2=hsh(cl*5+3,rw*13);if(k1>.4){const y0=.15+.7*k2,c1=Math.abs(qy-(y0+(k1-.7)*.8*qx+.05*Math.sin(qx*17+k1*20)+.02*Math.sin(qx*43)));if(c1<.016)det*=.45;else if(c1<.03)det*=.85;
+      if(k1>.72){const x0=.2+.6*hsh(cl,rw+5),c2=Math.abs(qx-(x0+.25*(qy-y0)+.04*Math.sin(qy*21+k2*9)));if(c2<.014&&qy>Math.min(y0,.5)-.05)det*=.5}}
+      if(k2>.85){const c3=Math.abs(Math.hypot(qx-.1,qy-.9)-.35-.03*Math.sin(Math.atan2(qy-.9,qx-.1)*11));if(c3<.012)det*=.55}}if(hsh(Math.floor(wx*18),Math.floor(wy*18))>.95)det*=.8}
   else if(eb===2){const ox=hsh(Math.floor(wy*2.6),4)*.7,qx=wx*2.6+ox-Math.floor(wx*2.6+ox),qy=wy*2.6-Math.floor(wy*2.6),hc=hsh(Math.floor(wx*2.6+ox)*7,Math.floor(wy*2.6)*3);base=[98+hc*20,96+hc*18,92+hc*16];det=(qx<.09||qy<.09)?.5:(qx<.18||qy<.18)?1.08:1}
   else{const lv=dd<1.3?0:dd<2.4?1:dd<4.2?2:3;return igTexAt(igTexBoden(),lv,wx/4,wy/4)}
   if(krypta||eb===2){const kk=dd<2.5?igKorn(wx*.5,wy*.5):1;base=[base[0]*kk,base[1]*kk,base[2]*kk]}
@@ -392,7 +396,7 @@ function igGewF(x,y){const G=igKrGeo(),[u,v]=igGewUV(x,y),kk=igKorn(x*.5,y*.5),s
   if(gu>.9&&gv>.9){const r=Math.hypot(u-.5,v-.5);return r<.04*s?[196,166,104]:r<.065*s?[74,62,46]:[156,138,110]}
   if(Math.abs(gu-gv)<.06*s)return[178*kk,164*kk,136*kk];if(Math.abs(gu-gv)<.095*s)return[52,46,40];
   if(gd<.08*s)return[170*kk,156*kk,128*kk];if(gd<.12*s)return[56,50,42];
-  const sh=cur*(.85+(dom<.5?.15:-.1));return[112*sh*kk,102*sh*kk,90*sh*kk]}
+  const sh=cur*(.85+(dom<.5?.15:-.1)),cr=Math.min(Math.abs(v-(.3+.15*u+.03*Math.sin(u*31))),Math.abs(u-(.65-.2*v+.025*Math.sin(v*37))));if(cr<.008*s&&gd>.15)return[40,36,32];return[112*sh*kk,102*sh*kk,90*sh*kk]}
 
 // Bündelpfeiler und Trümmer als echte Körper: pro Bildspalte Strahl gegen Kreise (Pfeiler) und Quader (Steine), Tiefe pro Pixel in ZP
 let IGDIG={t0:0,lv:0};
@@ -424,7 +428,7 @@ function igKr3D(O,D,ZP,pos,fx,fy,VW,VH,tf,hz,zb,licht,lq){const K=VH*.72,yOf=(h,
         let yT=Math.ceil(yOf(h1,t)),yB=Math.floor(yOf(h0,t));if(P.bruch&&art==='s')yT=Math.ceil(yOf(h1+.07*Math.sin(th*5+1.3)+.05*Math.sin(th*11),t));
         for(let y=Math.max(0,yT);y<=Math.min(VH-1,yB);y++){const i=y*VW+cx;if(ZP[i]<t)continue;const h=.5+(hz-y-.5)*t/K,kk=igKorn(th*.6+c[0],h*2.2);let col;
           if(art==='s'){const tone=typ===0?.62:typ===1?1.06:.94,dr=Math.floor((h-.11)/.155),fh=((h-.11)/.155)%1,dt=.9+.2*hsh(dr,Math.floor(P.c[0]*13)+typ);col=[150*tone*kk*dt,138*tone*kk*dt,118*tone*kk*dt];if(fh<.07&&h>.12)col=col.map(q=>q*.5);else if(fh<.12&&h>.12)col=col.map(q=>q*1.12);
-            if(hsh(Math.floor(th*9)+dr*31,Math.floor(h*60))>.94)col=col.map(q=>q*.72);if(h<.3&&hsh(Math.floor(th*14),Math.floor(h*40))>.8)col=[col[0]*.7,col[1]*.85,col[2]*.6];if(P.bruch&&h>h1-.06)col=[col[0]*.75,col[1]*.75,col[2]*.75];}
+            if(hsh(Math.floor(th*9)+dr*31,Math.floor(h*60))>.94)col=col.map(q=>q*.72);{const ck=hsh(dr*7+typ,Math.floor(P.c[1]*11));if(ck>.6){const tc=(ck-.6)*15+.25*Math.sin(fh*9+ck*30);if(Math.abs(((th-tc)%6.283+6.283)%6.283-.0)<.07||Math.abs(((th-tc)%6.283+6.283)%6.283-6.283)<.07)col=col.map(q=>q*.45)}}if(h<.3&&hsh(Math.floor(th*14),Math.floor(h*40))>.8)col=[col[0]*.7,col[1]*.85,col[2]*.6];if(P.bruch&&h>h1-.06)col=[col[0]*.75,col[1]*.75,col[2]*.75];}
           else if(art==='k'){const f=(h-.87)/.13;if(f>.82)col=[172,160,136];else if(f>.72)col=[92,82,70];else if(f<.12)col=[84,74,62];else{const lf=Math.sin(th*10)*.5+.5,bt=Math.sin((f-.12)/.6*Math.PI);col=lf*bt>.42?[166,152,124]:lf>.25?[128,116,96]:[96,86,72]}col=col.map(v=>v*kk)}
           else{const f=art==='b'?(h)/.05:(h-.05)/.06;col=art==='b'?(f>.75?[150,138,116]:[118,108,92]):(f>.7?[164,152,128]:f<.25?[92,84,72]:[136,124,104]);col=col.map(v=>v*kk)}
           put(i,col,L,cx,y);ZP[i]=t}}}
