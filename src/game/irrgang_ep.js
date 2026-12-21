@@ -216,7 +216,7 @@ function igEPkarte(t,s,st,pos,besucht,yaw){g.setTransform(1,0,0,1,0,0);const X0=
   // Wasserfleck: die Karte ist am See verwischt
   const krFertig=IG_SEE&&(s.irr>igKr()||(s.irr===igKr()&&GI.arrow&&GI.arrow.zer));
   if(krFertig){g.fillStyle='rgba(122,104,84,.35)';g.strokeStyle='#5a4632';g.lineWidth=3;g.beginPath();g.moveTo(...M(...IG_N.P));for(const k of ['Q','R','E','P'])g.lineTo(...M(...IG_N[k]));g.fill();g.stroke();
-    for(const k of ['P','Q','R','E']){const [qx,qy]=M(...IG_N[k]);g.fillStyle='#5a4632';g.beginPath();g.arc(qx,qy,6,0,Math.PI*2);g.fill();g.fillStyle='#3a2a18';g.font='16px "STIX Two Text",serif';if(k!=='E')g.fillText(`${k}(${igN(IG_N[k][0])}; ${igN(IG_N[k][1])})`,qx+8,qy-8)}}
+    for(const k of ['P','Q','R','E']){const [qx,qy]=M(...IG_N[k]);g.fillStyle='#5a4632';g.beginPath();g.arc(qx,qy,6,0,Math.PI*2);g.fill();g.fillStyle='#3a2a18';g.font='16px "STIX Two Text",serif';if(k!=='E'){const tx=`${igLbl(k)}(${igN(IG_N[k][0])}; ${igN(IG_N[k][1])})`,w=g.measureText(tx).width;igHalo(tx,qx+8+w>X0+330?qx-w-10:qx+8,qy-8,'#3a2a18')}}}
   // bekannte Gänge und Stümpfe
   igPfad(M);g.lineWidth=2.5;g.setLineDash([3,4]);
   if(s.irr<IG_STEPS.length){g.strokeStyle='rgba(122,82,48,.45)';g.beginPath();for(const [i] of st.show){if(GI.known.has(i))continue;const [a,b]=IG_SEG[i],A=IG_N[a],B=IG_N[b],L=Math.hypot(B[0]-A[0],B[1]-A[1]),e=[A[0]+(B[0]-A[0])/L*1.1,A[1]+(B[1]-A[1])/L*1.1];g.moveTo(...M(...A));g.lineTo(...M(...e))}g.stroke();g.setLineDash([])}

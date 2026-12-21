@@ -6455,10 +6455,6 @@
 "In small writing next to it on Elias' note: «{0}, {1}, {2}. From here: {3}.» Which vector is that?",
 "Accanto, in piccolo, sul biglietto di Elias: «{0}, {1}, {2}. Da qui: {3}.» Quale vettore è?"
 ],
-"In der Ecke des Zettels hat Elias viel gerechnet und alles wieder durchgestrichen. Lesbar ist nur noch: «Die Krypta ist ein Parallelogramm PQR{0}, an jeder Ecke steht ein Pfeiler. Pfeiler {1}, Pfeiler {2}. Von Q zum Pfeiler R: {3}. Beim vierten Pfeiler {4} beginnt die Treppe nach oben, aber die Decke ist eingestürzt. Wo genau muss ich graben?» Mit welchem Vektor gelangst du von {5} zum Pfeiler {6}?": [
-"In the corner of the note Elias calculated a lot and crossed everything out again. Only this is still legible: «The crypt is a parallelogram PQR{0}, with a pillar at every corner. Pillar {1}, pillar {2}. From Q to pillar R: {3}. At the fourth pillar {4} the stairs lead up, but the ceiling has collapsed. Where exactly must I dig?» Which vector takes you from {5} to pillar {6}?",
-"Nell'angolo del biglietto Elias ha fatto molti calcoli e li ha cancellati tutti. Si legge solo: «La cripta è un parallelogramma PQR{0}, a ogni angolo c'è un pilastro. Pilastro {1}, pilastro {2}. Da Q al pilastro R: {3}. Al quarto pilastro {4} comincia la scala verso l'alto, ma il soffitto è crollato. Dove devo scavare esattamente?» Con quale vettore vai da {5} al pilastro {6}?"
-],
 "Sackgasse! Du tastest dich durch die Stollen zurück zum Eingang. Auf dem Zettel findest du einen anderen Weg.": [
 "Dead end! You feel your way back through the tunnels to the entrance. On the note you find another way.",
 "Vicolo cieco! Torni a tentoni lungo i cunicoli fino all'ingresso. Sul biglietto trovi un'altra strada."
@@ -6579,10 +6575,6 @@
 "On Elias' map the next chamber is marked at {0}. Which vector {1} takes you there from {2}?",
 "Sulla mappa di Elias la camera successiva è segnata in {0}. Quale vettore {1} ti porta lì da {2}?"
 ],
-"In der Ecke des Zettels hat Elias viel gerechnet und alles wieder durchgestrichen. Lesbar ist nur noch: «Die Krypta ist ein Parallelogramm PQR{0}, an jeder Ecke steht eine Säule. Säule {1}, Säule {2}. Von Q zur Säule R: {3}. Bei der vierten Säule {4} beginnt die Treppe nach oben, aber die Decke ist eingestürzt. Wo genau muss ich graben?» Mit welchem Vektor gelangst du von {5} zur Säule {6}?": [
-"In the corner of the note Elias calculated a lot and crossed everything out again. Only this is still legible: «The crypt is a parallelogram PQR{0}, with a column at every corner. Column {1}, column {2}. From Q to column R: {3}. At the fourth column {4} the stairs lead up, but the ceiling has collapsed. Where exactly must I dig?» Which vector takes you from {5} to column {6}?",
-"Nell'angolo del biglietto Elias ha fatto molti calcoli e li ha cancellati tutti. Si legge solo: «La cripta è un parallelogramma PQR{0}, a ogni angolo c'è una colonna. Colonna {1}, colonna {2}. Da Q alla colonna R: {3}. Alla quarta colonna {4} comincia la scala verso l'alto, ma il soffitto è crollato. Dove devo scavare esattamente?» Con quale vettore vai da {5} alla colonna {6}?"
-],
 "Du räumst die Trümmer bei der vierten Säule zur Seite. Darunter öffnet sich ein Netz aus engen Schächten, die nach oben, unten und zur Seite führen. Hier brauchst du Vektoren mit drei Komponenten.": [
 "You clear away the rubble at the fourth column. Beneath it opens a network of narrow shafts leading up, down and sideways. Here you need vectors with three components.",
 "Sposti le macerie presso la quarta colonna. Sotto si apre una rete di pozzi stretti che vanno in alto, in basso e di lato. Qui servono vettori con tre componenti."
@@ -6686,5 +6678,9 @@
 "Die Flamme brennt heller als je zuvor und riecht nach Lavendel. Jetzt siehst du eine Krypta mit Spitzbögen und steinernen Särgen. Drei Säulen stehen noch. Wo die vierte stehen müsste, liegt ein Berg aus Trümmern. Bis hierher ist Elias gekommen.": [
 "The flame burns brighter than ever and smells of lavender. Now you can see a crypt with pointed arches and stone coffins. Three columns are still standing. Where the fourth should stand lies a heap of rubble. This is as far as Elias got.",
 "La fiamma brucia più luminosa che mai e profuma di lavanda. Ora vedi una cripta con archi a sesto acuto e sarcofagi di pietra. Tre colonne sono ancora in piedi. Dove dovrebbe esserci la quarta c'è un mucchio di macerie. Fin qui è arrivato Elias."
+],
+"Am Rand des Zettels hat Elias gerechnet und fast alles wieder durchgestrichen. Lesbar ist nur noch: «Die Krypta ist ein Parallelogramm {0} mit einer Säule an jeder Ecke. Ich kenne {1}, {2} und {3}. Die vierte Säule {4} ist unter dem eingestürzten Gewölbe verschüttet. Dort muss der Weg weitergehen. Wo genau muss ich graben?» Du stehst in {5}, genau in der Mitte zwischen {6} und {7}. Mit welchem Vektor gelangst du zur Säule {8}?": [
+"In the margin of the note Elias did some calculations and crossed almost everything out again. All that is still legible: «The crypt is a parallelogram {0} with a column at each corner. I know {1}, {2} and {3}. The fourth column {4} is buried under the collapsed vault. The way must go on there. Where exactly do I have to dig?» You are standing at {5}, exactly halfway between {6} and {7}. Which vector takes you to column {8}?",
+"Sul margine del biglietto Elias ha fatto dei calcoli e ha cancellato quasi tutto. Si legge ancora solo: «La cripta è un parallelogramma {0} con una colonna in ogni vertice. Conosco {1}, {2} e {3}. La quarta colonna {4} è sepolta sotto la volta crollata. Lì la strada deve proseguire. Dove devo scavare esattamente?» Ti trovi in {5}, esattamente a metà tra {6} e {7}. Con quale vettore arrivi alla colonna {8}?"
 ]
 }

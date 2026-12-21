@@ -112,7 +112,7 @@ function igBereit(){const s=igS();if(!s.irrSeed){s.irrSeed=1+Math.floor(Math.ran
 const IG_OEL=6;
 const GI={pos:[0,0,0],known:new Set(),anim:null,hover:null,arrow:null,wackel:0};
 function igKBtn(st){const n=_`Gang`;return st.opt.map((v,i)=>{const b=document.createElement('button');b.type='button';b.className='main';b.dataset.i=i;b.textContent=n+' '+(i+1);return b.outerHTML}).join(' ')}
-function igLbl(k){const eb=igS().irrEb||1,M=eb===1?{S:_`Start`,A:'A',F:'B',B:'C',C:'D',D:'E',E:'F'}:{S:_`Start`,A:'A',H:'B',B:'C',C:'D',D:'E',E:'F',T:'T'};return M[k]||k}
+function igLbl(k){const eb=igS().irrEb||1,M=eb===1?{S:_`Start`,A:'A',F:'B',B:'C',C:'D',D:'E',P:'F',Q:'G',R:'H',E:'K'}:{S:_`Start`,A:'A',H:'B',B:'C',C:'D',D:'E',E:'F',T:'T'};return M[k]||k}
 function igKr(){const i=IG_STEPS.findIndex(q=>q.art==='parallelogramm');return i<0?99:i}
 function igS(){const s=S();if(s.irr==null)s.irr=0;if(s.irrOel==null)s.irrOel=IG_OEL;return s}
 
@@ -329,7 +329,7 @@ function igAufgabe(){const s=igS(),st=IG_STEPS[s.irr];if(!st)return;['dWho','dTx
   if(st.art==='notiz')txt=_`Neben der Karte hat Elias notiert: «Der Gang von ${igLbl(st.at)} zur nächsten Kammer ${igLbl(st.to)} ist <b>${igVn(igLbl(st.at)+igLbl(st.to))} = ${koef(st.k[0],'a',true)+koef(st.k[1],'b')+koef(st.k[2],'c')}</b>, mit ${igVec('a',st.a)}, ${igVec('b',st.b)} und ${igVec('c',st.c)}.» Du stehst in ${pt(igLbl(st.at),IG_N[st.at])}. Berechne die Koordinaten der Kammer ${igLbl(st.to)}.`;
   if(st.art==='gleichung'){const eq=st.typ===0?`${st.tx[0]}·${igVn('x')} − ${igVn('a')} = ${st.tx[1]===1?'':st.tx[1]+'·'}(${igVn('b')} − ${igVn('x')}) + ${igVn('c')}`:st.typ===1?`½·(${igVn('x')} + ${igVn('a')}) = ${igVn('b')} − ${igVn('x')} + ${igVn('c')}`:`${st.tx[0]}·(${igVn('x')} − ${igVn('b')}) − ${igVn('a')} = ${igVn('c')} − ${igVn('x')}`;
     txt=_`Elias hat notiert: «Für den Vektor ${igVn('x')} von ${igLbl(st.at)} zur nächsten Kammer ${igLbl(st.to)} gilt: ${eq}, mit ${igVec('a',st.a)}, ${igVec('b',st.b)} und ${igVec('c',st.c)}.» Bestimme ${igVn('x')} und die Länge des Gangs (auf zwei Dezimalen).`}
-  if(st.art==='parallelogramm')txt=_`In der Ecke des Zettels hat Elias viel gerechnet und alles wieder durchgestrichen. Lesbar ist nur noch: «Die Krypta ist ein Parallelogramm PQR${igLbl(st.to)}, an jeder Ecke steht eine Säule. Säule ${pt('P',st.P)}, Säule ${pt('Q',st.Q)}. Von Q zur Säule R: ${igVec('QR',[st.R[0]-st.Q[0],st.R[1]-st.Q[1]])}. Bei der vierten Säule ${igLbl(st.to)} beginnt die Treppe nach oben, aber die Decke ist eingestürzt. Wo genau muss ich graben?» Mit welchem Vektor gelangst du von ${pt(igLbl(st.at),IG_N[st.at])} zur Säule ${igLbl(st.to)}?`;
+  if(st.art==='parallelogramm'){const [p,q,r,z,e]=['P','Q','R',st.to,st.at].map(igLbl);txt=_`Am Rand des Zettels hat Elias gerechnet und fast alles wieder durchgestrichen. Lesbar ist nur noch: «Die Krypta ist ein Parallelogramm ${p+q+r+z} mit einer Säule an jeder Ecke. Ich kenne ${pt(p,st.P)}, ${pt(q,st.Q)} und ${igVec(q+r,[st.R[0]-st.Q[0],st.R[1]-st.Q[1]])}. Die vierte Säule ${z} ist unter dem eingestürzten Gewölbe verschüttet. Dort muss der Weg weitergehen. Wo genau muss ich graben?» Du stehst in ${pt(e,IG_N[st.at])}, genau in der Mitte zwischen ${p} und ${q}. Mit welchem Vektor gelangst du zur Säule ${z}?`}
   $('task').classList.add('igT');
   if(s.irrEb===2)txt=igText2(st,pt);
   if(s.irrEb===3)txt=igText3(st);
