@@ -350,8 +350,8 @@ function igBruch(t){t=String(t).trim().replace('−','-');const m=t.match(/^(-?\
 function igPruefen(v,still){if(GI.anim&&GI.anim.ein){const c=GI.anim.cb;GI.anim=null;c()}const s=igS(),st=IG_STEPS[s.irr];if(!st||GI.anim)return;const soll=igV(st.at,st.to),ok=v.length===3&&v.every((x,i)=>Math.abs(x-soll[i])<1e-9);
   let ziel=GI.pos.map((p,i)=>p+(v[i]||0));
   if(ok&&(st.art==='parallelogramm'||st.art==='bedingung3')){const L=st.art==='bedingung3'?Math.hypot(v[0],v[1],v[2]):Math.hypot(v[0],v[1])||1,k=Math.max(0,(L-(st.art==='bedingung3'?1.6:2.1))/L);ziel=GI.pos.map((p,i)=>p+(v[i]||0)*k)}
-  if(ok){$('igRes')&&($('igRes').innerHTML=_`<p class="verdict ok">Richtig! Der Gang führt dich weiter. +1 Dublone.</p>`);GI.arrow=[GI.pos.slice(),ziel];GI.arrow.zer=true;GI.arrow.t0=performance.now();
-    {const p=P();if(p){p.t+=1;p.score=(p.score||0)+1;stat('irr',true);hud()}}igSegVon(st).forEach(k=>GI.known.add(k));
+  if(ok){$('igRes')&&($('igRes').innerHTML=_`<p class="verdict ok">Richtig! Der Gang führt dich weiter.</p>`);GI.arrow=[GI.pos.slice(),ziel];GI.arrow.zer=true;GI.arrow.t0=performance.now();
+    {const p=P();if(p){p.score=(p.score||0)+1;stat('irr',true);hud()}}igSegVon(st).forEach(k=>GI.known.add(k));
     GI.anim={a:GI.pos.slice(),b:ziel,t0:performance.now()+500,d:900+Math.hypot(...soll)*260,cb:()=>{GI.pos=ziel;GI.arrow=null;s.irr++;if(st.art==='parallelogramm'||st.art==='bedingung3'){const E=IG_N[st.to];GI.blick=Math.atan2(E[1]-ziel[1],E[0]-ziel[0]);GI.blickFuer=s.irr+'/'+s.irrSeed}save();quest&&quest();if(s.irr>=IG_STEPS.length){$('task').classList.remove('show');igEbeneFertig()}else if(igOelSoll()===0)igLaterneAus();else igAufgabe()}};
     GI.anim.t0=performance.now()+(st.art==='kombiG'?3300:soll[2]?2600:2000);
     // Seil: hinablassen, umdrehen, rückwärts absteigen, unten wieder nach vorne schauen

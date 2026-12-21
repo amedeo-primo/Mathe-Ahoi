@@ -5923,9 +5923,9 @@
 "<p class=\"verdict no\">Enter all components.</p>",
 "<p class=\"verdict no\">Inserisci tutte le componenti.</p>"
 ],
-"<p class=\"verdict ok\">Richtig! Der Gang führt dich weiter. +1 Dublone.</p>": [
-"<p class=\"verdict ok\">Correct! The tunnel leads you on. +1 doubloon.</p>",
-"<p class=\"verdict ok\">Giusto! Il cunicolo ti porta avanti. +1 doblone.</p>"
+"<p class=\"verdict ok\">Richtig! Der Gang führt dich weiter.</p>": [
+"<p class=\"verdict ok\">Correct! The tunnel leads you on.</p>",
+"<p class=\"verdict ok\">Giusto! Il cunicolo ti porta avanti.</p>"
 ],
 "Ein kühler Luftzug... und dort vorne: Tageslicht! Du hast den Weg durch den Irrgang gefunden.": [
 "A cool draught... and up ahead: daylight! You have found your way through the maze.",
