@@ -87,6 +87,7 @@ create index if not exists sessions_student on public.sessions(student_id);
 -- Nachrichten zwischen Lehrperson und Schüler/innen
 alter table public.classes add column if not exists chat_enabled boolean not null default true;
 alter table public.classes add column if not exists slot_enabled boolean not null default false;
+alter table public.classes add column if not exists k7_enabled boolean not null default false;
 alter table public.students add column if not exists chat_seen timestamptz not null default now();
 alter table public.students add column if not exists teacher_seen timestamptz not null default now();
 create table if not exists public.messages(
@@ -154,6 +155,7 @@ grant select, insert, delete on public.messages to authenticated;
 grant usage on sequence public.messages_id_seq to authenticated;
 grant update (chat_enabled) on public.classes to authenticated;
 grant update (slot_enabled) on public.classes to authenticated;
+grant update (k7_enabled) on public.classes to authenticated;
 grant update (teacher_seen) on public.students to authenticated;
 grant select (chat_seen, teacher_seen) on public.students to authenticated;
 grant select (student_id), delete on public.sessions to authenticated;
@@ -360,17 +362,17 @@ begin
   tok := encode(gen_random_bytes(24), 'hex');
   insert into sessions(token_hash, student_id) values (encode(digest(tok,'sha256'),'hex'), st.id);
   update students set last_seen = now() where id = st.id;
-  return json_build_object('token', tok, 'name', st.name, 'class', cls.name, 'new', is_new, 'progress', st.progress, 'ver', st.ver, 'slot', cls.slot_enabled);
+  return json_build_object('token', tok, 'name', st.name, 'class', cls.name, 'new', is_new, 'progress', st.progress, 'ver', st.ver, 'slot', cls.slot_enabled, 'k7', cls.k7_enabled);
 end $$;
 
 create or replace function public.s_load(p_token text) returns json
 language plpgsql security definer set search_path = public, extensions as $$
-declare sid uuid := _token_student(p_token); st students; cname text; slot boolean;
+declare sid uuid := _token_student(p_token); st students; cname text; slot boolean; k7 boolean;
 begin
   select * into st from students where id = sid;
-  select name, slot_enabled into cname, slot from classes where id = st.class_id;
+  select name, slot_enabled, k7_enabled into cname, slot, k7 from classes where id = st.class_id;
   update students set last_seen = now() where id = sid;
-  return json_build_object('name', st.name, 'class', cname, 'progress', st.progress, 'ver', st.ver, 'slot', slot);
+  return json_build_object('name', st.name, 'class', cname, 'progress', st.progress, 'ver', st.ver, 'slot', slot, 'k7', k7);
 end $$;
 
 create or replace function public.s_save(p_token text, p_progress jsonb, p_chapters jsonb, p_ver int) returns json
@@ -480,7 +482,7 @@ end $$;
 create or replace function public.t_classes() returns json
 language sql stable security invoker set search_path = public as $$
   select coalesce(json_agg(x order by x.archived_at nulls first, x.created_at), '[]') from (
-    select c.id, c.name, c.code, c.archived_at, c.created_at, c.chat_enabled, c.slot_enabled, c.max_students,
+    select c.id, c.name, c.code, c.archived_at, c.created_at, c.chat_enabled, c.slot_enabled, c.k7_enabled, c.max_students,
       (select count(*) from access_requests r where r.class_id = c.id) as requests,
       (select count(*) from messages m join students s on s.id = m.student_id where m.class_id = c.id and not m.from_teacher and m.created_at > s.teacher_seen) as unread,
       (select count(*) from students s where s.class_id = c.id) as students,
@@ -524,6 +526,8 @@ begin
     update classes set chat_enabled = (p_action = 'chat_on') where id = p_id returning * into r;
   elsif p_action in ('slot_on','slot_off') then
     update classes set slot_enabled = (p_action = 'slot_on') where id = p_id returning * into r;
+  elsif p_action in ('k7_on','k7_off') then
+    update classes set k7_enabled = (p_action = 'k7_on') where id = p_id returning * into r;
   elsif p_action = 'max' then
     update classes set max_students = greatest(1, least(200, p_name::int)) where id = p_id returning * into r;
   elsif p_action = 'archive' then

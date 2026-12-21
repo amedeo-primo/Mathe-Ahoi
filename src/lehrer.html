@@ -84,6 +84,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:18px;max-width:52
       <div class="row noprint"><button id="reload">Aktualisieren</button><button id="csv">CSV exportieren</button><button id="cardBtn">Code-Karte drucken</button></div></div>
       <p class="small muted" id="cInfo"></p>
       <p class="row noprint" style="gap:8px"><span>Spielautomat «Funktionen-Jackpot» in der Taverne:</span><span id="slotState" class="pill"></span><button id="slotToggle"></button></p>
+      <p class="row noprint" style="gap:8px"><span>Kapitel 7 «Der Irrgang» (Vektoren, Stollen bis zur Kirche):</span><span id="k7State" class="pill"></span><button id="k7Toggle"></button></p>
       <div class="tw"><table><thead id="hStudents"></thead><tbody id="tStudents"></tbody></table></div>
     </div>
     <div class="card hide" id="reqCard"><h3 style="margin:0 0 6px">Anfragen</h3><p class="small muted" style="margin:0 0 8px"><b>Zugang:</b> Die Klasse ist voll, jemand möchte mitmachen. <b>Hilfe:</b> Jemand hat Name oder PIN vergessen. Wähle das passende Profil und klicke «Zuordnen»: Es bekommt den neuen Wunsch-PIN, und die Person sieht ihren Namen. Anfragen werden nach 30 Tagen gelöscht.</p><div id="reqList"></div></div>
@@ -103,8 +104,8 @@ const CONFIG={{CONFIG}};
 {{NET}}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CHAP={jo:'K1 Hafen · Ausguck Jo',mara:'K2 Hafen · Kanonierin Zora',turm:'K3 Leuchtturm · Wärter Jakob',gal:'K4 Galerie · Wärter Jakob',barb:'K5 Dorf · Barbier Figaro',flucht:'K6 Kerker · Inschriften',slot:'Taverne · Spielautomat'};
-const THEMA={jo:'Geraden und Schnittpunkte',mara:'Parabeln',turm:'Trigonometrie im rechtwinkligen Dreieck',gal:'Sinussatz und Cosinussatz',barb:'Quadratische Gleichungen (Textaufgaben)',flucht:'Lineare Gleichungssysteme',slot:'Funktionen-Jackpot'};
+const CHAP={jo:'K1 Hafen · Ausguck Jo',mara:'K2 Hafen · Kanonierin Zora',turm:'K3 Leuchtturm · Wärter Jakob',gal:'K4 Galerie · Wärter Jakob',barb:'K5 Dorf · Barbier Figaro',flucht:'K6 Kerker · Inschriften',irr:'K7 Stollen · Irrgang',slot:'Taverne · Spielautomat'};
+const THEMA={jo:'Geraden und Schnittpunkte',mara:'Parabeln',turm:'Trigonometrie im rechtwinkligen Dreieck',gal:'Sinussatz und Cosinussatz',barb:'Quadratische Gleichungen (Textaufgaben)',flucht:'Lineare Gleichungssysteme',irr:'Vektoren in der Ebene und im Raum',slot:'Funktionen-Jackpot'};
 const OHNE=new Set(['ben']);// Schatzhöhle ist im Spiel noch nicht erreichbar
 const RANK_AT=[0,10,25,45,70,100,140,190,250,320],RANKS=['Landratte','Frischling','Deckhand','Teerjacke','Seebär','Seewolf','Sturmvogel','Meeresfuchs','Legende der Meere','Schrecken der sieben Meere'];
 const rank=s=>{let i=0;while(i+1<RANK_AT.length&&(s||0)>=RANK_AT[i+1])i++;return RANKS[i]};
@@ -169,7 +170,7 @@ async function loadSettings(){$('pm').innerHTML=[1,2,3,6,9,12,18,24,36].map(m=>`
 $('fSet').onsubmit=async e=>{e.preventDefault();try{await trpc('t_settings',{p_purge_months:+$('pm').value});toast('Gespeichert.');loadClasses()}catch(err){toast('Fehler: '+err.message)}};
 
 // ---------- Schülerinnen und Schüler einer Klasse ----------
-async function openClass(c,toChat,toReq){curClass=c;view('vClass');slotUI();$('cName').textContent=c.name;$('cCode').innerHTML=c.code?`<span class="code">${c.code}</span>`:'<span class="muted">(Code deaktiviert)</span>';
+async function openClass(c,toChat,toReq){curClass=c;view('vClass');slotUI();k7UI();$('cName').textContent=c.name;$('cCode').innerHTML=c.code?`<span class="code">${c.code}</span>`:'<span class="muted">(Code deaktiviert)</span>';
   $('cardBtn').disabled=!c.code;thSel=null;await loadStudents();
   if(toChat){try{const th=await trpc('t_chat_threads',{p_class:c.id});const u=th.find(t=>t.unread>0);if(u)thSel=u.id}catch(e){}}
   await loadChat();await loadRequests();if(toChat)$('chatCard').scrollIntoView({behavior:'smooth',block:'start'});if(toReq&&!$('reqCard').classList.contains('hide'))$('reqCard').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -188,7 +189,7 @@ $('reqList').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)
   if(a==='approve'&&!await ask('Zulassen?',`<p><b>${esc(name)}</b> bekommt ein Profil in dieser Klasse, auch wenn die Höchstzahl erreicht ist. Er oder sie meldet sich danach mit dem selbst gewählten PIN an.</p>`))return;
   if(a==='reject'&&!await ask('Ablehnen?',`<p>Die Anfrage von <b>${esc(name)}</b> wird gelöscht.</p>`))return;
   try{await trpc('t_request_action',{p_id:id,p_action:a});toast(a==='approve'?'Zugelassen.':'Abgelehnt.');loadRequests();loadStudents()}catch(err){toast('Fehler: '+(err.message==='name_exists'?'Diesen Namen gibt es in der Klasse schon.':err.message))}};
-function chapIds(){const ids=new Set(Object.keys(CHAP));students.forEach(s=>Object.keys(s.chapters||{}).forEach(k=>{if(!OHNE.has(k))ids.add(k)}));return[...ids]}
+function chapIds(){const ids=new Set(Object.keys(CHAP).filter(k=>k!=='irr'||curClass&&curClass.k7_enabled));students.forEach(s=>Object.keys(s.chapters||{}).forEach(k=>{if(!OHNE.has(k))ids.add(k)}));return[...ids]}
 async function loadStudents(){try{students=await trpc('t_students',{p_class:curClass.id})}catch(e){$('tStudents').innerHTML=`<tr><td>${esc(e.message)}</td></tr>`;return}
   const ids=chapIds();
   $('hStudents').innerHTML=`<tr><th>Pseudonym</th><th class="noprint">Aktionen</th><th>Letzter Zugriff</th><th class="num">Dublonen</th><th class="num">Rang</th><th class="num">Aufgaben</th><th class="num">Orte</th>${ids.map(k=>`<th>${esc(CHAP[k]||k)}<div class="small">${esc(THEMA[k]||'')}</div><div class="small muted">Fortschritt · richtig</div></th>`).join('')}</tr>`;
@@ -222,6 +223,8 @@ $('cmForm').onsubmit=async e=>{e.preventDefault();const v=$('cmTxt').value.trim(
 $('chatToggle').onclick=async()=>{const on=curClass.chat_enabled!==false;try{const r=await trpc('t_update_class',{p_id:curClass.id,p_action:on?'chat_off':'chat_on',p_name:null});curClass.chat_enabled=r.chat_enabled;toast(r.chat_enabled?'Chat eingeschaltet.':'Chat ausgeschaltet. Schüler/innen können nicht mehr schreiben.');loadChat()}catch(err){toast('Fehler: '+err.message)}};
 function slotUI(){const en=!!curClass.slot_enabled;$('slotState').textContent=en?'freigeschaltet':'gesperrt';$('slotState').className='pill '+(en?'ok':'arch');$('slotToggle').textContent=en?'Sperren':'Freischalten'}
 $('slotToggle').onclick=async()=>{const on=!!curClass.slot_enabled;try{const r=await trpc('t_update_class',{p_id:curClass.id,p_action:on?'slot_off':'slot_on',p_name:null});curClass.slot_enabled=r.slot_enabled;slotUI();toast(r.slot_enabled?'Spielautomat freigeschaltet. Die Klasse sieht ihn nach dem nächsten Laden.':'Spielautomat gesperrt.')}catch(err){toast('Fehler: '+err.message)}};
+function k7UI(){const en=!!curClass.k7_enabled;$('k7State').textContent=en?'freigeschaltet':'gesperrt';$('k7State').className='pill '+(en?'ok':'arch');$('k7Toggle').textContent=en?'Sperren':'Freischalten'}
+$('k7Toggle').onclick=async()=>{if(!('k7_enabled' in curClass)){toast('Zuerst die Datenbank aktualisieren: supabase/update-kapitel7.sql im Supabase SQL Editor ausführen.');return}const on=!!curClass.k7_enabled;try{const r=await trpc('t_update_class',{p_id:curClass.id,p_action:on?'k7_off':'k7_on',p_name:null});curClass.k7_enabled=r.k7_enabled;k7UI();toast(r.k7_enabled?'Kapitel 7 freigeschaltet. Die Klasse kann ab dem Stollen weiterspielen, spätestens nach dem nächsten Laden.':'Kapitel 7 gesperrt. Wer schon drin ist, behält den Spielstand.');loadStudents()}catch(err){toast('Fehler: '+err.message)}};
 $('back').onclick=home;$('reload').onclick=()=>{loadStudents();loadChat()};
 $('csv').onclick=()=>{const ids=chapIds(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const head=['Pseudonym','Letzter Zugriff','Dublonen','Rang','Aufgaben','Orte',...ids.flatMap(k=>[(CHAP[k]||k)+' geschafft',(CHAP[k]||k)+' Ziel',(CHAP[k]||k)+' erledigt',(CHAP[k]||k)+' richtig',(CHAP[k]||k)+' falsch'])];

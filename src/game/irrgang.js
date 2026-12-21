@@ -303,8 +303,8 @@ SCN.irrgang=function(t){igBereit();const first=t===undefined;t=t||0;const s=igS(
 
 ENTER.irrgang=function(){GI.schwarz=false;GI.seil=false;hud();GI.seilT=0;GI.hoch=false;igBereit();const s=igS();PL=sprite(P()?P().eq:{},160,100,'iso');PL._eq=P()?P().eq:{};if(s.irrEb===3||(s.irrEb||1)===1)PL.style.display='none';layer.appendChild(PL);if(typeof zLatHand==='function'){const l=document.createElement('img');l.className='zLat';l.src=ICON.laterne;l.alt='';PL.appendChild(l)}igCss();layer.classList.add('night');try{quest()}catch(e){}GI.known=new Set();for(let i=0;i<Math.min(s.irr,IG_STEPS.length);i++){const st=IG_STEPS[i],ks=igSegVon(st);ks.forEach(k=>GI.known.add(k))}
   const cur=IG_STEPS[Math.min(s.irr,IG_STEPS.length-1)];GI.pos=s.irr>=IG_STEPS.length?IG_N[IG_STEPS[IG_STEPS.length-1].to].slice():IG_N[cur.at].slice();GI.anim=null;GI.arrow=null;GI.hover=null;
-  GI.yaw=Math.PI/4;GI.blick=null;GI.oel=null;if(igOelSoll()===0)GI.oel=.45;igEPsteuer();if(typeof igDrehKnoepfe==='function')igDrehKnoepfe();{const c0=IG_STEPS[Math.min(s.irr,IG_STEPS.length-1)];if(s.irr===0&&c0)GI.blick=Math.atan2(IG_N[c0.to][1]-IG_N[c0.at][1],IG_N[c0.to][0]-IG_N[c0.at][0])}
-  if(s.irr===0){const S0=IG_N.S,a=[S0[0]-.4,S0[1]-.4,S0[2]];GI.pos=a;GI.anim={a,b:S0.slice(),t0:performance.now()+500,d:1300,cb:()=>{GI.pos=S0.slice()}}}
+  GI.yaw=Math.PI/4;GI.blick=null;if(s.irr>0)GI.blickFuer=null;GI.oel=null;if(igOelSoll()===0)GI.oel=.45;igEPsteuer();if(typeof igDrehKnoepfe==='function')igDrehKnoepfe();{const c0=IG_STEPS[Math.min(s.irr,IG_STEPS.length-1)];if(s.irr===0&&c0)GI.blick=Math.atan2(IG_N[c0.to][1]-IG_N[c0.at][1],IG_N[c0.to][0]-IG_N[c0.at][0])}
+  if(s.irr===0){const S0=IG_N.S,a=[S0[0]-.4,S0[1]-.4,S0[2]];GI.pos=a;GI.anim={a,b:S0.slice(),ein:true,t0:performance.now()+500,d:1300,cb:()=>{GI.pos=S0.slice()}}}
   // Klickfläche fürs Zeigen eines Vektors
   const hz=document.createElement('div');hz.className='igKlick';hz.style.cssText='position:absolute;inset:0;z-index:2';layer.appendChild(hz);
   const toGrid=e=>{const r=$('stage').getBoundingClientRect(),sx=(e.clientX-r.left)/r.width*320,sy=(e.clientY-r.top)/r.height*180,z=GI.pos[2],a=(sx-160)/IG.W,b=(sy-100+(z-igCam.z)*IG.Z)/IG.H;return[Math.round((a+b)/2+igCam.x),Math.round((b-a)/2+igCam.y),z]};
@@ -347,7 +347,7 @@ function igAufgabe(){const s=igS(),st=IG_STEPS[s.irr];if(!st)return;['dWho','dTx
   t.scrollIntoView({behavior:'smooth',block:'nearest'})}
 
 function igBruch(t){t=String(t).trim().replace('−','-');const m=t.match(/^(-?\d+(?:[.,]\d+)?)\s*\/\s*(-?\d+(?:[.,]\d+)?)$/);if(m)return parseNum(m[1])/parseNum(m[2]);return parseNum(t)}
-function igPruefen(v,still){const s=igS(),st=IG_STEPS[s.irr];if(!st||GI.anim)return;const soll=igV(st.at,st.to),ok=v.length===3&&v.every((x,i)=>Math.abs(x-soll[i])<1e-9);
+function igPruefen(v,still){if(GI.anim&&GI.anim.ein){const c=GI.anim.cb;GI.anim=null;c()}const s=igS(),st=IG_STEPS[s.irr];if(!st||GI.anim)return;const soll=igV(st.at,st.to),ok=v.length===3&&v.every((x,i)=>Math.abs(x-soll[i])<1e-9);
   let ziel=GI.pos.map((p,i)=>p+(v[i]||0));
   if(ok&&(st.art==='parallelogramm'||st.art==='bedingung3')){const L=st.art==='bedingung3'?Math.hypot(v[0],v[1],v[2]):Math.hypot(v[0],v[1])||1,k=Math.max(0,(L-(st.art==='bedingung3'?1.6:2.1))/L);ziel=GI.pos.map((p,i)=>p+(v[i]||0)*k)}
   if(ok){$('igRes')&&($('igRes').innerHTML=_`<p class="verdict ok">Richtig! Der Gang führt dich weiter. +1 Dublone.</p>`);GI.arrow=[GI.pos.slice(),ziel];GI.arrow.zer=true;GI.arrow.t0=performance.now();

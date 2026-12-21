@@ -69,7 +69,7 @@ with sync_playwright() as p:
     tok = g3.evaluate("JSON.parse(localStorage.getItem('pinsel_online')).token")
     st = g3.evaluate("""async()=>{const r=await fetch(NET.rest+'/rpc/t_students',{method:'POST',headers:authHeaders(),body:JSON.stringify({p_class:'00000000-0000-0000-0000-000000000000'})});return r.status}""")
     check(st in (401, 403), '(a) Schüler kann Lehrerfunktionen nicht aufrufen')
-    g3.click('#shopClose'); g3.click('#who'); g3.wait_for_timeout(500)
+    g3.click('#shopClose'); g3.evaluate("$('who').click()"); g3.wait_for_timeout(500)
     check(g3.is_visible('#loginOv') and g3.evaluate("localStorage.getItem('pinsel_online')") is None, 'Abmelden löscht die Sitzung auf dem Gerät')
     for i in range(5):
         g3.fill('#lgCode', code); g3.fill('#lgName', 'Kapitän Blau'); g3.fill('#lgPin', '0000'); go(g3)

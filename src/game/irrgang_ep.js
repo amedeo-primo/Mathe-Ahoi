@@ -143,7 +143,7 @@ function igEP(t,s,st,pos,besucht,first){
   if(bg.width!==960){bg.width=960;bg.height=540}
   const G=igFreiGrid(),VW=EPV.W,VH=EPV.H,hor=VH/2,tf=Math.tan(EPV.fov/2),eb=s.irrEb||1;if(GI.yaw===undefined)GI.yaw=Math.PI/4;
   // beim Ankommen zu den Ausgängen drehen
-  if(!GI.anim&&!GI.arrow&&st&&GI.blickFuer!==s.irr+'/'+s.irrSeed){GI.blickFuer=s.irr+'/'+s.irrSeed;const vor=s.irr>0?IG_STEPS[s.irr-1].at:null,c0=IG_N[st.at];let sx=0,sy=0;for(const [a,b] of IG_SEG){if(a!==st.at&&b!==st.at)continue;const o=a===st.at?b:a;if(o===vor)continue;const q=IG_N[o],L=Math.hypot(q[0]-c0[0],q[1]-c0[1]);sx+=(q[0]-c0[0])/L;sy+=(q[1]-c0[1])/L}if(Math.hypot(sx,sy)>.05)GI.blick=Math.atan2(sy,sx)}
+  if(!GI.anim&&!GI.arrow&&st&&GI.blickFuer!==s.irr+'/'+s.irrSeed){GI.blickFuer=s.irr+'/'+s.irrSeed;const w=igBlickGaenge(st,s.irr>0?IG_STEPS[s.irr-1].at:null,EPV.fov);if(w!==null)GI.blick=w}
   igEPdreh();
   const yaw=GI.yaw,deko=igEPdeko(G,s),tm=performance.now()/1000,flk=k=>.86+.1*Math.sin(tm*7.3+k)+.06*Math.sin(tm*13.1+k*2.1)+.05*(hsh(Math.floor(tm*9)+k,5)-.5);
   const O=igOelIst();

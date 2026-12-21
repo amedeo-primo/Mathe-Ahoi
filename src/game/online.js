@@ -113,7 +113,7 @@ if(ONLINE){(function(){
     if(r.error==='class_full'){$('lgErr').innerHTML=esc(errText(r))+` <button type="button" id="rqOpen">${_`Zugang anfragen`}</button>`;$('rqOpen').onclick=()=>requestView(code,name,pin,null);return}
     if(r.error){$('lgErr').innerHTML=esc(errText(r))+((r.error==='bad_pin'||r.error==='locked'||r.error==='name_taken')?' '+helpBtn():'');helpWire();$('lgPin').value='';return}
     try{localStorage.setItem(CACHE,code)}catch(e){}
-    ses={token:r.token,name:r.name,cls:r.class,ver:r.ver,dirty:false,slot:!!r.slot,p:fixP(r.progress)};SLOT_ON=ses.slot;store();
+    ses={token:r.token,name:r.name,cls:r.class,ver:r.ver,dirty:false,slot:!!r.slot,k7:!!r.k7,p:fixP(r.progress)};SLOT_ON=ses.slot;K7_ON=ses.k7;store();
     adopt();$('loginOv').classList.remove('show');banner('');chatReset();pollChat(false);
     const figur=()=>{shopTab='figur';openShop('figur');$('buyMsg').textContent=_`Gestalte zuerst deine Figur: Figur, Haut, Frisur, Haarfarbe und Bart sind gratis.`};
     if(!r.new)toast(ICON.kompass,_`Willkommen zurück`,esc(r.name)+' · '+esc(r.class));
@@ -126,7 +126,8 @@ if(ONLINE){(function(){
   // ---- Speichern: lokal sofort, Server mit Verzögerung ----
   save=()=>{if(!ses)return;ses.p=db.p[db.cur]||ses.p;try{const p=ses.p,k=JSON.stringify(p.eq||{});if(p.avk!==k&&typeof avThumb==='function'){const u=avThumb(p.eq||{});if(u){p.av=u;p.avk=k}}}catch(e){}ses.dirty=true;store();clearTimeout(pushT);pushT=setTimeout(push,2500)};
   const chapters=()=>{let a=[];try{a=logChapters().map(c=>({id:c.k,open:!!c.open,done:!!c.done,n:c.n|0,z:c.z|0,r:c.rf[0]|0,f:c.rf[1]|0}))}catch(e){}
-    try{const q=slotStats();if(q.n||q.r||q.f)a.push({id:'slot',open:true,done:false,n:q.n,z:50,r:q.r,f:q.f})}catch(e){}return a};
+    try{const q=slotStats();if(q.n||q.r||q.f)a.push({id:'slot',open:true,done:false,n:q.n,z:50,r:q.r,f:q.f})}catch(e){}
+    try{const s=S();if(s.gangDrin&&s.irr!==undefined&&!s.irrFrei){const q=(s.st||{}).irr||[0,0];a.push({id:'irr',open:true,done:false,n:(s.irrEb===3?6:0)+(s.irr|0),z:12,r:q[0]|0,f:q[1]|0})}}catch(e){}return a};
   async function push(){
     if(!ses||!ses.dirty||pushing)return;pushing=true;clearTimeout(retryT);
     const sent=JSON.stringify(ses.p);
@@ -219,16 +220,16 @@ if(ONLINE){(function(){
   if(ses&&ses.token){
     ses.p=fixP(ses.p);db={cur:ses.name,p:{[ses.name]:ses.p}};
     setTimeout(()=>pollChat(false),1500);
-    SLOT_ON=!!ses.slot;
-    rpc('s_load',{p_token:ses.token}).then(r=>{ses.slot=!!r.slot;SLOT_ON=ses.slot;store();
+    SLOT_ON=!!ses.slot;K7_ON=!!ses.k7;
+    rpc('s_load',{p_token:ses.token}).then(r=>{ses.slot=!!r.slot;SLOT_ON=ses.slot;ses.k7=!!r.k7;K7_ON=ses.k7;store();
       if(ses.dirty)push();
       else if(r.ver!==ses.ver){ses.p=fixP(r.progress);ses.ver=r.ver;store();adopt()}
     }).catch(e=>{if(e.offline){netDown=true;banner(offlineMsg())}else if(/session/.test(e.message))sessionLost()});
   }else db={cur:null,p:{}};
   // Freischaltung des Spielautomaten nachladen: beim Betreten der Taverne und beim Zurückkehren zum Tab
   let slotT=0;const slotCheck=()=>{if(!ses||!ses.token||Date.now()-slotT<4000)return;slotT=Date.now();
-    rpc('s_load',{p_token:ses.token}).then(r=>{const neu=!!r.slot;if(neu===!!ses.slot)return;ses.slot=neu;SLOT_ON=neu;store();
+    rpc('s_load',{p_token:ses.token}).then(r=>{{const k=!!r.k7;if(k!==!!ses.k7){ses.k7=K7_ON=k;store();try{quest()}catch(e){}if(k&&scene==='geheimgang'&&!busy)toast(ICON.karte,_`Neues Kapitel`,_`Kapitel 7 ist freigeschaltet: Der Weg in den Stollen ist offen.`)}}const neu=!!r.slot;if(neu===!!ses.slot)return;ses.slot=neu;SLOT_ON=neu;store();
       if(scene==='taverne'&&!busy)go('taverne');try{hud()}catch(e){}}).catch(()=>{})};
-  const goAlt=go;go=function(sc){const r=goAlt.apply(this,arguments);if(sc==='taverne')slotCheck();return r};
+  const goAlt=go;go=function(sc){const r=goAlt.apply(this,arguments);if(sc==='taverne'||sc==='geheimgang')slotCheck();return r};
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')slotCheck()});
 })()}
