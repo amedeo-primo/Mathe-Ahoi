@@ -134,7 +134,7 @@ function igHaken(){if(igHaken.N===IG_N)return igHaken.p;const K=IG_N.K,L=IG_N.L,
   if(!best)best=[-.75,.66];const [o,r]=best;igHaken.N=IG_N;return igHaken.p={p:[K[0]+Math.cos(th+o)*r,K[1]+Math.sin(th+o)*r,K[2]+.48],blick:th+o-Math.sign(o)*.3,th}}
 // Seil am Haken festmachen: Hand führt es hin, schlingt es um den Haken, dann fällt es in den Schacht; danach erscheint die Aufgabe
 function igSeilFest(){if(GI.seilT||busy||GI.anim)return;busy=true;GI.blick=igHaken().blick;GI.seilT=performance.now()+500;const w=(ms,f)=>setTimeout(()=>{if(scene==='irrgang')f()},ms);
-  if(typeof splay==='function')w(1500,()=>{try{splay('ketten2',.16,1.5)}catch(e){}});
+  if(typeof splay==='function'){w(1350,()=>igSeilTon(3,0,.3));w(1900,()=>igSeilTon(5,0,.35))};
   setTimeout(()=>{busy=false;if(scene!=='irrgang')return;GI.seil=true;igAufgabe()},3500)}
 function igSeilHot(){let h=layer.querySelector('.igHk');if(!h){h=hot(0,0,24,26,'Eisenhaken',()=>{if(GI.anim||busy)return;say(me_(),GI.seil?_`Das Seil sitzt fest.`:_`Ein alter Eisenhaken. Er sitzt bombenfest im Fels. Daran könnte ich mich sichern.`)});h.classList.add('igHk');h.style.zIndex=6;if(!h.isConnected)layer.appendChild(h)}return h}
 function igSeilBild(eye,fw,rt,up,tf,VW,VH,flk){const A=GI.anim&&GI.anim.seil?GI.anim:null,now=performance.now(),el=A?(now-A.t0)/1000:-9,B=600/2.1,H=540/2.1,hell=Math.min(1,.72+.3*flk),K=IG_N.K,L=IG_N.L,hk=igHaken();

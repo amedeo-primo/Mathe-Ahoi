@@ -8,9 +8,13 @@ function igTritte(A){if(!A.n)A.n=Math.max(2,Math.round(A.d/430));if(A.seil){cons
   return[...Array(A.n)].map((_,i)=>{const e=(i+.6)/(A.n-.4);return A.d*(e<.5?Math.sqrt(e/2):1-Math.sqrt(Math.max(0,1-e)/2))})}
 // 1, wenn der Fuss aufsetzt, 0 in der Mitte des Schritts
 function igTakt(){const A=GI.anim,x=performance.now();if(!A||A.seil||x<A.t0)return null;if(!A.n)igTritte(A);const u=Math.min(1,(x-A.t0)/A.d),e=u<.5?2*u*u:1-2*(1-u)*(1-u);return Math.abs(Math.cos(Math.PI*(e*(A.n-.4)+.4)))}
+// Knarren des alten Hanfseils: seil.mp3 enthält sechs Ausschnitte, der erste (lang) ist das Anhängen, die übrigen gehören zu den Griffen
+const IGSEIL=[[.05,2.05],[2.22,.88],[3.22,.92],[4.26,.86],[5.24,.85],[6.21,.8]];
+function igSeilTon(k,ms,vol){const c=MUS.ctx,b=SBUF.seil;if(!c||!b)return;const [o,d]=IGSEIL[k],q=c.createBufferSource(),v=c.createGain();q.buffer=b;q.playbackRate.value=.9+Math.random()*.12;v.gain.value=vol;q.connect(v).connect(c.destination);q.start(c.currentTime+Math.max(0,ms)/1000,o,d)}
 function igSchrittTon(){const A=GI.anim,x=performance.now();if(!A||A.ton||x<A.t0-160)return;A.ton=true;const c=MUS.ctx,b=SBUF.treppe;if(!c||!b||x>A.t0+A.d)return;let last=-1;
+  if(A.seil){igSeilTon(0,A.t0-x,.6);for(let t=900,k=0;t<A.d-300;t+=800,k++)igSeilTon(1+k%5,A.t0+t-x,.42)}
   for(const t of igTritte(A)){const w=(A.t0+t-x)/1000;if(w<0)continue;let k;do k=Math.floor(Math.random()*IGTRITT.length);while(k===last);last=k;const [o,p]=IGTRITT[k],q=c.createBufferSource(),v=c.createGain(),z=c.currentTime+w;q.buffer=b;q.playbackRate.value=.94+Math.random()*.12;
-    v.gain.setValueAtTime((A.seil?.32:.55)*.045/p,z);v.gain.setTargetAtTime(0,z+.26,.05);q.connect(v).connect(c.destination);q.start(z,o,.46)}}
+    v.gain.setValueAtTime((A.seil?.18:.55)*.045/p,z);v.gain.setTargetAtTime(0,z+.26,.05);q.connect(v).connect(c.destination);q.start(z,o,.46)}}
 function igEPdreh(){const z=igEPyawZiel();if(z===null)return;let d=z-GI.yaw;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;GI.yaw+=d*.18}
 // Felstextur und Licht: vorberechnete, kachelbare Pixeltexturen (Fels, Felsboden, Steinkorn) mit Mip-Stufen
 function igRausch(x,y,px,py,sd){const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),H=(a,b)=>hsh(((a%px)+px)%px+sd*1013,((b%py)+py)%py+sd*7919);

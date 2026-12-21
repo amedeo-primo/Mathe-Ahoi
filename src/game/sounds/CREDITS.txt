@@ -22,3 +22,4 @@ steine.mp3  «Stones Falling», freesound_community, https://pixabay.com/sound-e
 treppe.mp3  «Walking up the stairs», freeeverythingxx, https://pixabay.com/sound-effects/walking-up-the-stairs-268464/ (Pixabay Content License; mono)
 leiter.mp3: «ladder» von freesound_community, Pixabay (https://pixabay.com/sound-effects/film-special-effects-ladder-82581/), Pixabay Content License; gekürzt, mono.
 glocken.mp3  «church bells», jasonlee3071, https://pixabay.com/sound-effects/city-church-bells-194653/ (Pixabay Content License, ohne Namensnennungspflicht; mono, normalisiert, ausgeblendet)
+seil.mp3  «Rope» (Nr. 554), Joseph Sardin, https://bigsoundbank.com/rope_s0554.html (CC0; sechs Ausschnitte, Tiefen entfernt, Lautstärke angeglichen, mono)
