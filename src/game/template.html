@@ -1547,13 +1547,14 @@ function voice(inst,midi,t,dur,vol){
   else if(inst==='cembalo'){o.type='sawtooth';o.frequency.value=f;const o2=c.createOscillator(),g2=c.createGain();o2.type='square';o2.frequency.value=f*2;g2.gain.setValueAtTime(vol*.12,t);g2.gain.exponentialRampToValueAtTime(.0001,t+.18);o2.connect(g2).connect(MUS.master);o2.start(t);o2.stop(t+.25);const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=280;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;gn.connect(hp).connect(lp);out=lp;env(.002,.22,.05,.12,vol*.35)}
   else if(inst==='violin'){o.type='sawtooth';o.frequency.value=f;const lf=c.createOscillator(),lg=c.createGain();lf.frequency.value=5.8;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.006,t+.15);lf.connect(lg).connect(o.frequency);lf.start(t);lf.stop(t+dur+.3);const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;lp.Q.value=1.5;gn.connect(lp);out=lp;env(.025,.08,.75,.07,vol*.32)}
   else if(inst==='pizz'){o.type='triangle';o.frequency.value=f;env(.002,.18,.08,.1,vol)}
+  else if(inst==='organ'){o.type='sine';o.frequency.value=f;for(const [h,am] of [[2,.6],[3,.22],[4,.32],[6,.1],[8,.08],[.5,.35]]){const q=c.createOscillator(),qg=c.createGain();q.type='sine';q.frequency.value=f*h*(h===2?1.0015:1);qg.gain.value=am;q.connect(qg).connect(gn);q.start(t);q.stop(t+dur+1.6)}const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;gn.connect(lp);out=lp;env(.09,.2,.85,.7,vol*.3)}
   else if(inst==='pad'){o.type='sawtooth';o.frequency.value=f;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=420;gn.connect(lp);out=lp;env(.8,.5,.8,1.2,vol)}
   else if(inst==='drip'){o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.6,t+.08);env(.002,.12,.1,.1,vol)}
   else if(inst==='drone'){o.type='sawtooth';o.frequency.value=f;for(const [dt,ty] of [[1.003,'sawtooth'],[.5,'sine']]){const q=c.createOscillator();q.type=ty;q.frequency.value=f*dt;q.connect(gn);q.start(t);q.stop(t+dur+1.6)}
     const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=380;lp.Q.value=2;const lf=c.createOscillator(),lg=c.createGain();lf.frequency.value=.07;lg.gain.value=170;lf.connect(lg).connect(lp.frequency);lf.start(t);lf.stop(t+dur+1.6);gn.connect(lp);out=lp;env(2.8,.5,.9,1.4,vol)}
   else if(inst==='musicbox'){o.type='sine';o.frequency.value=f;const o2=c.createOscillator(),g2=c.createGain();o2.type='sine';o2.frequency.value=f*3.01;g2.gain.setValueAtTime(vol*.3,t);g2.gain.exponentialRampToValueAtTime(.0001,t+.5);o2.connect(g2).connect(MUS.master);if(MUS.echo)g2.connect(MUS.echo);o2.start(t);o2.stop(t+.6);env(.002,1.1,.05,.4,vol)}
   if(out===gn)gn.connect(MUS.master);else out.connect(MUS.master);
-  if(MUS.echo&&(inst==='pluck'||inst==='drip'||inst==='musicbox'))out.connect(MUS.echo);
+  if(MUS.echo&&(inst==='pluck'||inst==='drip'||inst==='musicbox'||inst==='organ'))out.connect(MUS.echo);
   o.connect(gn);o.start(t);o.stop(t+dur+1.6);
 }
 function hat(t,vol){const c=MUS.ctx;if(!MUS.noise){const b=c.createBuffer(1,c.sampleRate*.1,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;MUS.noise=b}
@@ -1646,6 +1647,13 @@ TRACKS.gefaengnis={bpm:58,spb:2,parts:[
   {inst:'pluck',vol:.14,...parse(['. . . . . . 74 .','. . . . . . . .','. . . . 79 . 74 .','. . . . . . . .','. . . . . . 77 .','. . . . . . . .','. . . . 76 . 73 .','74 . 69 . 62 . . .','. . . . . . 74 .','. . . . . . . .','. . . . 79 . 74 .','. . . . . . . .','. . . . . . 77 .','. . . . . . . .','. . . . 76 . 73 .','74 . 69 . 62 . . .'])},
   {kicks:[0,4],bar:8,vol:.10,len:128}]};
 TRACKS.zelle=TRACKS.geheimgang=TRACKS.gefaengnis;
+// Kirche: Orgel in d-dorisch, getragene Melodie wie ein gregorianischer Gesang über gehaltenen Akkorden und Pedal, mit Nachhall (startet erst, wenn die Grabplatte bricht)
+TRACKS.kircheOrgel={bpm:54,spb:2,echo:true,parts:[
+  {inst:'organ',vol:.34,...parse(['74 - 76 - 77 - 76 -','74 - 79 - 77 - 76 -','77 - 79 - 81 - - -','79 - 77 - 76 - 74 -','81 - - - 83 - 84 -','83 - 81 - 79 - 77 -','79 - 77 - 76 - 76 -','74 - - - - - . .'])},
+  {inst:'organ',vol:.2,...parse(['65 - - - - - - -','64 - - - - - - -','69 - - - - - - -','71 - - - - - - -','72 - - - - - - -','71 - - - - - - -','67 - - - - - - -','69 - - - - - - -'])},
+  {inst:'organ',vol:.2,...parse(['62 - - - - - - -','60 - - - - - - -','65 - - - - - - -','67 - - - - - - -','69 - - - - - - -','67 - - - - - - -','64 - - - - - - -','62 - - - - - - -'])},
+  {inst:'organ',vol:.26,...parse(['38 - - - - - - -','36 - - - - - - -','41 - - - - - - -','43 - - - - - - -','45 - - - - - - -','43 - - - - - - -','36 - - - - - - -','38 - - - - - - -'])},
+  {inst:'pad',vol:.05,...parse(['50 - - - - - - -','48 - - - - - - -','53 - - - - - - -','55 - - - - - - -','57 - - - - - - -','55 - - - - - - -','52 - - - - - - -','50 - - - - - - -'])}]};
 // Barbierstube: barocker Pop im Stil venezianischer Orchester, Cembalo-Arpeggien, Streicher, sanfter Beat (eigene Komposition)
 TRACKS.barbier=(()=>{const CH={D:[62,66,69,74],A:[61,64,69,73],Bm:[62,66,71,74],G:[62,67,71,74],Em:[64,67,71,76]},RT={D:38,A:45,Bm:47,G:43,Em:40};
   const prog=['D','A','Bm','G','Em','A','D','A','G','D','Em','A','Bm','G',['Em','A'],'D'];
