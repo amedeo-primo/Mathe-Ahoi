@@ -233,10 +233,6 @@ function igArmLaterne(t,geh,fl,O){if(O==null)O=1;const LAV=!!igS().irrNachgef;co
     const hell=Math.max(.06,Math.min(1,.12+.88*O*Math.min(1.05,fl)));qx.globalCompositeOperation='source-atop';qx.fillStyle=`rgba(8,5,4,${(1-hell).toFixed(3)})`;qx.fillRect(0,0,q.width,q.height);
     g.drawImage(q,Math.round(hx-2-IGH.ox),Math.round(hy+5-IGH.oy))}
 g.setTransform(3,0,0,3,0,0)}
-// Linker Ärmel mit Faust, die Faust liegt bei (190; 130)
-function igArmLinksSpr(){if(igArmLinksSpr.c)return igArmLinksSpr.c;const W=300,H=330,FX=190,FY=130,c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d');
-  {const dx2=-.84,dy2=.54,nx=-dy2,ny=dx2,s0=70,s1=260;for(let s=s0;s<s1;s++){const r=15+((s-s0)/(s1-s0))*7,cx=FX+dx2*s,cy=FY+dy2*s;for(let o=-r;o<=r;o++){const x=Math.round(cx+nx*o),y=Math.round(cy+ny*o),f=o/r;let col=Math.abs(f)>.88?'#3a3026':f<-.45?'#d4c4a0':f<.1?'#b4a482':f<.55?'#968766':'#6e6248';if(hsh(Math.floor(s/9),Math.floor((o+30)/5))>.9&&Math.abs(f)<.8)col='#8a7c5e';q.fillStyle=col;q.fillRect(x,y,1,1);q.fillRect(x+1,y,1,1)}}}
-  q.save();q.translate(FX,FY);q.scale(-1,1);q.drawImage(igHandSpr(),-IGH.ox,-IGH.oy);q.restore();return igArmLinksSpr.c=c}
 // Linke Hand mit Spitzhacke: Stiel durch die Faust, Kopf oben; schwingt um die Schulter unten links
 function igHackeSpr(){if(igHackeSpr.c)return igHackeSpr.c;const W=300,H=330,FX=190,FY=130,c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d'),P=(a,b,w,h,col)=>{q.fillStyle=col;q.fillRect(a,b,w,h)};
   const ax=FX-4,ay=FY+22,hx=FX+16,hy=FY-92,n=Math.ceil(Math.hypot(hx-ax,hy-ay)),dx=(hx-ax)/n,dy=(hy-ay)/n;
@@ -246,7 +242,7 @@ function igHackeSpr(){if(igHackeSpr.c)return igHackeSpr.c;const W=300,H=330,FX=1
   for(let k=-27;k<=27;k++){const [x,y]=T(k),h=th(k);P(x,y-2,1,h+4,'#141418')}
   for(let k=-26;k<=26;k++){const [x,y]=T(k),h=th(k);for(let r=0;r<h;r++)P(x,y+r,1,1,r===0?(Math.abs(k)<16?'#f2f6fc':'#c8ced8'):r>=h-1&&h>2?'#4e525c':r>=h-2&&h>3?'#7a808c':'#a2aab6')}
   P(hx-4,hy-7,9,16,'#141418');P(hx-3,hy-6,7,14,'#4a4e58');P(hx-3,hy-6,2,14,'#8a909a');P(hx-1,hy-7,3,2,'#94602f');
-  q.drawImage(igArmLinksSpr(),0,0);igHackeSpr.c=c;igHackeSpr.f=[FX,FY];return c}
+  q.drawImage(igArmLangSpr(),FX-330,FY-40);igHackeSpr.c=c;igHackeSpr.f=[FX,FY];return c}
 function igArmHacke(O,fl){const el=IGDIG.t0?(performance.now()-IGDIG.t0)/1000:-1;if(el<0)return;const S=igHackeSpr(),[FX,FY]=igHackeSpr.f,q=igHackeSpr.tmp||(igHackeSpr.tmp=document.createElement('canvas'));q.width=S.width;q.height=S.height;const qx=q.getContext('2d');qx.drawImage(S,0,0);
   const hell=Math.max(.08,Math.min(1,.14+.86*O*Math.min(1.05,fl)));qx.globalCompositeOperation='source-atop';qx.fillStyle=`rgba(8,5,4,${(1-hell).toFixed(3)})`;qx.fillRect(0,0,q.width,q.height);
   let an=0;for(const h of IGDIG.hits){const a=el-h;if(a>-.5&&a<=-.12)an=-.55*Math.sin((a+.5)/.38*Math.PI/2);else if(a>-.12&&a<=0)an=-.55+1.15*((a+.12)/.12);else if(a>0&&a<.55)an=.6*(1-a/.55)}
@@ -557,12 +553,18 @@ function igSargZeichnen(SARG,D,pos,fx,fy,VW,VH,tf,hz,zb,licht,_x,ton){if(!SARG.l
 
 // Spitzhacke: am Ende des 3D-Labyrinths gegen die Decke, dann Finale in der Kirche
 if(typeof pix==='function')ICON.spitzhacke=pix(12,12,R=>{R(5,3,2,9,'#7a5234');R(6,3,1,9,'#9a6c44');R(1,1,10,2,'#8a8f98');R(1,1,10,1,'#c0c6d0');R(0,2,2,2,'#6a6e76');R(10,2,2,2,'#6a6e76');R(5,0,2,4,'#5a5e66')});
+// Drei Schläge mit Ton (Krypta und Decke unter der Kirche), am Ende ist alles im Staub verschwunden und fn läuft
+function igSchlagen(fn){busy=true;IGDIG={t0:performance.now(),lv:0,hits:[.6,1.7,2.8]};
+  IGDIG.hits.forEach((h,k)=>setTimeout(()=>{if(scene!=='irrgang')return;IGDIG.lv=k+1;if(typeof splay==='function')try{splay('steine',.45+.2*k,[1.3,1.1,.85][k])}catch(e){}},h*1000));
+  setTimeout(()=>{busy=false;IGDIG={t0:0,lv:0,hits:[.6,1.7,2.8]};if(scene==='irrgang')fn()},4300)}
 if(typeof USE_ON!=='undefined')USE_ON.spitzhacke=Object.assign(()=>{if(scene!=='irrgang')return false;const s=igS();
-  if(s.irrEb===3&&s.irr>=IG_STEPS.length){GI.hack=performance.now();if(typeof splay==='function')try{splay('leiter',.6)}catch(e){}say(me_(),_`Ich schlage mit der Spitzhacke gegen die Decke, genau dort, wo das Licht hereinfällt...`);setTimeout(()=>{if(scene==='irrgang'){GI.hack=0;go('kirche')}},1800);return true}
+  // Decke über T: herangehen, hinaufschauen, drei Schläge wie in der Krypta, dann durch den Staub in die Kirche
+  if(s.irrEb===3&&s.irr>=IG_STEPS.length){if(IGDIG.t0||busy||GI.anim)return true;busy=true;['dWho','dTxt','dOpts'].forEach(i=>{const el=$(i);if(el)el.innerHTML=''});
+    const T=IG_N.T,N=IG_N[IG_STEPS[IG_STEPS.length-1].at],a=GI.pos.slice(),D=Math.hypot(N[0]-T[0],N[1]-T[1])||1,b=[T[0]+(N[0]-T[0])/D*.66,T[1]+(N[1]-T[1])/D*.66,T[2]],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    const los=()=>{GI.blick=Math.atan2(T[1]-GI.pos[1],T[0]-GI.pos[0]);GI.hoch=true;setTimeout(()=>{if(scene==='irrgang')igSchlagen(()=>go('kirche'));else busy=false},1100)};
+    if(L>.15){GI.anim={a,b,t0:performance.now(),d:700+L*700,cb:()=>{GI.pos=b;los()}}}else{GI.pos=b;los()}return true}
   if((s.irrEb||1)===1&&s.irr>=IG_STEPS.length&&IG_SEE){if(IGDIG.t0||busy)return true;const O=igKrObjekte(s);busy=true;['dWho','dTxt','dOpts'].forEach(i=>{const el=$(i);if(el)el.innerHTML=''});
     const a=GI.pos.slice(),hc=O?O.hc:IG_N.E,L=Math.hypot(hc[0]-a[0],hc[1]-a[1])||1,d0=Math.min(L,(O?O.rh:.8)*.75+.45),b=[hc[0]-(hc[0]-a[0])/L*d0,hc[1]-(hc[1]-a[1])/L*d0,a[2]||0];
-    const los=()=>{GI.blick=Math.atan2(hc[1]-GI.pos[1],hc[0]-GI.pos[0]);IGDIG={t0:performance.now(),lv:0,hits:[.6,1.7,2.8]};
-      IGDIG.hits.forEach((h,k)=>setTimeout(()=>{if(scene!=='irrgang')return;IGDIG.lv=k+1;if(typeof splay==='function')try{splay('steine',.45+.2*k,[1.3,1.1,.85][k])}catch(e){}},h*1000));
-      setTimeout(()=>{busy=false;IGDIG={t0:0,lv:0,hits:[.6,1.7,2.8]};if(scene!=='irrgang')return;IGSTAUB=1;IGSTAUBT=0;IGSTAUBL=0;s.irrEb=3;s.irr=0;s.irrSeed=0;s.irrSchacht=true;save();go('irrgang')},4300)};
+    const los=()=>{GI.blick=Math.atan2(hc[1]-GI.pos[1],hc[0]-GI.pos[0]);igSchlagen(()=>{IGSTAUB=1;IGSTAUBT=0;IGSTAUBL=0;s.irrEb=3;s.irr=0;s.irrSeed=0;s.irrSchacht=true;save();go('irrgang')})};
     if(L-d0>.15){GI.anim={a,b,t0:performance.now(),d:Math.min(2200,(L-d0)*650),cb:()=>{GI.pos=b;GI.anim=null;los()}}}else los();return true}
   say(me_(),s.irrEb===3?_`Hier ist überall fester Fels. Ich weiss nicht, wo ich hacken soll.`:_`Mit der Spitzhacke komme ich hier nicht weiter.`);return true},{nur:'irrgang'});

@@ -70,10 +70,22 @@ function igText3(st){const P3=(n,p)=>`<b>${n}(${igN(p[0])}; ${igN(p[1])}; ${igN(
     return _`Das Seil ist 3 Einheiten lang und reicht genau bis zur nächsten Kammer L, die 2 Einheiten tiefer liegt als K.`+' '+(gr?_`Die y-Komponente des Schachts ist um 1 grösser als die x-Komponente.`:_`Die y-Komponente des Schachts ist um 1 kleiner als die x-Komponente.`)+' '+(pos?_`Die x-Komponente ist positiv.`:_`Die x-Komponente ist negativ.`)+' '+_`Bestimme den Vektor ${igVn('v')} von K nach L.`}
   if(st.art==='teilung3')return _`Der Gang von ${P3('U',st.U)} nach ${P3('W',st.W)} ist eingestürzt. Nach zwei Dritteln des Weges von U nach W weht frische Luft durch ein Loch in der Decke. Dieser Punkt heisst ${igLbl(st.to)}. Berechne die Koordinaten von ${igLbl(st.to)}.`;
   if(st.art==='kolli3')return _`Ein dünner Lichtstrahl fällt durch eine Ritze. Er streift die Punkte ${P3('P',st.K)} und ${P3('Q',st.L)} und läuft geradeaus weiter, bis er die Wand ${st.ax===0?'x':'y'} = ${igN(st.c)} trifft. Dort ist der nächste Durchgang. Mit welchem Vektor gelangst du von ${von} dorthin?`;
-  if(st.art==='bedingung3'){const b=st.bd,T=b.T;return _`Vor dir fällt Licht durch einen Spalt in der Decke. Er liegt im Punkt ${`<b>T(x; ${igN(T[1])}; ${igN(T[2])})</b>`}.`+' '+_`T ist von ${P3('V',b.F)} und ${P3('W',b.G)} gleich weit entfernt.`+' '+_`Mit welchem Vektor gelangst du von ${von} zu T?`}
+  if(st.art==='bedingung3'){const b=st.bd,T=b.T;return _`Vor dir fällt Licht durch feine Risse in der Decke. Sie liegen beim Punkt ${`<b>T(x; ${igN(T[1])}; ${igN(T[2])})</b>`}.`+' '+_`T ist von ${P3('V',b.F)} und ${P3('W',b.G)} gleich weit entfernt.`+' '+_`Mit welchem Vektor gelangst du von ${von} zu T?`}
   return ''}
 // Schritt 3 geht erst, wenn das Seil aus dem Beutel benutzt wurde (wer es nie mitgenommen hat, kommt trotzdem weiter)
 function igSeilFehlt(){const s=igS(),st=IG_STEPS[s.irr];return s.irrEb===3&&!!st&&st.art==='seil3'&&!!s.seil&&!GI.seil}
+// Feine Risse in der Decke über T: kleine, getrennte Haarrisse; mit jedem Schlag kommen Verbindungen dazu. Je Stufe eine Abstandskarte (120 × 120 auf ±0.5)
+const IG_STRAHL=[[.02,-.01,.42],[.16,.1,.3],[-.13,.12,.34],[-.19,-.1,.24],[.09,-.17,.28],[.25,-.04,.2],[-.02,.24,.22]];
+function igRiss(x,y){if(!igRiss.D){const L=[[],[],[],[]],zug=(st,px,py,w,l,n,z)=>{for(let k=0;k<n;k++){w+=(hsh(k*7+L[st].length,Math.round(px*90)+Math.round(py*50)+z)-.5)*1.7;const qx=px+Math.cos(w)*l,qy=py+Math.sin(w)*l;L[st].push([px,py,qx,qy]);px=qx;py=qy}};
+    IG_STRAHL.forEach(([a,b],i)=>{const w=hsh(i,31)*6.28;zug(0,a,b,w,.028,2,1);zug(0,a,b,w+3.1,.026,i%2?2:1,3);zug(1,a,b,w+1.4,.04,3,5);zug(2,a,b,w-1.5,.045,4,7);zug(3,a,b,w+.6,.055,5,9)});
+    igRiss.D=L.map((_,st)=>{const Z=[].concat(...L.slice(0,st+1)),D=new Float32Array(14400);for(let j=0;j<120;j++)for(let i=0;i<120;i++){const X=(i+.5)/120-.5,Y=(j+.5)/120-.5;let m=9;for(const [a,b,c,d] of Z){const dx=c-a,dy=d-b,u=Math.max(0,Math.min(1,((X-a)*dx+(Y-b)*dy)/(dx*dx+dy*dy)));m=Math.min(m,Math.hypot(a+u*dx-X,b+u*dy-Y))}D[j*120+i]=m}return D})}
+  const i=Math.floor((x+.5)*120),j=Math.floor((y+.5)*120);return i<0||j<0||i>119||j>119?9:igRiss.D[Math.min(3,IGDIG.lv)][j*120+i]}
+// Schläge gegen die Decke: Splitter und Brocken fallen, Staub quillt aus den Rissen und verschluckt zuletzt die Sicht
+function igHackDecke(el,cx,cy){g.setTransform(1,0,0,1,0,0);
+  for(const h0 of IGDIG.hits){const a=el-h0;if(a<0)continue;
+    if(a<1.3)for(let i=0;i<34;i++){const an=hsh(i,h0*7)*Math.PI*2,v0=40+hsh(i,h0*9)*190,x=cx+Math.cos(an)*(10+v0*a),y=cy+Math.sin(an)*v0*.35*a+(60+hsh(i,h0*5)*80)*a+430*a*a,sz=3+Math.floor(hsh(i,h0*3)*(6+h0*3));if(x>598||y>540)continue;g.fillStyle=i%3?'#8a7c68':'#b0a088';g.fillRect(x|0,y|0,sz,sz);g.fillStyle='rgba(30,24,20,.6)';g.fillRect(x|0,(y|0)+sz-1,sz,1)}
+    if(a>3.2)continue;for(let i=0;i<22;i++){const ang=i*2.4+h0,rr=16+a*120*(.6+.4*hsh(i,h0*10)),x=Math.min(600,cx+Math.cos(ang)*rr*1.5),y=cy+a*90+Math.sin(ang)*rr*.55,R0=30+a*80,al=Math.max(0,.4*(1-a/3.2));const gr=g.createRadialGradient(x,y,0,x,y,R0);gr.addColorStop(0,`rgba(176,164,146,${al.toFixed(3)})`);gr.addColorStop(1,'rgba(176,164,146,0)');g.fillStyle=gr;g.fillRect(x-R0,y-R0,Math.min(2*R0,600-x+R0),2*R0)}}
+  if(el>IGDIG.hits[2]+.2)igStaubDecke(Math.min(1,(el-IGDIG.hits[2]-.2)/1.1),el);g.setTransform(3,0,0,3,0,0)}
 // Freiraum in 3D: Kammern und geneigte Gänge, als Gitter vorberechnet (6 je Einheit)
 function igFrei3A(x,y,z){const ends=new Set();for(const [a,b] of IG_SEG){ends.add(a);ends.add(b)}
   for(const n of ends){const p=IG_N[n],dz=z-p[2];if(dz>=-.02&&dz<=1&&(x-p[0])**2+(y-p[1])**2<.5)return true}
@@ -84,11 +96,11 @@ function igFrei3(x,y,z){if(igFrei3.k!==IG_N){const G=new Uint8Array(84*84*54);fo
 // Ich-Perspektive in 3D
 function igEP3(t,s,st,pos,besucht){if(bg.width!==960){bg.width=960;bg.height=540}
   const VW=210,VH=189,tf=Math.tan(.6);igFrei3(0,0,0);if(GI.yaw===undefined)GI.yaw=0;igEPdreh();
-  let pz=0;if(!GI.anim&&GI.blick!=null&&st){const v=igV(st.at,st.to),hl=Math.hypot(v[0],v[1]);pz=st.art==='seil3'?-.32:Math.atan2(v[2],hl)*.6}if(GI.anim){const a=GI.anim.a,b=GI.anim.b,hl=Math.hypot(b[0]-a[0],b[1]-a[1]);if(hl>.01)pz=Math.atan2(b[2]-a[2],hl)*.7;if(GI.anim.seil&&performance.now()>GI.anim.t0-900)pz=-pz*.95}GI.pitch=(GI.pitch||0)+(pz-(GI.pitch||0))*.15;
+  let pz=0;if(!GI.anim&&GI.blick!=null&&st){const v=igV(st.at,st.to),hl=Math.hypot(v[0],v[1]);pz=st.art==='seil3'?-.32:Math.atan2(v[2],hl)*.6}if(GI.anim){const a=GI.anim.a,b=GI.anim.b,hl=Math.hypot(b[0]-a[0],b[1]-a[1]);if(hl>.01)pz=Math.atan2(b[2]-a[2],hl)*.7;if(GI.anim.seil&&performance.now()>GI.anim.t0-900)pz=-pz*.95}if(GI.hoch)pz=.5;GI.pitch=(GI.pitch||0)+(pz-(GI.pitch||0))*.15;
   const yaw=GI.yaw,pit=GI.pitch,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit),fw=[cy*cp,sy*cp,sp],rt=[sy,-cy,0],up=[-cy*sp,-sy*sp,cp];
   const eye=[pos[0],pos[1],pos[2]+.5-(igTakt()||0)*.022],tm=performance.now()/1000,flk=.88+.08*Math.sin(tm*7.3)+.05*Math.sin(tm*13.1),LAV=!!s.irrNachgef,vio=LAV?.35:0;
   const LT=((s.irrLicht||st&&st.art==='bedingung3')&&IG_N.T)?IG_N.T:null;
-  const licht=(x,y,z,d)=>{let l=Math.max(0,1-d/(3.9*flk));l=l*l*(3-2*l)*flk*.82;if(LT){const e=Math.hypot(x-LT[0],y-LT[1]);if(e<1.6)l=Math.max(l,.9*(1-e/1.6)**2)}return Math.max(.012,l)};
+  const licht=(x,y,z,d)=>{let l=Math.max(0,1-d/(3.9*flk));l=l*l*(3-2*l)*flk*.82;if(LT){const e=Math.hypot(x-LT[0],y-LT[1]);if(e<1.6)l=Math.max(l,(.62+.09*IGDIG.lv)*(1-e/1.6)**2)}return Math.max(.012,l)};
   const c=SCN.irrgang.ep3||(SCN.irrgang.ep3=document.createElement('canvas'));if(c.width!==VW||c.height!==VH){c.width=VW;c.height=VH}const x2=c.getContext('2d'),im=SCN.irrgang.ep3i||(SCN.irrgang.ep3i=x2.createImageData(VW,VH)),D=im.data;
   // Schacht K–L: roher Fels statt Stufen (dort kommt man nur am Seil hinab)
   const sK=IG_N.K,sL=IG_N.L,sd=sK&&sL?[sL[0]-sK[0],sL[1]-sK[1]]:null,roh=(x,y,z)=>{if(!sd)return false;const u=((x-sK[0])*sd[0]+(y-sK[1])*sd[1])/5;if(u<.2||u>.8)return false;return Math.hypot(sK[0]+u*sd[0]-x,sK[1]+u*sd[1]-y)<.6&&Math.abs(z-(sK[2]-2*u))<1.1};
@@ -96,20 +108,21 @@ function igEP3(t,s,st,pos,besucht){if(bg.width!==960){bg.width=960;bg.height=540
     let tt=.05,hit=false;for(;tt<7.5;tt+=.045){if(!igFrei3(eye[0]+dx*tt,eye[1]+dy*tt,eye[2]+dz*tt)){hit=true;break}}
     const i=(py*VW+px)*4;if(!hit){D[i]=4;D[i+1]=3;D[i+2]=3;D[i+3]=255;continue}
     let lo=tt-.045,hi=tt;for(let k=0;k<5;k++){const m=(lo+hi)/2;if(igFrei3(eye[0]+dx*m,eye[1]+dy*m,eye[2]+dz*m))lo=m;else hi=m}
-    const hx=eye[0]+dx*hi,hy=eye[1]+dy*hi,hz=eye[2]+dz*hi,fx0=eye[0]+dx*lo,fy0=eye[1]+dy*lo,horiz=!igFrei3(fx0,fy0,hz),L=licht(hx,hy,hz,hi);let col;
+    const hx=eye[0]+dx*hi,hy=eye[1]+dy*hi,hz=eye[2]+dz*hi,fx0=eye[0]+dx*lo,fy0=eye[1]+dy*lo,horiz=!igFrei3(fx0,fy0,hz),L=licht(hx,hy,hz,hi);let col,hell1=0;
     if(sd&&(horiz?dz<0:true)&&roh(hx,hy,hz)&&(horiz||igFrei3(hx+dx*.04,hy+dy*.04,hz+.17))){const k=igKorn(hx*1.7+hz,hy*1.7-hz),n=igTexAt(igTexBoden(),hi<1.6?1:hi<3?2:3,hx/3+hz*.4,hy/3+hz*.3);col=[(n[0]*.5+46)*k,(n[1]*.48+40)*k,(n[2]*.46+34)*k];if(!horiz)col=col.map(v=>v*.8)}
     else if(horiz&&dz<0){col=igBoden(hx,hy,hi,1,false,t);const nose=[[.17,0],[-.17,0],[0,.17],[0,-.17]].some(([a,b])=>igFrei3(hx+a,hy+b,hz-.08));if(nose){const k=igKorn(hx,hy);col=[150*k,138*k,118*k];const ex=Math.min(((hx*6)%1+1)%1,1-((hx*6)%1+1)%1,((hy*6)%1+1)%1,1-((hy*6)%1+1)%1);if(ex<.12)col=[176,164,140]}}
     else if(horiz){const n=igTexAt(igTexBoden(),hi<1.6?1:hi<3?2:3,hx/4+.37,hy/4+.61);col=[n[0]*.6,n[1]*.58,n[2]*.56]}
     else{const lv=hi<1.4?0:hi<2.8?1:hi<4.5?2:3,stufe=igFrei3(hx+dx*.04,hy+dy*.04,hz+.17)&&!igFrei3(hx+dx*.04,hy+dy*.04,hz);
       if(stufe){const fv=((hz*6)%1+1)%1,k=igKorn((hx*1.31+hy*1.73)*.5,hz*.5);col=[128*k,116*k,98*k];if(fv>.82)col=[164,150,126];else if(fv<.14)col=[70,62,52]}
       else{col=igTexAt(igTexWand(),lv,(hx*1.31+hy*1.73)/2,((hz%1)+1)%1*.999);col=[col[0]*1.04+4,col[1]*1.0+1,col[2]*.92];if(lv<3)col=igLoculi((hx*1.31+hy*1.73)/1.1,((hz%1)+1)%1,col,hi)}}
-    if(LT&&horiz&&dz>0&&Math.hypot(hx-LT[0],hy-LT[1])<.16)col=[255,244,214];
-    let o=igTon(col,L,px,py);if(LT){const wx=LT[0]-eye[0],wy=LT[1]-eye[1],d2=dx*dx+dy*dy;if(d2>1e-6){const ts=(wx*dx+wy*dy)/d2;if(ts>0&&ts<hi){const ds=Math.hypot(wx-dx*ts,wy-dy*ts);if(ds<.2){const zz=eye[2]+dz*ts,kk=(1-ds/.2)*Math.min(1,Math.max(0,(zz-LT[2]+.6)/1.2))*.55;o=[o[0]+(255-o[0])*kk,o[1]+(240-o[1])*kk,o[2]+(205-o[2])*kk]}}}}if(vio){const w=vio*.55;o=[o[0]*(1-.1*w)+30*w*L,o[1]*(1-.16*w)+18*w*L,o[2]*(1+.2*w)+40*w*L]}D[i]=o[0];D[i+1]=o[1];D[i+2]=o[2];D[i+3]=255}
-  x2.putImageData(im,0,0);g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.fillStyle='#120e0c';g.fillRect(0,0,960,540);const hk=GI.hack?Math.max(0,1-(performance.now()-GI.hack)/1800):0;g.drawImage(c,0,0,VW,VH,(GI.wackel>0?Math.sin(t*3)*6:0)+(hk?Math.sin(performance.now()/30)*6*hk:0),hk?Math.cos(performance.now()/27)*4*hk:0,600,540);
+    if(LT&&horiz&&dz>0&&Math.hypot(hx-LT[0],hy-LT[1])<.55){const q=igRiss(hx-LT[0],hy-LT[1]),br=.0035+.0025*IGDIG.lv+hi*.0018;if(q<br)hell1=1;else{const h=Math.exp(-(q-br)/.022)*.5;col=[col[0]+(255-col[0])*h,col[1]+(226-col[1])*h,col[2]+(176-col[2])*h]}}
+    let o=hell1?[255,246,220]:igTon(col,L,px,py);if(LT){const wx=LT[0]-eye[0],wy=LT[1]-eye[1],d2=dx*dx+dy*dy;if(d2>1e-6){const ts=(wx*dx+wy*dy)/d2;if(ts>0&&ts<hi+.5){const ds=Math.hypot(wx-dx*ts,wy-dy*ts);if(ds<.5){let kk=ds<.42?(1-ds/.42)*.1:0;for(const [bx,by,bs] of IG_STRAHL){const ax=wx+bx,ay=wy+by,ta=(ax*dx+ay*dy)/d2;if(ta<=0||ta>=hi)continue;const e=Math.hypot(ax-dx*ta,ay-dy*ta),r=.024+IGDIG.lv*.01;if(e<r)kk+=(1-e/r)*bs*Math.min(1,Math.max(0,(eye[2]+dz*ta-LT[2]+.6)/1.2))}kk=Math.min(.75,kk);o=[o[0]+(255-o[0])*kk,o[1]+(240-o[1])*kk,o[2]+(205-o[2])*kk]}}}}if(vio){const w=vio*.55;o=[o[0]*(1-.1*w)+30*w*L,o[1]*(1-.16*w)+18*w*L,o[2]*(1+.2*w)+40*w*L]}D[i]=o[0];D[i+1]=o[1];D[i+2]=o[2];D[i+3]=255}
+  x2.putImageData(im,0,0);g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.fillStyle='#120e0c';g.fillRect(0,0,960,540);const del=IGDIG.t0?(performance.now()-IGDIG.t0)/1000:-1,hk=del>=0&&IGDIG.hits.some(h=>del>h&&del<h+.3)?1:0;g.drawImage(c,0,0,VW,VH,(GI.wackel>0?Math.sin(t*3)*6:0)+(hk?Math.sin(performance.now()/30)*6*hk:0),hk?Math.cos(performance.now()/27)*4*hk:0,600,540);
   {const gx=236*2.1,gy=200*2.1,gr=g.createRadialGradient(gx,gy,10,gx,gy,330),c1=LAV?'200,160,255':'255,190,100';gr.addColorStop(0,`rgba(${c1},${(.13*flk).toFixed(3)})`);gr.addColorStop(1,`rgba(${c1},0)`);g.globalCompositeOperation='lighter';g.fillStyle=gr;g.fillRect(0,0,600,540);g.globalCompositeOperation='source-over'}
   if(st&&st.art==='seil3'||GI.anim&&GI.anim.seil)igSeilBild(eye,fw,rt,up,tf,VW,VH,flk);
   igArmLaterne(t,GI.anim&&performance.now()>GI.anim.t0,flk,1);g.setTransform(3,0,0,3,0,0);
   igDrehPfeile();
+  if(del>=0){igArmHacke(1,flk);if(LT){const d=[LT[0]-eye[0],LT[1]-eye[1],LT[2]+.98-eye[2]],dt=q=>d[0]*q[0]+d[1]*q[1]+d[2]*q[2],z=Math.max(.2,dt(fw));igHackDecke(del,(dt(rt)/z/(2*tf)+.5)*600,(.5-dt(up)/z/(2*tf*VH/VW))*540)}}
   // Staub löst sich langsam auf; die Uhr läuft erst ab dem ersten gezeichneten Bild und überspringt Ladepausen
   if(IGSTAUB){const n=performance.now();if(IGSTAUBL)IGSTAUBT+=Math.min(.1,(n-IGSTAUBL)/1000);IGSTAUBL=n;const u=Math.max(0,(IGSTAUBT-.4)/(IGSTAUBD-.4)),a=1-u*u*(3-2*u);if(u>=1)IGSTAUB=0;else igStaubDecke(a,4.3+IGSTAUBT);g.setTransform(3,0,0,3,0,0)}
   igEP3karte(t,s,st,pos,besucht,yaw);igKartenRahmen()}

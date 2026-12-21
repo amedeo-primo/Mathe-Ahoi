@@ -6811,13 +6811,13 @@
 "Iron hook",
 "Gancio di ferro"
 ],
-"Das Licht fällt jetzt direkt vor dir durch den Spalt. Hinter der Decke ist es hohl.": [
-"The light now falls through the gap right in front of you. Behind the ceiling it's hollow.",
-"La luce entra ora dalla crepa proprio davanti a te. Dietro il soffitto è vuoto."
+"Die Decke sieht hier dünn aus. Vielleicht kann ich sie aufbrechen...": [
+"The ceiling looks thin here. Maybe I can break through it...",
+"Il soffitto qui sembra sottile. Forse riesco a sfondarlo..."
 ],
-"Vor dir fällt Licht durch einen Spalt in der Decke. Er liegt im Punkt {0}.": [
-"In front of you light falls through a gap in the ceiling. It is at the point {0}.",
-"Davanti a te entra luce da una crepa nel soffitto. Si trova nel punto {0}."
+"Vor dir fällt Licht durch feine Risse in der Decke. Sie liegen beim Punkt {0}.": [
+"In front of you light falls through fine cracks in the ceiling. They are at the point {0}.",
+"Davanti a te entra luce da sottili fessure nel soffitto. Si trovano nel punto {0}."
 ],
 "Mit welchem Vektor gelangst du von {0} zu T?": [
 "Which vector takes you from {0} to T?",

@@ -98,7 +98,8 @@ function kirchePlatte(g2,ox,oy,crack){const P=KSLAB.map(([x,y])=>[x+ox,y+oy]);g2
   g2.save();g2.beginPath();P.forEach((p,i)=>i?g2.lineTo(p[0],p[1]):g2.moveTo(p[0],p[1]));g2.closePath();g2.clip();g2.drawImage(KIRCHE_BG,ox,oy);g2.restore();
   if(crack>0){const [A,B,C,D]=P,pt=(u,v)=>[Math.round(A[0]+(B[0]-A[0])*u+(D[0]+(C[0]-D[0])*u-A[0]-(B[0]-A[0])*u)*v),Math.round(A[1]+(D[1]-A[1])*v)],L=[[[.2,0],[.28,.4],[.22,.7],[.3,1]],[[.78,0],[.7,.35],[.8,.6],[.72,1]],[[0,.5],[.16,.45],[.3,.55]],[[1,.4],[.86,.5],[.72,.45]],[[.5,0],[.56,.35],[.48,.7],[.55,1]]];
     g2.fillStyle='#1c1418';L.slice(0,Math.ceil(crack*L.length)).forEach(p=>{for(let i=1;i<p.length;i++){const a=pt(...p[i-1]),b=pt(...p[i]),n=Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]),1);for(let k=0;k<=n;k++)g2.fillRect(Math.round(a[0]+(b[0]-a[0])*k/n),Math.round(a[1]+(b[1]-a[1])*k/n),1,1)}})}}
-SCN.kirche=function(t){const first=t===undefined;t=t||0;if(bg.width!==320){bg.width=320;bg.height=180}if(!KIRCHE_BG)KIRCHE_BG=kircheMalen();g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(KIRCHE_BG,0,0);
+SCN.kirche=function(t){const first=t===undefined;t=t||0;if(first)KI={t0:performance.now(),parts:[],staub:[],pl:false,done:false,bruch:false};  // sonst liefe das erste Bild mit alter Uhr und spielte alle Töne auf einmal
+  if(bg.width!==320){bg.width=320;bg.height=180}if(!KIRCHE_BG)KIRCHE_BG=kircheMalen();g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(KIRCHE_BG,0,0);
   const el=(performance.now()-KI.t0)/1000,tm=performance.now()/1000;
   // Lichtbahnen der Obergaden-Fenster als Lichtvolumen bis zur Grabplatte
   const BAHN=[[26,50,17,'255,225,205'],[81,105,17,'225,232,255'],[136,160,17,'255,240,200'],[191,215,17,'235,215,255']];
