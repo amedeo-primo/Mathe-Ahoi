@@ -163,6 +163,12 @@ header .sign .anc{width:24px;height:24px;flex:none;filter:drop-shadow(2px 2px 0 
 .figcan canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#lin{position:absolute;z-index:3;display:none;background:rgba(240,214,150,.82);border:1px solid #7a5a30;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:move;touch-action:none}#lin canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#lin .linW{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 12px/1 'Pixelify Sans',sans-serif;color:#3a2a14;pointer-events:none}#lin .linDreh{position:absolute;right:-14px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#c8501e;border:2px solid #fff3d6;cursor:grab;touch-action:none}
 .ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
 .ov.show{display:flex}
+/* Hohe Fenster: scrollen statt oben abgeschnitten werden (margin:auto zentriert nur, wenn Platz ist) */
+.ov{overflow:auto}.ov>.dlg{margin:auto}
+/* Beutel: nur die Liste scrollt, Titel und «Schliessen» bleiben sichtbar */
+#bagOv .dlg{display:flex;flex-direction:column;max-height:calc(100vh - 38px);max-height:calc(100dvh - 38px)}
+#bagBody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:6px}
+#bagOv .bagrow img{flex:none}
 #ov .dlg{max-width:440px;width:100%;padding:18px}
 #ov .plist{display:grid;gap:8px;margin:10px 0}
 #ov .plist button{display:flex;justify-content:space-between}
@@ -1955,7 +1961,7 @@ function openBag(){const s=S(),it=[];
   $('bagBody').innerHTML=it.length?it.map(([ic,n,d,k])=>`<div class="bagrow"><img src="${ic}" alt=""><div><b>${n}</b><p>${d}</p>${k==='zettel'&&typeof zettelZeigen==='function'?`<button class="useBtn" data-read="1">${_`Lesen`}</button>`:k&&canUse(k)?`<button class="useBtn" data-use="${k}">${_`Benutzen`}</button>`:''}</div></div>`).join(''):`<p style="color:#fff3d6">${_`Dein Beutel ist noch leer. Sieh dich gut um!`}</p>`;
   $('bagBody').querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>useStart(b.dataset.use));
   $('bagBody').querySelectorAll('[data-read]').forEach(b=>b.onclick=()=>{$('bagOv').classList.remove('show');zettelZeigen()});
-  $('bagOv').classList.add('show')}
+  $('bagOv').classList.add('show');$('bagBody').scrollTop=0}
 // Gegenstand benutzen: im Beutel wählen, dann in der Szene auf ein Ziel klicken
 const USE_ON={},USE_HOTS={},USE_LBL={};let USE=null,USE_TMP=[];
 function useStart(k){$('bagOv').classList.remove('show');const st=$('stage');if(!st)return;USE=k;
