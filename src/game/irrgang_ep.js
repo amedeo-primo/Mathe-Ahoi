@@ -45,7 +45,10 @@ const igEPgew=(u,v,hx,hy)=>{const a=(u*2)%1,ai=Math.floor(u*2),row=Math.floor(v*
     const nk=hsh(ai*13+Math.floor(hx*3.1),Math.floor(hy*2.7)*7);if(nk>.55){const sx=(a-.5)/.2,sy=(v-.6)/.11;if(v>.7&&v<.74&&ax<.26)c=[110,96,80];if(sx*sx+sy*sy<1&&v<.69){c=[196,184,160];const e1=Math.hypot(sx+.38,sy+.1)<.26,e2=Math.hypot(sx-.38,sy+.1)<.26;if(e1||e2)c=[30,24,20];else if(sy>.5&&Math.abs(sx)<.5&&((Math.floor((sx+1)*6))%2===0))c=[60,52,44];else if(sx<-.5)c=[160,148,128]}}
     }
   else if((v>=.42&&ax<.34)||(spitz&&ax<.34))c=[164*kk,140*kk,114*kk];
-  if(v>.9)c=v>.97?[70,58,48]:[156*kk,134*kk,108*kk];if(v<.05)c=v<.02?[70,58,48]:[160*kk,138*kk,112*kk];return c};
+  if(v>.9)c=v>.97?[70,58,48]:[156*kk,134*kk,108*kk];if(v<.05)c=v<.02?[70,58,48]:[160*kk,138*kk,112*kk];
+  const st=hsh(Math.floor(u*23),Math.floor(hx*2+hy*3));if(st>.8&&v>.08){const k2=.62+.3*v;c=[c[0]*k2,c[1]*k2,c[2]*(k2+.04)]}
+  if(v>.84&&hsh(Math.floor(u*40),Math.floor(v*30))<(v-.84)*2.2)c=[c[0]*.55,c[1]*.68,c[2]*.45];if(hsh(bq*3+ai,row*7+1)>.93&&fu>.6&&fv<.4)c=[c[0]*.45,c[1]*.45,c[2]*.45];
+  const sl=igKorn(u*.7+hx*.05,v*.4);if(sl<.85)c=c.map(q=>q*.85);return c};
 // Kleine Pixelschrift 3×5 für Kreide und Inschriften
 const IGF={A:'010101111101101',B:'110101110101110',C:'011100100100011',D:'110101101101110',E:'111100110100111',F:'111100110100100',G:'011100101101011',I:'111010010010111',L:'100100100100111',M:'101111111101101',N:'101111111111101',O:'010101101101010',Q:'010101101111011',R:'110101110101101',S:'011100010001110',T:'111010010010010',U:'101101101101111',X:'101101010101101',V:'101101101101010','.':'000000000000010',' ':'000000000000000'};
 const igGlyph=(txt,u,v)=>{const n=txt.length,cw=1/n,ci=Math.floor(u/cw),ch=txt[ci];if(!ch||!IGF[ch])return false;const gx=Math.floor((u-ci*cw)/cw*4),gy=Math.floor(v*5);if(gx>2||gy<0||gy>4)return false;return IGF[ch][gy*3+gx]==='1'};
@@ -107,7 +110,8 @@ const igFlamme=(u,v,t)=>{const wob=Math.sin(t*1.9+v*7)*.08+Math.sin(t*3.7)*.04,f
 // Bodenstruktur: Felsboden, Katakombenpflaster, Kryptaplatten; Details verschwinden mit der Entfernung
 function igBoden(wx,wy,dd,eb,krypta,t){let base,det;
   if(krypta){const G=igKrGeo(),ux=G?G.U[0]/G.LU:1,uy=G?G.U[1]/G.LU:0,xr=wx*ux+wy*uy,yr=-wx*uy+wy*ux,rw=Math.floor(yr/.62),xs=xr/.86+(rw%2)*.5,cl=Math.floor(xs),qx=xs-cl,qy=yr/.62-rw,hc=hsh(cl*3+7,rw*5);
-    base=[(104+hc*22),(96+hc*18),(86+hc*14)];det=(qx<.035||qy<.05)?.45:(qx<.07||qy<.1)?1.1:1;if(hsh(cl*11,rw*3)>.8){const cr=Math.abs((qx-.2)-(qy*.7+.15*Math.sin(qy*9)));if(cr<.015)det*=.55}if(hsh(Math.floor(wx*18),Math.floor(wy*18))>.95)det*=.8}
+    base=[(104+hc*22),(96+hc*18),(86+hc*14)];const fl=igKorn(wx*.11+.3,wy*.11+.7),fl2=igKorn(wx*.31+.1,wy*.29+.4);base=base.map(q=>q*(.55+.5*fl)*(fl2<.8?.82:1));det=(qx<.035||qy<.05)?.45:(qx<.07||qy<.1)?1.1:1;
+    if((qx<.05||qy<.07)&&hsh(Math.floor(wx*9),Math.floor(wy*9))>.7)base=[64,72,50];const ec=Math.min(qx,1-qx)+Math.min(qy,1-qy);if(ec<.12&&hsh(cl*5+1,rw*9+2)>.6)det*=.6;if(hsh(cl*7,rw*11)>.88&&Math.hypot(qx-.5,qy-.5)<.22){const r2=Math.hypot(qx-.5,qy-.5);det*=r2>.2?.6:.82}if(hsh(cl*11,rw*3)>.8){const cr=Math.abs((qx-.2)-(qy*.7+.15*Math.sin(qy*9)));if(cr<.015)det*=.55}if(hsh(Math.floor(wx*18),Math.floor(wy*18))>.95)det*=.8}
   else if(eb===2){const ox=hsh(Math.floor(wy*2.6),4)*.7,qx=wx*2.6+ox-Math.floor(wx*2.6+ox),qy=wy*2.6-Math.floor(wy*2.6),hc=hsh(Math.floor(wx*2.6+ox)*7,Math.floor(wy*2.6)*3);base=[98+hc*20,96+hc*18,92+hc*16];det=(qx<.09||qy<.09)?.5:(qx<.18||qy<.18)?1.08:1}
   else{const lv=dd<1.3?0:dd<2.4?1:dd<4.2?2:3;return igTexAt(igTexBoden(),lv,wx/4,wy/4)}
   if(krypta||eb===2){const kk=dd<2.5?igKorn(wx*.5,wy*.5):1;base=[base[0]*kk,base[1]*kk,base[2]*kk]}
@@ -143,7 +147,7 @@ function igEP(t,s,st,pos,besucht,first){
       else if(y>=bot||(!hit&&y>hz)){const rd=VH*.36/(y-hz+.5),dd=rd/cosr,wx=pos[0]+dx*dd,wy=pos[1]+dy*dd;col=igTon(igBoden(wx,wy,dd,eb,IG_SEE&&igInPoly([wx,wy],IG_SEE),t),licht(wx,wy,dd),cx,y);
         for(const r of RS){const ex=wx-r[0],ey=wy-r[1],tq=(ex*r[2]+ey*r[3])/r[4];if(tq<0||tq>1)continue;const dq=Math.abs(ex*r[3]-ey*r[2])/Math.sqrt(r[4]);if(dq<.1){if(tq<=r[5]){const fz=hsh(Math.floor(wx*24)+(t>>1),Math.floor(wy*24));col=fz>.78?[255,236,160]:fz>.45?[255,170,60]:fz>.18?[214,86,28]:[96,32,14]}else col=[col[0]*.4,col[1]*.4,col[2]*.4]}else if(dq<.2&&tq<=r[5])col=[Math.min(255,col[0]*1.5+40),Math.min(255,col[1]*1.3+18),col[2]]}}
       else if(y<top){const rd=VH*.36/(hz-y+.5),dd=rd/cosr,wx=pos[0]+dx*dd,wy=pos[1]+dy*dd;let vd=null;
-        if(KRV&&igInPoly([wx,wy],IG_SEE,.3)){const sl=1/rd,rmax=Math.min(hit?perp:9,1.9/sl);let r0=rd,r1=null;for(let r=rd;r<rmax;r+=.07){const q=r/cosr;if(r*sl>=igGewZ(pos[0]+dx*q,pos[1]+dy*q)){r1=r;break}r0=r}
+        if(KRV&&igInPoly([wx,wy],IG_SEE,.3)){const sl=1/rd,rmax=Math.min(hit?perp:9,2.7/sl);let r0=rd,r1=null;for(let r=rd;r<rmax;r+=.07){const q=r/cosr;if(r*sl>=igGewZ(pos[0]+dx*q,pos[1]+dy*q)){r1=r;break}r0=r}
           if(r1!==null){for(let k=0;k<4;k++){const m=(r0+r1)/2,q=m/cosr;if(m*sl>=igGewZ(pos[0]+dx*q,pos[1]+dy*q))r1=m;else r0=m}const q=r1/cosr,px=pos[0]+dx*q,py=pos[1]+dy*q;vd=igTon(igGewF(px,py),licht(px,py,q)*.92,cx,y)}
           else if(hit){const hh=(1/sl>0?(perp*sl-1):0),w=igEPgew(u,.03,hx,hy),k2=Math.max(.35,1-hh*.5);vd=igTon([w[0]*k2,w[1]*k2,w[2]*k2],L*.9,cx,y)}}
         if(vd)col=vd;else{const n=igTexAt(igTexBoden(),dd<1.6?1:dd<3?2:3,wx/4+.37,wy/4+.61);col=igTon([n[0]*.6,n[1]*.58,n[2]*.56],licht(wx,wy,dd)*.6,cx,y)}}
@@ -153,7 +157,7 @@ function igEP(t,s,st,pos,besucht,first){
   if(IG_SEE&&s.irr>=igKr()){const KM=[(IG_N.P[0]+IG_N.R[0])/2,(IG_N.P[1]+IG_N.R[1])/2],ein=(q,d)=>{const L=Math.hypot(KM[0]-q[0],KM[1]-q[1])||1;return[q[0]+(KM[0]-q[0])/L*d,q[1]+(KM[1]-q[1])/L*d]};
     {const P=IG_N.P,Q=IG_N.Q,Rr=IG_N.R,E=IG_N.E,D=IG_N.D,mx=(P[0]+Rr[0])/2,my=(P[1]+Rr[1])/2,ux=Q[0]-P[0],uy=Q[1]-P[1],L=Math.hypot(ux,uy),vx=Rr[0]-Q[0],vy=Rr[1]-Q[1],L2=Math.hypot(vx,vy);
       for(const [a,b] of [[-.22,0],[.22,0],[0,-.22],[0,.22]]){const sx=mx+ux*a+vx*b,sy=my+uy*a+vy*b,t2=Math.max(0,Math.min(1,((sx-D[0])*(E[0]-D[0])+(sy-D[1])*(E[1]-D[1]))/((E[0]-D[0])**2+(E[1]-D[1])**2))),dd2=Math.hypot(D[0]+(E[0]-D[0])*t2-sx,D[1]+(E[1]-D[1])*t2-sy);if(dd2>.9&&igInPoly([sx,sy],IG_SEE,-0))SARG.push({c:[sx,sy],u:[ux/L,uy/L],w:[-uy/L,ux/L],hl:.58,hw:.27,H:.6})}
-      if(SARG.length)bills.push({p:[SARG[0].c[0]+SARG[0].u[0]*.38,SARG[0].c[1]+SARG[0].u[1]*.38],h:.24,w:.11,z0:.6,art:'leuchter'});for(const k of ['P','R','Q'])bills.push({p:ein(IG_N[k],.3),h:.42,w:.42,z0:.58,art:'spinne'})}if(s.irr===igKr()){for(const [a,b,f] of rinne){const L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let q=.15;q<L*f;q+=.32)bills.push({p:[a[0]+(b[0]-a[0])*q/L,a[1]+(b[1]-a[1])*q/L],h:.16+.08*hsh(Math.floor(q*10),3),w:.09,art:'flamm',ph:q*5})}}
+      if(SARG.length)bills.push({p:[SARG[0].c[0]+SARG[0].u[0]*.38,SARG[0].c[1]+SARG[0].u[1]*.38],h:.24,w:.11,z0:.6,art:'leuchter'});for(const k of ['P','R','Q'])bills.push({p:ein(IG_N[k],.3),h:.42,w:.42,z0:.58,art:'spinne'});{const G=igKrGeo();if(G){const cc=[G.Pc[0]+G.U[0]*.5+G.V[0]*.5,G.Pc[1]+G.U[1]*.5+G.V[1]*.5];bills.push({p:cc,h:.95,w:.62,z0:.95,art:'krone'})}}}if(s.irr===igKr()){for(const [a,b,f] of rinne){const L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let q=.15;q<L*f;q+=.32)bills.push({p:[a[0]+(b[0]-a[0])*q/L,a[1]+(b[1]-a[1])*q/L],h:.16+.08*hsh(Math.floor(q*10),3),w:.09,art:'flamm',ph:q*5})}}
     const cxk=(IG_SEE[0][0]+IG_SEE[2][0])/2,cyk=(IG_SEE[0][1]+IG_SEE[2][1])/2;0}
   const fx=Math.cos(yaw),fy=Math.sin(yaw);let ZP=igSargZeichnen(SARG,D,pos,fx,fy,VW,VH,tf,hz,zb,licht,cx=>0,igTon);if(IG_SEE&&s.irr>=igKr()&&eb===1){const KO=igKrObjekte(s);if(KO){if(!ZP)ZP=new Float32Array(VW*VH).fill(1e9);igKr3D(KO,D,ZP,pos,fx,fy,VW,VH,tf,hz,zb,licht,[lqx,lqy])}}bills.sort((a,b)=>Math.hypot(b.p[0]-pos[0],b.p[1]-pos[1])-Math.hypot(a.p[0]-pos[0],a.p[1]-pos[1]));
   for(const bl of bills){const rx=bl.p[0]-pos[0],ry=bl.p[1]-pos[1],dep=rx*fx+ry*fy,lat=rx*fy-ry*fx;if(dep<.15)continue;const sx=VW/2+lat/dep*(VW/2)/tf,sc=VH*.72/dep,wpx=bl.w*sc*1.4,hpx=bl.h*sc,base=hz+sc/2,b2=base-(bl.z0||0)*sc,L=licht(bl.p[0],bl.p[1],dep);
@@ -169,6 +173,9 @@ function igEP(t,s,st,pos,besucht,first){
           }
         else if(bl.art==='kreide'){if(igGlyph7(bl.txt,u,v,bl.ring)){if(hsh(cx*7+y,Math.floor(u*31))>.08){col=[222,218,206];em=.5*O}}}
         else if(bl.art==='tafel'){const fr=u<.03||u>.97||v<.08||v>.92;col=fr?[104,96,84]:[146,138,124];if(!fr){const g1=igGlyph7(bl.txt,(u-.05)/.9,(v-.18)/.64),g2=igGlyph7(bl.txt,(u-.05)/.9,(v-.18-.06)/.64);if(g1)col=[64,58,50];else if(g2)col=[176,168,152]}}
+        else if(bl.art==='krone'){const ry=(v-.86)/.06,rx=(u-.5)/.46,ring=Math.abs(Math.hypot(rx,ry)-1)<.16;
+          if(Math.abs(u-.5)<.012&&v<.7&&Math.floor(v*60)%2===0)col=[70,64,60];else if(v>=.7&&v<.84&&Math.abs(Math.abs(u-.5)-(v-.7)*3.2)<.02)col=[60,54,50];
+          else if(ring&&v>.8)col=ry>0?[84,76,70]:[120,110,100];else{for(let k=0;k<7;k++){const a=k/7*6.283+.3,px=.5+.46*Math.cos(a),py=.86+.06*Math.sin(a);if(Math.sin(a)<-.2)continue;if(Math.abs(u-px)<.018&&v<py&&v>py-.07){col=[206,196,172];break}if(Math.abs(u-px)<.03&&Math.abs(v-py)<.01){col=[70,64,58];break}}}}
         else if(bl.art==='spinne'){if((Math.abs(u-v)<.03||Math.abs(u-.5)<.02&&v<.6||Math.abs(Math.hypot(u,v)-.5)<.02||Math.abs(Math.hypot(u,v)-.3)<.02)&&u+v<1.1){col=[200,200,196];em=.35}}
         if(col){const i=(y*VW+cx)*4,LL=em===true?1:em?Math.max(em,L):L,o=em===true?col:igTon(col,LL,cx,y);D[i]=o[0];D[i+1]=o[1];D[i+2]=o[2]}}}}
   if(vio>.01){const w=vio*.55;for(let i=0;i<D.length;i+=4){const lu=Math.min(1,(D[i]+D[i+1]+D[i+2])/360);D[i]=D[i]*(1-.1*w)+30*w*lu;D[i+1]=D[i+1]*(1-.16*w)+18*w*lu;D[i+2]=Math.min(255,D[i+2]*(1+.2*w)+40*w*lu)}}
@@ -373,9 +380,9 @@ function igGewUV(x,y){const G=igKrGeo();if(!G)return[.5,.5];const dx=x-G.Pc[0],d
 const igGewG=t=>1-Math.pow(Math.abs(2*t-1),1.55);
 // Gewölbehöhe: Gurtbögen zwischen den Pfeilern steigen an, Scheitel in der Mitte, zu den Wänden hin Halbjoche, die auf Wandhöhe enden
 function igGewHF(u,v){const G=igKrGeo(),c=t=>Math.max(0,Math.min(1,t)),f=(t,a,b)=>t<0?Math.max(0,1-t/a):t>1?Math.max(0,1-(t-1)/(b-1)):1,fu=G?f(u,G.umin,G.umax):1,fv=G?f(v,G.vmin,G.vmax):1;return[igGewG(c(u)),igGewG(c(v)),fu,fv]}
-function igGewZ(x,y){const [u,v]=igGewUV(x,y),[gu,gv,fu,fv]=igGewHF(u,v);return 1+.43*(gu*fv*Math.pow(fu,.6)+gv*fu*Math.pow(fv,.6))}
+function igGewZ(x,y){const [u,v]=igGewUV(x,y),[gu,gv,fu,fv]=igGewHF(u,v);return 1+.78*(gu*fv*Math.pow(fu,.6)+gv*fu*Math.pow(fv,.6))}
 function igGewF(x,y){const G=igKrGeo(),[u,v]=igGewUV(x,y),kk=igKorn(x*.5,y*.5),s=G?G.sc:1;
-  const z=igGewZ(x,y),cur=.42+.58*Math.min(1,(z-1)/.9);
+  const z=igGewZ(x,y),cur=.3+.7*Math.min(1,(z-1)/1.5);
   if(u<0||u>1||v<0||v>1){const m=Math.min(Math.abs(u<0?u:u>1?u-1:9),Math.abs(v<0?v:v>1?v-1:9));if(m<.05*s)return[170*kk,156*kk,128*kk];if(m<.08*s)return[56,50,42];const fu2=u<0?u/G.umin:u>1?(u-1)/(G.umax-1):0,fv2=v<0?v/G.vmin:v>1?(v-1)/(G.vmax-1):0;if(Math.max(fu2,fv2)>.9)return[150*kk,138*kk,114*kk];return[108*cur*kk,98*cur*kk,86*cur*kk]}
   const gu=igGewG(u),gv=igGewG(v),dom=gu<gv?u:v,gd=Math.min(gu,gv);
   if(gu>.9&&gv>.9){const r=Math.hypot(u-.5,v-.5);return r<.04*s?[196,166,104]:r<.065*s?[74,62,46]:[156,138,110]}
@@ -411,7 +418,8 @@ function igKr3D(O,D,ZP,pos,fx,fy,VW,VH,tf,hz,zb,licht,lq){const K=VH*.72,yOf=(h,
       for(const [t,c,h0,h1,art,typ] of spans){if(t>=zb[cx])continue;const px=pos[0]+dx*t,py=pos[1]+dy*t,nx=(px-c[0]),ny=(py-c[1]),nl=Math.hypot(nx,ny)||1,rim=Math.abs((nx*dx+ny*dy)/nl/Math.sqrt(aa)),L=licht(px,py,t)*lam(nx/nl,ny/nl,px,py)*(art==='s'?.35+.65*Math.pow(rim,.6):1),th=Math.atan2(ny,nx);
         let yT=Math.ceil(yOf(h1,t)),yB=Math.floor(yOf(h0,t));if(P.bruch&&art==='s')yT=Math.ceil(yOf(h1+.07*Math.sin(th*5+1.3)+.05*Math.sin(th*11),t));
         for(let y=Math.max(0,yT);y<=Math.min(VH-1,yB);y++){const i=y*VW+cx;if(ZP[i]<t)continue;const h=.5+(hz-y-.5)*t/K,kk=igKorn(th*.6+c[0],h*2.2);let col;
-          if(art==='s'){const tone=typ===0?.62:typ===1?1.06:.94;col=[150*tone*kk,138*tone*kk,118*tone*kk];if(P.bruch&&h>h1-.06)col=[col[0]*.75,col[1]*.75,col[2]*.75];}
+          if(art==='s'){const tone=typ===0?.62:typ===1?1.06:.94,dr=Math.floor((h-.11)/.155),fh=((h-.11)/.155)%1,dt=.9+.2*hsh(dr,Math.floor(P.c[0]*13)+typ);col=[150*tone*kk*dt,138*tone*kk*dt,118*tone*kk*dt];if(fh<.07&&h>.12)col=col.map(q=>q*.5);else if(fh<.12&&h>.12)col=col.map(q=>q*1.12);
+            if(hsh(Math.floor(th*9)+dr*31,Math.floor(h*60))>.94)col=col.map(q=>q*.72);if(h<.3&&hsh(Math.floor(th*14),Math.floor(h*40))>.8)col=[col[0]*.7,col[1]*.85,col[2]*.6];if(P.bruch&&h>h1-.06)col=[col[0]*.75,col[1]*.75,col[2]*.75];}
           else if(art==='k'){const f=(h-.87)/.13;if(f>.82)col=[172,160,136];else if(f>.72)col=[92,82,70];else if(f<.12)col=[84,74,62];else{const lf=Math.sin(th*10)*.5+.5,bt=Math.sin((f-.12)/.6*Math.PI);col=lf*bt>.42?[166,152,124]:lf>.25?[128,116,96]:[96,86,72]}col=col.map(v=>v*kk)}
           else{const f=art==='b'?(h)/.05:(h-.05)/.06;col=art==='b'?(f>.75?[150,138,116]:[118,108,92]):(f>.7?[164,152,128]:f<.25?[92,84,72]:[136,124,104]);col=col.map(v=>v*kk)}
           put(i,col,L,cx,y);ZP[i]=t}}}
@@ -495,7 +503,9 @@ function igSargZeichnen(SARG,D,pos,fx,fy,VW,VH,tf,hz,zb,licht,_x,ton){if(!SARG.l
       const px=pos[0]+dx*t1,py=pos[1]+dy*t1,a=(px-B.c[0])*B.u[0]+(py-B.c[1])*B.u[1],b=(px-B.c[0])*B.w[0]+(py-B.c[1])*B.w[1],along=fa===2?(a+B.hl)/(2*B.hl):(b+B.hw)/(2*B.hw),L=licht(px,py,t1)*(fa===2?.85:.7);
       for(let y=Math.max(0,Math.floor(yT1));y<Math.min(VH,yF);y++){const i=y*VW+cx;if(ZP[i]<t1)continue;const v=(y-yT1)/(yF-yT1);let c=[132,120,102];
         if(v<.13)c=v<.04?[176,164,140]:v<.1?[150,138,116]:[84,76,64];else if(v>.9)c=v>.95?[70,64,56]:[112,102,88];else if(fa===2&&v>.72){c=[150,138,116];const al2=bd>0?along:1-along,gl=igGlyph('HIC IACET',(al2-.12)/.76,(v-.75)/.12);if(gl&&along>.12&&along<.88)c=[70,62,52];if(v<.74)c=[100,92,80]}else if(fa===2){const n=5,q=along*n,f=q-Math.floor(q),cxa=f-.5,vv=(v-.2)/.52,top=Math.abs(cxa)*1.2;if(f<.08||f>.92)c=[150,138,118];else if(vv>top&&vv<1)c=vv>.85?[84,76,64]:[100,90,78];else if(Math.abs(vv-top)<.06)c=[160,148,126]}
-        else{if(Math.abs(along-.5)<.06&&v>.25&&v<.8||Math.abs(v-.42)<.05&&Math.abs(along-.5)<.2)c=[96,88,76]}
+        else{const X=(along-.5)*2.3,Y=(v-.48)*2.5,r=Math.hypot(X,Y),lob=Math.min(...[[.3,0],[-.3,0],[0,.3],[0,-.3]].map(([a,b])=>Math.hypot(X-a,Y-b)));
+          if(Math.abs(r-.82)<.08)c=[164,152,128];else if(r<.74){if(lob<.3)c=lob>.24?[168,156,132]:[86,78,66];else c=[118,108,92];if(Math.hypot(X,Y)<.08)c=[176,164,138]}
+          else if(r>.95&&Math.abs(Math.abs(X)-Math.abs(Y))<.07&&r<1.2)c=[104,96,82]}
         const o=ton(c,L,cx,y),k=i*4;D[k]=o[0];D[k+1]=o[1];D[k+2]=o[2];ZP[i]=t1}}}
   return ZP}
 
