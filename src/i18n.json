@@ -6271,10 +6271,6 @@
 "As soon as you enter the crypt, the flame of your lantern grows smaller and smaller. Then it goes out. Pitch dark. The oil is used up.",
 "Appena entri nella cripta, la fiamma della lanterna si fa sempre più piccola. Poi si spegne. Buio pesto. L'olio è finito."
 ],
-"Auf Elias' Karte sind drei Pfeile {0}, {1} und {2} eingezeichnet. Daneben steht: «Mein Weg: {3}». Drei Gänge führen von hier weiter. Konstruiere den Vektor auf der Karte: Welcher Gang ist der richtige?": [
-"Elias' map shows three arrows {0}, {1} and {2}. Next to them he wrote: «My way: {3}». Three tunnels lead on from here. Construct the vector on the map: which tunnel is the right one?",
-"Sulla mappa di Elias sono disegnate tre frecce {0}, {1} e {2}. Accanto c'è scritto: «La mia strada: {3}». Da qui partono tre cunicoli. Costruisci il vettore sulla mappa: qual è il cunicolo giusto?"
-],
 "Gang": [
 "Tunnel",
 "Cunicolo"
@@ -6544,8 +6540,8 @@
 "Sulla mappa di Elias è disegnato un vettore {0}. Va dall'ingresso {1} fino alla prima camera {2}. Leggi le componenti di {3}."
 ],
 "Auf Elias' Karte sind drei Vektoren {0}, {1} und {2} eingezeichnet. Daneben steht: «Von {3} bis zur nächsten Kammer {4}: {5}». Drei Gänge führen von hier weiter. Konstruiere den Vektor auf der Karte: Welcher Gang führt bis zur Kammer {6}?": [
-"Elias' map shows three vectors {0}, {1} and {2}. Next to them he wrote: «From {3} to the next chamber {4}: {5}». Three tunnels lead on from here. Construct the vector on the map: which tunnel leads to chamber {6}?",
-"Sulla mappa di Elias sono disegnati tre vettori {0}, {1} e {2}. Accanto c'è scritto: «Da {3} fino alla prossima camera {4}: {5}». Da qui partono tre cunicoli. Costruisci il vettore sulla mappa: quale cunicolo porta alla camera {6}?"
+"Elias' map shows three vectors {0}, {1} and {2}. Next to them he wrote: «From {3} to the next chamber {4}: {5}». Three tunnels lead on from here. Determine the vector graphically: which tunnel leads to chamber {6}?",
+"Sulla mappa di Elias sono disegnati tre vettori {0}, {1} e {2}. Accanto c'è scritto: «Da {3} fino alla prossima camera {4}: {5}». Da qui partono tre cunicoli. Determina il vettore graficamente: quale cunicolo porta alla camera {6}?"
 ],
 "Klein daneben auf Elias' Zettel: «{0}, {1}, {2}. Von {3} bis zur nächsten Kammer {4}: {5}.» Welcher Vektor ist das?": [
 "In small writing next to it on Elias' note: «{0}, {1}, {2}. From {3} to the next chamber {4}: {5}.» Which vector is that?",
@@ -6578,10 +6574,6 @@
 "Unter der Krypta führt ein Schacht weiter nach oben. Am Rand von Elias' Zettel ist er als Vektor {0} skizziert, vom Start am Fuss der Treppe bis zur Kammer {1}. Die gestrichelten Linien zeigen, wie hoch er steigt. Lies die drei Komponenten von {2} ab.": [
 "Beneath the crypt a shaft leads further up. On the edge of Elias' note it is sketched as a vector {0}, from the start at the foot of the stairs to chamber {1}. The dashed lines show how high it rises. Read off the three components of {2}.",
 "Sotto la cripta un pozzo sale più in alto. Sul bordo del biglietto di Elias è abbozzato come vettore {0}, dalla partenza ai piedi della scala fino alla camera {1}. Le linee tratteggiate mostrano quanto sale. Leggi le tre componenti di {2}."
-],
-"Auf Elias' Karte sind drei Vektoren {0}, {1} und {2} eingezeichnet. Daneben steht: «Der richtige Gang zeigt in Richtung {3}.» Drei Gänge führen von hier weiter. Konstruiere den Vektor auf der Karte: Welcher Gang ist der richtige?": [
-"Elias' map shows three vectors {0}, {1} and {2}. Next to them he wrote: «The right tunnel points in the direction of {3}.» Three tunnels lead on from here. Construct the vector on the map: which tunnel is the right one?",
-"Sulla mappa di Elias sono disegnati tre vettori {0}, {1} e {2}. Accanto c'è scritto: «Il cunicolo giusto punta nella direzione di {3}.» Da qui partono tre cunicoli. Costruisci il vettore sulla mappa: qual è il cunicolo giusto?"
 ],
 "Daneben hat Elias drei Vektoren {0}, {1} und {2} gezeichnet, mit ihren Schatten am Boden. Darunter steht: «Der richtige Schacht zeigt in Richtung {3}.» Drei Schächte führen von hier weiter. Welcher ist der richtige?": [
 "Next to it Elias drew three vectors {0}, {1} and {2}, with their shadows on the floor. Below it says: «The right shaft points in the direction of {3}.» Three shafts lead on from here. Which is the right one?",
@@ -6694,5 +6686,13 @@
 "Nach rechts schauen": [
 "Look right",
 "Guarda a destra"
+],
+"Auf Elias' Karte sind drei Pfeile {0}, {1} und {2} eingezeichnet. Daneben steht: «Mein Weg: {3}». Drei Gänge führen von hier weiter. Ermittle den Vektor grafisch: Welcher Gang ist der richtige?": [
+"Elias' map shows three arrows {0}, {1} and {2}. Next to them he wrote: «My way: {3}». Three tunnels lead on from here. Determine the vector graphically: which tunnel is the right one?",
+"Sulla mappa di Elias sono disegnate tre frecce {0}, {1} e {2}. Accanto c'è scritto: «La mia strada: {3}». Da qui partono tre cunicoli. Determina il vettore graficamente: qual è il cunicolo giusto?"
+],
+"Auf Elias' Karte sind drei Vektoren {0}, {1} und {2} eingezeichnet. Daneben steht: «Der richtige Gang zeigt in Richtung {3}.» Drei Gänge führen von hier weiter. Ermittle den Vektor grafisch: Welcher Gang ist der richtige?": [
+"Elias' map shows three vectors {0}, {1} and {2}. Next to them he wrote: «The right tunnel points in the direction of {3}.» Three tunnels lead on from here. Determine the vector graphically: which tunnel is the right one?",
+"Sulla mappa di Elias sono disegnati tre vettori {0}, {1} e {2}. Accanto c'è scritto: «Il cunicolo giusto punta nella direzione di {3}.» Da qui partono tre cunicoli. Determina il vettore graficamente: qual è il cunicolo giusto?"
 ]
 }
