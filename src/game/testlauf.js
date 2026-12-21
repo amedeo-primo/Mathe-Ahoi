@@ -25,7 +25,7 @@ if(TESTLAUF){(function(){
     if(!$('task').classList.contains('show')){toast(ICON.auftrag,'Testlauf','Keine Aufgabe offen.');return}
     if($('igK')&&scene==='irrgang'){const st=IG_STEPS[igS().irr],v=igV(st.at,st.to),i=st.opt.findIndex(o=>o.every((x,j)=>x===v[j]));$('igK').querySelectorAll('button')[i].click();return}
     if($('igB')&&scene==='irrgang'){const st=IG_STEPS[igS().irr];['r','s','t'].forEach((c,i)=>fill('igb'+c,String(st.rst[i])));sub('igB');return}
-    if(scene==='irrgang'&&typeof igSeilFehlt==='function'&&igSeilFehlt()){USE_ON.seil();return}
+    if(scene==='irrgang'&&typeof igSeilFehlt==='function'&&igSeilFehlt()){USE_ON.seil('Eisenhaken');return}
     if($('igC')&&scene==='irrgang'){const st=IG_STEPS[igS().irr];['a','b','c'].forEach((c,i)=>fill('igc'+c,String(st.koef[i])));sub('igC');return}
     if($('igL')&&scene==='irrgang'){const st=IG_STEPS[igS().irr];const v=igV(st.at,st.to);fill('igl',Math.hypot(...v).toFixed(2));sub('igL');return}
     if($('igF')&&typeof IG_STEPS!=='undefined'&&scene==='irrgang'){const st=IG_STEPS[igS().irr];if(st){const v=igPunktFrage(st)?IG_N[st.to]:igV(st.at,st.to);['x','y','z'].slice(0,st.dim).forEach((c,i)=>fill('ig'+c,dec(v[i])));if($('iglg'))fill('iglg',Math.hypot(v[0],v[1]).toFixed(2));sub('igF');return}}

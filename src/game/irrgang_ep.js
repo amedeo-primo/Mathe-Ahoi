@@ -406,7 +406,7 @@ function igLatSpr(){if(igLatSpr.c)return igLatSpr.c;const {w,h,ox,oy}=IGL,c=docu
     fackel:()=>_`Die Fackel ist längst ausgebrannt.`,
     kamm:()=>_`Ein Läusekamm hilft mir hier unten nicht weiter.`,
     seil:()=>(igS().irrEb||1)===1&&igS().irr>=IG_STEPS.length?_`Mit dem Seil räume ich keine Steine weg.`:dunkel()?_`Im Dunkeln weiss ich nicht einmal, wo ich das Seil festmachen soll.`:_`Hier gibt es nichts, wo ich das Seil festmachen könnte.`};
-  for(const k in IGU){const alt=USE_ON[k];const f=(t,e)=>{if(scene==='irrgang'&&k==='seil'&&igSeilFehlt()&&!GI.anim&&!busy){GI.seil=true;igAufgabe();return true}if(scene==='irrgang'){say(me_(),IGU[k]());return true}return alt?alt(t,e):false};if(!alt)f.nur='irrgang';USE_ON[k]=f}
+  for(const k in IGU){const alt=USE_ON[k];const f=(t,e)=>{if(scene==='irrgang'&&k==='seil'&&igSeilFehlt()&&!GI.anim&&!busy){if(t==='Eisenhaken')igSeilFest();else say(me_(),_`Hier hält das Seil nicht. Ich brauche etwas, woran ich es festmachen kann.`);return true}if(scene==='irrgang'){say(me_(),IGU[k]());return true}return alt?alt(t,e):false};if(!alt)f.nur='irrgang';USE_ON[k]=f}
   const lo=USE_ON.lotion;USE_ON.lotion=(t,e)=>{if(scene==='irrgang'&&!(igOelSoll()===0&&!igS().irrNachgef)){say(me_(),igS().irrNachgef?_`Die Flasche ist leer. Die Lotion brennt jetzt in meiner Laterne.`:_`Die Laterne brennt noch. Die Lotion spare ich mir auf.`);return true}return lo(t,e)}})();
 
 // Gotisches Kreuzrippengewölbe über der Krypta: Höhe (Wand = 1) und Farbe mit Rippen und Schlusssteinen
@@ -552,7 +552,6 @@ function igSargZeichnen(SARG,D,pos,fx,fy,VW,VH,tf,hz,zb,licht,_x,ton){if(!SARG.l
   return ZP}
 
 // Spitzhacke: am Ende des 3D-Labyrinths gegen die Decke, dann Finale in der Kirche
-if(typeof pix==='function')ICON.seil=pix(12,12,R=>{for(const [x,y,w] of [[3,2,6],[1,3,10],[0,4,2],[10,4,2],[0,5,2],[10,5,2],[1,6,10],[3,7,6]])R(x,y,w,1,'#8a6a34');R(3,4,6,2,'#b08a4a');R(4,4,4,1,'#d0aa64');R(2,8,8,1,'#b08a4a');R(9,8,1,3,'#8a6a34');R(9,10,2,1,'#6a4e28')});
 if(typeof pix==='function')ICON.spitzhacke=pix(12,12,R=>{R(5,3,2,9,'#7a5234');R(6,3,1,9,'#9a6c44');R(1,1,10,2,'#8a8f98');R(1,1,10,1,'#c0c6d0');R(0,2,2,2,'#6a6e76');R(10,2,2,2,'#6a6e76');R(5,0,2,4,'#5a5e66')});
 if(typeof USE_ON!=='undefined')USE_ON.spitzhacke=Object.assign(()=>{if(scene!=='irrgang')return false;const s=igS();
   if(s.irrEb===3&&s.irr>=IG_STEPS.length){GI.hack=performance.now();if(typeof splay==='function')try{splay('leiter',.6)}catch(e){}say(me_(),_`Ich schlage mit der Spitzhacke gegen die Decke, genau dort, wo das Licht hereinfällt...`);setTimeout(()=>{if(scene==='irrgang'){GI.hack=0;go('kirche')}},1800);return true}

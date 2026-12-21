@@ -6786,5 +6786,29 @@
 "Die Mönche haben hier acht Kammern A bis H angelegt. Gegenüberliegende Gänge sind parallel und gleich lang. Du stehst in A. Weiter geht es bei K, genau in der Mitte des Gangs von {0} nach {1}. Der Vektor {2} zeigt schräg über eine Fläche, von {3} nach {4}. Drücke den Vektor {5} durch {6}, {7} und {8} aus.": [
 "Here the monks laid out eight chambers, A to H. Opposite tunnels are parallel and equally long. You are standing in A. The way on is at K, exactly in the middle of the tunnel from {0} to {1}. The vector {2} runs diagonally across a face, from {3} to {4}. Express the vector {5} in terms of {6}, {7} and {8}.",
 "Qui i monaci hanno scavato otto camere, da A a H. I cunicoli opposti sono paralleli e della stessa lunghezza. Ti trovi in A. Si prosegue da K, esattamente a metà del cunicolo da {0} a {1}. Il vettore {2} attraversa in diagonale una faccia, da {3} a {4}. Esprimi il vettore {5} mediante {6}, {7} e {8}."
+],
+"Hinter K fällt der Schacht steil ab. Ohne Sicherung ist der Abstieg zu gefährlich. In der Wand neben dem Schacht steckt ein alter Eisenhaken.": [
+"Behind K the shaft drops steeply. Without a safety line the descent is too dangerous. An old iron hook is stuck in the wall next to the shaft.",
+"Dopo K il pozzo scende ripido. Senza assicurarti, calarti è troppo pericoloso. Nella parete accanto al pozzo è piantato un vecchio gancio di ferro."
+],
+"Das Seil hängt fest am Haken und reicht hinab in den Schacht. Es ist 3 Einheiten lang und reicht genau bis zur nächsten Kammer L, die 2 Einheiten tiefer liegt als K.": [
+"The rope is tied firmly to the hook and hangs down into the shaft. It is 3 units long and reaches exactly to the next chamber L, which lies 2 units lower than K.",
+"La corda è legata bene al gancio e pende nel pozzo. È lunga 3 unità e arriva esattamente alla camera successiva L, che si trova 2 unità più in basso di K."
+],
+"Das Seil sitzt fest.": [
+"The rope is tight.",
+"La corda tiene."
+],
+"Ein alter Eisenhaken. Er sitzt bombenfest im Fels. Daran könnte ich mich sichern.": [
+"An old iron hook. It sits rock solid in the wall. I could secure myself to it.",
+"Un vecchio gancio di ferro. È ben piantato nella roccia. Potrei assicurarmi lì."
+],
+"Hier hält das Seil nicht. Ich brauche etwas, woran ich es festmachen kann.": [
+"The rope won't hold here. I need something to fasten it to.",
+"Qui la corda non tiene. Mi serve qualcosa a cui fissarla."
+],
+"Eisenhaken": [
+"Iron hook",
+"Gancio di ferro"
 ]
 }
