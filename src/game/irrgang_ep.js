@@ -438,10 +438,18 @@ function igKrObjekte(s){const G=igKrGeo();if(!G)return null;const key=igKrGeo.k+
   const piers=[G.Pc,G.Qc,G.Rc].map(c=>({c,k:fasc(c),top:1})),E=G.Ec;  // die vierte Säule liegt ganz unter den Trümmern
   let sd=(s.irrSeed||7)*7+13;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
   // Trümmerfeld über einen grossen Teil der Krypta: Mitte zwischen der vierten Säule und der Kryptamitte, damit man den Standort der Säule nicht sieht
-  const KMx=G.Pc[0]+(G.U[0]+G.V[0])/2,KMy=G.Pc[1]+(G.U[1]+G.V[1])/2,dKM=Math.hypot(KMx-E[0],KMy-E[1])||1,RH0=Math.min(1.9,.6*Math.min(G.LU,G.LV)+.35),sh=Math.min(.45,.55*RH0/dKM),hcx=E[0]+(KMx-E[0])*sh,hcy=E[1]+(KMy-E[1])*sh,dS=Math.hypot(IG_N.D[0]-hcx,IG_N.D[1]-hcy),RH=Math.max(.3,Math.min(RH0,(dS-.7)/1.3)),ph=rnd()*6.28,hm=(x,y)=>{const ddx=x-hcx,ddy=y-hcy,d=Math.hypot(ddx,ddy);if(d>RH*1.3)return 0;const th=Math.atan2(ddy,ddx),R=RH*(1+.16*Math.sin(3*th+ph)+.09*Math.sin(7*th+2*ph)),q=1-d/R;return q<=0?0:(.22+.1*RH)*Math.pow(q,1.1)+.025*Math.sin(x*23+y*17)*q};  // flach, damit der Blick über das Feld geht
+  const KMx=G.Pc[0]+(G.U[0]+G.V[0])/2,KMy=G.Pc[1]+(G.U[1]+G.V[1])/2,dKM=Math.hypot(KMx-E[0],KMy-E[1])||1,RH0=Math.min(1.9,.6*Math.min(G.LU,G.LV)+.35),sh=Math.min(.45,.55*RH0/dKM),hcx=E[0]+(KMx-E[0])*sh,hcy=E[1]+(KMy-E[1])*sh,dS=Math.hypot(IG_N.D[0]-hcx,IG_N.D[1]-hcy),RH=Math.max(.3,Math.min(RH0,(dS-.7)/1.3)),ph=rnd()*6.28;
+  // hoher Berg in der Ecke der vierten Säule bis unter das Gewölbe, dazu flacher Schutt über einen grossen Teil der Krypta
+  const tcx=E[0]+(IG_N.E[0]-E[0])*.25,tcy=E[1]+(IG_N.E[1]-E[1])*.25,dT=Math.hypot(IG_N.D[0]-tcx,IG_N.D[1]-tcy),RT=Math.max(.3,Math.min(1.05,.32*Math.min(G.LU,G.LV)+.35,(dT-.6)/1.35)),
+    hT=(x,y)=>{const ddx=x-tcx,ddy=y-tcy,d=Math.hypot(ddx,ddy);if(d>RT*1.3)return 0;const th=Math.atan2(ddy,ddx),R=RT*(1+.16*Math.sin(3*th+ph)+.09*Math.sin(7*th+2*ph)),q=1-d/R;return q<=0?0:(.62+.32*RT)*Math.pow(q,1.15)+.035*Math.sin(x*23+y*17)*q},
+    hF=(x,y)=>{const ddx=x-hcx,ddy=y-hcy,d=Math.hypot(ddx,ddy);if(d>RH*1.3)return 0;const th=Math.atan2(ddy,ddx),R=RH*(1+.16*Math.sin(3*th+ph)+.09*Math.sin(7*th+2*ph)),q=1-d/R;return q<=0?0:.16*Math.pow(q,.9)+.02*Math.sin(x*23+y*17)*q},
+    hm=(x,y)=>Math.max(hT(x,y),hF(x,y));
   const box=[],cols=[[132,120,102],[118,108,92],[142,130,110],[106,96,82],[124,112,94]];
-  for(let i=0,nS=Math.min(190,Math.round(80*Math.max(1,(RH/.8)**2)));i<nS;i++){const r=Math.pow(rnd(),.7)*RH,a=rnd()*6.283,x=hcx+Math.cos(a)*r,y=hcy+Math.sin(a)*r;if(!igInPoly([x,y],IG_SEE,.15))continue;
-    const sz=(.035+.075*rnd()*(1.2-r*.4))*(rnd()<.08?1.8:1),hp=hm(x,y),z1=Math.min(1.05,hp+sz*(.15+.35*rnd())),z0=Math.max(0,z1-sz*(.7+.5*rnd())),ro=rnd()*3.14,u=[Math.cos(ro),Math.sin(ro)];
+  for(let i=0;i<46;i++){const r=Math.pow(rnd(),.7)*RT,a=rnd()*6.283,x=tcx+Math.cos(a)*r,y=tcy+Math.sin(a)*r;if(!igInPoly([x,y],IG_SEE,.15))continue;
+    const sz=(.07+.2*rnd()*(1.2-r*.5))*Math.min(1,RT+.15),hp=hm(x,y),z1=Math.min(1.05,hp+sz*(.15+.35*rnd())),z0=Math.max(0,z1-sz*(.7+.5*rnd())),ro=rnd()*3.14,u=[Math.cos(ro),Math.sin(ro)];
+    box.push({c:[x,y],u,w:[-u[1],u[0]],hl:sz*(.7+.6*rnd()),hw:sz*(.45+.4*rnd()),z0,z1,col:cols[i%5]})}
+  for(let i=0,nS=Math.min(150,Math.round(60*Math.max(1,(RH/.8)**2)));i<nS;i++){const r=Math.pow(rnd(),.6)*RH,a=rnd()*6.283,x=hcx+Math.cos(a)*r,y=hcy+Math.sin(a)*r;if(!igInPoly([x,y],IG_SEE,.15)||hT(x,y)>.2)continue;
+    const sz=(.035+.07*rnd())*(rnd()<.1?1.8:1),hp=hm(x,y),z1=Math.min(1.05,hp+sz*(.15+.35*rnd())),z0=Math.max(0,z1-sz*(.7+.5*rnd())),ro=rnd()*3.14,u=[Math.cos(ro),Math.sin(ro)];
     box.push({c:[x,y],u,w:[-u[1],u[0]],hl:sz*(.7+.6*rnd()),hw:sz*(.45+.4*rnd()),z0,z1,col:cols[i%5]})}
   {const a=rnd()*6.283,r=RH*.7,x=hcx+Math.cos(a)*r,y=hcy+Math.sin(a)*r,u=[Math.cos(a+1.2),Math.sin(a+1.2)];if(igInPoly([x,y],IG_SEE,.3))box.push({c:[x,y],u,w:[-u[1],u[0]],hl:.36,hw:.11,z0:0,z1:.22,col:[164,152,130],trommel:true})}
   for(let i=0;i<16;i++){const r=RH+rnd()*.8,a=rnd()*6.283,x=hcx+Math.cos(a)*r,y=hcy+Math.sin(a)*r;if(!igInPoly([x,y],IG_SEE,.1))continue;const sz=.035+.05*rnd(),ro=rnd()*3,u=[Math.cos(ro),Math.sin(ro)];box.push({c:[x,y],u,w:[-u[1],u[0]],hl:sz,hw:sz*.7,z0:0,z1:sz*.8,col:cols[i%4]})}
