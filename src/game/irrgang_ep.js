@@ -438,10 +438,10 @@ function igKrObjekte(s){const G=igKrGeo();if(!G)return null;const key=igKrGeo.k+
   const piers=[G.Pc,G.Qc,G.Rc].map(c=>({c,k:fasc(c),top:1})),E=G.Ec;  // die vierte Säule liegt ganz unter den Trümmern
   let sd=(s.irrSeed||7)*7+13;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
   // Trümmerfeld über einen grossen Teil der Krypta: Mitte zwischen der vierten Säule und der Kryptamitte, damit man den Standort der Säule nicht sieht
-  const KMx=G.Pc[0]+(G.U[0]+G.V[0])/2,KMy=G.Pc[1]+(G.U[1]+G.V[1])/2,dKM=Math.hypot(KMx-E[0],KMy-E[1])||1,RH0=Math.min(1.9,.6*Math.min(G.LU,G.LV)+.35),sh=Math.min(.45,.55*RH0/dKM),hcx=E[0]+(KMx-E[0])*sh,hcy=E[1]+(KMy-E[1])*sh,dS=Math.hypot(IG_N.D[0]-hcx,IG_N.D[1]-hcy),RH=Math.max(.3,Math.min(RH0,(dS-.7)/1.3)),ph=rnd()*6.28,hm=(x,y)=>{const ddx=x-hcx,ddy=y-hcy,d=Math.hypot(ddx,ddy);if(d>RH*1.3)return 0;const th=Math.atan2(ddy,ddx),R=RH*(1+.16*Math.sin(3*th+ph)+.09*Math.sin(7*th+2*ph)),q=1-d/R;return q<=0?0:(.45+.3*RH)*Math.pow(q,1.25)+.035*Math.sin(x*23+y*17)*q};
+  const KMx=G.Pc[0]+(G.U[0]+G.V[0])/2,KMy=G.Pc[1]+(G.U[1]+G.V[1])/2,dKM=Math.hypot(KMx-E[0],KMy-E[1])||1,RH0=Math.min(1.9,.6*Math.min(G.LU,G.LV)+.35),sh=Math.min(.45,.55*RH0/dKM),hcx=E[0]+(KMx-E[0])*sh,hcy=E[1]+(KMy-E[1])*sh,dS=Math.hypot(IG_N.D[0]-hcx,IG_N.D[1]-hcy),RH=Math.max(.3,Math.min(RH0,(dS-.7)/1.3)),ph=rnd()*6.28,hm=(x,y)=>{const ddx=x-hcx,ddy=y-hcy,d=Math.hypot(ddx,ddy);if(d>RH*1.3)return 0;const th=Math.atan2(ddy,ddx),R=RH*(1+.16*Math.sin(3*th+ph)+.09*Math.sin(7*th+2*ph)),q=1-d/R;return q<=0?0:(.22+.1*RH)*Math.pow(q,1.1)+.025*Math.sin(x*23+y*17)*q};  // flach, damit der Blick über das Feld geht
   const box=[],cols=[[132,120,102],[118,108,92],[142,130,110],[106,96,82],[124,112,94]];
-  for(let i=0,nS=Math.min(120,Math.round(46*Math.max(1,(RH/.8)**2)));i<nS;i++){const r=Math.pow(rnd(),.7)*RH,a=rnd()*6.283,x=hcx+Math.cos(a)*r,y=hcy+Math.sin(a)*r;if(!igInPoly([x,y],IG_SEE,.15))continue;
-    const sz=(.07+.2*rnd()*(1.2-r*.5))*Math.min(1,RH+.15),hp=hm(x,y),z1=Math.min(1.05,hp+sz*(.15+.35*rnd())),z0=Math.max(0,z1-sz*(.7+.5*rnd())),ro=rnd()*3.14,u=[Math.cos(ro),Math.sin(ro)];
+  for(let i=0,nS=Math.min(190,Math.round(80*Math.max(1,(RH/.8)**2)));i<nS;i++){const r=Math.pow(rnd(),.7)*RH,a=rnd()*6.283,x=hcx+Math.cos(a)*r,y=hcy+Math.sin(a)*r;if(!igInPoly([x,y],IG_SEE,.15))continue;
+    const sz=(.035+.075*rnd()*(1.2-r*.4))*(rnd()<.08?1.8:1),hp=hm(x,y),z1=Math.min(1.05,hp+sz*(.15+.35*rnd())),z0=Math.max(0,z1-sz*(.7+.5*rnd())),ro=rnd()*3.14,u=[Math.cos(ro),Math.sin(ro)];
     box.push({c:[x,y],u,w:[-u[1],u[0]],hl:sz*(.7+.6*rnd()),hw:sz*(.45+.4*rnd()),z0,z1,col:cols[i%5]})}
   {const a=rnd()*6.283,r=RH*.7,x=hcx+Math.cos(a)*r,y=hcy+Math.sin(a)*r,u=[Math.cos(a+1.2),Math.sin(a+1.2)];if(igInPoly([x,y],IG_SEE,.3))box.push({c:[x,y],u,w:[-u[1],u[0]],hl:.36,hw:.11,z0:0,z1:.22,col:[164,152,130],trommel:true})}
   for(let i=0;i<16;i++){const r=RH+rnd()*.8,a=rnd()*6.283,x=hcx+Math.cos(a)*r,y=hcy+Math.sin(a)*r;if(!igInPoly([x,y],IG_SEE,.1))continue;const sz=.035+.05*rnd(),ro=rnd()*3,u=[Math.cos(ro),Math.sin(ro)];box.push({c:[x,y],u,w:[-u[1],u[0]],hl:sz,hw:sz*.7,z0:0,z1:sz*.8,col:cols[i%4]})}
@@ -555,17 +555,18 @@ function igSargZeichnen(SARG,D,pos,fx,fy,VW,VH,tf,hz,zb,licht,_x,ton){if(!SARG.l
 // Spitzhacke: am Ende des 3D-Labyrinths gegen die Decke, dann Finale in der Kirche
 if(typeof pix==='function')ICON.spitzhacke=pix(12,12,R=>{R(5,3,2,9,'#7a5234');R(6,3,1,9,'#9a6c44');R(1,1,10,2,'#8a8f98');R(1,1,10,1,'#c0c6d0');R(0,2,2,2,'#6a6e76');R(10,2,2,2,'#6a6e76');R(5,0,2,4,'#5a5e66')});
 // Drei Schläge mit Ton (Krypta und Decke unter der Kirche), am Ende ist alles im Staub verschwunden und fn läuft
-function igSchlagen(fn){busy=true;IGDIG={t0:performance.now(),lv:0,hits:[.6,1.7,2.8]};
+function igSchlagen(fn,nur1){busy=true;IGDIG={t0:performance.now(),lv:0,hits:[.6,1.7,2.8]};
+  if(nur1){setTimeout(()=>{if(scene!=='irrgang')return;IGDIG.lv=1;if(typeof splay==='function')try{splay('steine',.45,1.3)}catch(e){}},600);setTimeout(()=>{busy=false;IGDIG={t0:0,lv:0,hits:[.6,1.7,2.8]};if(scene==='irrgang')fn()},950);return}
   IGDIG.hits.forEach((h,k)=>setTimeout(()=>{if(scene!=='irrgang')return;IGDIG.lv=k+1;if(typeof splay==='function')try{splay('steine',.45+.2*k,[1.3,1.1,.85][k])}catch(e){}},h*1000));
   setTimeout(()=>{busy=false;IGDIG={t0:0,lv:0,hits:[.6,1.7,2.8]};if(scene==='irrgang')fn()},4300)}
 if(typeof USE_ON!=='undefined')USE_ON.spitzhacke=Object.assign(()=>{if(scene!=='irrgang')return false;const s=igS();
   // Decke über T: herangehen, hinaufschauen, drei Schläge wie in der Krypta, dann durch den Staub in die Kirche
   if(s.irrEb===3&&s.irr>=IG_STEPS.length){if(IGDIG.t0||busy||GI.anim)return true;busy=true;['dWho','dTxt','dOpts'].forEach(i=>{const el=$(i);if(el)el.innerHTML=''});
     const T=IG_N.T,N=IG_N[IG_STEPS[IG_STEPS.length-1].at],a=GI.pos.slice(),D=Math.hypot(N[0]-T[0],N[1]-T[1])||1,b=[T[0]+(N[0]-T[0])/D*.66,T[1]+(N[1]-T[1])/D*.66,T[2]],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
-    const los=()=>{GI.blick=Math.atan2(T[1]-GI.pos[1],T[0]-GI.pos[0]);GI.hoch=true;setTimeout(()=>{if(scene==='irrgang')igSchlagen(()=>{KIRCHE_NEU=true;go('kirche')});else busy=false},1100)};
+    const los=()=>{GI.blick=Math.atan2(T[1]-GI.pos[1],T[0]-GI.pos[0]);GI.hoch=true;setTimeout(()=>{if(scene==='irrgang')igSchlagen(()=>{KIRCHE_NEU=true;KIRCHE_SOFORT=true;go('kirche')},true);else busy=false},1100)};
     if(L>.15){GI.anim={a,b,t0:performance.now(),d:700+L*700,cb:()=>{GI.pos=b;los()}}}else{GI.pos=b;los()}return true}
   if((s.irrEb||1)===1&&s.irr>=IG_STEPS.length&&IG_SEE){if(IGDIG.t0||busy)return true;const O=igKrObjekte(s);busy=true;['dWho','dTxt','dOpts'].forEach(i=>{const el=$(i);if(el)el.innerHTML=''});
-    const a=GI.pos.slice(),hc=O?O.dig:IG_N.E,L=Math.hypot(hc[0]-a[0],hc[1]-a[1])||1,d0=Math.min(L,.8),b=[hc[0]-(hc[0]-a[0])/L*d0,hc[1]-(hc[1]-a[1])/L*d0,a[2]||0];
+    const a=GI.pos.slice(),hc=O?O.dig:IG_N.E,L=Math.hypot(hc[0]-a[0],hc[1]-a[1])||1;let d0=Math.min(L,.8);if(O){const ux=(hc[0]-a[0])/L,uy=(hc[1]-a[1])/L,ox=a[0]-O.hc[0],oy=a[1]-O.hc[1],Rr=O.rh*1.15+.2,bb=ox*ux+oy*uy,cc=ox*ox+oy*oy-Rr*Rr,di=bb*bb-cc;let t=0;if(cc>0&&di>0)t=Math.max(0,-bb-Math.sqrt(di));d0=Math.max(.8,L-t)}const b=[hc[0]-(hc[0]-a[0])/L*d0,hc[1]-(hc[1]-a[1])/L*d0,a[2]||0];  // nur bis an den Rand des Trümmerfelds, dann Blick zur Grabstelle
     const los=()=>{GI.blick=Math.atan2(hc[1]-GI.pos[1],hc[0]-GI.pos[0]);igSchlagen(()=>{IGSTAUB=1;IGSTAUBT=0;IGSTAUBL=0;s.irrEb=3;s.irr=0;s.irrSeed=0;s.irrSchacht=true;save();go('irrgang')})};
     if(L-d0>.15){GI.anim={a,b,t0:performance.now(),d:Math.min(2200,(L-d0)*650),cb:()=>{GI.pos=b;GI.anim=null;los()}}}else los();return true}
   say(me_(),s.irrEb===3?_`Hier ist überall fester Fels. Ich weiss nicht, wo ich hacken soll.`:_`Mit der Spitzhacke komme ich hier nicht weiter.`);return true},{nur:'irrgang'});
