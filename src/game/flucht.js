@@ -220,7 +220,9 @@ if(FLUCHT_ON)USE_ON.laterne=k=>{const s=S();if(scene==='geheimgang'){if(s.gangLi
   say(me_(),_`Es ist hell genug. Die Laterne brauche ich hier nicht.`);return true};
 // Logbuch: eigenes Kapitel für die Inschriften
 const LOG_EXTRA=()=>{const s=S();if(!FLUCHT_ON||!(s.verhaftet||s.flucht))return[];
-  return[{k:'flucht',t:_`Kapitel 6 · Kerker: Die Inschriften`,topic:_`Lineare Gleichungssysteme`,open:!!s.verhaftet,done:!!s.gangOffen,n:Math.min(s.flucht||0,FLUCHT_ZIEL),z:FLUCHT_ZIEL,rew:_`Geheimgang`,go:s.brutusWeg?'zelle':'gefaengnis',hk:''}]};
+  return[{k:'flucht',t:_`Kapitel 6 · Kerker: Die Inschriften`,topic:_`Lineare Gleichungssysteme`,open:!!s.verhaftet,done:!!s.gangOffen,n:Math.min(s.flucht||0,FLUCHT_ZIEL),z:FLUCHT_ZIEL,rew:_`Geheimgang`,go:s.brutusWeg?'zelle':'gefaengnis',hk:''}].concat(s.irrFrei?[{k:'irr',t:_`Kapitel 7 · Stollen: Der Irrgang`,topic:_`Vektoren in der Ebene und im Raum`,open:true,done:true,n:12,z:12,rew:_`Weg aus dem Gefängnis`,go:'irrgang',hk:'',ueb:[[1,_`Üben in der Ebene (2D)`],[3,_`Üben im Raum (3D)`]]}]:[])};
+// Aus dem Logbuch zurück in die Zelle: Übung direkt anbieten
+function fluchtEinladen(){say(me_(),_`Die Inschriften an der Wand. Hier kann ich weiter üben, wenn ich will.`,[[_`Weiter üben`,fluchtUeben]])}
 // Kerker erweitern (nur Testlauf): Silas hat keine Rolle, das Skelett zeigt auf die Kritzeleien, nach Brutus' Flucht kann man die Zelle erkunden
 if(FLUCHT_ON){
   const enterK=ENTER.gefaengnis;ENTER.gefaengnis=function(){enterK();const s=S();if(!s)return;

@@ -561,7 +561,7 @@ if(typeof USE_ON!=='undefined')USE_ON.spitzhacke=Object.assign(()=>{if(scene!=='
   // Decke über T: herangehen, hinaufschauen, drei Schläge wie in der Krypta, dann durch den Staub in die Kirche
   if(s.irrEb===3&&s.irr>=IG_STEPS.length){if(IGDIG.t0||busy||GI.anim)return true;busy=true;['dWho','dTxt','dOpts'].forEach(i=>{const el=$(i);if(el)el.innerHTML=''});
     const T=IG_N.T,N=IG_N[IG_STEPS[IG_STEPS.length-1].at],a=GI.pos.slice(),D=Math.hypot(N[0]-T[0],N[1]-T[1])||1,b=[T[0]+(N[0]-T[0])/D*.66,T[1]+(N[1]-T[1])/D*.66,T[2]],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
-    const los=()=>{GI.blick=Math.atan2(T[1]-GI.pos[1],T[0]-GI.pos[0]);GI.hoch=true;setTimeout(()=>{if(scene==='irrgang')igSchlagen(()=>go('kirche'));else busy=false},1100)};
+    const los=()=>{GI.blick=Math.atan2(T[1]-GI.pos[1],T[0]-GI.pos[0]);GI.hoch=true;setTimeout(()=>{if(scene==='irrgang')igSchlagen(()=>{KIRCHE_NEU=true;go('kirche')});else busy=false},1100)};
     if(L>.15){GI.anim={a,b,t0:performance.now(),d:700+L*700,cb:()=>{GI.pos=b;los()}}}else{GI.pos=b;los()}return true}
   if((s.irrEb||1)===1&&s.irr>=IG_STEPS.length&&IG_SEE){if(IGDIG.t0||busy)return true;const O=igKrObjekte(s);busy=true;['dWho','dTxt','dOpts'].forEach(i=>{const el=$(i);if(el)el.innerHTML=''});
     const a=GI.pos.slice(),hc=O?O.hc:IG_N.E,L=Math.hypot(hc[0]-a[0],hc[1]-a[1])||1,d0=Math.min(L,(O?O.rh:.8)*.75+.45),b=[hc[0]-(hc[0]-a[0])/L*d0,hc[1]-(hc[1]-a[1])/L*d0,a[2]||0];

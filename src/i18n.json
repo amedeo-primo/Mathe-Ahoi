@@ -5923,9 +5923,9 @@
 "<p class=\"verdict no\">Enter all components.</p>",
 "<p class=\"verdict no\">Inserisci tutte le componenti.</p>"
 ],
-"<p class=\"verdict ok\">Richtig! Der Gang führt dich weiter.</p>": [
-"<p class=\"verdict ok\">Correct! The tunnel leads you on.</p>",
-"<p class=\"verdict ok\">Giusto! Il cunicolo ti porta avanti.</p>"
+"<p class=\"verdict ok\">Richtig! Der Gang führt dich weiter. +1 Dublone.</p>": [
+"<p class=\"verdict ok\">Correct! The tunnel leads you on. +1 doubloon.</p>",
+"<p class=\"verdict ok\">Giusto! Il cunicolo ti porta avanti. +1 doblone.</p>"
 ],
 "Ein kühler Luftzug... und dort vorne: Tageslicht! Du hast den Weg durch den Irrgang gefunden.": [
 "A cool draught... and up ahead: daylight! You have found your way through the maze.",
@@ -6842,5 +6842,29 @@
 "Vor dir fällt Licht durch einen Spalt T in der Decke. Für {0} und {1} gilt {2} = 2·{3}.": [
 "In front of you light falls through a gap T in the ceiling. For {0} and {1} it holds that {2} = 2·{3}.",
 "Davanti a te entra luce da una crepa T nel soffitto. Per {0} e {1} vale {2} = 2·{3}."
+],
+"<b>Geschafft!</b> Im Logbuch kannst du alle Kapitel weiter üben.": [
+"<b>You made it!</b> In the logbook you can keep practising all chapters.",
+"<b>Ce l'hai fatta!</b> Nel diario di bordo puoi continuare ad allenarti in tutti i capitoli."
+],
+"Kapitel 7 · Stollen: Der Irrgang": [
+"Chapter 7 · Tunnels: The Maze",
+"Capitolo 7 · Cunicoli: il labirinto"
+],
+"Vektoren in der Ebene und im Raum": [
+"Vectors in the plane and in space",
+"Vettori nel piano e nello spazio"
+],
+"Weg aus dem Gefängnis": [
+"Way out of the prison",
+"Via d'uscita dalla prigione"
+],
+"Üben in der Ebene (2D)": [
+"Practise in the plane (2D)",
+"Allenati nel piano (2D)"
+],
+"Üben im Raum (3D)": [
+"Practise in space (3D)",
+"Allenati nello spazio (3D)"
 ]
 }
