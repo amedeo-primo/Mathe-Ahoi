@@ -21,18 +21,15 @@ function igGen3(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pi
     const tl=try_(120,()=>{const v=nz3(-3,3,-1,2);if(!ok3(v))return null;const C=add(N.L,v);if(!inB(C)||!far(C))return null;const d=[3*pick([1,-1,2,-2]),3*pick([1,-1,2,-2]),3*pick([1,-1])],U=sub(C,[2*d[0]/3,2*d[1]/3,2*d[2]/3]),W=add(U,d);if(!inB(U)||!inB(W))return null;return{v,C,U,W}});if(!tl)continue;N.M=tl.C;
     // 5: Kollinear: Lichtstrahl durch K und L bis zur Wand x = c bzw. y = c
     const kl=try_(160,()=>{const v=nz3(-3,3,-1,2);if(!ok3(v))return null;const D=add(N.M,v);if(!inB(D)||!far(D))return null;const ax=ri(0,1),w=nz3(-2,2,-1,1),t1=pick([2,3]),K=sub(D,[w[0]*t1,w[1]*t1,w[2]*t1]),L=add(K,w);if(!inB(K)||!inB(L))return null;return{v,D,ax,K,L,c:D[ax]}});if(!kl)continue;N.N=kl.D;
-    // 6: Zahlenschloss r, s, t
-    const bs=try_(200,()=>{const ba=nz3(-2,2,-1,1),bb=nz3(-2,2,-1,1),bc=nz3(-2,2,-1,1),det=ba[0]*(bb[1]*bc[2]-bb[2]*bc[1])-ba[1]*(bb[0]*bc[2]-bb[2]*bc[0])+ba[2]*(bb[0]*bc[1]-bb[1]*bc[0]);if(Math.abs(det)<2)return null;
-      const rst=[pick([1,-1,2,-2]),pick([1,-1,2,-2]),pick([1,-1,2])],v=[0,1,2].map(i=>rst[0]*ba[i]+rst[1]*bb[i]+rst[2]*bc[i]);if(!ok3(v)||!inB(add(N.N,v))||!far(add(N.N,v)))return null;return{ba,bb,bc,rst,v}});if(!bs)continue;N.R=add(N.N,bs.v);
-    // 7: Ausgang T unter der Grabplatte, mit Bedingung
-    const bd=try_(200,()=>{const v=nz3(-3,3,1,2);if(!ok3(v))return null;const T=add(N.R,v);if(!inB(T)||!far(T))return null;const art=ri(0,2);
+    // 6: Ausgang T unter der Grabplatte, mit Bedingung
+    const bd=try_(200,()=>{const v=nz3(-3,3,1,2);if(!ok3(v))return null;const T=add(N.N,v);if(!inB(T)||!far(T))return null;const art=ri(0,2);
       if(art===0){for(let k=0;k<40;k++){const F=[ri(-6,6),ri(-6,6),ri(0,6)];if(d2(F,T)<4)continue;const Gs=[];for(let x=-6;x<=6;x++)for(let y=-6;y<=6;y++)for(let z=0;z<=6;z++){const G=[x,y,z];if(x!==F[0]&&d2(G,T)===d2(F,T)&&d2(G,F)>=9)Gs.push(G)}if(Gs.length)return{v,T,art,F,G:pick(Gs)}}return null}
       if(art===1){for(let k=0;k<200;k++){const F=[ri(-6,6),ri(-6,6),ri(0,6)];const r=Math.sqrt(d2(F,T));if(F[0]===T[0]||Math.abs(r-Math.round(r))>1e-9||r<3||r>8)continue;return{v,T,art,F,r:Math.round(r),gross:T[0]>F[0]}}return null}
       const G=[ri(-6,6),ri(-6,6),ri(0,6)],F=[2*G[0]-T[0],2*G[1]-T[1],2*G[2]-T[2]];if(!inB(F)||d2(G,T)<4)return null;return{v,T,art,F,G}});if(!bd)continue;N.T=bd.T;
     const spk=k=>'ABCDEFGHK'.includes(k),keys=Object.keys(N);let ok=true;for(let i=0;i<keys.length&&ok;i++)for(let j=i+1;j<keys.length;j++){if(spk(keys[i])&&spk(keys[j])||keys[i]+keys[j]==='KL')continue;const d=sub(N[keys[i]],N[keys[j]]);if(len(d)<2||Math.hypot(d[0],d[1])<1.5&&Math.abs(d[2])<2){ok=false;break}}if(!ok)continue;
-    const SEG=[['S','A'],...SP.seg,['K','L'],['L','M'],['M','N'],['N','R'],['R','T']],spk2=sg=>spk(sg[0])&&spk(sg[1]);
+    const SEG=[['S','A'],...SP.seg,['K','L'],['L','M'],['M','N'],['N','T']],spk2=sg=>spk(sg[0])&&spk(sg[1]);
     for(let i=0;i<SEG.length&&ok;i++)for(let j=i+1;j<SEG.length;j++){const [p,q]=SEG[i],[r,t]=SEG[j];if(p===r||p===t||q===r||q===t||spk2(SEG[i])&&spk2(SEG[j]))continue;if(segD(N[p],N[q],N[r],N[t])<1.15){ok=false;break}}if(!ok)continue;
-    let nd=0;for(const von of ['S','L','M','N','R']){let got=false;for(let t2=0;t2<40&&!got;t2++){const d=nz3(-3,3,-1,1);if(!ok3(d))continue;const e=add(N[von],d);if(!inB(e))continue;if(Object.values(N).some(pp=>len(sub(pp,e))<2.4))continue;
+    let nd=0;for(const von of ['S','L','M','N']){let got=false;for(let t2=0;t2<40&&!got;t2++){const d=nz3(-3,3,-1,1);if(!ok3(d))continue;const e=add(N[von],d);if(!inB(e))continue;if(Object.values(N).some(pp=>len(sub(pp,e))<2.4))continue;
         let ok2=true;for(const sg of SEG){if(sg[0]===von||sg[1]===von){const o=sg[0]===von?N[sg[1]]:N[sg[0]],w=sub(o,N[von]);if(ang(d,w)<.6){ok2=false;break}continue}if(segD(N[sg[0]],N[sg[1]],N[von],e)<1.15){ok2=false;break}}
         if(!ok2)continue;const nm='X'+(nd++);N[nm]=e;SEG.push([von,nm]);got=true}}
     const show=von=>SEG.map((sg,i)=>[i,sg]).filter(([i,sg])=>sg[0]===von).map(([i])=>[i,'stumpf']);
@@ -42,8 +39,7 @@ function igGen3(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pi
       {at:'K',to:'L',art:'seil3',show:show('K'),dim:3,v:v1},
       {at:'L',to:'M',art:'teilung3',show:show('L'),dim:3,U:tl.U,W:tl.W},
       {at:'M',to:'N',art:'kolli3',show:show('M'),dim:3,K:kl.K,L:kl.L,ax:kl.ax,c:kl.c},
-      {at:'N',to:'R',art:'basis',show:show('N'),dim:3,ba:bs.ba,bb:bs.bb,bc:bs.bc,rst:bs.rst,v:bs.v},
-      {at:'R',to:'T',art:'bedingung3',show:show('R'),dim:3,bd}];
+      {at:'N',to:'T',art:'bedingung3',show:show('N'),dim:3,bd}];
     return true}
   return false}
 // Spat: A ist die erreichte Kammer, ABCD unten, EFGH oben (E über A). Die Pfeile a, b, c liegen auf Kanten, die nicht bei A beginnen.
@@ -76,7 +72,6 @@ function igText3(st){const P3=(n,p)=>`<b>${n}(${igN(p[0])}; ${igN(p[1])}; ${igN(
     return _`Das Seil ist 3 Einheiten lang und reicht genau bis zur nächsten Kammer L, die 2 Einheiten tiefer liegt als K.`+' '+(gr?_`Die y-Komponente des Schachts ist um 1 grösser als die x-Komponente.`:_`Die y-Komponente des Schachts ist um 1 kleiner als die x-Komponente.`)+' '+(pos?_`Die x-Komponente ist positiv.`:_`Die x-Komponente ist negativ.`)+' '+_`Bestimme den Vektor ${igVn('v')} von K nach L.`}
   if(st.art==='teilung3')return _`Der Gang von ${P3('U',st.U)} nach ${P3('W',st.W)} ist eingestürzt. Nach zwei Dritteln des Weges von U nach W weht frische Luft durch ein Loch in der Decke. Dieser Punkt heisst ${igLbl(st.to)}. Berechne die Koordinaten von ${igLbl(st.to)}.`;
   if(st.art==='kolli3')return _`Ein dünner Lichtstrahl fällt durch eine Ritze. Er streift die Punkte ${P3('P',st.K)} und ${P3('Q',st.L)} und läuft geradeaus weiter, bis er die Wand ${st.ax===0?'x':'y'} = ${igN(st.c)} trifft. Dort ist der nächste Durchgang. Mit welchem Vektor gelangst du von ${von} dorthin?`;
-  if(st.art==='basis')return _`Eine alte Gittertür der Mönche mit einem Zahlenschloss aus drei Rädern r, s, t. In den Rahmen geritzt: «Der Gang hinter der Tür führt von ${igLbl(st.at)} bis zur Kammer ${igLbl(st.to)}: ${igVec('v',st.v)}. Es gilt ${igVn('v')} = r·${igVn('a')} + s·${igVn('b')} + t·${igVn('c')} mit ${igVec('a',st.ba)}, ${igVec('b',st.bb)}, ${igVec('c',st.bc)}.» Stelle das Schloss ein.`;
   if(st.art==='bedingung3'){const b=st.bd,T=b.T,kante=_`Über dir liegt der Boden der Kirche. Die Grabplatte T liegt auf der Kante zwischen der Wand y = ${igN(T[1])} und der Decke z = ${igN(T[2])}.`;
     if(b.art===0)return kante+' '+_`Durch zwei Ritzen ${P3('V',b.F)} und ${P3('W',b.G)} fällt Licht. T ist von V und W gleich weit entfernt. Mit welchem Vektor gelangst du von ${von} zur Grabplatte T?`;
     if(b.art===1)return kante+' '+_`T ist genau ${b.r} Einheiten von der Ritze ${P3('V',b.F)} entfernt, und zwar ${b.gross?_`auf der Seite mit dem grösseren x-Wert`:_`auf der Seite mit dem kleineren x-Wert`}. Mit welchem Vektor gelangst du von ${von} zur Grabplatte T?`;
@@ -210,11 +205,6 @@ function igEP3karte(t,s,st,pos,besucht,yaw){IGLB=[];g.setTransform(1,0,0,1,0,0);
 // Spat: Koeffizienten von a, b, c prüfen
 function igPruefenC(r){const st=IG_STEPS[igS().irr];if(!st||GI.anim)return;if(r.every((x,i)=>Math.abs(x-st.koef[i])<1e-9)){igPruefen(igV(st.at,st.to));return}
   const V=st.PF.map(([p,q])=>igV(p,q)),w=[0,1,2].map(j=>r.reduce((t,x,i)=>t+x*V[i][j],0));$('igRes').innerHTML=_`<p class="verdict no">Dieser Vektor führt nicht nach K.</p>`;igPruefen(w.some(x=>x)?w:[1,1,0],true)}
-// Zahlenschloss prüfen
-function igPruefenB(r){const s=igS(),st=IG_STEPS[s.irr];if(!st||GI.anim)return;const ok=r.every((x,i)=>Math.abs(x-st.rst[i])<1e-9);
-  if(ok){$('igRes').innerHTML=_`<p class="verdict ok">Klick! Das Schloss springt auf.</p>`;igPruefen(st.v.slice())}
-  else{$('igRes').innerHTML=_`<p class="verdict no">Das Schloss klemmt.</p>`;const w=[0,1,2].map(i=>r[0]*st.ba[i]+r[1]*st.bb[i]+r[2]*st.bc[i]);igPruefen(w.every(isFinite)?w:[1,1,0],true)}}
-
 // Loculi wie in den Katakomben: zwei Reihen Grabnischen in der Tuffwand, manche offen mit Knochen, manche verschlossen
 function igLoculi(u,v,base,d){const cell=Math.floor(u),fu=u-cell,row=v<.47?0:1,v0=row?.58:.2,v1=row?.76:.38;if(v<v0-.03||v>v1+.03)return base;const id=hsh(cell*3+row,Math.floor(u*.13)+17),w0=.22,w1=.78;
   if(fu<w0-.04||fu>w1+.04)return base;const inn=fu>w0&&fu<w1&&v>v0&&v<v1;
