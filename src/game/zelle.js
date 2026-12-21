@@ -316,7 +316,6 @@ function gangMalen(){const c=document.createElement('canvas');c.width=GW;c.heigh
   for(let k=0;k<10;k++){R(2+k,2+k,1,1,'#8a8a90');R(2+k*2,2,1,1,'#6a6a70')}
   // Stollen: Schienen mit Schwellen, Lore, Spitzhacke, Kisten, Geröll
   for(let x=GSX+8;x<GHOLE.x0-4;x++){const fy=GG.flr(x);if(x%7===0)R(x,fy-1,3,2,'#4a2e1a');R(x,fy-3,1,1,'#6a6a72');R(x,fy-2,1,1,'#3a3a40')}
-  {const hx=252,fy=GG.flr(hx);for(let k=0;k<20;k++)R(hx+Math.round(k*.3),fy-20+k,1,1,'#6a4428');R(hx-4,fy-21,9,2,'#7a7a84');R(hx-5,fy-20,2,2,'#5a5a62')}
   for(const gx of [330,446]){const fy=GG.flr(gx);for(let k=0;k<14;k++){const w=2+Math.floor(hsh(k,gx)*3);R(gx+Math.floor(hsh(gx,k)*18),fy-1-Math.floor(hsh(k*3,gx)*5),w,2,hsh(k,k+gx)>.5?'#6a5e5c':'#4e4448')}}
   for(let x=0;x<GW;x++){const cy=GG.ceil(x),fy=GG.flr(x);if(x>GSX+4&&!(x>=GUP.x0&&x<GUP.x1+8)){R(x,cy,1,1,'#1a1416');R(x,cy+1,1,1,'#2a2226')}if(fy<180)R(x,fy-1,1,1,'#5e5254')}
   // Ende des Stollens: Kante zum nackten Fels abdunkeln
@@ -340,6 +339,12 @@ let gangOB=null;
 function gangObjMalen(){const c=document.createElement('canvas');c.width=GW;c.height=180;const keep=G;G=c.getContext('2d');
   {const lx=408,fy=GG.flr(lx);R(lx,fy-16,26,11,'#4a4a52');R(lx,fy-16,26,1,'#7a7a84');R(lx+1,fy-15,24,2,'#2a2a30');for(let k=0;k<5;k++)R(lx+3+k*5,fy-13,1,7,'#3a3a42');R(lx+2,fy-17,22,2,'#6a5e5c');R(lx+5,fy-18,6,2,'#7a6e6a');
    for(const wx of [lx+5,lx+19]){R(wx-2,fy-5,5,5,'#2a2a30');R(wx-1,fy-4,3,3,'#5a5a62');R(wx,fy-3,1,1,'#1a1a1e')}}
+  // Spitzhacke in der Lore (Stiel schräg heraus, Kopf aus blankem Stahl) und Seil daneben, solange nicht aufgehoben
+  {const s=S(),lx=408,fy=GG.flr(lx);if(!s.spitzhacke){for(let k=0;k<18;k++){const x=lx+9+Math.round(k*.62),y=fy-14-k;R(x,y,2,1,k%5===0?'#5a3a20':'#8a5a30');R(x+1,y,1,1,'#b07a44')}
+     const hx=lx+20,hy=fy-33;R(hx-8,hy,17,2,'#8a8f98');R(hx-8,hy,17,1,'#e0e6f0');R(hx-10,hy+1,3,2,'#6a6e76');R(hx-11,hy+2,2,2,'#5a5e66');R(hx+8,hy+1,3,1,'#c0c6d0');R(hx+10,hy+1,2,1,'#e8eef8');R(hx-1,hy-1,3,4,'#4a4e56');R(hx-8,hy+2,17,1,'#2a2a30');
+     R(lx+1,fy-15,24,2,'#2a2a30')}
+   if(!s.seil){const sx=384,sy=GG.flr(sx);for(let r=0;r<4;r++){const rx=8-r*1.4,ry=3.4-r*.5;for(let a=0;a<6.3;a+=.12){const x=Math.round(sx+rx*Math.cos(a)),y=Math.round(sy-4-r*1.2+ry*Math.sin(a));R(x,y,1,1,(Math.floor(a*3)+r)%2?'#b08a4a':'#8a6a34')}}
+     for(let k=0;k<12;k++)R(sx+8+k,sy-2+Math.round(Math.sin(k/2)),1,1,k%2?'#b08a4a':'#8a6a34');R(sx+19,sy-2,2,2,'#6a4e28')}}
   for(const [cx,w,h] of [[500,12,10],[352,10,8]]){const fy=GG.flr(cx);R(cx,fy-h,w,h,'#6a4428');R(cx,fy-h,w,1,'#8a5a34');R(cx,fy-h+Math.floor(h/2),w,1,'#4a2e1a');R(cx+2,fy-h,1,h,'#4a2e1a');R(cx+w-3,fy-h,1,h,'#4a2e1a')}
   R(438,140,12,12,'#4a2e1a');R(438,140,12,1,'#6a4428');R(440,138,3,3,'#4a2e1a');R(447,142,4,2,'#2a1a0e');for(let k=0;k<4;k++)R(435+k*5,151,3,1,'#5a3a22');
   G=keep;return c}
@@ -398,6 +403,8 @@ SCN.geheimgang=function(t){const first=t===undefined;t=t||0;if(!gangBG)gangBG=ga
   // nasse Stellen glitzern im Laternenlicht
   if(GL.on)for(let i=0;i<34;i++){const wx=GSX+10+hsh(i,201)*(GSTURZ-GSX-20),wy=GG.ceil(wx)+8+hsh(201,i)*60,sx=Math.round(W(wx)),sy=Math.round(wy-cy);if(sx<0||sx>319)continue;const d=Math.hypot(sx-lx,sy-ly);if(d<r*.8&&(t+i*7)%23<5)R(sx,sy,1,1,(t+i)%2?'#e8f0ff':'#a8c0e0')}
   gVorne(t);
+  // Glitzern am Kopf der Spitzhacke, sobald Licht da ist
+  if(GL.on&&!S().spitzhacke){const c=$('gFG'),q=c&&c.getContext('2d');if(q){const fy=GG.flr(408),k=t%16,sx=W(428+(t>>4)%2*2-2),sy=fy-33-cy;if(sx>-6&&sx<326&&k<9){const a=k<5?k:9-k;q.fillStyle='#fffbe8';q.fillRect(sx,sy-a,1,2*a+1);q.fillRect(sx-a,sy,2*a+1,1);q.fillStyle='#ffffff';q.fillRect(sx,sy,1,1);if(a>2){q.fillStyle='rgba(255,250,220,.6)';q.fillRect(sx-1,sy-1,3,3)}}}}
   if(first&&!RM){clearInterval(SCN.geheimgang.tm);let k=0;SCN.geheimgang.tm=setInterval(()=>{if(scene!=='geheimgang'){clearInterval(SCN.geheimgang.tm);return}SCN.geheimgang(++k)},90)}};
 // Figur im Stollen bewegen (Klick auf den Boden), Kamera folgt
 function gFigurBild(walk){if(!PL||!LPC.ok||!LPC.okR||!P())return;const e=Object.assign({},DEF,P().eq);for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];PL.style.backgroundImage=`url(${stripR(e)})`;PL.classList.toggle('walk',!!walk);if(!walk)PL.style.backgroundPosition='0 0'}
@@ -408,7 +415,13 @@ function gGehe(tx,cb,y1){if(!PL)return;cancelAnimationFrame(GL.raf);PL.dataset.n
 function gHot(x,y,w,h,k,fn){const el=hot(x-GL.cam,y,w,h,k,fn);GL.hs.push({x,el});return el}
 function gangHots(){if(document.querySelector('[data-k="Leiter nach unten"]'))return;
   gHot(GHOLE.x0-6,GG.flr(GHOLE.x0+15)-30,GHOLE.x1-GHOLE.x0+12,52,'Leiter nach unten',labyrinthRein).style.zIndex=4;
+  gStollenFunde();
   gHot(GSTURZ-6,74,GW-GSTURZ+6,80,'Ende des Stollens',()=>gGehe(GSTURZ-14,()=>say(me_(),_`Hier endet der Stollen. Nur nackter Fels. Bleibt nur die Leiter.`))).style.zIndex=4}
+// Spitzhacke in der Lore und Seil am Boden aufheben
+function gStollenFunde(){const s=S(),fy=GG.flr(408);
+  const nimm=(key,k,icon,txt,hs)=>gGehe(key==='spitzhacke'?400:376,()=>{s[key]=true;save();try{hud()}catch(e){}gangOB=null;const i=GL.hs.findIndex(h=>h.el===hs);if(i>=0)GL.hs.splice(i,1);hs.remove();if(typeof toast==='function'&&ICON[icon])toast(ICON[icon],_`Gefunden`,k);say(me_(),txt)});
+  if(!s.spitzhacke){const h=gHot(408,fy-40,30,26,'Spitzhacke',()=>{if(!busy)nimm('spitzhacke',_`Spitzhacke`,'spitzhacke',_`Eine Spitzhacke! Der Stiel ist alt, aber der Kopf ist noch scharf. Die nehme ich mit.`,h)});h.style.zIndex=5}
+  if(!s.seil){const h=gHot(374,fy-14,32,16,'Seil',()=>{if(!busy)nimm('seil',_`Seil`,'seil',_`Ein aufgerolltes Seil, dick und noch fest. Das kann ich bestimmt brauchen.`,h)});h.style.zIndex=5}}
 function gangLaterne(){zLatHand();return;const l=document.createElement('img');l.id='gLat';l.src=ICON.laterne;l.alt='';l.style.cssText=`position:absolute;width:3.6%;image-rendering:pixelated;z-index:5;pointer-events:none;top:${(GL.py-26)/1.8}%;transform:translate(-50%,-50%)`;layer.appendChild(l);gKamera();
   l.animate([{transform:'translate(-50%,-50%) rotate(-6deg)'},{transform:'translate(-50%,-50%) rotate(6deg)'}],{duration:1400,iterations:Infinity,direction:'alternate',easing:'ease-in-out'})}
 ENTER.geheimgang=function(){const s=S();GL.on=!!s.gangLicht;GL.t0=performance.now()-9999;GL.mk='';GL.hs=[];GL.dir=1;layer.classList.add('night');

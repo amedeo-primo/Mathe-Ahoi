@@ -6623,10 +6623,6 @@
 "Pickaxe",
 "Piccone"
 ],
-"Aus den Trümmern in der Krypta. Elias hatte damit zu graben begonnen.": [
-"From the rubble in the crypt. Elias had started digging with it.",
-"Dalle macerie nella cripta. Elias aveva cominciato a scavare con questo."
-],
 "Unter den Steinen liegt eine alte Spitzhacke. Damit hatte Elias zu graben begonnen. Du räumst die Trümmer bei der vierten Säule zur Seite. Darunter öffnet sich ein Netz aus engen Schächten, die nach oben, unten und zur Seite führen. Hier brauchst du Vektoren mit drei Komponenten.": [
 "Under the stones lies an old pickaxe. Elias had started digging with it. You clear away the rubble at the fourth column. Beneath it opens a network of narrow shafts leading up, down and sideways. Here you need vectors with three components.",
 "Sotto le pietre c'è un vecchio piccone. Elias aveva cominciato a scavare con questo. Sposti le macerie presso la quarta colonna. Sotto si apre una rete di pozzi stretti che vanno in alto, in basso e di lato. Qui servono vettori con tre componenti."
@@ -6650,5 +6646,37 @@
 "Staub rieselt durch das bunte Licht der Fenster. Du stehst mitten in der Kirche über dem Gefängnis. Deine Laterne ist beim Durchbruch zerbrochen. Hinter dir liegt das Grab, durch das du gekommen bist. Niemand hat dich gesehen.": [
 "Dust drifts through the colourful light of the windows. You are standing in the middle of the church above the prison. Your lantern broke as you broke through. Behind you lies the grave you came through. Nobody saw you.",
 "La polvere scende nella luce colorata delle vetrate. Sei in mezzo alla chiesa sopra la prigione. La tua lanterna si è rotta quando hai sfondato la lastra. Dietro di te c'è la tomba da cui sei uscito. Nessuno ti ha visto."
+],
+"Seil": [
+"Rope",
+"Corda"
+],
+"Aus der Lore im Stollen. Der Kopf ist noch scharf.": [
+"From the mine cart in the tunnel. The head is still sharp.",
+"Dal carrello della galleria. La punta è ancora affilata."
+],
+"Aus dem Stollen, neben der Lore. Dick und noch fest.": [
+"From the tunnel, next to the mine cart. Thick and still strong.",
+"Dalla galleria, accanto al carrello. Spessa e ancora robusta."
+],
+"Eine Spitzhacke! Der Stiel ist alt, aber der Kopf ist noch scharf. Die nehme ich mit.": [
+"A pickaxe! The handle is old, but the head is still sharp. I'll take it.",
+"Un piccone! Il manico è vecchio, ma la punta è ancora affilata. Lo prendo."
+],
+"Ein aufgerolltes Seil, dick und noch fest. Das kann ich bestimmt brauchen.": [
+"A coiled rope, thick and still strong. I'm sure I can use it.",
+"Una corda arrotolata, spessa e ancora robusta. Mi servirà di sicuro."
+],
+"Mit der Spitzhacke aus der Lore schlägst du die Trümmer bei der vierten Säule los und räumst sie zur Seite. Darunter öffnet sich ein Netz aus engen Schächten, die nach oben, unten und zur Seite führen. Hier brauchst du Vektoren mit drei Komponenten.": [
+"With the pickaxe from the mine cart you break the rubble loose by the fourth column and clear it away. Beneath it opens a network of narrow shafts leading up, down and sideways. Here you need vectors with three components.",
+"Con il piccone del carrello spacchi le macerie accanto alla quarta colonna e le sposti. Sotto si apre una rete di pozzi stretti che vanno in alto, in basso e di lato. Qui servono vettori con tre componenti."
+],
+"Im Dunkeln weiss ich nicht einmal, wo ich das Seil festmachen soll.": [
+"In the dark I don't even know where to tie the rope.",
+"Al buio non so nemmeno dove legare la corda."
+],
+"Hier gibt es nichts, wo ich das Seil festmachen könnte.": [
+"There's nothing here I could tie the rope to.",
+"Qui non c'è niente a cui legare la corda."
 ]
 }
