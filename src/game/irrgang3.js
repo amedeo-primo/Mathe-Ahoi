@@ -119,8 +119,7 @@ function igEP3(t,s,st,pos,besucht){if(bg.width!==960){bg.width=960;bg.height=540
   {const gx=236*2.1,gy=200*2.1,gr=g.createRadialGradient(gx,gy,10,gx,gy,330),c1=LAV?'200,160,255':'255,190,100';gr.addColorStop(0,`rgba(${c1},${(.13*flk).toFixed(3)})`);gr.addColorStop(1,`rgba(${c1},0)`);g.globalCompositeOperation='lighter';g.fillStyle=gr;g.fillRect(0,0,600,540);g.globalCompositeOperation='source-over'}
   if(st&&st.art==='seil3'||GI.anim&&GI.anim.seil)igSeilBild(eye,fw,rt,up,tf,VW,VH,flk);
   igArmLaterne(t,GI.anim&&performance.now()>GI.anim.t0,flk,1);g.setTransform(3,0,0,3,0,0);
-  // Höhenanzeige
-  g.fillStyle='rgba(18,14,12,.85)';g.fillRect(6,148,36,13);g.strokeStyle='#c8a46e';g.lineWidth=.6;g.strokeRect(6,148,36,13);g.fillStyle='#c8d8ff';g.font='italic 8px "STIX Two Text",serif';g.fillText('z = '+igN(Math.round(pos[2]*10)/10),11,157.5);igDrehPfeile();
+  igDrehPfeile();
   // Staub löst sich langsam auf; die Uhr läuft erst ab dem ersten gezeichneten Bild und überspringt Ladepausen
   if(IGSTAUB){const n=performance.now();if(IGSTAUBL)IGSTAUBT+=Math.min(.1,(n-IGSTAUBL)/1000);IGSTAUBL=n;const u=Math.max(0,(IGSTAUBT-.4)/(IGSTAUBD-.4)),a=1-u*u*(3-2*u);if(u>=1)IGSTAUB=0;else igStaubDecke(a,4.3+IGSTAUBT);g.setTransform(3,0,0,3,0,0)}
   igEP3karte(t,s,st,pos,besucht,yaw);igKartenRahmen()}
