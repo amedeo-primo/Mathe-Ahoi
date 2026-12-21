@@ -331,7 +331,7 @@ if(typeof USE_ON!=='undefined')USE_ON.lotion=()=>{if(scene!=='irrgang'||igOelSol
 function igKryptaLicht(){const s=igS();s.irrNachgef=true;save();quest&&quest();GI.rev=performance.now();GI.oel=1;
   const Qn=IG_N.Q,Rn=IG_N.R,mx=Qn[0]*.7+Rn[0]*.3,my=Qn[1]*.7+Rn[1]*.3;GI.blick=Math.atan2(my-GI.pos[1],mx-GI.pos[0]);GI.blickFuer=s.irr+'/'+s.irrSeed;
   if(typeof splay==='function')try{splay('feuer',.5)}catch(e){}
-  setTimeout(()=>{if(scene!=='irrgang')return;say(_`Erzähler`,_`Die Flamme brennt heller als je zuvor und riecht nach Lavendel. Jetzt siehst du eine Krypta mit Spitzbögen und steinernen Särgen. Drei Säulen stehen noch. Wo die vierte stehen müsste, liegt ein Berg aus Trümmern. Bis hierher ist Elias gekommen.`,[[_`Weiter`,()=>say(me_(),_`Das ist also das letzte Rätsel, das Elias nie lösen konnte.`,[[_`Weiter`,igAufgabe]])]])},4200)}
+  setTimeout(()=>{if(scene!=='irrgang')return;say(_`Erzähler`,_`Die Flamme brennt heller als je zuvor und riecht nach Lavendel. Jetzt siehst du eine Krypta mit Spitzbögen und steinernen Särgen. Drei Säulen stehen noch. Ein Teil des Gewölbes ist eingestürzt, und Trümmer bedecken einen grossen Teil der Krypta. Von der vierten Säule ist nichts mehr zu sehen. Bis hierher ist Elias gekommen.`,[[_`Weiter`,()=>say(me_(),_`Das ist also das letzte Rätsel, das Elias nie lösen konnte.`,[[_`Weiter`,igAufgabe]])]])},4200)}
 // Feuerrinne: von D nach P und Q, dann von Q nach R; Fortschritt je nach Zeit seit dem Anzünden
 function igRinne(){const D=IG_N.D,P=IG_N.P,Q=IG_N.Q,Rr=IG_N.R;if(!P||!Q||!Rr)return[];const rv=GI.rev?(performance.now()-GI.rev)/1000:99,tf=rv-2,f1=Math.max(0,Math.min(1,tf/1.3)),f2=Math.max(0,Math.min(1,(tf-1.3)/1.6));
   return[[D,P,f1],[D,Q,f1],[Q,Rr,f2]]}
@@ -435,16 +435,17 @@ let IGDIG={t0:0,lv:0,hits:[.6,1.7,2.8]};
 function igKrObjekte(s){const G=igKrGeo();if(!G)return null;const key=igKrGeo.k+'|'+(s.irrSeed||0);if(igKrObjekte.k===key)return igKrObjekte.o;
   const nu=[G.U[0]/G.LU,G.U[1]/G.LU],nv=[G.V[0]/G.LV,G.V[1]/G.LV],dg=(a,b,sg)=>{const x=a[0]+sg*b[0],y=a[1]+sg*b[1],L=Math.hypot(x,y)||1;return[x/L,y/L]};
   const fasc=c=>{const k=[[c,.1,0]];for(const d of [nu,nv,[-nu[0],-nu[1]],[-nv[0],-nv[1]]])k.push([[c[0]+d[0]*.14,c[1]+d[1]*.14],.072,1]);for(const d of [dg(nu,nv,1),dg(nu,nv,-1)])for(const sg of [1,-1])k.push([[c[0]+d[0]*sg*.15,c[1]+d[1]*sg*.15],.05,2]);return k};
-  const piers=[G.Pc,G.Qc,G.Rc].map(c=>({c,k:fasc(c),top:1})),E=G.Ec;piers.push({c:E,k:fasc(E),top:.34,bruch:true});
+  const piers=[G.Pc,G.Qc,G.Rc].map(c=>({c,k:fasc(c),top:1})),E=G.Ec;  // die vierte Säule liegt ganz unter den Trümmern
   let sd=(s.irrSeed||7)*7+13;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
-  const hcx=E[0]+(IG_N.E[0]-E[0])*.25,hcy=E[1]+(IG_N.E[1]-E[1])*.25,dS=Math.hypot(IG_N.D[0]-hcx,IG_N.D[1]-hcy),RH=Math.max(.3,Math.min(1.05,.32*Math.min(G.LU,G.LV)+.35,(dS-.6)/1.35)),ph=rnd()*6.28,hm=(x,y)=>{const ddx=x-hcx,ddy=y-hcy,d=Math.hypot(ddx,ddy);if(d>RH*1.3)return 0;const th=Math.atan2(ddy,ddx),R=RH*(1+.16*Math.sin(3*th+ph)+.09*Math.sin(7*th+2*ph)),q=1-d/R;return q<=0?0:(.45+.3*RH)*Math.pow(q,1.25)+.035*Math.sin(x*23+y*17)*q};
+  // Trümmerfeld über einen grossen Teil der Krypta: Mitte zwischen der vierten Säule und der Kryptamitte, damit man den Standort der Säule nicht sieht
+  const KMx=G.Pc[0]+(G.U[0]+G.V[0])/2,KMy=G.Pc[1]+(G.U[1]+G.V[1])/2,dKM=Math.hypot(KMx-E[0],KMy-E[1])||1,RH0=Math.min(1.9,.6*Math.min(G.LU,G.LV)+.35),sh=Math.min(.45,.55*RH0/dKM),hcx=E[0]+(KMx-E[0])*sh,hcy=E[1]+(KMy-E[1])*sh,dS=Math.hypot(IG_N.D[0]-hcx,IG_N.D[1]-hcy),RH=Math.max(.3,Math.min(RH0,(dS-.7)/1.3)),ph=rnd()*6.28,hm=(x,y)=>{const ddx=x-hcx,ddy=y-hcy,d=Math.hypot(ddx,ddy);if(d>RH*1.3)return 0;const th=Math.atan2(ddy,ddx),R=RH*(1+.16*Math.sin(3*th+ph)+.09*Math.sin(7*th+2*ph)),q=1-d/R;return q<=0?0:(.45+.3*RH)*Math.pow(q,1.25)+.035*Math.sin(x*23+y*17)*q};
   const box=[],cols=[[132,120,102],[118,108,92],[142,130,110],[106,96,82],[124,112,94]];
-  for(let i=0;i<46;i++){const r=Math.pow(rnd(),.7)*RH,a=rnd()*6.283,x=hcx+Math.cos(a)*r,y=hcy+Math.sin(a)*r;if(!igInPoly([x,y],IG_SEE,.15))continue;
+  for(let i=0,nS=Math.min(120,Math.round(46*Math.max(1,(RH/.8)**2)));i<nS;i++){const r=Math.pow(rnd(),.7)*RH,a=rnd()*6.283,x=hcx+Math.cos(a)*r,y=hcy+Math.sin(a)*r;if(!igInPoly([x,y],IG_SEE,.15))continue;
     const sz=(.07+.2*rnd()*(1.2-r*.5))*Math.min(1,RH+.15),hp=hm(x,y),z1=Math.min(1.05,hp+sz*(.15+.35*rnd())),z0=Math.max(0,z1-sz*(.7+.5*rnd())),ro=rnd()*3.14,u=[Math.cos(ro),Math.sin(ro)];
     box.push({c:[x,y],u,w:[-u[1],u[0]],hl:sz*(.7+.6*rnd()),hw:sz*(.45+.4*rnd()),z0,z1,col:cols[i%5]})}
   {const a=rnd()*6.283,r=RH*.7,x=hcx+Math.cos(a)*r,y=hcy+Math.sin(a)*r,u=[Math.cos(a+1.2),Math.sin(a+1.2)];if(igInPoly([x,y],IG_SEE,.3))box.push({c:[x,y],u,w:[-u[1],u[0]],hl:.36,hw:.11,z0:0,z1:.22,col:[164,152,130],trommel:true})}
   for(let i=0;i<16;i++){const r=RH+rnd()*.8,a=rnd()*6.283,x=hcx+Math.cos(a)*r,y=hcy+Math.sin(a)*r;if(!igInPoly([x,y],IG_SEE,.1))continue;const sz=.035+.05*rnd(),ro=rnd()*3,u=[Math.cos(ro),Math.sin(ro)];box.push({c:[x,y],u,w:[-u[1],u[0]],hl:sz,hw:sz*.7,z0:0,z1:sz*.8,col:cols[i%4]})}
-  igKrObjekte.k=key;return igKrObjekte.o={piers,box,hm,hc:[hcx,hcy],rh:RH}}
+  igKrObjekte.k=key;return igKrObjekte.o={piers,box,hm,hc:[hcx,hcy],rh:RH,dig:[E[0],E[1]]}}
 function igKr3D(O,D,ZP,pos,fx,fy,VW,VH,tf,hz,zb,licht,lq){const K=VH*.72,yOf=(h,t)=>hz+(.5-h)*K/t;
   const lam=(nx,ny,px,py)=>{const lx=lq[0]-px,ly=lq[1]-py,L=Math.hypot(lx,ly)||1;return .32+.68*Math.max(0,(nx*lx+ny*ly)/L)};
   const put=(i,c,L,cx,y)=>{const o=igTon(c,L,cx,y),k=i*4;D[k]=o[0];D[k+1]=o[1];D[k+2]=o[2]};
@@ -466,7 +467,7 @@ function igKr3D(O,D,ZP,pos,fx,fy,VW,VH,tf,hz,zb,licht,lq){const K=VH*.72,yOf=(h,
           put(i,col,L,cx,y);ZP[i]=t}}}
     // Schutthaufen als Höhenfeld: von vorne nach hinten, jede Zeile nur einmal
     const DM=IGDIG.t0?Math.max(0,1-Math.max(0,(performance.now()-IGDIG.t0)/1000-IGDIG.hits[2])/.6):1,DL=IGDIG.lv||0;
-    if(O.hm&&DM>.02){const ox=pos[0]-O.hc[0],oy=pos[1]-O.hc[1],b=ox*dx+oy*dy,cc=ox*ox+oy*oy-1.4*1.4,di=b*b-aa*cc;if(di>0){const sq=Math.sqrt(di);let ta=Math.max(.2,(-b-sq)/aa),te=Math.min(zb[cx],(-b+sq)/aa);let ylow=Math.min(VH,Math.floor(yOf(0,ta))+1);
+    if(O.hm&&DM>.02){const ox=pos[0]-O.hc[0],oy=pos[1]-O.hc[1],b=ox*dx+oy*dy,cc=ox*ox+oy*oy-(O.rh*1.35+.1)**2,di=b*b-aa*cc;if(di>0){const sq=Math.sqrt(di);let ta=Math.max(.2,(-b-sq)/aa),te=Math.min(zb[cx],(-b+sq)/aa);let ylow=Math.min(VH,Math.floor(yOf(0,ta))+1);
       for(let t=ta;t<te&&ylow>0;t+=.012+t*.006){const px=pos[0]+dx*t,py=pos[1]+dy*t,h=O.hm(px,py)*DM;if(h<.004)continue;const yt=Math.max(0,Math.ceil(yOf(h,t))),yf=Math.min(VH,Math.floor(yOf(0,t))+1);if(yf<ylow)ylow=Math.max(yt,yf);if(yt>=ylow)continue;
         const e=.03,gx=DM*(O.hm(px+e,py)-O.hm(px-e,py))/(2*e),gy=DM*(O.hm(px,py+e)-O.hm(px,py-e))/(2*e),nl=Math.hypot(gx,gy,1),lx=lq[0]-px,ly=lq[1]-py,ll=Math.hypot(lx,ly)||1,sh=Math.max(.25,Math.min(1.15,.55/nl+.6*(-gx*lx-gy*ly)/ll/nl+.25)),L=licht(px,py,t)*sh;
         for(let y=yt;y<ylow;y++){const i=y*VW+cx;if(ZP[i]<t)continue;const hh=.5+(hz-y-.5)*t/K,n=hsh(Math.floor(px*55+hh*13),Math.floor(py*55-hh*19)),kk=igKorn(px*1.7,py*1.7+hh);let c=n>.82?[146,134,114]:n>.55?[112,102,88]:n>.2?[92,84,72]:[66,60,52];c=c.map(v=>v*kk);put(i,c,L,cx,y);ZP[i]=t}ylow=yt}}}
@@ -564,7 +565,7 @@ if(typeof USE_ON!=='undefined')USE_ON.spitzhacke=Object.assign(()=>{if(scene!=='
     const los=()=>{GI.blick=Math.atan2(T[1]-GI.pos[1],T[0]-GI.pos[0]);GI.hoch=true;setTimeout(()=>{if(scene==='irrgang')igSchlagen(()=>{KIRCHE_NEU=true;go('kirche')});else busy=false},1100)};
     if(L>.15){GI.anim={a,b,t0:performance.now(),d:700+L*700,cb:()=>{GI.pos=b;los()}}}else{GI.pos=b;los()}return true}
   if((s.irrEb||1)===1&&s.irr>=IG_STEPS.length&&IG_SEE){if(IGDIG.t0||busy)return true;const O=igKrObjekte(s);busy=true;['dWho','dTxt','dOpts'].forEach(i=>{const el=$(i);if(el)el.innerHTML=''});
-    const a=GI.pos.slice(),hc=O?O.hc:IG_N.E,L=Math.hypot(hc[0]-a[0],hc[1]-a[1])||1,d0=Math.min(L,(O?O.rh:.8)*.75+.45),b=[hc[0]-(hc[0]-a[0])/L*d0,hc[1]-(hc[1]-a[1])/L*d0,a[2]||0];
+    const a=GI.pos.slice(),hc=O?O.dig:IG_N.E,L=Math.hypot(hc[0]-a[0],hc[1]-a[1])||1,d0=Math.min(L,.8),b=[hc[0]-(hc[0]-a[0])/L*d0,hc[1]-(hc[1]-a[1])/L*d0,a[2]||0];
     const los=()=>{GI.blick=Math.atan2(hc[1]-GI.pos[1],hc[0]-GI.pos[0]);igSchlagen(()=>{IGSTAUB=1;IGSTAUBT=0;IGSTAUBL=0;s.irrEb=3;s.irr=0;s.irrSeed=0;s.irrSchacht=true;save();go('irrgang')})};
     if(L-d0>.15){GI.anim={a,b,t0:performance.now(),d:Math.min(2200,(L-d0)*650),cb:()=>{GI.pos=b;GI.anim=null;los()}}}else los();return true}
   say(me_(),s.irrEb===3?_`Hier ist überall fester Fels. Ich weiss nicht, wo ich hacken soll.`:_`Mit der Spitzhacke komme ich hier nicht weiter.`);return true},{nur:'irrgang'});
