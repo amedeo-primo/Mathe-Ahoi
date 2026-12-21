@@ -6678,5 +6678,17 @@
 "Zwischen den Trümmern spüre ich einen Hauch frischer Luft. Da unten muss der Durchgang sein.": [
 "Between the rubble I feel a breath of fresh air. The passage must be down there.",
 "Tra le macerie sento un soffio di aria fresca. Laggiù deve esserci il passaggio."
+],
+"Zwischen den Trümmern spüre ich einen Hauch frischer Luft. Da unten muss der Durchgang sein. Mit der Spitzhacke könnte ich die Trümmer wegschlagen.": [
+"Between the rubble I feel a breath of fresh air. The passage must be down there. With the pickaxe I could knock the rubble away.",
+"Tra le macerie sento un soffio di aria fresca. Laggiù deve esserci il passaggio. Con il piccone potrei spaccare le macerie."
+],
+"Unter den Trümmern öffnet sich ein enger Schacht. Er führt nach oben, nach unten und zur Seite. Hier brauchst du Vektoren mit drei Komponenten.": [
+"Beneath the rubble a narrow shaft opens up. It leads up, down and sideways. Here you need vectors with three components.",
+"Sotto le macerie si apre un pozzo stretto. Porta in alto, in basso e di lato. Qui servono vettori con tre componenti."
+],
+"Mit dem Seil räume ich keine Steine weg.": [
+"I can't clear stones away with the rope.",
+"Con la corda non sposto le pietre."
 ]
 }
