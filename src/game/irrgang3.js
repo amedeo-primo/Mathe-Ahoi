@@ -95,7 +95,7 @@ function igEP3(t,s,st,pos,besucht){if(bg.width!==960){bg.width=960;bg.height=540
   {const gx=236*2.1,gy=200*2.1,gr=g.createRadialGradient(gx,gy,10,gx,gy,330),c1=LAV?'200,160,255':'255,190,100';gr.addColorStop(0,`rgba(${c1},${(.18*flk).toFixed(3)})`);gr.addColorStop(1,`rgba(${c1},0)`);g.globalCompositeOperation='lighter';g.fillStyle=gr;g.fillRect(0,0,600,540);g.globalCompositeOperation='source-over'}
   igArmLaterne(t,GI.anim&&performance.now()>GI.anim.t0,flk,1);g.setTransform(3,0,0,3,0,0);
   // Höhenanzeige
-  g.fillStyle='rgba(18,14,12,.85)';g.fillRect(6,162,36,13);g.strokeStyle='#c8a46e';g.lineWidth=.6;g.strokeRect(6,162,36,13);g.fillStyle='#c8d8ff';g.font='italic 8px "STIX Two Text",serif';g.fillText('z = '+igN(Math.round(pos[2]*10)/10),11,171.5);
+  g.fillStyle='rgba(18,14,12,.85)';g.fillRect(6,148,36,13);g.strokeStyle='#c8a46e';g.lineWidth=.6;g.strokeRect(6,148,36,13);g.fillStyle='#c8d8ff';g.font='italic 8px "STIX Two Text",serif';g.fillText('z = '+igN(Math.round(pos[2]*10)/10),11,157.5);igDrehPfeile();
   igEP3karte(t,s,st,pos,besucht,yaw);igKartenRahmen()}
 // Karte in Kavalierperspektive: x schräg nach vorne, y nach rechts, z nach oben
 function igEP3karte(t,s,st,pos,besucht,yaw){g.setTransform(1,0,0,1,0,0);const X0=600,BW=360;g.fillStyle='#ead9b0';g.fillRect(X0,0,BW,540);g.fillStyle='#6a4424';g.fillRect(X0,0,6,540);
@@ -126,7 +126,7 @@ function igEP3karte(t,s,st,pos,besucht,yaw){g.setTransform(1,0,0,1,0,0);const X0
   if(GI.arrow){const [a,b]=GI.arrow,el=(performance.now()-(GI.arrow.t0||0))/600;if(GI.arrow.zer&&st&&st.art==='kombiG3'){let p=a.slice();for(let i=0;i<3;i++){const q=p.map((x,j)=>x+st.K[i]*st.V[i][j]),f=Math.min(1,el-i);if(f>0)pfeil(p,p.map((x,j)=>x+(q[j]-x)*f),KF3[i],3,[7,6]);p=q}if(el>3)pfeil(a,b,'#c99a1e',4)}else if(GI.arrow.zer){const p1=[b[0],a[1],a[2]],p2=[b[0],b[1],a[2]],gl=(u,v,f)=>u.map((q,j)=>q+(v[j]-q)*f);if(el>0)pfeil(a,gl(a,p1,Math.min(1,el)),'#d0503c',3,[7,6]);if(el>1)pfeil(p1,gl(p1,p2,Math.min(1,el-1)),'#3d8a44',3,[7,6]);if(el>2)pfeil(p2,gl(p2,b,Math.min(1,el-2)),'#2f5aa8',3,[7,6]);if(el>3)pfeil(a,b,'#c99a1e',4)}else pfeil(a,b,'#c0392b',4)}
   g.font='italic 15px "STIX Two Text",serif';for(const kk of besucht){const p=IG_N[kk];if(!p)continue;const [qx,qy]=M(...p),nm=igLbl(kk),tx=st&&kk===st.at?`${nm}${kk==='S'?' ':''}(${igN(p[0])}; ${igN(p[1])}; ${igN(p[2])})`:nm,w=g.measureText(tx).width,lx=qx+11+w>952?qx-w-12:qx+11;g.fillStyle='rgba(234,217,176,.85)';g.fillRect(lx-3,qy-24,w+6,18);g.fillStyle='#3a2410';g.fillText(tx,lx,qy-10)}
   {const [qx,qy]=M(...pos),[hx,hy]=M(pos[0]+Math.cos(yaw)*1.4,pos[1]+Math.sin(yaw)*1.4,pos[2]);g.strokeStyle='#c0392b';g.lineWidth=3;g.beginPath();g.moveTo(qx,qy);g.lineTo(hx,hy);g.stroke();g.fillStyle='#c0392b';g.beginPath();g.arc(qx,qy,6,0,Math.PI*2);g.fill();g.strokeStyle='#fff3dc';g.lineWidth=2;g.stroke()}
-  g.restore();g.fillStyle='#6a4a28';g.font='italic 15px "STIX Two Text",serif';g.fillText(_`Ziehen oder ← → : umschauen`,X0+24,518)}
+  g.restore();}
 // Zahlenschloss prüfen
 function igPruefenB(r){const s=igS(),st=IG_STEPS[s.irr];if(!st||GI.anim)return;const ok=r.every((x,i)=>Math.abs(x-st.rst[i])<1e-9);
   if(ok){$('igRes').innerHTML=_`<p class="verdict ok">Klick! Das Schloss springt auf.</p>`;igPruefen(st.v.slice())}

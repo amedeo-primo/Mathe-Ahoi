@@ -170,10 +170,10 @@ function igEP(t,s,st,pos,besucht,first){
   if(rvz<9){g.setTransform(2.1,0,0,2.1,0,0);const fa=Math.max(0,Math.min(1,(9-rvz)/3));for(let i=0;i<16;i++){const ag=((rvz*.35+i/16)%1),x=234+Math.sin(ag*5+i*2.3)*16*ag+Math.sin(rvz*1.1+i)*3,y=146-ag*110,a=(1-ag)*ag*.5*fa*Math.min(1,rvz*2),r=1+ag*3;g.fillStyle=`rgba(${190+i%3*15},${160+i%2*20},255,${a.toFixed(3)})`;g.fillRect(Math.round(x-r),Math.round(y-r*.7),Math.round(r*2),Math.round(r*1.4))}g.setTransform(1,0,0,1,0,0)}
   igArmLaterne(t,geh,fl,O);
   // Bussola: vorne ist oben, Achsen mit Pfeilspitzen
-  g.setTransform(3,0,0,3,0,0);{const cx0=22,cy0=156;g.fillStyle='rgba(18,14,12,.88)';g.beginPath();g.arc(cx0,cy0,16,0,Math.PI*2);g.fill();g.strokeStyle='#c8a46e';g.lineWidth=1;g.stroke();
+  g.setTransform(3,0,0,3,0,0);{const cx0=22,cy0=146;g.fillStyle='rgba(18,14,12,.88)';g.beginPath();g.arc(cx0,cy0,16,0,Math.PI*2);g.fill();g.strokeStyle='#c8a46e';g.lineWidth=1;g.stroke();
    g.fillStyle='#f2d48a';g.beginPath();g.moveTo(cx0,cy0-17.5);g.lineTo(cx0-3,cy0-21.5);g.lineTo(cx0+3,cy0-21.5);g.closePath();g.fill();
    for(const [th,col,lb] of [[0,'#e05a4a','x'],[Math.PI/2,'#5ab05a','y']]){const a=-Math.PI/2-(th-yaw),ex=cx0+Math.cos(a)*10,ey=cy0+Math.sin(a)*10;g.strokeStyle=col;g.lineWidth=1.6;g.beginPath();g.moveTo(cx0,cy0);g.lineTo(ex,ey);g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(cx0+Math.cos(a)*13,cy0+Math.sin(a)*13);g.lineTo(ex+Math.cos(a+2.2)*2.6,ey+Math.sin(a+2.2)*2.6);g.lineTo(ex+Math.cos(a-2.2)*2.6,ey+Math.sin(a-2.2)*2.6);g.closePath();g.fill();g.font='6px "Pixelify Sans",monospace';g.fillText(lb,cx0+Math.cos(a)*14.5-1.6,cy0+Math.sin(a)*14.5+2.2)}}
-  igEPkarte(t,s,st,pos,besucht,yaw);igKartenRahmen()}
+  igDrehPfeile();igEPkarte(t,s,st,pos,besucht,yaw);igKartenRahmen()}
 // Arm mit Ärmel, die Hand hält die Laterne am Bügel; sie pendelt beim Gehen
 function igArmLaterne(t,geh,fl,O){if(O==null)O=1;const LAV=!!igS().irrNachgef;const Z=2.1;g.setTransform(Z,0,0,Z,0,0);g.imageSmoothingEnabled=false;const P=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(a,b,w,h)},tm=performance.now()/1000,sw=Math.sin(tm*(geh?5.6:1.3))*(geh?.16:.04),
     bobY=geh?Math.abs(Math.sin(tm*5.6))*4:Math.sin(tm*1.1)*1,hx=236,hy=Math.round(140+bobY),k=Math.max(.75,Math.min(1.12,fl)),an=Math.atan2(200-hy,330-hx);
@@ -237,11 +237,17 @@ function igEPkarte(t,s,st,pos,besucht,yaw){g.setTransform(1,0,0,1,0,0);const X0=
   if(st&&st.art==='kombiG'&&!GI.arrow&&!GI.anim)st.opt.forEach((v,i)=>{const A=IG_N[st.at],L=Math.hypot(v[0],v[1]),ux=v[0]/L,uy=v[1]/L,lim=8.6,tm=Math.min(7,...[[ux,A[0]],[uy,A[1]]].map(([u,p])=>u>0?(lim-p)/u:u<0?(-lim-p)/u:99)),[ax,ay]=M(A[0]+ux*1.1,A[1]+uy*1.1),[qx,qy]=M(A[0]+ux*tm,A[1]+uy*tm);g.strokeStyle='#3a2410';g.lineWidth=2;g.setLineDash([3,3]);g.beginPath();g.moveTo(ax,ay);g.lineTo(qx,qy);g.stroke();g.setLineDash([]);g.fillStyle='#3a2410';g.beginPath();g.arc(qx,qy,11,0,Math.PI*2);g.fill();g.fillStyle='#ead9b0';g.font='bold 17px "STIX Two Text",serif';g.fillText(String(i+1),qx-4,qy+6)});
   // eigene Position und Blickrichtung
   {const [qx,qy]=M(pos[0],pos[1]);g.fillStyle='rgba(200,60,40,.18)';g.beginPath();g.moveTo(qx,qy);g.arc(qx,qy,40,-yaw-EPV.fov/2,-yaw+EPV.fov/2);g.closePath();g.fill();g.fillStyle='#c0392b';g.beginPath();g.arc(qx,qy,6,0,Math.PI*2);g.fill();g.strokeStyle='#fff3dc';g.lineWidth=2;g.stroke()}
-  g.fillStyle='#6a4a28';g.font='italic 15px "STIX Two Text",serif';g.fillText(_`Ziehen oder ← → : umschauen`,X0+24,518)}
-// Umschauen mit Maus, Finger oder Pfeiltasten
-function igEPsteuer(){if(igEPsteuer.ok)return;igEPsteuer.ok=true;let ziehen=null;
+  }
+// Umschauen mit den Pfeilen unter der Bussola (gedrückt halten dreht weiter) oder mit den Pfeiltasten
+const IGDP=[[8,165,-1],[24,165,1]];
+function igDrehPfeile(){g.setTransform(3,0,0,3,0,0);for(const [x,y,d] of IGDP){const on=GI.dreh===d;g.fillStyle=on?'rgba(70,52,30,.95)':'rgba(18,14,12,.88)';g.beginPath();g.roundRect?g.roundRect(x,y,14,12,2.5):g.rect(x,y,14,12);g.fill();g.strokeStyle='#c8a46e';g.lineWidth=.7;g.stroke();
+  const cx=x+7,cy=y+6;g.fillStyle=on?'#fff0c0':'#f2d48a';g.beginPath();g.moveTo(cx+d*4.5,cy);g.lineTo(cx-d*.5,cy-3.6);g.lineTo(cx-d*.5,cy+3.6);g.closePath();g.fill();g.fillRect(d<0?cx:cx-4,cy-1,4,2)}g.setTransform(1,0,0,1,0,0)}
+function igDrehKnoepfe(){layer.querySelectorAll('.igDreh').forEach(b=>b.remove());for(const [x,y,d] of IGDP){const b=document.createElement('button');b.className='hs igDreh';b.dataset.k=d<0?'Nach links schauen':'Nach rechts schauen';b.setAttribute('aria-label',d<0?_`Nach links schauen`:_`Nach rechts schauen`);b.style.cssText=`left:${(x-1)/3.2}%;top:${(y-1)/1.8}%;width:${16/3.2}%;height:${14/1.8}%;z-index:7;touch-action:none`;
+  let tm=null;const stop=()=>{clearInterval(tm);tm=null;if(GI.dreh===d)GI.dreh=0};const ok=()=>scene==='irrgang'&&!GI.anim&&!GI.arrow;
+  b.onpointerdown=e=>{e.preventDefault();if(!ok())return;try{b.setPointerCapture(e.pointerId)}catch(_e){}GI.blick=null;GI.dreh=d;GI.yaw-=d*.08;clearInterval(tm);tm=setInterval(()=>{if(!ok()){stop();return}GI.yaw-=d*.045},30)};
+  b.onpointerup=b.onpointercancel=b.onlostpointercapture=stop;b.onclick=e=>e.preventDefault();b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(ok()){GI.blick=null;GI.yaw-=d*.2}}};layer.appendChild(b)}}
+function igEPsteuer(){if(igEPsteuer.ok)return;igEPsteuer.ok=true;
   const an=()=>scene==='irrgang'&&!GI.anim&&!GI.arrow;
-  document.addEventListener('pointerdown',e=>{if(!an()||e.target!==bg)return;ziehen=e.clientX});document.addEventListener('pointermove',e=>{if(ziehen===null||!an())return;GI.blick=null;GI.yaw+=(e.clientX-ziehen)*-.006;ziehen=e.clientX});document.addEventListener('pointerup',()=>{ziehen=null});
   document.addEventListener('keydown',e=>{if(!an()||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;GI.blick=null;if(e.key==='ArrowLeft'){GI.yaw+=.12;e.preventDefault()}if(e.key==='ArrowRight'){GI.yaw-=.12;e.preventDefault()}})}
 
 // Ölstand der Laterne: auf Ebene 1 wird sie schwächer und erlischt in der Krypta, bis sie mit Lotion nachgefüllt ist

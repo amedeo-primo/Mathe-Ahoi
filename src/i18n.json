@@ -6595,10 +6595,6 @@
 "On Elias' map the next chamber is marked at {0}. Which vector {1} takes you there from {2}?",
 "Sulla mappa di Elias la camera successiva è segnata in {0}. Quale vettore {1} ti porta lì da {2}?"
 ],
-"Elias hat notiert: «Für den Vektor {0} von {1} zur nächsten Kammer {2} gilt: {3}, mit {4}, {5} und {6}.» Bestimme {7}.": [
-"Elias noted: «For the vector {0} from {1} to the next chamber {2}: {3}, with {4}, {5} and {6}.» Find {7}.",
-"Elias ha annotato: «Per il vettore {0} da {1} alla camera successiva {2} vale: {3}, con {4}, {5} e {6}.» Determina {7}."
-],
 "In der Ecke des Zettels hat Elias viel gerechnet und alles wieder durchgestrichen. Lesbar ist nur noch: «Die Krypta ist ein Parallelogramm PQR{0}, an jeder Ecke steht eine Säule. Säule {1}, Säule {2}. Von Q zur Säule R: {3}. Bei der vierten Säule {4} beginnt die Treppe nach oben, aber die Decke ist eingestürzt. Wo genau muss ich graben?» Mit welchem Vektor gelangst du von {5} zur Säule {6}?": [
 "In the corner of the note Elias calculated a lot and crossed everything out again. Only this is still legible: «The crypt is a parallelogram PQR{0}, with a column at every corner. Column {1}, column {2}. From Q to column R: {3}. At the fourth column {4} the stairs lead up, but the ceiling has collapsed. Where exactly must I dig?» Which vector takes you from {5} to column {6}?",
 "Nell'angolo del biglietto Elias ha fatto molti calcoli e li ha cancellati tutti. Si legge solo: «La cripta è un parallelogramma PQR{0}, a ogni angolo c'è una colonna. Colonna {1}, colonna {2}. Da Q alla colonna R: {3}. Alla quarta colonna {4} comincia la scala verso l'alto, ma il soffitto è crollato. Dove devo scavare esattamente?» Con quale vettore vai da {5} alla colonna {6}?"
@@ -6678,5 +6674,25 @@
 "Neben der Karte hat Elias notiert: «Der Gang von {0} zur nächsten Kammer {1} ist <b>{2} = {3}</b>, mit {4}, {5} und {6}.» Du stehst in {7}. Berechne die Koordinaten der Kammer {8}.": [
 "Next to the map Elias noted: «The tunnel from {0} to the next chamber {1} is <b>{2} = {3}</b>, with {4}, {5} and {6}.» You are standing at {7}. Calculate the coordinates of chamber {8}.",
 "Accanto alla mappa Elias ha annotato: «Il cunicolo da {0} alla camera successiva {1} è <b>{2} = {3}</b>, con {4}, {5} e {6}.» Ti trovi in {7}. Calcola le coordinate della camera {8}."
+],
+"Elias hat notiert: «Für den Vektor {0} von {1} zur nächsten Kammer {2} gilt: {3}, mit {4}, {5} und {6}.» Bestimme {7} und die Länge des Gangs (auf zwei Dezimalen).": [
+"Elias noted: «For the vector {0} from {1} to the next chamber {2}: {3}, with {4}, {5} and {6}.» Find {7} and the length of the tunnel (to two decimal places).",
+"Elias ha annotato: «Per il vettore {0} da {1} alla camera successiva {2} vale: {3}, con {4}, {5} e {6}.» Determina {7} e la lunghezza del cunicolo (con due decimali)."
+],
+"<p class=\"verdict no\">Gib auch die Länge des Gangs ein.</p>": [
+"<p class=\"verdict no\">Enter the length of the tunnel as well.</p>",
+"<p class=\"verdict no\">Inserisci anche la lunghezza del cunicolo.</p>"
+],
+"<p class=\"verdict no\">Der Vektor stimmt, aber der Gang ist nicht so lang. Rechne die Länge noch einmal nach.</p>": [
+"<p class=\"verdict no\">The vector is right, but the tunnel is not that long. Check the length again.</p>",
+"<p class=\"verdict no\">Il vettore è giusto, ma il cunicolo non è così lungo. Ricontrolla la lunghezza.</p>"
+],
+"Nach links schauen": [
+"Look left",
+"Guarda a sinistra"
+],
+"Nach rechts schauen": [
+"Look right",
+"Guarda a destra"
 ]
 }
