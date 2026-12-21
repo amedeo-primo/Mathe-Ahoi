@@ -1466,7 +1466,7 @@ function quest(){let q=document.getElementById('quest');if(!q){q=document.create
   const p=P(),s=S();if(!p){q.style.display='none';return}q.style.display='';
   const mini=QMIN===null?($('stage').clientWidth<700):QMIN;q.classList.toggle('min',mini);q.setAttribute('aria-expanded',String(!mini));q.title=_`Auftrag ein- oder ausblenden`;
   const old=q.dataset.k;queueMicrotask(()=>{const sp=q.querySelector('span');if(sp)sp.className='qt';const k=q.textContent;if(old!==undefined&&old!==k&&q.classList.contains('min'))q.classList.add('new');q.dataset.k=k});
-  if(scene==='irrgang')q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Finde mit Elias' Zettel den Weg aus dem Irrgang.`}</span>`;
+  if(scene==='irrgang')q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${s.irrEb===3?_`<b>Auftrag:</b> Finde mit deiner eigenen Karte den Weg nach oben.`:_`<b>Auftrag:</b> Finde mit Elias' Zettel den Weg aus dem Irrgang.`}</span>`;
   else if(!s.strand)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Sieh dich am Strand um.`}</span>`;
   else if(!s.jakob)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Bitte im Leuchtturm um Hilfe.`}</span>`;
   else if(!s.mara&&!s.fernrohr)q.innerHTML=`<img src="${ICON.auftrag}" alt=""><span>${_`<b>Auftrag:</b> Der Wärter braucht Feuer. Wer auf der Insel könnte welches haben?`}</span>`;
@@ -2756,6 +2756,11 @@ if(UI_NEU){const O='#2a1608';
   ICON.laterne=pix24((R,L)=>{R(9,0,6,1,'#3a3a44');R(8,1,1,3,'#3a3a44');R(15,1,1,3,'#3a3a44');R(7,4,10,2,'#c8a050');R(7,4,10,1,'#f2d488');
     R(7,6,10,12,'#ffcf5a');R(8,7,8,10,'#ffe48a');R(10,9,4,6,'#fff6c8');R(11,11,2,4,'#ff9a2a');R(11,10,2,1,'#ffd34d');
     for(const xx of [7,11,16])R(xx,6,1,12,'#8a6a2a');R(8,6,1,12,'#b8903c');R(6,18,12,2,'#c8a050');R(6,18,12,1,'#f2d488');R(7,20,10,1,'#8a6a2a')});
+  // Spitzhacke schräg: Holzstiel, geschwungener Eisenkopf mit zwei Spitzen, Eisenring
+  ICON.spitzhacke=pix24((R,L)=>{for(let k=0;k<=14;k++){const x=3+k,y=21-k;R(x-1,y-1,1,1,'#d09a5c');R(x,y-1,1,1,'#b47c42');R(x-1,y,1,1,'#b47c42');R(x,y,1,1,k%5===3?'#6e4626':'#94602f');R(x+1,y,1,1,'#6a4220');R(x,y+1,1,1,'#6a4220')}
+    const N=90,B=k=>{const u=k/N,w=1-u;return[w*w*4+2*u*w*22+u*u*22,w*w*2+2*u*w*2+u*u*20]};
+    for(const [r,col] of [[0,'#59606c'],[1,'#8d96a4'],[2,'#c3cbd6'],[3,'#f4f8fd']])for(let k=0;k<=N;k++){const [x,y]=B(k),m=Math.min(k,N-k)/(N/2),d=1.2+2.6*Math.min(1,m*1.5);if(m<.12&&r<2)continue;const o=(1-r/3)*d;R(Math.round(x-o*.71),Math.round(y+o*.71),1,1,k>N*.55&&r===3?'#c3cbd6':col)}
+    for(let k=0;k<4;k++){R(13+k,7+k,2,1,'#3f444e');R(13+k,7+k,1,1,'#737b88')}});
   ICON.karte=pix24((R,L)=>{for(let y=3;y<21;y++){const a=2+(y%4===0?1:0),b=21-(y%5===2?1:0);R(a,y,b-a+1,1,y<5?'#f6e6bc':'#ecd6a0')}R(2,3,2,18,'#d8bc80');R(20,3,2,18,'#d8bc80');
     for(let k=0;k<6;k++)R(5+k*2,16-k,1,1,'#a8382a');R(17,6,1,1,'#a8382a');L(15,4,19,8,'#c0242c',1);L(19,4,15,8,'#c0242c',1);R(4,6,4,3,'#6aa85a');R(5,5,2,1,'#6aa85a');R(13,15,5,3,'#5a9ad0')});
   ICON.zirkel=pix24((R,L)=>{L(12,5,5,21,'#8a8a98',2);L(12,5,18,21,'#c8ccd8',2);L(12,5,5,21,'#e8ecf4',1);R(10,2,4,4,'#d9a441');R(11,2,2,2,'#fff0b0');R(4,21,2,2,'#3a3a44');R(18,20,2,3,'#c0242c');L(8,13,16,13,'#b8a080',1)});

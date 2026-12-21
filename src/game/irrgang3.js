@@ -9,7 +9,9 @@ function igGen3(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pi
   for(let tries=0;tries<3000;tries++){const N={S:[ri(-4,4),ri(-4,4),0]};if(!N.S[0]||!N.S[1])continue;
     const far=q=>Object.values(N).every(pp=>len(sub(pp,q))>=2.4&&Math.hypot(pp[0]-q[0],pp[1]-q[1])>=1.6);
     // 1: Pfeil auf der Karte ablesen
-    const v0=try_(60,()=>{const v=nz3(-3,3,1,2);return ok3(v)&&inB(add(N.S,v))?v:null});if(!v0)continue;N.A=add(N.S,v0);
+    // Pfeil darf in der Kavalierperspektive nicht parallel zu einer Achse aussehen (sonst wirkt er wie nur x, nur y oder nur z)
+    const schraeg=v=>{const k=.5*Math.SQRT1_2,w=Math.atan2(v[2]-v[0]*k,v[1]-v[0]*k)*180/Math.PI;return[0,90,45].every(a=>{const d=(((w-a)%180)+180)%180;return Math.min(d,180-d)>=14})&&Math.hypot(v[1]-v[0]*k,v[2]-v[0]*k)>=1.4};
+    const v0=try_(60,()=>{const v=nz3(-3,3,1,2);return ok3(v)&&schraeg(v)&&inB(add(N.S,v))?v:null});if(!v0)continue;N.A=add(N.S,v0);
     // 2: grafische Linearkombination in 3D, drei Schächte zur Wahl
     const KL=[];for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++)for(const z of [-1,1])if(x&&y)KL.push([x,y,z]);
     const back=sub(N.S,N.A);const kg=try_(1500,()=>{const KV=[pick(KL),pick(KL),pick(KL)],cr=(u,w)=>[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];if([[0,1],[0,2],[1,2]].some(([i,j])=>len(cr(KV[i],KV[j]))<.5))return null;
@@ -52,16 +54,16 @@ function igGen3(seed){const R=igRng(seed),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pi
     return true}
   return false}
 function igText3(st){const P3=(n,p)=>`<b>${n}(${igN(p[0])}; ${igN(p[1])}; ${igN(p[2])})</b>`,von=P3(igLbl(st.at),IG_N[st.at]);
-  if(st.art==='ablesen3')return _`Unter der Krypta führt ein Schacht weiter nach oben. Am Rand von Elias' Zettel ist er als Vektor ${igVn('v')} skizziert, vom Start am Fuss der Treppe bis zur Kammer ${igLbl(st.to)}. Die gestrichelten Linien zeigen, wie hoch er steigt. Lies die drei Komponenten von ${igVn('v')} ab.`;
-  if(st.art==='kombiG3'){const kf=(k,n,f)=>{const sg=k<0?' − ':(f?'':' + '),m=Math.abs(k);return (f&&k<0?'−':sg)+(m===1?'':m+'·')+igVn(n)};return _`Daneben hat Elias drei Vektoren ${igVn('a')}, ${igVn('b')} und ${igVn('c')} gezeichnet, mit ihren Schatten am Boden. Darunter steht: «Der richtige Schacht zeigt in Richtung ${kf(st.K[0],'a',true)+kf(st.K[1],'b')+kf(st.K[2],'c')}.» Drei Schächte führen von hier weiter. Welcher ist der richtige?`}
-  if(st.art==='laenge3'){const nm=['u','v','w'];return _`Drei Schächte führen weiter: ${st.vs.map((v,i)=>igVec(nm[i],v)).join(', ')}. In der Flasche war nicht viel Lotion: Das Licht reicht nur noch für einen Schacht, der kürzer als 5 ist. Wie lang ist dieser Schacht? (auf zwei Dezimalen)`}
-  if(st.art==='teilung3')return _`Der Gang von ${P3('U',st.U)} nach ${P3('W',st.W)} ist eingestürzt. Nach zwei Dritteln des Weges von U nach W weht frische Luft durch ein Loch in der Decke. Mit welchem Vektor gelangst du von ${von} zu diesem Loch?`;
-  if(st.art==='kolli3')return _`Ein dünner Lichtstrahl fällt durch eine Ritze. Er streift die Punkte ${P3('K',st.K)} und ${P3('L',st.L)} und läuft geradeaus weiter, bis er die Wand ${st.ax===0?'x':'y'} = ${igN(st.c)} trifft. Dort ist der nächste Durchgang. Mit welchem Vektor gelangst du von ${von} dorthin?`;
-  if(st.art==='basis')return _`Eine alte Gittertür der Mönche mit einem Zahlenschloss aus drei Rädern r, s, t. In den Rahmen geritzt: «Der Gang hinter der Tür führt von ${igLbl(st.at)} bis zur Kammer ${igLbl(st.to)}: ${igVec('v',st.v)}. Es gilt ${igVn('v')} = r·${igVn('a')} + s·${igVn('b')} + t·${igVn('c')} mit ${igVec('a',st.ba)}, ${igVec('b',st.bb)}, ${igVec('c',st.bc)}.» Stelle das Schloss ein.`;
-  if(st.art==='bedingung3'){const b=st.bd,T=b.T,kante=_`Über dir liegt der Boden der Kirche. Die Grabplatte T liegt auf der Kante zwischen der Wand y = ${igN(T[1])} und der Decke z = ${igN(T[2])}.`;
+  if(st.art==='ablesen3')return _`Du leuchtest den ersten Schacht aus und zeichnest ihn als Vektor ${igVn('v')} in deine Karte, vom Start bis zur Kammer ${igLbl(st.to)}. Die gestrichelten Linien zeigen, wie hoch er steigt. Lies die drei Komponenten von ${igVn('v')} ab.`;
+  if(st.art==='kombiG3'){const kf=(k,n,f)=>{const sg=k<0?' − ':(f?'':' + '),m=Math.abs(k);return (f&&k<0?'−':sg)+(m===1?'':m+'·')+igVn(n)};return _`Die Flamme deiner Laterne flackert: Durch Ritzen im Fels zieht Luft. Du zeichnest die drei Luftzüge als Vektoren ${igVn('a')}, ${igVn('b')} und ${igVn('c')} in deine Karte, mit ihren Schatten am Boden. Daraus schliesst du: Ins Freie geht es in Richtung ${kf(st.K[0],'a',true)+kf(st.K[1],'b')+kf(st.K[2],'c')}. Drei Schächte führen von hier weiter. Welcher ist der richtige?`}
+  if(st.art==='laenge3'){const nm=['u','v','w'];return _`Drei Schächte führen weiter: ${st.vs.map((v,i)=>igVec(nm[i],v)).join(', ')}. Die Lotion in deiner Laterne geht zur Neige: Das Licht reicht nur noch für einen Schacht, der kürzer als 5 ist. Wie lang ist dieser Schacht? (auf zwei Dezimalen)`}
+  if(st.art==='teilung3')return _`Vor dir ist ein Gang eingestürzt. Du trägst seine beiden Enden in deine Karte ein: ${P3('U',st.U)} und ${P3('W',st.W)}. Nach zwei Dritteln des Weges von U nach W spürst du einen Luftzug: Dort ist ein Loch in der Decke. Mit welchem Vektor gelangst du von ${von} zu diesem Loch?`;
+  if(st.art==='kolli3')return _`Ein dünner Lichtstrahl fällt durch eine Ritze. Du hältst auf deiner Karte zwei Punkte fest, durch die er geht: ${P3('K',st.K)} und ${P3('L',st.L)}. Er läuft geradeaus weiter, bis er die Wand ${st.ax===0?'x':'y'} = ${igN(st.c)} trifft. Dort entdeckst du den nächsten Durchgang. Mit welchem Vektor gelangst du von ${von} dorthin?`;
+  if(st.art==='basis')return _`Eine alte Gittertür der Mönche versperrt dir den Weg. Ihr Zahlenschloss hat drei Räder r, s, t. Durch das Gitter siehst du die Kammer ${igLbl(st.to)} und trägst den Gang dorthin in deine Karte ein: ${igVec('v',st.v)}. In den Rahmen geritzt sind die Vektoren ${igVec('a',st.ba)}, ${igVec('b',st.bb)}, ${igVec('c',st.bc)} und der Satz: «Dein Weg ist r·${igVn('a')} + s·${igVn('b')} + t·${igVn('c')}.» Stelle das Schloss ein.`;
+  if(st.art==='bedingung3'){const b=st.bd,T=b.T,kante=_`Du vergleichst deine Karte mit der Lage der Kirche: Ihr Boden liegt direkt über dir. Die Grabplatte T liegt auf der Kante zwischen der Wand y = ${igN(T[1])} und der Decke z = ${igN(T[2])}.`;
     if(b.art===0)return kante+' '+_`Durch zwei Ritzen ${P3('M',b.F)} und ${P3('N',b.G)} fällt Licht. T ist von M und N gleich weit entfernt. Mit welchem Vektor gelangst du von ${von} zur Grabplatte T?`;
     if(b.art===1)return kante+' '+_`T ist genau ${b.r} Einheiten von der Ritze ${P3('M',b.F)} entfernt, und zwar ${b.gross?_`auf der Seite mit dem grösseren x-Wert`:_`auf der Seite mit dem kleineren x-Wert`}. Mit welchem Vektor gelangst du von ${von} zur Grabplatte T?`;
-    return _`Über dir liegt der Boden der Kirche. Für die Grabplatte T gilt ${igVn('TM')} = 2·${igVn('TN')}, mit ${P3('M',b.F)} und ${P3('N',b.G)}. Mit welchem Vektor gelangst du von ${von} zur Grabplatte T?`}
+    return _`Du vergleichst deine Karte mit der Lage der Kirche: Ihr Boden liegt direkt über dir. Du markierst zwei Ritzen, durch die Licht fällt: ${P3('M',b.F)} und ${P3('N',b.G)}. Für die Grabplatte T gilt ${igVn('TM')} = 2·${igVn('TN')}. Mit welchem Vektor gelangst du von ${von} zur Grabplatte T?`}
   return ''}
 // Freiraum in 3D: Kammern und geneigte Gänge, als Gitter vorberechnet (6 je Einheit)
 function igFrei3A(x,y,z){const ends=new Set();for(const [a,b] of IG_SEG){ends.add(a);ends.add(b)}
@@ -96,11 +98,12 @@ function igEP3(t,s,st,pos,besucht){if(bg.width!==960){bg.width=960;bg.height=540
   igArmLaterne(t,GI.anim&&performance.now()>GI.anim.t0,flk,1);g.setTransform(3,0,0,3,0,0);
   // Höhenanzeige
   g.fillStyle='rgba(18,14,12,.85)';g.fillRect(6,148,36,13);g.strokeStyle='#c8a46e';g.lineWidth=.6;g.strokeRect(6,148,36,13);g.fillStyle='#c8d8ff';g.font='italic 8px "STIX Two Text",serif';g.fillText('z = '+igN(Math.round(pos[2]*10)/10),11,157.5);igDrehPfeile();
-  if(IGSTAUB){const a=1-(performance.now()-IGSTAUB)/1800;if(a<=0)IGSTAUB=0;else igStaubDecke(a,(performance.now()-IGSTAUB)/1000);g.setTransform(3,0,0,3,0,0)}
+  // Staub löst sich langsam auf; die Uhr läuft erst ab dem ersten gezeichneten Bild und überspringt Ladepausen
+  if(IGSTAUB){const n=performance.now();if(IGSTAUBL)IGSTAUBT+=Math.min(.1,(n-IGSTAUBL)/1000);IGSTAUBL=n;const u=Math.max(0,(IGSTAUBT-.4)/(IGSTAUBD-.4)),a=1-u*u*(3-2*u);if(u>=1)IGSTAUB=0;else igStaubDecke(a,4.3+IGSTAUBT);g.setTransform(3,0,0,3,0,0)}
   igEP3karte(t,s,st,pos,besucht,yaw);igKartenRahmen()}
 // Karte in Kavalierperspektive: x schräg nach vorne, y nach rechts, z nach oben
 function igEP3karte(t,s,st,pos,besucht,yaw){IGLB=[];g.setTransform(1,0,0,1,0,0);const X0=600,BW=360;g.fillStyle='#ead9b0';g.fillRect(X0,0,BW,540);g.fillStyle='#6a4424';g.fillRect(X0,0,6,540);
-  g.fillStyle='#4a3018';g.font='bold 26px "STIX Two Text",serif';g.fillText(_`Elias' Karte`+' · '+_`Ebene 2`,X0+24,40);
+  g.fillStyle='#4a3018';g.font='bold 26px "STIX Two Text",serif';g.fillText(_`Deine Karte`+' · '+_`Ebene 2`,X0+24,40);
   const k=.5*Math.SQRT1_2,pr=(x,y,z)=>[y-x*k,-z+x*k],pts=[[0,0,0],pos];for(const kk of besucht)if(IG_N[kk])pts.push(IG_N[kk]);
   if(st){pts.push(IG_N[st.at]);if(st.KP)st.KP.forEach(([a,b])=>pts.push(a,b,[a[0],a[1],0],[b[0],b[1],0]));if(st.opt)st.opt.forEach(v=>pts.push(IG_N[st.at].map((q,j)=>q+v[j])));for(const q of [st.U,st.W,st.K,st.L,st.bd&&st.bd.F,st.bd&&st.bd.G])if(q)pts.push(q,[q[0],q[1],0]);if(st.art==='ablesen3')pts.push(IG_N[st.to])}
   const P2=pts.map(q=>pr(...q)),bx0=Math.min(...P2.map(q=>q[0]))-1.2,bx1=Math.max(...P2.map(q=>q[0]))+2.6,by0=Math.min(...P2.map(q=>q[1]))-1.4,by1=Math.max(...P2.map(q=>q[1]))+1,
