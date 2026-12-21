@@ -53,24 +53,25 @@ function igSpat(N,R,ri,pick,try_,add,sub,len,inB,ang,segD){const kp=.5*Math.SQRT
     const A=N.A,P={A,B:add(A,e[0]),D:add(A,e[1]),E:add(A,e[2])};P.C=add(P.B,e[1]);P.F=add(P.B,e[2]);P.H=add(P.D,e[2]);P.G=add(P.C,e[2]);
     const o=[0,1,2].filter(i=>i!==h);if(R()<.5)o.reverse();const p1='BDE'[o[0]],p2=h===2?'C':h===1?'F':'H',K=add(P[p2],e[h].map(x=>x/2));if(!Object.values(P).every(inB)||K[2]<2)return null;
     // gut lesbar: Ecken und K liegen im Bild nicht aufeinander, keine Fläche erscheint als Strich
-    const q=Object.values(P).concat([K]).map(pr);for(let i=0;i<9;i++)for(let j=i+1;j<9;j++)if(Math.hypot(q[i][0]-q[j][0],q[i][1]-q[j][1])<.95)return null;
+    const q=Object.values(P).concat([K]).map(pr);for(let i=0;i<9;i++)for(let j=i+1;j<9;j++)if(Math.hypot(q[i][0]-q[j][0],q[i][1]-q[j][1])<(j===8?.95:1.35))return null;
     const w=e.map(pr);for(const [i,j] of [[0,1],[0,2],[1,2]])if(Math.abs(w[i][0]*w[j][1]-w[i][1]*w[j][0])/Math.hypot(...w[i])/Math.hypot(...w[j])<.34)return null;
     if(e.some(x=>ang(x,sub(N.S,A))<.6)||Object.entries(P).some(([k,p])=>k!=='A'&&len(sub(p,N.S))<2)||IG_SPE.some(([a,b])=>a!=='A'&&segD(P[a],P[b],N.S,A)<1.15))return null;
-    // Richtungen der Pfeile a, b, c: mindestens einer gegen den Weg
-    const vz=[sg(),sg(),sg()];if(vz.every(x=>x>0)||vz.every(x=>x<0))return null;
+    // Zwei der Pfeile a, b, c liegen auf Kanten, der dritte (Nummer di) auf der Diagonale einer Fläche: V_di = ±(e_di + qd·e_dj)
+    const vz=[sg(),sg(),sg()],di=ri(0,2),dj=(di+ri(1,2))%3,dk=3-di-dj,qd=sg(),tw=[0,1,2].map(i=>i===h?.5:1);if(tw[dj]===qd*tw[di])return null;
+    const koef=[0,0,0];koef[di]=tw[di]*vz[di];koef[dj]=(tw[dj]-qd*tw[di])*vz[dj];koef[dk]=tw[dk]*vz[dk];if(koef.every(x=>x>0)||koef.every(x=>x<0))return null;
     const d=[1,kp,kp],cr=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],dot=(u,v)=>u[0]*v[0]+u[1]*v[1]+u[2]*v[2];
     // sichtbare Seite je Richtung: +1, wenn die von A entfernte Fläche zum Betrachter zeigt
     const vis=[0,1,2].map(i=>{const [j,k]=[0,1,2].filter(x=>x!==i);let n=cr(e[j],e[k]);if(dot(n,e[i])<0)n=n.map(x=>-x);return dot(n,d)>0});
     const bit={A:[0,0,0],B:[1,0,0],C:[1,1,0],D:[0,1,0],E:[0,0,1],F:[1,0,1],G:[1,1,1],H:[0,1,1]},hid=([a,,i])=>[0,1,2].every(j=>j===i||!!bit[a][j]!==vis[j]);
     const weg=['A',p1,p2,'K'],wk=[[0,'A',p1],[1,p1,p2]].map(x=>x[1]+x[2]).concat([p2+'G',p2+'K']);
-    const PF=[0,1,2].map(i=>{const c=IG_SPE.filter(k=>k[2]===i&&k[0]!=='A'&&!hid(k)&&!(k[0]===p2&&k[1]==='G'));if(!c.length)return null;const k=pick(c);return vz[i]>0?[k[0],k[1]]:[k[1],k[0]]});if(PF.some(x=>!x))return null;
+    const PF=[0,1,2].map(i=>{if(i===di){const ecke=(x,y)=>{const t=[0,0,0];t[di]=x;t[dj]=y;t[dk]=vis[dk]?1:0;return Object.keys(bit).find(k=>bit[k].every((w,m)=>w===t[m]))},p=ecke(0,qd>0?0:1),q=ecke(1,qd>0?1:0);return vz[i]>0?[p,q]:[q,p]}const c=IG_SPE.filter(k=>k[2]===i&&k[0]!=='A'&&!hid(k)&&!(k[0]===p2&&k[1]==='G'));if(!c.length)return null;const k=pick(c);return vz[i]>0?[k[0],k[1]]:[k[1],k[0]]});if(PF.some(x=>!x))return null;
     Object.assign(N,P);N.K=K;
     const seg=[['A',p1],[p1,p2],[p2,'K'],['K','G']];for(const [a,b] of IG_SPE)if(!wk.includes(a+b)&&!wk.includes(b+a))seg.push([a,b]);
-    const koef=[0,1,2].map(i=>vz[i]*(i===h?.5:1));return{e,PF,koef,weg,mitte:[p2,'G'],hid:IG_SPE.filter(hid).map(k=>k[0]+k[1]),seg}})}
+    return{e,PF,koef,diag:di,weg,mitte:[p2,'G'],hid:IG_SPE.filter(hid).map(k=>k[0]+k[1]),seg}})}
 function igSegVon(st){const w=st.weg||[st.at,st.to],r=[];for(let i=1;i<w.length;i++)r.push(IG_SEG.findIndex(([a,b])=>a===w[i-1]&&b===w[i]));return r}
 function igText3(st){const P3=(n,p)=>`<b>${n}(${igN(p[0])}; ${igN(p[1])}; ${igN(p[2])})</b>`,von=P3(igLbl(st.at),IG_N[st.at]);
   if(st.art==='ablesen3')return _`Der Staub zieht durch einen schrägen Schacht ab, vom Start bis zur Kammer A. Dort oben muss es frische Luft geben. Lies die drei Komponenten des Vektors ${igVn('v')} ab.`;
-  if(st.art==='spat3')return _`Die Mönche haben hier acht Kammern A bis H angelegt. Gegenüberliegende Gänge sind parallel und gleich lang. Du stehst in A. Weiter geht es bei K, genau in der Mitte des Gangs von ${st.mitte[0]} nach ${st.mitte[1]}. Drücke den Vektor ${igVn('AK')} durch ${igVn('a')}, ${igVn('b')} und ${igVn('c')} aus.`;
+  if(st.art==='spat3')return _`Die Mönche haben hier acht Kammern A bis H angelegt. Gegenüberliegende Gänge sind parallel und gleich lang. Du stehst in A. Weiter geht es bei K, genau in der Mitte des Gangs von ${st.mitte[0]} nach ${st.mitte[1]}. Der Vektor ${igVn('abc'[st.diag])} zeigt schräg über eine Fläche, von ${st.PF[st.diag][0]} nach ${st.PF[st.diag][1]}. Drücke den Vektor ${igVn('AK')} durch ${igVn('a')}, ${igVn('b')} und ${igVn('c')} aus.`;
   if(st.art==='seil3'){if(igSeilFehlt())return _`Hinter K fällt der Schacht steil ab. Ohne Hilfsmittel kommst du hier nicht hinunter.`;const gr=st.v[1]>st.v[0],pos=st.v[0]>0;
     return _`Du machst das Seil fest und lässt es hinab. Es ist 3 Einheiten lang und reicht genau bis zur nächsten Kammer L, die 2 Einheiten tiefer liegt als K.`+' '+(gr?_`Die y-Komponente des Schachts ist um 1 grösser als die x-Komponente.`:_`Die y-Komponente des Schachts ist um 1 kleiner als die x-Komponente.`)+' '+(pos?_`Die x-Komponente ist positiv.`:_`Die x-Komponente ist negativ.`)+' '+_`Bestimme den Vektor ${igVn('v')} von K nach L.`}
   if(st.art==='teilung3')return _`Der Gang von ${P3('U',st.U)} nach ${P3('W',st.W)} ist eingestürzt. Nach zwei Dritteln des Weges von U nach W weht frische Luft durch ein Loch in der Decke. Dieser Punkt heisst ${igLbl(st.to)}. Berechne die Koordinaten von ${igLbl(st.to)}.`;
@@ -171,7 +172,7 @@ function igEP3karte(t,s,st,pos,besucht,yaw){IGLB=[];g.setTransform(1,0,0,1,0,0);
   // Spat wie im Unterricht: verdeckte Kanten gestrichelt, a, b, c als Pfeile auf Kanten, K in der Kantenmitte
   if(st&&st.art==='spat3'){const li=(a,b,v)=>{g.strokeStyle=v?'rgba(58,36,16,.6)':'#3a2410';g.lineWidth=v?1.4:2.2;g.setLineDash(v?[6,5]:[]);g.beginPath();g.moveTo(...M(...IG_N[a]));g.lineTo(...M(...IG_N[b]));g.stroke();g.setLineDash([])};
     for(const v of [true,false])for(const [a,b] of IG_SPE)if(st.hid.includes(a+b)===v)li(a,b,v);
-    const KT=IG_SPE.map(([a,b])=>[M(...IG_N[a]),M(...IG_N[b])]),belegt=[];
+    const KT=[...IG_SPE,st.PF[st.diag]].map(([a,b])=>[M(...IG_N[a]),M(...IG_N[b])]),belegt=[];
     const frei=(x,y)=>{let m=99;for(const [p,q] of KT){const dx=q[0]-p[0],dy=q[1]-p[1],u=Math.max(0,Math.min(1,((x-p[0])*dx+(y-p[1])*dy)/(dx*dx+dy*dy)));m=Math.min(m,Math.hypot(p[0]+u*dx-x,p[1]+u*dy-y))}for(const [bx,by] of belegt)m=Math.min(m,Math.hypot(bx-x,by-y)-8);if(x<X0+26||x>X0+334)m=-9;return m};
     const platz=(x,y,r,w)=>{let best=null;for(const u of w)for(const rr of r){const p=[x+Math.cos(u)*rr,y+Math.sin(u)*rr],f=Math.min(17,frei(...p))-rr*.05;if(!best||f>best[0])best=[f,p]}belegt.push(best[1]);return best[1]},rund=[...Array(16)].map((_,i)=>i*Math.PI/8);
     const [kx,ky]=M(...IG_N.K);belegt.push([kx,ky]);
@@ -181,7 +182,7 @@ function igEP3karte(t,s,st,pos,besucht,yaw){IGLB=[];g.setTransform(1,0,0,1,0,0);
   if(ruhig&&st.art==='teilung3'){const [a1,b1]=[M(...st.U),M(...st.W)];g.strokeStyle='rgba(120,80,40,.7)';g.lineWidth=5;g.setLineDash([3,5]);g.beginPath();g.moveTo(...a1);g.lineTo(...b1);g.stroke();g.setLineDash([]);punkt3('U',st.U,'#6a3a20');punkt3('W',st.W,'#6a3a20')}
   if(ruhig&&st.art==='kolli3'){const K=st.K,L=st.L,e=[L[0]+(L[0]-K[0])*.6,L[1]+(L[1]-K[1])*.6,L[2]+(L[2]-K[2])*.6];g.strokeStyle='rgba(200,150,40,.8)';g.lineWidth=2;g.setLineDash([6,4]);g.beginPath();g.moveTo(...M(...K));g.lineTo(...M(...e));g.stroke();g.setLineDash([]);punkt3('P',K,'#9a6a10');punkt3('Q',L,'#9a6a10')}
   if(ruhig&&st.art==='bedingung3'){const b=st.bd;if(b.art<2){g.strokeStyle='rgba(60,60,120,.55)';g.lineWidth=2;g.setLineDash([8,5]);g.beginPath();g.moveTo(...M(-6,b.T[1],b.T[2]));g.lineTo(...M(6,b.T[1],b.T[2]));g.stroke();g.setLineDash([])}punkt3('V',b.F,'#7a3a8a');if(b.G)punkt3('W',b.G,'#7a3a8a')}
-  if(GI.arrow){const [a,b]=GI.arrow,el=(performance.now()-(GI.arrow.t0||0))/600;if(GI.arrow.zer&&GI.arrow.weg){GI.arrow.weg.slice(1).forEach((q,i)=>{const p=GI.arrow.weg[i],f=Math.min(1,el-i);if(f>0)pfeil(IG_N[p],IG_N[p].map((x,j)=>x+(IG_N[q][j]-x)*f),KF3[GI.arrow.nr[i]],4)})}else if(GI.arrow.zer){const p1=[b[0],a[1],a[2]],p2=[b[0],b[1],a[2]],gl=(u,v,f)=>u.map((q,j)=>q+(v[j]-q)*f);if(el>0)pfeil(a,gl(a,p1,Math.min(1,el)),'#d0503c',3,[7,6]);if(el>1)pfeil(p1,gl(p1,p2,Math.min(1,el-1)),'#3d8a44',3,[7,6]);if(el>2)pfeil(p2,gl(p2,b,Math.min(1,el-2)),'#2f5aa8',3,[7,6]);if(el>3)pfeil(a,b,'#c99a1e',4)}else pfeil(a,b,'#c0392b',4)}
+  if(GI.arrow){const [a,b]=GI.arrow,el=(performance.now()-(GI.arrow.t0||0))/600;if(GI.arrow.zer&&GI.arrow.weg){GI.arrow.weg.slice(1).forEach((q,i)=>{const p=GI.arrow.weg[i],f=Math.min(1,el-i);if(f>0)pfeil(IG_N[p],IG_N[p].map((x,j)=>x+(IG_N[q][j]-x)*f),GI.arrow.nr[i]===st.diag?'#7a5a34':KF3[GI.arrow.nr[i]],4)})}else if(GI.arrow.zer){const p1=[b[0],a[1],a[2]],p2=[b[0],b[1],a[2]],gl=(u,v,f)=>u.map((q,j)=>q+(v[j]-q)*f);if(el>0)pfeil(a,gl(a,p1,Math.min(1,el)),'#d0503c',3,[7,6]);if(el>1)pfeil(p1,gl(p1,p2,Math.min(1,el-1)),'#3d8a44',3,[7,6]);if(el>2)pfeil(p2,gl(p2,b,Math.min(1,el-2)),'#2f5aa8',3,[7,6]);if(el>3)pfeil(a,b,'#c99a1e',4)}else pfeil(a,b,'#c0392b',4)}
   for(const kk of besucht){const p=IG_N[kk];if(!p||SPAT)continue;const [qx,qy]=M(...p),nm=igLbl(kk),tx=st&&kk===st.at?`${nm}${kk==='S'?' ':''}(${igN(p[0])}; ${igN(p[1])}; ${igN(p[2])})`:nm;igLabel(tx,qx,qy,'#3a2410','italic 15px "STIX Two Text",serif')}igLabelsDraw(X0+18,X0+342,60,520,[M(...pos)]);
   {const [qx,qy]=M(...pos),[hx,hy]=M(pos[0]+Math.cos(yaw)*1.4,pos[1]+Math.sin(yaw)*1.4,pos[2]);g.strokeStyle='#c0392b';g.lineWidth=3;g.beginPath();g.moveTo(qx,qy);g.lineTo(hx,hy);g.stroke();g.fillStyle='#c0392b';g.beginPath();g.arc(qx,qy,6,0,Math.PI*2);g.fill();g.strokeStyle='#fff3dc';g.lineWidth=2;g.stroke()}
   g.restore();}

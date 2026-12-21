@@ -6782,5 +6782,9 @@
 "© 2026 Amedeo Primo · erstellt mit Claude (Anthropic) · Drittinhalte siehe Credits": [
 "© 2026 Amedeo Primo · made with Claude (Anthropic) · third-party content see Credits",
 "© 2026 Amedeo Primo · creato con Claude (Anthropic) · contenuti di terzi vedi Crediti"
+],
+"Die Mönche haben hier acht Kammern A bis H angelegt. Gegenüberliegende Gänge sind parallel und gleich lang. Du stehst in A. Weiter geht es bei K, genau in der Mitte des Gangs von {0} nach {1}. Der Vektor {2} zeigt schräg über eine Fläche, von {3} nach {4}. Drücke den Vektor {5} durch {6}, {7} und {8} aus.": [
+"Here the monks laid out eight chambers, A to H. Opposite tunnels are parallel and equally long. You are standing in A. The way on is at K, exactly in the middle of the tunnel from {0} to {1}. The vector {2} runs diagonally across a face, from {3} to {4}. Express the vector {5} in terms of {6}, {7} and {8}.",
+"Qui i monaci hanno scavato otto camere, da A a H. I cunicoli opposti sono paralleli e della stessa lunghezza. Ti trovi in A. Si prosegue da K, esattamente a metà del cunicolo da {0} a {1}. Il vettore {2} attraversa in diagonale una faccia, da {3} a {4}. Esprimi il vettore {5} mediante {6}, {7} e {8}."
 ]
 }
