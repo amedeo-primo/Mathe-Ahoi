@@ -5899,10 +5899,6 @@
 "Under the <b>gear</b> you will find the settings: language, music, profile and restart.",
 "Sotto l'<b>ingranaggio</b> trovi le impostazioni: lingua, musica, profilo e nuova partita."
 ],
-"Hier fällt Tageslicht in den Stollen. Der Ausgang!": [
-"Daylight falls into the tunnel here. The exit!",
-"Qui la luce del giorno entra nel cunicolo. L'uscita!"
-],
 "Hinaus": [
 "Get out",
 "Fuori"
@@ -6679,8 +6675,8 @@
 "In the margin of the note Elias did some calculations and crossed almost everything out again. All that is still legible: «The crypt is a parallelogram {0} with a column at each corner. I know {1}, {2} and {3}. The fourth column {4} is buried under the collapsed vault. The way must go on there. Where exactly do I have to dig?» You are standing at {5}, exactly halfway between {6} and {7}. Which vector takes you to column {8}?",
 "Sul margine del biglietto Elias ha fatto dei calcoli e ha cancellato quasi tutto. Si legge ancora solo: «La cripta è un parallelogramma {0} con una colonna in ogni vertice. Conosco {1}, {2} e {3}. La quarta colonna {4} è sepolta sotto la volta crollata. Lì la strada deve proseguire. Dove devo scavare esattamente?» Ti trovi in {5}, esattamente a metà tra {6} e {7}. Con quale vettore arrivi alla colonna {8}?"
 ],
-"Da unten muss der Durchgang sein.": [
-"The passage must be down there.",
-"Laggiù deve esserci il passaggio."
+"Zwischen den Trümmern spüre ich einen Hauch frischer Luft. Da unten muss der Durchgang sein.": [
+"Between the rubble I feel a breath of fresh air. The passage must be down there.",
+"Tra le macerie sento un soffio di aria fresca. Laggiù deve esserci il passaggio."
 ]
 }
