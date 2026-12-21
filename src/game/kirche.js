@@ -132,4 +132,4 @@ let KIRCHE_NEU=false;
 ENTER.kirche=function(){const neu=KIRCHE_NEU||!S().irrFrei;KIRCHE_NEU=false;{const s=S();if(s.seil){s.seil=false;s.seilWeg=true}s.laterneKaputt=true;s.irrUeb=false;save();typeof hud==='function'&&hud()}  // das Seil hängt noch unten im Schacht, die Laterne ist beim Durchbruch zerbrochen (s.laterne bleibt, daran hängt der Fortschritt)
   layer.querySelectorAll('.spr').forEach(e=>e.style.display='none');layer.classList.remove('night');KI={t0:performance.now()-(neu?0:20000),parts:[],staub:[],pl:!neu,done:!neu,bruch:!neu};if(!neu){PL=sprite(P()?P().eq:{},196,160,'big');layer.appendChild(PL);if(typeof musicPlay==='function')setTimeout(()=>{if(scene==='kirche')try{musicPlay('kircheOrgel')}catch(e){}},400)}['dWho','dTxt','dOpts'].forEach(i=>{const e=$(i);if(e)e.innerHTML=''});try{quest()}catch(e){}
   hot(236,70,76,58,'Altar',()=>say(me_(),_`Ein Altar mit einem goldenen Kreuz. Die Kerzen brennen, also war vor kurzem jemand hier.`));
-  hot(10,14,196,28,'Fenster',()=>say(me_(),_`Bunte Glasfenster. Draussen scheint die Sonne.`))};
+  hot(10,14,196,28,'Fenster',()=>say(me_(),_`Bunte Glasfenster. Draussen geht gerade die Sonne auf.`))};

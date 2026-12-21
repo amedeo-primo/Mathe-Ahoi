@@ -6507,9 +6507,9 @@
 "An altar with a golden cross. The candles are burning, so someone was here not long ago.",
 "Un altare con una croce d'oro. Le candele sono accese: qualcuno è stato qui da poco."
 ],
-"Bunte Glasfenster. Draussen scheint die Sonne.": [
-"Stained glass windows. The sun is shining outside.",
-"Vetrate colorate. Fuori splende il sole."
+"Bunte Glasfenster. Draussen geht gerade die Sonne auf.": [
+"Stained glass windows. Outside the sun is just rising.",
+"Vetrate colorate. Fuori sta sorgendo il sole."
 ],
 "Auf Elias' Karte ist ein Vektor {0} eingezeichnet. Er führt vom Eingang {1} bis zur ersten Kammer {2}. Lies die Komponenten von {3} ab.": [
 "Elias' map shows a vector {0}. It leads from the entrance {1} to the first chamber {2}. Read off the components of {3}.",
@@ -6783,9 +6783,9 @@
 "© 2026 Amedeo Primo · made with Claude (Anthropic) · third-party content see Credits",
 "© 2026 Amedeo Primo · creato con Claude (Anthropic) · contenuti di terzi vedi Crediti"
 ],
-"Die Mönche haben hier acht Kammern A bis H angelegt. Gegenüberliegende Gänge sind parallel und gleich lang. Du stehst in A. Weiter geht es bei K, genau in der Mitte des Gangs von {0} nach {1}. Der Vektor {2} zeigt schräg über eine Fläche, von {3} nach {4}. Drücke den Vektor {5} durch {6}, {7} und {8} aus.": [
-"Here the monks laid out eight chambers, A to H. Opposite tunnels are parallel and equally long. You are standing in A. The way on is at K, exactly in the middle of the tunnel from {0} to {1}. The vector {2} runs diagonally across a face, from {3} to {4}. Express the vector {5} in terms of {6}, {7} and {8}.",
-"Qui i monaci hanno scavato otto camere, da A a H. I cunicoli opposti sono paralleli e della stessa lunghezza. Ti trovi in A. Si prosegue da K, esattamente a metà del cunicolo da {0} a {1}. Il vettore {2} attraversa in diagonale una faccia, da {3} a {4}. Esprimi il vettore {5} mediante {6}, {7} e {8}."
+"Hier liegen acht Kammern, A bis H. Gegenüberliegende Gänge sind parallel und gleich lang. Du stehst in A. Weiter geht es bei K, genau in der Mitte des Gangs von {0} nach {1}. Der Vektor {2} zeigt schräg über eine Fläche, von {3} nach {4}. Drücke den Vektor {5} durch {6}, {7} und {8} aus.": [
+"Here there are eight chambers, A to H. Opposite tunnels are parallel and equally long. You are standing in A. The way on is at K, exactly in the middle of the tunnel from {0} to {1}. The vector {2} runs diagonally across a face, from {3} to {4}. Express the vector {5} in terms of {6}, {7} and {8}.",
+"Qui ci sono otto camere, da A a H. I cunicoli opposti sono paralleli e della stessa lunghezza. Ti trovi in A. Si prosegue da K, esattamente a metà del cunicolo da {0} a {1}. Il vettore {2} attraversa in diagonale una faccia, da {3} a {4}. Esprimi il vettore {5} mediante {6}, {7} e {8}."
 ],
 "Hinter K fällt der Schacht steil ab. Ohne Sicherung ist der Abstieg zu gefährlich.": [
 "Behind K the shaft drops steeply. Without a safety line the descent is too dangerous.",
@@ -6866,5 +6866,9 @@
 "Üben im Raum (3D)": [
 "Practise in space (3D)",
 "Allenati nello spazio (3D)"
+],
+"Das ist also das letzte Rätsel, das Elias nie lösen konnte.": [
+"So this is the last riddle, the one Elias could never solve.",
+"Allora è questo l'ultimo enigma, quello che Elias non è mai riuscito a risolvere."
 ]
 }

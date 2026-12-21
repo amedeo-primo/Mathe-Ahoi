@@ -331,7 +331,7 @@ if(typeof USE_ON!=='undefined')USE_ON.lotion=()=>{if(scene!=='irrgang'||igOelSol
 function igKryptaLicht(){const s=igS();s.irrNachgef=true;save();quest&&quest();GI.rev=performance.now();GI.oel=1;
   const Qn=IG_N.Q,Rn=IG_N.R,mx=Qn[0]*.7+Rn[0]*.3,my=Qn[1]*.7+Rn[1]*.3;GI.blick=Math.atan2(my-GI.pos[1],mx-GI.pos[0]);GI.blickFuer=s.irr+'/'+s.irrSeed;
   if(typeof splay==='function')try{splay('feuer',.5)}catch(e){}
-  setTimeout(()=>{if(scene!=='irrgang')return;say(_`Erzähler`,_`Die Flamme brennt heller als je zuvor und riecht nach Lavendel. Jetzt siehst du eine Krypta mit Spitzbögen und steinernen Särgen. Drei Säulen stehen noch. Wo die vierte stehen müsste, liegt ein Berg aus Trümmern. Bis hierher ist Elias gekommen.`,[[_`Weiter`,igAufgabe]])},4200)}
+  setTimeout(()=>{if(scene!=='irrgang')return;say(_`Erzähler`,_`Die Flamme brennt heller als je zuvor und riecht nach Lavendel. Jetzt siehst du eine Krypta mit Spitzbögen und steinernen Särgen. Drei Säulen stehen noch. Wo die vierte stehen müsste, liegt ein Berg aus Trümmern. Bis hierher ist Elias gekommen.`,[[_`Weiter`,()=>say(me_(),_`Das ist also das letzte Rätsel, das Elias nie lösen konnte.`,[[_`Weiter`,igAufgabe]])]])},4200)}
 // Feuerrinne: von D nach P und Q, dann von Q nach R; Fortschritt je nach Zeit seit dem Anzünden
 function igRinne(){const D=IG_N.D,P=IG_N.P,Q=IG_N.Q,Rr=IG_N.R;if(!P||!Q||!Rr)return[];const rv=GI.rev?(performance.now()-GI.rev)/1000:99,tf=rv-2,f1=Math.max(0,Math.min(1,tf/1.3)),f2=Math.max(0,Math.min(1,(tf-1.3)/1.6));
   return[[D,P,f1],[D,Q,f1],[Q,Rr,f2]]}
