@@ -170,7 +170,7 @@ function igEP(t,s,st,pos,besucht,first){
   if(rvz<9){g.setTransform(2.1,0,0,2.1,0,0);const fa=Math.max(0,Math.min(1,(9-rvz)/3));for(let i=0;i<16;i++){const ag=((rvz*.35+i/16)%1),x=234+Math.sin(ag*5+i*2.3)*16*ag+Math.sin(rvz*1.1+i)*3,y=146-ag*110,a=(1-ag)*ag*.5*fa*Math.min(1,rvz*2),r=1+ag*3;g.fillStyle=`rgba(${190+i%3*15},${160+i%2*20},255,${a.toFixed(3)})`;g.fillRect(Math.round(x-r),Math.round(y-r*.7),Math.round(r*2),Math.round(r*1.4))}g.setTransform(1,0,0,1,0,0)}
   igArmLaterne(t,geh,fl,O);
   // Bussola: vorne ist oben, Achsen mit Pfeilspitzen
-  g.setTransform(3,0,0,3,0,0);{const cx0=22,cy0=146;g.fillStyle='rgba(18,14,12,.88)';g.beginPath();g.arc(cx0,cy0,16,0,Math.PI*2);g.fill();g.strokeStyle='#c8a46e';g.lineWidth=1;g.stroke();
+  g.setTransform(3,0,0,3,0,0);g.setLineDash([]);{const cx0=22,cy0=146;g.fillStyle='rgba(18,14,12,.88)';g.beginPath();g.arc(cx0,cy0,16,0,Math.PI*2);g.fill();g.strokeStyle='#c8a46e';g.lineWidth=1;g.stroke();
    g.fillStyle='#f2d48a';g.beginPath();g.moveTo(cx0,cy0-17.5);g.lineTo(cx0-3,cy0-21.5);g.lineTo(cx0+3,cy0-21.5);g.closePath();g.fill();
    for(const [th,col,lb] of [[0,'#e05a4a','x'],[Math.PI/2,'#5ab05a','y']]){const a=-Math.PI/2-(th-yaw),ex=cx0+Math.cos(a)*10,ey=cy0+Math.sin(a)*10;g.strokeStyle=col;g.lineWidth=1.6;g.beginPath();g.moveTo(cx0,cy0);g.lineTo(ex,ey);g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(cx0+Math.cos(a)*13,cy0+Math.sin(a)*13);g.lineTo(ex+Math.cos(a+2.2)*2.6,ey+Math.sin(a+2.2)*2.6);g.lineTo(ex+Math.cos(a-2.2)*2.6,ey+Math.sin(a-2.2)*2.6);g.closePath();g.fill();g.font='6px "Pixelify Sans",monospace';g.fillText(lb,cx0+Math.cos(a)*14.5-1.6,cy0+Math.sin(a)*14.5+2.2)}}
   igDrehPfeile();igEPkarte(t,s,st,pos,besucht,yaw);igKartenRahmen()}
@@ -204,7 +204,13 @@ function igPfad(M){const ks=[...GI.known];g.lineCap='round';ks.forEach((i,n)=>{c
   const L=Math.hypot(bx-ax,by-ay);if(L>30){const ux=(bx-ax)/L,uy=(by-ay)/L,mx=(ax+bx)/2+ux*5,my=(ay+by)/2+uy*5,s2=neu?8:6.5;g.fillStyle=col;g.beginPath();g.moveTo(mx,my);g.lineTo(mx-ux*s2-uy*s2*.55,my-uy*s2+ux*s2*.55);g.lineTo(mx-ux*s2+uy*s2*.55,my-uy*s2-ux*s2*.55);g.closePath();g.fill()}});g.lineCap='butt'}
 function igKnoten(qx,qy){g.fillStyle='#ead9b0';g.strokeStyle='rgba(70,40,18,.9)';g.lineWidth=2;g.beginPath();g.arc(qx,qy,4.5,0,Math.PI*2);g.fill();g.stroke()}
 function igHalo(tx,x,y,col){g.lineJoin='round';g.strokeStyle='rgba(234,217,176,.95)';g.lineWidth=5;g.strokeText(tx,x,y);g.fillStyle=col;g.fillText(tx,x,y)}
-function igEPkarte(t,s,st,pos,besucht,yaw){g.setTransform(1,0,0,1,0,0);const X0=600,BW=360;
+// Beschriftungen auf der Karte: jede bekommt die erste freie Lage um ihren Punkt (rechts oben, rechts unten, links oben, ...), damit sich nichts überdeckt
+let IGLB=[];const igLabel=(tx,qx,qy,col,font)=>IGLB.push({tx,qx,qy,col,font});
+function igLabelsDraw(x0,x1,y0,y1,extra){const boxes=[],dots=[...IGLB.map(l=>[l.qx,l.qy]),...(extra||[])];const hit=(b,c)=>b[0]<c[0]+c[2]&&c[0]<b[0]+b[2]&&b[1]<c[1]+c[3]&&c[1]<b[1]+b[3];
+  for(const l of IGLB){g.font=l.font;const w=g.measureText(l.tx).width,h=17,C=[[10,-24],[10,4],[-w-10,-24],[-w-10,4],[-w/2,-30],[-w/2,10],[14,-10],[-w-14,-10],[10,-40],[-w-10,-40],[10,20],[-w-10,20]];let best=null,bs=1e9;
+    for(const [dx,dy] of C){const b=[l.qx+dx-2,l.qy+dy,w+4,h];let sc=0;if(b[0]<x0||b[0]+b[2]>x1||b[1]<y0||b[1]+b[3]>y1)sc+=1000;for(const c of boxes)if(hit(b,c))sc+=100;for(const [px,py] of dots)if(hit(b,[px-6,py-6,12,12]))sc+=10;if(sc<bs){bs=sc;best=b}if(sc===0)break}
+    boxes.push(best);igHalo(l.tx,best[0]+2,best[1]+13,l.col)}IGLB=[]}
+function igEPkarte(t,s,st,pos,besucht,yaw){IGLB=[];g.setTransform(1,0,0,1,0,0);const X0=600,BW=360;
   g.fillStyle='#ead9b0';g.fillRect(X0,0,BW,540);g.fillStyle='#6a4424';g.fillRect(X0,0,6,540);
   g.fillStyle='#4a3018';g.font='bold 26px "STIX Two Text",serif';g.fillText(_`Elias' Karte`+(s.irrEb===2?' · '+_`Ebene 2`:''),X0+24,40);
   const sc=17.2,cx=X0+180,cy=250,M=(x,y)=>[cx+x*sc,cy-y*sc];
@@ -216,10 +222,10 @@ function igEPkarte(t,s,st,pos,besucht,yaw){g.setTransform(1,0,0,1,0,0);const X0=
   // Wasserfleck: die Karte ist am See verwischt
   const krFertig=IG_SEE&&(s.irr>igKr()||(s.irr===igKr()&&GI.arrow&&GI.arrow.zer));
   if(krFertig){g.fillStyle='rgba(122,104,84,.35)';g.strokeStyle='#5a4632';g.lineWidth=3;g.beginPath();g.moveTo(...M(...IG_N.P));for(const k of ['Q','R','E','P'])g.lineTo(...M(...IG_N[k]));g.fill();g.stroke();
-    for(const k of ['P','Q','R','E']){const [qx,qy]=M(...IG_N[k]);g.fillStyle='#5a4632';g.beginPath();g.arc(qx,qy,6,0,Math.PI*2);g.fill();g.fillStyle='#3a2a18';g.font='16px "STIX Two Text",serif';if(k!=='E'){const tx=`${igLbl(k)}(${igN(IG_N[k][0])}; ${igN(IG_N[k][1])})`,w=g.measureText(tx).width;igHalo(tx,qx+8+w>X0+330?qx-w-10:qx+8,qy-8,'#3a2a18')}}}
+    for(const k of ['P','Q','R','E']){const [qx,qy]=M(...IG_N[k]);g.fillStyle='#5a4632';g.beginPath();g.arc(qx,qy,6,0,Math.PI*2);g.fill();g.fillStyle='#3a2a18';g.font='16px "STIX Two Text",serif';if(k!=='E')igLabel(`${igLbl(k)}(${igN(IG_N[k][0])}; ${igN(IG_N[k][1])})`,qx,qy,'#3a2a18','16px "STIX Two Text",serif')}}
   // bekannte Gänge und Stümpfe
-  igPfad(M);g.lineWidth=2.5;g.setLineDash([3,4]);
-  if(s.irr<IG_STEPS.length){g.strokeStyle='rgba(122,82,48,.45)';g.beginPath();for(const [i] of st.show){if(GI.known.has(i))continue;const [a,b]=IG_SEG[i],A=IG_N[a],B=IG_N[b],L=Math.hypot(B[0]-A[0],B[1]-A[1]),e=[A[0]+(B[0]-A[0])/L*1.1,A[1]+(B[1]-A[1])/L*1.1];g.moveTo(...M(...A));g.lineTo(...M(...e))}g.stroke();g.setLineDash([])}
+  igPfad(M);g.lineWidth=2.5;
+  if(s.irr<IG_STEPS.length){g.setLineDash([3,4]);g.strokeStyle='rgba(122,82,48,.45)';g.beginPath();for(const [i] of st.show){if(GI.known.has(i))continue;const [a,b]=IG_SEG[i],A=IG_N[a],B=IG_N[b],L=Math.hypot(B[0]-A[0],B[1]-A[1]),e=[A[0]+(B[0]-A[0])/L*1.1,A[1]+(B[1]-A[1])/L*1.1];g.moveTo(...M(...A));g.lineTo(...M(...e))}g.stroke();g.setLineDash([])}
   g.lineCap='butt';
   if(IG_SEE&&s.irr===igKr()&&!krFertig){const xs=IG_SEE.map(q=>q[0]),ys=IG_SEE.map(q=>q[1]),x0=Math.min(...xs)-.9,x1=Math.max(...xs)+.9,y0=Math.min(...ys)-.9,y1=Math.max(...ys)+.9,pts=[],sd=(s.irrSeed||1)%991;
     const kante=(ax,ay,bx,by,n,o)=>{for(let k=0;k<n;k++){const u=k/n,j=(hsh(k*17+o,sd)-.5)*.7;pts.push(M(ax+(bx-ax)*u+(ay===by?0:j),ay+(by-ay)*u+(ay===by?j:0)))}};
@@ -239,14 +245,14 @@ function igEPkarte(t,s,st,pos,besucht,yaw){g.setTransform(1,0,0,1,0,0);const X0=
   // Vektor beim Gehen: erst x, dann y gestrichelt, dann ganz
   if(GI.arrow){const [a,b]=GI.arrow,el=(performance.now()-(GI.arrow.t0||0))/600;if(GI.arrow.zer&&st&&st.art==='kombiG'){let p=a.slice();for(let i=0;i<3;i++){const q=[p[0]+st.K[i]*st.V[i][0],p[1]+st.K[i]*st.V[i][1],0],f=Math.min(1,el-i);if(f>0)pfeil(p,[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f,0],KF[i],3,[7,6]);p=q}if(el>3)pfeil(a,b,'#c99a1e',4)}else if(GI.arrow.zer){const p1=[b[0],a[1]],gl=(u,v,f)=>[u[0]+(v[0]-u[0])*f,u[1]+(v[1]-u[1])*f];if(el>0)pfeil(a,gl(a,p1,Math.min(1,el)),'#d0503c',3,[7,6]);if(el>1)pfeil(p1,gl(p1,b,Math.min(1,el-1)),'#3d8a44',3,[7,6]);if(el>2)pfeil(a,b,'#c99a1e',4)}else pfeil(a,b,'#c0392b',4)}
   // Beschriftung der besuchten Kammern
-  g.font='16px "STIX Two Text",serif';for(const k of besucht){if(!IG_N[k])continue;const [qx,qy]=M(...IG_N[k]),tx=`${igLbl(k)}${k==='S'?' ':''}(${igN(IG_N[k][0])}; ${igN(IG_N[k][1])})`,w=g.measureText(tx).width,lx=qx+12+w>X0+330?qx-w-14:qx+12;igHalo(tx,lx,qy-11,'#3a2410')}
+  for(const k of besucht){if(!IG_N[k])continue;const [qx,qy]=M(...IG_N[k]);igLabel(`${igLbl(k)}${k==='S'?' ':''}(${igN(IG_N[k][0])}; ${igN(IG_N[k][1])})`,qx,qy,'#3a2410','16px "STIX Two Text",serif')}igLabelsDraw(X0+18,X0+338,60,520,[M(pos[0],pos[1])]);
   if(st&&st.art==='kombiG'&&!GI.arrow&&!GI.anim)st.opt.forEach((v,i)=>{const A=IG_N[st.at],L=Math.hypot(v[0],v[1]),ux=v[0]/L,uy=v[1]/L,lim=8.6,tm=Math.min(7,...[[ux,A[0]],[uy,A[1]]].map(([u,p])=>u>0?(lim-p)/u:u<0?(-lim-p)/u:99)),[ax,ay]=M(A[0]+ux*1.1,A[1]+uy*1.1),[qx,qy]=M(A[0]+ux*tm,A[1]+uy*tm);g.strokeStyle='#3a2410';g.lineWidth=2;g.setLineDash([3,3]);g.beginPath();g.moveTo(ax,ay);g.lineTo(qx,qy);g.stroke();g.setLineDash([]);g.fillStyle='#3a2410';g.beginPath();g.arc(qx,qy,11,0,Math.PI*2);g.fill();g.fillStyle='#ead9b0';g.font='bold 17px "STIX Two Text",serif';g.fillText(String(i+1),qx-4,qy+6)});
   // eigene Position und Blickrichtung
   {const [qx,qy]=M(pos[0],pos[1]);g.fillStyle='rgba(200,60,40,.18)';g.beginPath();g.moveTo(qx,qy);g.arc(qx,qy,40,-yaw-EPV.fov/2,-yaw+EPV.fov/2);g.closePath();g.fill();g.fillStyle='#c0392b';g.beginPath();g.arc(qx,qy,6,0,Math.PI*2);g.fill();g.strokeStyle='#fff3dc';g.lineWidth=2;g.stroke()}
   }
 // Umschauen mit den Pfeilen unter der Bussola (gedrückt halten dreht weiter) oder mit den Pfeiltasten
 const IGDP=[[8,165,-1],[24,165,1]];
-function igDrehPfeile(){g.setTransform(3,0,0,3,0,0);for(const [x,y,d] of IGDP){const on=GI.dreh===d;g.fillStyle=on?'rgba(70,52,30,.95)':'rgba(18,14,12,.88)';g.beginPath();g.roundRect?g.roundRect(x,y,14,12,2.5):g.rect(x,y,14,12);g.fill();g.strokeStyle='#c8a46e';g.lineWidth=.7;g.stroke();
+function igDrehPfeile(){g.setTransform(3,0,0,3,0,0);g.setLineDash([]);for(const [x,y,d] of IGDP){const on=GI.dreh===d;g.fillStyle=on?'rgba(70,52,30,.95)':'rgba(18,14,12,.88)';g.beginPath();g.roundRect?g.roundRect(x,y,14,12,2.5):g.rect(x,y,14,12);g.fill();g.strokeStyle='#c8a46e';g.lineWidth=.7;g.stroke();
   const cx=x+7,cy=y+6;g.fillStyle=on?'#fff0c0':'#f2d48a';g.beginPath();g.moveTo(cx+d*4.5,cy);g.lineTo(cx-d*.5,cy-3.6);g.lineTo(cx-d*.5,cy+3.6);g.closePath();g.fill();g.fillRect(d<0?cx:cx-4,cy-1,4,2)}g.setTransform(1,0,0,1,0,0)}
 function igDrehKnoepfe(){layer.querySelectorAll('.igDreh').forEach(b=>b.remove());for(const [x,y,d] of IGDP){const b=document.createElement('button');b.className='hs igDreh';b.dataset.k=d<0?'Nach links schauen':'Nach rechts schauen';b.setAttribute('aria-label',d<0?_`Nach links schauen`:_`Nach rechts schauen`);b.style.cssText=`left:${(x-1)/3.2}%;top:${(y-1)/1.8}%;width:${16/3.2}%;height:${14/1.8}%;z-index:7;touch-action:none`;
   let tm=null;const stop=()=>{clearInterval(tm);tm=null;if(GI.dreh===d)GI.dreh=0};const ok=()=>scene==='irrgang'&&!GI.anim&&!GI.arrow;
