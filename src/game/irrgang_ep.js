@@ -88,7 +88,10 @@ function igEPdeko(G,s){if(igEPdeko.k===IG_N)return igEPdeko.L;const L=[],eb=s.ir
     // Ebene 1: je Ort ein eigener Gegenstand
     if(eb===1){const ein=(q,d)=>[q[0]+(c[0]-q[0])*d,q[1]+(c[1]-q[1])*d],w1=wand(a1);
       if(k==='S')L.push({k,p:w1,h:.56,w:.23,z0:.34,art:'fackel0',eins:true});
-      if(k==='A')L.push({k,p:ein(w1,.3),h:.3,w:.5,art:'brunnen',eins:true});
+      if(k==='A'){  // Brunnen seitlich: weg von den Gängen, in die tiefste Nische, nie dort, wo die Figur steht
+        const gw=[];for(const [u1,u2] of IG_SEG){if(u1!==k&&u2!==k)continue;const o=IG_N[u1===k?u2:u1];gw.push(Math.atan2(o[1]-c[1],o[0]-c[0]))}
+        let best=null;for(let w=0;w<6.283;w+=.08){if(gw.some(g=>Math.abs(Math.atan2(Math.sin(w-g),Math.cos(w-g)))<.75))continue;let r=.1;while(r<2.2&&igFrei(G,c[0]+Math.cos(w)*r,c[1]+Math.sin(w)*r))r+=.02;if(!best||r>best[0])best=[r,w]}
+        if(best){const d0=Math.max(.6,Math.min(best[0]-.24,1.1));L.push({k,p:[c[0]+Math.cos(best[1])*d0,c[1]+Math.sin(best[1])*d0],h:.26,w:.52,art:'brunnen',mitte:true,eins:true})}}
       if(k==='F')L.push({k,p:ein(w1,.3),h:.28,w:.62,art:'krone0',eins:true});
       if(k==='B')L.push({k,p:w1,h:.62,w:.34,art:'kandelaber',eins:true});
       if(k==='D'){const wr=a=>{let r=.1;while(r<1.3&&igFrei(G,c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r))r+=.02;return r},nah=[a1,a2,a3,...frei].filter(a=>wr(a)<1.2).sort((x,y)=>wr(x)-wr(y));if(nah.length<3)nah.push(...[a1,a2,a3]);const [b1]=nah,b2=nah.find(a=>{let d=Math.abs(a-b1)%6.283;if(d>Math.PI)d=6.283-d;return d>.5})??nah[1],b3=nah.find(a=>{let d1=Math.abs(a-b1)%6.283,d2=Math.abs(a-b2)%6.283;if(d1>Math.PI)d1=6.283-d1;if(d2>Math.PI)d2=6.283-d2;return d1>.5&&d2>.5})??nah[2];for(const a of [b1,b2])L.push({k,p:wand(a),h:.15,w:.11,z0:.4,art:'oellampe',eins:true})}}
@@ -623,11 +626,11 @@ function igObj1(s){const L=(igEPdeko.L||[]).filter(d=>d.eins),key=IG_N&&(L.map(d
       kap(at(0,-.02,.6),at(0,.075,.6),.009,'eisen');keg(at(0,.09,0),.585,.615,.03,.03,'eisen');
       kap(at(0,.085,.46),at(0,.11,.8),.016,'holz');keg(at(0,.112,0),.77,.84,.022,.04,'eisen',true);for(let i=0;i<6;i++){const w=i*1.047,q=Math.cos(w)*.036,a=.112+Math.sin(w)*.036;kap(at(q*.6,.112+Math.sin(w)*.022,.775),at(q,a,.84),.004,'eisen')}
       ell(at(0,.112,.85),A,[.032,.032,.04],'kohle')});
-    if(d.art==='brunnen')grp([P[0]+aus[0]*.36,P[1]+aus[1]*.36],aus,({at,A,quer,kiste,keg})=>{  // Brunnen mit Eisengitter
-      const C=at(0,0,0),n=13;keg(C,-.02,.3,.2,.2,'schacht',true);
-      for(let i=0;i<n;i++){const w=i/n*6.283+.2,cx=C[0]+Math.cos(w)*.235,cy=C[1]+Math.sin(w)*.235,ax=rot(w),j=(rnd()-.5)*.02;kiste([cx,cy,.15],ax,[.05,.059,.15+j],'stein',[126+18*rnd(),115+16*rnd(),98+12*rnd()]);kiste([cx,cy,.315+j],ax,[.062,.066,.022],'platte')}
-      for(let j=-3;j<=3;j++){const o=j*.055,l=Math.sqrt(Math.max(0,.215*.215-o*o));kiste([C[0]+aus[0]*o,C[1]+aus[1]*o,.322],[[quer[0],quer[1],0],[aus[0],aus[1],0],[0,0,1]],[l,.006,.007],'eisen')}
-      for(const o of [-.09,.09]){const l=Math.sqrt(.215*.215-o*o);kiste([C[0]+quer[0]*o,C[1]+quer[1]*o,.33],A,[l,.008,.006],'eisen')}});
+    if(d.art==='brunnen')grp(d.mitte?P:[P[0]+aus[0]*.36,P[1]+aus[1]*.36],aus,({at,A,quer,kiste,keg})=>{  // Brunnen mit Eisengitter
+      const C=at(0,0,0),n=11;keg(C,-.02,.27,.125,.125,'schacht',true);
+      for(let i=0;i<n;i++){const w=i/n*6.283+.2,cx=C[0]+Math.cos(w)*.155,cy=C[1]+Math.sin(w)*.155,ax=rot(w),j=(rnd()-.5)*.016;kiste([cx,cy,.135],ax,[.035,.044,.135+j],'stein',[126+18*rnd(),115+16*rnd(),98+12*rnd()]);kiste([cx,cy,.285+j],ax,[.044,.05,.018],'platte')}
+      for(let j=-2;j<=2;j++){const o=j*.045,l=Math.sqrt(Math.max(0,.14*.14-o*o));kiste([C[0]+aus[0]*o,C[1]+aus[1]*o,.29],[[quer[0],quer[1],0],[aus[0],aus[1],0],[0,0,1]],[l,.006,.007],'eisen')}
+      for(const o of [-.06,.06]){const l=Math.sqrt(.14*.14-o*o);kiste([C[0]+quer[0]*o,C[1]+quer[1]*o,.297],A,[l,.008,.006],'eisen')}});
     if(d.art==='krone0')grp([P[0]+aus[0]*.42,P[1]+aus[1]*.42],aus,({at,A,kap,keg,ell})=>{  // gestürzter Radleuchter
       const C=at(0,0,0),z=w=>.015+.04*Math.max(0,Math.cos(w-.6)),pt=w=>[C[0]+Math.cos(w)*.2,C[1]+Math.sin(w)*.2,z(w)];
       for(let i=0;i<16;i++){const w0=i/16*6.283,w1=(i+1)/16*6.283;kap(pt(w0),pt(w1),.011,'eisen')}
