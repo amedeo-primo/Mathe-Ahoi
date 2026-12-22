@@ -710,11 +710,14 @@ function igZwickel(BOG,D,ZP,pos,fx,fy,VW,VH,tf,hz,zb,licht){const K=VH*.72;for(c
     for(let y=yT;y<=yB;y++){const i=y*VW+cx;if(ZP[i]<t)continue;const z=.5+(hz-y-.5)*t/K,row=Math.floor((z-z0)/.07),fq=((q+(row%2)*.05)/.1%1+1)%1,fz=((z-z0)/.07)%1,n=hsh(Math.floor((q+(row%2)*.05)/.1)+7,row+3),kk=igKorn(q*3+b.C[0],z*3);
       let c=[(b.col[0]*.9+n*14)*kk,(b.col[1]*.9+n*12)*kk,(b.col[2]*.9+n*10)*kk];if(fq<.07||fz<.1)c=c.map(v=>v*.55);if(z-z0<.02)c=c.map(v=>v*.7);const o=igTon(c,L,cx,y),k=i*4;D[k]=o[0];D[k+1]=o[1];D[k+2]=o[2];ZP[i]=t}}}}
 function igObj1Zeichnen(OB,D,ZP,pos,fx,fy,VW,VH,tf,hz,zb,licht,lq){const K=VH*.72,e=[pos[0],pos[1],.5],lz=.42;
-  for(const o of OB){const vx=o.c[0]-pos[0],vy=o.c[1]-pos[1],dep=vx*fx+vy*fy;if(dep<-o.R||dep-o.R>5.2)continue;const dn=dep-o.R;const lat=vx*fy-vy*fx;let x0=0,x1=VW-1,y0=0,y1=VH-1;
-    if(dep>o.R+.05){const d0=dep-o.R,d1=dep+o.R,mn=(v,f)=>Math.min(f(v,d0),f(v,d1)),mx=(v,f)=>Math.max(f(v,d0),f(v,d1)),sx=(v,d)=>v/d,sy=(v,d)=>v*K/d;x0=Math.max(0,Math.floor(mn(lat-o.R,sx)*(VW/2)/tf+VW/2-1));x1=Math.min(VW-1,Math.ceil(mx(lat+o.R,sx)*(VW/2)/tf+VW/2+1));y0=Math.max(0,Math.floor(hz+mn(.5-o.c[2]-o.R,sy)-1));y1=Math.min(VH-1,Math.ceil(hz+mx(.5-o.c[2]+o.R,sy)+1))}
-    if(x0>x1||y0>y1)continue;
-    for(let cx=x0;cx<=x1;cx++){if(dn>zb[cx])continue;const sg=(cx+.5-VW/2)*tf/(VW/2),dx=fx+sg*fy,dy=fy-sg*fx;
-      for(let y=y0;y<=y1;y++){const i=y*VW+cx,lim=Math.min(zb[cx],ZP[i]);if(lim<=.05||dn>lim)continue;const dz=-(y+.5-hz)/K,nn=Math.hypot(dx,dy,dz),d=[dx/nn,dy/nn,dz/nn];
-        let b=null,bq=null;for(const q of o.K){const T=igObjTreff(q,e,d,b?b[0]:lim*nn);if(T){b=T;bq=q}}if(!b)continue;
-        const t=b[0]/nn,p=[e[0]+d[0]*b[0],e[1]+d[1]*b[0],e[2]+d[2]*b[0]],N=b[1],lx=lq[0]-p[0],ly=lq[1]-p[1],lzz=lz-p[2],ll=Math.hypot(lx,ly,lzz)||1,dif=Math.max(0,(N[0]*lx+N[1]*ly+N[2]*lzz)/ll);
-        igObjFarbe.z=bq.c[2];const c=igObjFarbe1(bq,b,p),L=licht(p[0],p[1],t)*(.3+.7*dif),out=igTon(c,L,cx,y),k=i*4;D[k]=out[0];D[k+1]=out[1];D[k+2]=out[2];ZP[i]=t}}}}
+  // Teilkörper nach Bildspalten einsortieren: pro Pixel ein Sehstrahl, geprüft nur gegen die Teile, deren Bildrechteck ihn enthält
+  const box=(c,R)=>{const vx=c[0]-pos[0],vy=c[1]-pos[1],dep=vx*fx+vy*fy,lat=vx*fy-vy*fx;if(dep<=R+.05)return[0,VW-1,0,VH-1];const d0=dep-R,d1=dep+R,mn=(v,f)=>Math.min(f(v,d0),f(v,d1)),mx=(v,f)=>Math.max(f(v,d0),f(v,d1)),sx=(v,d)=>v/d,sy=(v,d)=>v*K/d;return[Math.max(0,Math.floor(mn(lat-R,sx)*(VW/2)/tf+VW/2-1)),Math.min(VW-1,Math.ceil(mx(lat+R,sx)*(VW/2)/tf+VW/2+1)),Math.max(0,Math.floor(hz+mn(.5-c[2]-R,sy)-1)),Math.min(VH-1,Math.ceil(hz+mx(.5-c[2]+R,sy)+1))]};
+  const COL=igObj1Zeichnen.COL&&igObj1Zeichnen.COL.length===VW?igObj1Zeichnen.COL:(igObj1Zeichnen.COL=Array.from({length:VW},()=>[]));for(const c of COL)c.length=0;let any=false;
+  for(const o of OB){const vx=o.c[0]-pos[0],vy=o.c[1]-pos[1],dep=vx*fx+vy*fy;if(dep<-o.R||dep-o.R>5.2)continue;
+    for(const q of o.K){const qd=(q.c[0]-pos[0])*fx+(q.c[1]-pos[1])*fy;if(qd<-q.R||qd-q.R>5.2)continue;const r=box(q.c,q.R);if(r[0]>r[1]||r[2]>r[3])continue;const E=[q,r[2],r[3],qd-q.R];for(let cx=r[0];cx<=r[1];cx++)if(E[3]<=zb[cx])COL[cx].push(E);any=true}}
+  if(!any)return;
+  for(let cx=0;cx<VW;cx++){const A=COL[cx];if(!A.length)continue;if(A.length>1)A.sort((u,v)=>u[3]-v[3]);let ya=VH,yb=-1;for(const E of A){if(E[1]<ya)ya=E[1];if(E[2]>yb)yb=E[2]}const sg=(cx+.5-VW/2)*tf/(VW/2),dx=fx+sg*fy,dy=fy-sg*fx;
+    for(let y=ya;y<=yb;y++){const i=y*VW+cx,lim=Math.min(zb[cx],ZP[i]);if(lim<=.05)continue;const dz=-(y+.5-hz)/K,nn=Math.hypot(dx,dy,dz);let d=null,b=null,bq=null;
+      for(const E of A){if(E[3]>lim||b&&E[3]*nn>b[0])break;if(y<E[1]||y>E[2])continue;if(!d)d=[dx/nn,dy/nn,dz/nn];const T=igObjTreff(E[0],e,d,b?b[0]:lim*nn);if(T){b=T;bq=E[0]}}if(!b)continue;
+      const t=b[0]/nn,p=[e[0]+d[0]*b[0],e[1]+d[1]*b[0],e[2]+d[2]*b[0]],N=b[1],lx=lq[0]-p[0],ly=lq[1]-p[1],lzz=lz-p[2],ll=Math.hypot(lx,ly,lzz)||1,dif=Math.max(0,(N[0]*lx+N[1]*ly+N[2]*lzz)/ll);
+      igObjFarbe.z=bq.c[2];const c=igObjFarbe1(bq,b,p),L=licht(p[0],p[1],t)*(.3+.7*dif),out=igTon(c,L,cx,y),k=i*4;D[k]=out[0];D[k+1]=out[1];D[k+2]=out[2];ZP[i]=t}}}

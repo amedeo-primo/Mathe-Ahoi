@@ -1968,7 +1968,9 @@ function openBag(){const s=S(),it=[];
 // Gegenstand benutzen: im Beutel wählen, dann in der Szene auf ein Ziel klicken
 const USE_ON={},USE_HOTS={},USE_LBL={};let USE=null,USE_TMP=[];
 function useStart(k){$('bagOv').classList.remove('show');const st=$('stage');if(!st)return;USE=k;
-  const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,32,32);st.style.setProperty('--uc',`url(${c.toDataURL()}) 16 16, crosshair`)};im.src=ICON[k];
+  const im=new Image();im.onload=()=>{const w=im.naturalWidth,h=im.naturalHeight,t=document.createElement('canvas');t.width=w;t.height=h;const tx=t.getContext('2d');tx.drawImage(im,0,0);const D=tx.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(D[(y*w+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(x1<0){x0=y0=0;x1=w-1;y1=h-1}
+    // Mauszeiger: nur der sichtbare Teil des Symbols, auf 44 px vergrössert (sonst wirken schmale Gegenstände wie die Flasche winzig)
+    const S=44,bw=x1-x0+1,bh=y1-y0+1,f=S/Math.max(bw,bh),c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(t,x0,y0,bw,bh,Math.round((S-bw*f)/2),Math.round((S-bh*f)/2),Math.round(bw*f),Math.round(bh*f));st.style.setProperty('--uc',`url(${c.toDataURL()}) 22 22, crosshair`)};im.src=ICON[k];
   st.style.setProperty('--uc','crosshair');st.classList.add('use');let h=$('useHint');if(!h){h=document.createElement('div');h.id='useHint';h.className='useHint';st.appendChild(h)}
   h.textContent=_`Worauf willst du den Gegenstand anwenden? (Esc: abbrechen)`;USE_TMP=USE_HOTS[k]?USE_HOTS[k]():[]}
 function useEnd(){USE=null;USE_TMP.forEach(h=>h.remove());USE_TMP=[];const st=$('stage');if(st)st.classList.remove('use');const h=$('useHint');if(h)h.remove()}
