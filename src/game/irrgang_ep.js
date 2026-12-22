@@ -184,7 +184,7 @@ function igEP(t,s,st,pos,besucht,first){
   const lqx=pos[0]+Math.cos(yaw)*.25+Math.sin(yaw)*.22,lqy=pos[1]+Math.sin(yaw)*.25-Math.cos(yaw)*.22;
   const KRD=IG_SEE&&s.irr>=igKr()&&eb===1&&boost<.05?.78:1,licht=(x,y,d0)=>{const d=Math.hypot(x-lqx,y-lqy)*.85+d0*.15;let l=Math.max(0,1-d/(4.6*fl*(.4+.6*O)*(1+5*boost)*(KRD<1?.82:1)));l=l*l*(3-2*l)*fl*O*(1+.4*boost)*KRD;for(const q of lam){const e=Math.hypot(x-q[0],y-q[1]);if(e<3.4){const k=1-e/3.4;l=Math.max(l,.95*q[2]*k*k*(3-2*k))}}return Math.min(1.15,Math.max(lam.length?.05:.006+.006*O,l))};
   const c=SCN.irrgang.epc||(SCN.irrgang.epc=document.createElement('canvas'));if(c.width!==VW||c.height!==VH){c.width=VW;c.height=VH}const x2=c.getContext('2d'),im=(SCN.irrgang.epi&&SCN.irrgang.epi.width===VW)?SCN.irrgang.epi:(SCN.irrgang.epi=x2.createImageData(VW,VH)),D=im.data;
-  const zb=new Float32Array(VW),geh=GI.anim&&performance.now()>GI.anim.t0,bob=geh?(igTakt()||0)*2.2-1.1:0,shk=GI.wackel>0?Math.sin(t*3)*2:IGDIG.t0?(()=>{const el=(performance.now()-IGDIG.t0)/1000;return IGDIG.hits.some(h=>el>h&&el<h+.3)?Math.sin(performance.now()/22)*3:0})():0,hz=hor+bob;
+  const zb=new Float32Array(VW),geh=GI.anim&&performance.now()>GI.anim.t0,bob=geh?(igTakt()||0)*2.2-1.1:0,shk=GI.wackel>0?Math.sin(t*3)*2:IGDIG.t0?(()=>{const el=(performance.now()-IGDIG.t0)/1000;return IGDIG.hits.some(h=>el>h&&el<h+.3)?Math.sin(performance.now()/22)*3:0})():0,hz=hor+bob-(()=>{let tg=0;if(eb===1){igObj1(s);for(const o of igObj1.boden||[]){const dx=o.c[0]-pos[0],dy=o.c[1]-pos[1],dd=Math.hypot(dx,dy),da=Math.abs(Math.atan2(Math.sin(Math.atan2(dy,dx)-yaw),Math.cos(Math.atan2(dy,dx)-yaw)));if(dd<1.4&&da<.8)tg=Math.max(tg,VH*.2*Math.min(1,(1.4-dd)/.7)*(1-da/.8))}}GI.nick=(GI.nick||0)+(tg-(GI.nick||0))*.08;return GI.nick})();
   for(let cx=0;cx<VW;cx++){const off=(cx/VW-.5)*2*tf,ra=yaw-Math.atan(off),dx=Math.cos(ra),dy=Math.sin(ra),cosr=Math.cos(ra-yaw);
     let tt=.05,hit=false;for(;tt<9;tt+=.03){if(!igFrei(G,pos[0]+dx*tt,pos[1]+dy*tt)){hit=true;break}}
     if(hit){let lo=tt-.03,hi=tt;for(let k=0;k<6;k++){const m=(lo+hi)/2;if(igFrei(G,pos[0]+dx*m,pos[1]+dy*m))lo=m;else hi=m}tt=hi}
@@ -620,9 +620,9 @@ function igObj1(s){const L=(igEPdeko.L||[]).filter(d=>d.eins),key=IG_N&&(L.map(d
   const grp=(C,aus,fn)=>{const quer=[-aus[1],aus[0]],K=[],at=(q,a,z)=>[C[0]+quer[0]*q+aus[0]*a,C[1]+quer[1]*q+aus[1]*a,z],A=[[aus[0],aus[1],0],[quer[0],quer[1],0],[0,0,1]],
       kiste=(c,ax,h,m,col)=>K.push({t:'box',c,ax,h,m,col,R:Math.hypot(...h)}),kap=(a,b,r,m)=>K.push({t:'kap',a,b,r,m,c:a.map((q,i)=>(q+b[i])/2),R:Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])/2+r}),
       keg=(c,z0,z1,r0,r1,m,innen)=>K.push({t:'keg',c:[c[0],c[1],(z0+z1)/2],z0,z1,r0,r1,m,innen,R:Math.hypot((z1-z0)/2,Math.max(r0,r1))}),ell=(c,ax,h,m)=>K.push({t:'ell',c,ax,h,m,R:Math.max(...h)});
-    fn({at,A,quer,kiste,kap,keg,ell});if(!K.length)return;const c=[0,1,2].map(i=>K.reduce((t,q)=>t+q.c[i],0)/K.length),R=Math.max(...K.map(q=>Math.hypot(q.c[0]-c[0],q.c[1]-c[1],q.c[2]-c[2])+q.R));out.push({K,c,R})};
+    fn({at,A,quer,kiste,kap,keg,ell});if(!K.length)return null;const c=[0,1,2].map(i=>K.reduce((t,q)=>t+q.c[i],0)/K.length),R=Math.max(...K.map(q=>Math.hypot(q.c[0]-c[0],q.c[1]-c[1],q.c[2]-c[2])+q.R)),o={K,c,R,boden:['brunnen','krone0','grube'].includes(grp.art)};out.push(o);return o};
   const rot=(a,b)=>[[Math.cos(a),Math.sin(a),0],[-Math.sin(a),Math.cos(a),0],[0,0,1]];
-  for(const d of L){const c0=IG_N[d.k];if(!c0)continue;const vx=c0[0]-d.p[0],vy=c0[1]-d.p[1],vl=Math.hypot(vx,vy)||1,aus=[vx/vl,vy/vl],P=d.p;
+  for(const d of L){const c0=IG_N[d.k];if(!c0)continue;grp.art=d.art;const vx=c0[0]-d.p[0],vy=c0[1]-d.p[1],vl=Math.hypot(vx,vy)||1,aus=[vx/vl,vy/vl],P=d.p;
     if(d.art==='fackel0')grp(P,aus,({at,A,kiste,kap,keg,ell})=>{  // erloschene Fackel im Wandhalter
       kiste(at(0,-.03,.62),A,[.012,.05,.07],'eisen');for(const z of [.57,.67])kiste(at(0,-.016,z),A,[.004,.012,.012],'niete');
       kap(at(0,-.02,.6),at(0,.075,.6),.009,'eisen');keg(at(0,.09,0),.585,.615,.03,.03,'eisen');
@@ -647,11 +647,22 @@ function igObj1(s){const L=(igEPdeko.L||[]).filter(d=>d.eins),key=IG_N&&(L.map(d
     if(d.art==='oellampe')grp(P,aus,({at,A,kiste,ell,kap})=>{  // erloschene Öllampe auf einer Steinkonsole
       kiste(at(0,.0,.37),A,[.06,.065,.018],'stein');kiste(at(0,-.02,.335),A,[.035,.045,.02],'stein');
       ell(at(0,.035,.405),A,[.045,.032,.018],'ton');kap(at(0,.07,.41),at(0,.1,.418),.009,'ton');kap(at(0,-.01,.41),at(0,-.022,.425),.006,'ton');kap(at(0,.1,.418),at(0,.104,.428),.003,'docht')})}
-  if(IG_SEE&&s.irr>=igKr()){const KO=igKrObjekte(s);if(KO){let n=0;for(let i=0;i<16&&n<2;i++){const a=i*2.4+.7,r=KO.rh*(.55+.25*(i%3)/2),q=[KO.hc[0]+Math.cos(a)*r,KO.hc[1]+Math.sin(a)*r];if(!igInPoly(q,IG_SEE,.35)||Math.hypot(q[0]-KO.dig[0],q[1]-KO.dig[1])<1.1)continue;
+  grp.art='grube';if(IG_SEE&&s.irr>=igKr()){const KO=igKrObjekte(s);if(KO){let n=0;for(let i=0;i<16&&n<2;i++){const a=i*2.4+.7,r=KO.rh*(.55+.25*(i%3)/2),q=[KO.hc[0]+Math.cos(a)*r,KO.hc[1]+Math.sin(a)*r];if(!igInPoly(q,IG_SEE,.35)||Math.hypot(q[0]-KO.dig[0],q[1]-KO.dig[1])<1.1)continue;
       grp(q,[Math.cos(a),Math.sin(a)],({at,A,keg,ell,kap,kiste})=>{const C=at(0,0,0),hm=KO.hm(C[0],C[1]);keg(C,hm-.03,hm+.012,.13,.15,'loch');
         for(let j=0;j<11;j++){const w=j/11*6.283+rnd()*.3,r2=.17+rnd()*.04;ell([C[0]+Math.cos(w)*r2,C[1]+Math.sin(w)*r2,hm+.012],rot(w),[.05,.035,.03+.02*rnd()],'erde')}
         if(!n){const s0=at(-.32,.05,hm+.015),s1=at(-.08,.22,hm+.03);kap(s0,s1,.012,'holz');kiste(at(.12,.28,hm+.012),rot(Math.atan2(aus2(s0,s1)[1],aus2(s0,s1)[0])+.4),[.055,.04,.006],'eisen');kap(s1,at(-.06,.24,hm+.045),.008,'holz')}});n++}}}
-  igObj1.k=key;return igObj1.o=out}
+  grp.art='';
+  // Gänge: ab und zu ein Spitzbogen über dem Gang, dazu kleiner Schutt am Rand
+  IG_SEG.forEach(([na,nb],si)=>{const A=IG_N[na],B=IG_N[nb];if(!A||!B)return;const L=Math.hypot(B[0]-A[0],B[1]-A[1]);if(L<1)return;const d=[(B[0]-A[0])/L,(B[1]-A[1])/L],h0=hsh(si*13+Math.round(A[0]*7),Math.round(B[1]*11)+5);
+    const M=[(A[0]+B[0])/2,(A[1]+B[1])/2];if(IG_SEE&&igInPoly(M,IG_SEE,.2))return;
+    if(h0<.55&&L>1.5)for(const uu of L>3.2?[.33,.67]:[.5]){const C=[A[0]+(B[0]-A[0])*uu,A[1]+(B[1]-A[1])*uu];(grp(C,d,({at,quer,kiste})=>{const Q=[quer[0],quer[1],0],U=[d[0],d[1],0],Z=[0,0,1],a=.31,Rr=a*1.3,zs=.56,col=[128+10*h0,116+8*h0,98+6*h0];
+      for(const sg of [1,-1]){kiste(at(sg*(a+.012),0,.28),[Q,U,Z],[.034,.05,.28],'stein',col);kiste(at(sg*(a+.005),0,zs-.012),[Q,U,Z],[.046,.06,.016],'platte');
+        const th1=Math.acos((Rr-a)/Rr),N=9;let p0=null;for(let k=0;k<=N;k++){const th=th1*k/N,q=sg*(a-Rr+Rr*Math.cos(th)),z=zs+Rr*Math.sin(th);if(p0){const dq=q-p0[0],dz=z-p0[1],ln=Math.hypot(dq,dz),ux=[Q[0]*dq/ln,Q[1]*dq/ln,dz/ln],wz=[-Q[0]*dz/ln,-Q[1]*dz/ln,dq/ln];kiste(at((q+p0[0])/2,0,(z+p0[1])/2),[ux,U,wz],[ln/2+.006,.045,.03],'stein',col)}p0=[q,z]}}})||{}).klein=true;}
+    const n=Math.floor(L*2.2);if(n)(grp(M,d,({at,kiste})=>{for(let k=0;k<n;k++){const r1=hsh(si*31+k*7,3),r2=hsh(si*17+k*5,9),r3=hsh(si*7+k*11,1),u=(.18+.64*r1-.5)*L,sg=r2<.5?1:-1,off=.17+.11*r3,sz=.016+.03*hsh(k*3+si,7),w2=hsh(k,si)*3;
+      kiste(at(sg*off,u,sz*.55),rot(w2),[sz*1.2,sz,sz*.55],'bruch',[118+20*r3,108+16*r1,92+12*r2])}})||{}).klein=true});
+  // Bögen und Schutt in einzelne kleine Gruppen teilen, damit jeder Körper nur seinen eigenen Bildausschnitt kostet
+  const fein=[];for(const o of out)for(const q of o.K)fein.push({K:[q],c:q.c,R:q.R});igObj1.boden=out.filter(o=>o.boden);
+  igObj1.k=key;return igObj1.o=fein}
 const aus2=(a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y)||1;return[x/l,y/l]};
 function igObjFarbe1(q,T,p){const m=q.m,n=T[1];
   if(m==='holz'){const l=T[2],k=igKorn(p[2]*7,Math.atan2(n[1],n[0])*.5);let c=[122*k,82*k,48*k];if(((p[2]*40+Math.sin(Math.atan2(n[1],n[0])*3)*.6)%1+1)%1<.18)c=c.map(x=>x*.78);return c}
@@ -663,11 +674,11 @@ function igObjFarbe1(q,T,p){const m=q.m,n=T[1];
   if(m==='ton'&&q.t!=='keg'){const k=igKorn(p[0]*5+p[2]*3,p[1]*5);return[160*k,98*k,64*k]}
   return igObjFarbe(q,T,p)}
 function igObj1Zeichnen(OB,D,ZP,pos,fx,fy,VW,VH,tf,hz,zb,licht,lq){const K=VH*.72,e=[pos[0],pos[1],.5],lz=.42;
-  for(const o of OB){const vx=o.c[0]-pos[0],vy=o.c[1]-pos[1],dep=vx*fx+vy*fy;if(dep<-o.R)continue;const lat=vx*fy-vy*fx;let x0=0,x1=VW-1,y0=0,y1=VH-1;
-    if(dep>o.R+.05){const s0=(lat-o.R)/(dep-o.R),s1=(lat+o.R)/(dep-o.R);x0=Math.max(0,Math.floor(s0*(VW/2)/tf+VW/2-1));x1=Math.min(VW-1,Math.ceil(s1*(VW/2)/tf+VW/2+1));y0=Math.max(0,Math.floor(hz+(.5-o.c[2]-o.R)*K/(dep-o.R)-1));y1=Math.min(VH-1,Math.ceil(hz+(.5-o.c[2]+o.R)*K/(dep-o.R)+1))}
+  for(const o of OB){const vx=o.c[0]-pos[0],vy=o.c[1]-pos[1],dep=vx*fx+vy*fy;if(dep<-o.R||dep-o.R>5.2)continue;const dn=dep-o.R;const lat=vx*fy-vy*fx;let x0=0,x1=VW-1,y0=0,y1=VH-1;
+    if(dep>o.R+.05){const d0=dep-o.R,d1=dep+o.R,mn=(v,f)=>Math.min(f(v,d0),f(v,d1)),mx=(v,f)=>Math.max(f(v,d0),f(v,d1)),sx=(v,d)=>v/d,sy=(v,d)=>v*K/d;x0=Math.max(0,Math.floor(mn(lat-o.R,sx)*(VW/2)/tf+VW/2-1));x1=Math.min(VW-1,Math.ceil(mx(lat+o.R,sx)*(VW/2)/tf+VW/2+1));y0=Math.max(0,Math.floor(hz+mn(.5-o.c[2]-o.R,sy)-1));y1=Math.min(VH-1,Math.ceil(hz+mx(.5-o.c[2]+o.R,sy)+1))}
     if(x0>x1||y0>y1)continue;
-    for(let cx=x0;cx<=x1;cx++){const sg=(cx+.5-VW/2)*tf/(VW/2),dx=fx+sg*fy,dy=fy-sg*fx;
-      for(let y=y0;y<=y1;y++){const i=y*VW+cx,dz=-(y+.5-hz)/K,nn=Math.hypot(dx,dy,dz),d=[dx/nn,dy/nn,dz/nn],lim=Math.min(zb[cx],ZP[i]);if(lim<=.05)continue;
+    for(let cx=x0;cx<=x1;cx++){if(dn>zb[cx])continue;const sg=(cx+.5-VW/2)*tf/(VW/2),dx=fx+sg*fy,dy=fy-sg*fx;
+      for(let y=y0;y<=y1;y++){const i=y*VW+cx,lim=Math.min(zb[cx],ZP[i]);if(lim<=.05||dn>lim)continue;const dz=-(y+.5-hz)/K,nn=Math.hypot(dx,dy,dz),d=[dx/nn,dy/nn,dz/nn];
         let b=null,bq=null;for(const q of o.K){const T=igObjTreff(q,e,d,b?b[0]:lim*nn);if(T){b=T;bq=q}}if(!b)continue;
         const t=b[0]/nn,p=[e[0]+d[0]*b[0],e[1]+d[1]*b[0],e[2]+d[2]*b[0]],N=b[1],lx=lq[0]-p[0],ly=lq[1]-p[1],lzz=lz-p[2],ll=Math.hypot(lx,ly,lzz)||1,dif=Math.max(0,(N[0]*lx+N[1]*ly+N[2]*lzz)/ll);
         igObjFarbe.z=bq.c[2];const c=igObjFarbe1(bq,b,p),L=licht(p[0],p[1],t)*(.3+.7*dif),out=igTon(c,L,cx,y),k=i*4;D[k]=out[0];D[k+1]=out[1];D[k+2]=out[2];ZP[i]=t}}}}
