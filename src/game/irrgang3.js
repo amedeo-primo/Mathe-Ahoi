@@ -179,7 +179,7 @@ function igSeilBild(eye,fw,rt,up,tf,VW,VH,flk){const A=GI.anim&&GI.anim.seil?GI.
     igSeilStrang(hx-2,hy,12,hak[0],hak[1],Math.max(1.6,Math.min(9,4/hz)),ph,hell);if(da)schling(3);igSeilStrang(hx-2,hy,12,hx-12+Math.sin(s*2.6)*3,H+4,13,ph+3,hell);arm(hx+ax/l2*griff,hy+ay/l2*griff)}
   g.setTransform(1,0,0,1,0,0)}
 // Karte in Kavalierperspektive: x schräg nach vorne, y nach rechts, z nach oben
-function igEP3karte(t,s,st,pos,besucht,yaw){IGLB=[];IGLBX=[];g.setTransform(1,0,0,1,0,0);const X0=600,BW=360;g.fillStyle='#ead9b0';g.fillRect(X0,0,BW,540);g.fillStyle='#6a4424';g.fillRect(X0,0,6,540);
+function igEP3karte(t,s,st,pos,besucht,yaw){let AXL=null;IGLB=[];IGLBX=[];g.setTransform(1,0,0,1,0,0);const X0=600,BW=360;g.fillStyle='#ead9b0';g.fillRect(X0,0,BW,540);g.fillStyle='#6a4424';g.fillRect(X0,0,6,540);
   g.fillStyle='#4a3018';g.font='bold 26px "STIX Two Text",serif';g.fillText(_`Katakomben`,X0+24,40);
   const k=.5*Math.SQRT1_2,pr=(x,y,z)=>[y-x*k,-z+x*k],pts=[[0,0,0],pos];for(const kk of besucht)if(IG_N[kk])pts.push(IG_N[kk]);
   const SPAT=!!st&&st.art==='spat3';if(SPAT)pts.length=0;
@@ -194,7 +194,12 @@ function igEP3karte(t,s,st,pos,besucht,yaw){IGLB=[];IGLBX=[];g.setTransform(1,0,
    g.font='13px "STIX Two Text",serif';g.lineWidth=1.5;
    for(let v=-6;v<=6;v++){if(!v)continue;for(const [ax,col] of [[0,'#b0402e'],[1,'#3d8a44']]){const p=[0,0,0];p[ax]=v;const [qx,qy]=M(...p);g.strokeStyle=col;g.beginPath();g.moveTo(qx,qy-4);g.lineTo(qx,qy+4);g.stroke();if(v%2===0){g.fillStyle=col;const tx=igN(v),w=g.measureText(tx).width;ax===0?g.fillText(tx,qx+6,qy+14):g.fillText(tx,qx-w/2,qy+17)}}}
    for(let v=1;v<=6;v++){const [qx,qy]=M(0,0,v);g.strokeStyle='#2f5aa8';g.beginPath();g.moveTo(qx-4,qy);g.lineTo(qx+4,qy);g.stroke();g.fillStyle='#2f5aa8';g.fillText(igN(v),qx-16,qy+4)}
-   g.font='italic 21px "STIX Two Text",serif';g.fillStyle='#b0402e';g.fillText('x',...edge([0,0,0],[8,0,0]));g.fillStyle='#3d8a44';{const [a,b]=edge([0,0,0],[0,7.6,0]);g.fillText('y',a-4,b-8)}g.fillStyle='#2f5aa8';{const [a,b]=edge([0,0,0],[0,0,7.4]);g.fillText('z',a+6,b+4)}}}
+   // Achsennamen: immer sichtbar, zuletzt gezeichnet (über allem), neben der Achse und innerhalb der Karte
+   AXL=()=>{const bx0=X0+26,bx1=X0+336,by0=86,by1=488,inn=(x,y)=>x>bx0&&x<bx1&&y>by0&&y<by1,mx=(bx0+bx1)/2,my=(by0+by1)/2;g.font='italic 22px "STIX Two Text",serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+     for(const [n,e,col] of [['x',[7.8,0,0],'#b0402e'],['y',[0,7.4,0],'#3d8a44'],['z',[0,0,7.2],'#2f5aa8']]){const [x0,y0]=M(0,0,0),[x1,y1]=M(...e);let p=null;for(let f=1;f>=0;f-=.01){const x=x0+(x1-x0)*f,y=y0+(y1-y0)*f;if(inn(x,y)){p=[x,y];break}}
+       if(!p)p=[cl(x1,bx0,bx1),cl(y1,by0,by1)];const L=Math.hypot(x1-x0,y1-y0)||1;let nx=-(y1-y0)/L,ny=(x1-x0)/L;if(nx*(p[0]-mx)+ny*(p[1]-my)<0){nx=-nx;ny=-ny}if(n==='z'){nx=1;ny=0}
+       const q=[cl(p[0]+nx*14,bx0+4,bx1-4),cl(p[1]+ny*14,by0+4,by1-4)];g.strokeStyle='#ead9b0';g.lineWidth=5;g.strokeText(n,q[0],q[1]);g.fillStyle=col;g.fillText(n,q[0],q[1])}
+     g.textAlign='left';g.textBaseline='alphabetic'}}}
   // Gänge, Lote, Kammern
   const fern=k=>!!st&&k!==st.at&&!GI.arrow&&!GI.anim;
   if(!SPAT){g.globalAlpha=st&&!GI.anim?.45:1;igPfad(M);g.globalAlpha=1}g.lineCap='round';g.lineWidth=2.5;
@@ -222,7 +227,7 @@ function igEP3karte(t,s,st,pos,besucht,yaw){IGLB=[];IGLBX=[];g.setTransform(1,0,
   if(GI.arrow){const [a,b]=GI.arrow,el=(performance.now()-(GI.arrow.t0||0))/600;if(GI.arrow.zer&&GI.arrow.weg){GI.arrow.weg.slice(1).forEach((q,i)=>{const p=GI.arrow.weg[i],f=Math.min(1,el-i);if(f>0)pfeil(IG_N[p],IG_N[p].map((x,j)=>x+(IG_N[q][j]-x)*f),GI.arrow.nr[i]===st.diag?'#7a5a34':KF3[GI.arrow.nr[i]],4)})}else if(GI.arrow.zer){const p1=[b[0],a[1],a[2]],p2=[b[0],b[1],a[2]],gl=(u,v,f)=>u.map((q,j)=>q+(v[j]-q)*f);if(el>0)pfeil(a,gl(a,p1,Math.min(1,el)),'#d0503c',3,[7,6]);if(el>1)pfeil(p1,gl(p1,p2,Math.min(1,el-1)),'#3d8a44',3,[7,6]);if(el>2)pfeil(p2,gl(p2,b,Math.min(1,el-2)),'#2f5aa8',3,[7,6]);if(el>3)pfeil(a,b,'#c99a1e',4)}else pfeil(a,b,'#c0392b',4)}
   for(const kk of besucht){const p=IG_N[kk];if(!p||SPAT)continue;const [qx,qy]=M(...p),nm=igLbl(kk),tx=st&&kk===st.at?`${nm}${kk==='S'?' ':''}(${igN(p[0])}; ${igN(p[1])}; ${igN(p[2])})`:nm;igLabel(tx,qx,qy,fern(kk)?'#a48c66':'#3a2410',(fern(kk)?'italic 13px':'italic 15px')+' "STIX Two Text",serif')}igLabelsDraw(X0+18,X0+342,60,520,[M(...pos)]);
   {const [qx,qy]=M(...pos);g.fillStyle='#c0392b';g.beginPath();g.arc(qx,qy,6,0,Math.PI*2);g.fill();g.strokeStyle='#fff3dc';g.lineWidth=2;g.stroke()}
-  g.restore();}
+  if(AXL)AXL();g.restore();}
 // Spat: Koeffizienten von a, b, c prüfen
 function igPruefenC(r){const st=IG_STEPS[igS().irr];if(!st||GI.anim)return;if(r.every((x,i)=>Math.abs(x-st.koef[i])<1e-9)){igPruefen(igV(st.at,st.to));return}
   const V=st.PF.map(([p,q])=>igV(p,q)),w=[0,1,2].map(j=>r.reduce((t,x,i)=>t+x*V[i][j],0));$('igRes').innerHTML=_`<p class="verdict no">Dieser Vektor führt nicht nach K.</p>`;igPruefen(w.some(x=>x)?w:[1,1,0],true)}
