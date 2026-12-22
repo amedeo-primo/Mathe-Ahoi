@@ -6151,9 +6151,9 @@
 "There are two chalk crosses on the floor: {0} and {1}. Elias: «The tunnel through K and L runs straight on to the door T in the wall x = {2}.» Which vector takes you from {3} to the door T?",
 "Sul pavimento ci sono due croci di gesso {0} e {1}. Elias: «Il cunicolo che passa per K e L prosegue dritto fino alla porta T nella parete x = {2}.» Con quale vettore arrivi da {3} alla porta T?"
 ],
-"Der Gang von {0} nach {1} ist eingestürzt. Elias: «Nach zwei Dritteln des Weges von U nach W ist ein Loch in der Decke, dort komme ich hinauf.» Mit welchem Vektor gelangst du von {2} zu diesem Loch?": [
-"The tunnel from {0} to {1} has collapsed. Elias: «Two thirds of the way from U to W there is a hole in the ceiling; I can climb up there.» Which vector takes you from {2} to this hole?",
-"Il cunicolo da {0} a {1} è crollato. Elias: «A due terzi del percorso da U a W c'è un buco nel soffitto, da lì riesco a salire.» Con quale vettore arrivi da {2} a quel buco?"
+"Der Gang von {0} nach {1} ist eingestürzt. Elias: «Nach zwei Dritteln des Weges von U nach W ist ein Loch in der Decke, dort komme ich hinauf.» Mit welchem Vektor gelangst du von {2} zu diesem Spalt?": [
+"The tunnel from {0} to {1} has collapsed. Elias: «Two thirds of the way from U to W there is a hole in the ceiling; I can climb up there.» Which vector takes you from {2} to this crack?",
+"Il cunicolo da {0} a {1} è crollato. Elias: «A due terzi del percorso da U a W c'è un buco nel soffitto, da lì riesco a salire.» Con quale vettore arrivi da {2} a quella fessura?"
 ],
 "Die Ausgangstür T liegt in der Wand y = {0}. Elias: «T ist von den Grabplatten {1} und {2} gleich weit entfernt.» Mit welchem Vektor gelangst du von {3} zur Tür T?": [
 "The exit door T is in the wall y = {0}. Elias: «T is equally far from the grave slabs {1} and {2}.» Which vector takes you from {3} to the door T?",
@@ -6467,9 +6467,9 @@
 "Three shafts lead on: {0}. There wasn't much lotion in the bottle: the light only lasts for a shaft shorter than 5. How long is this shaft? (two decimals)",
 "Tre pozzi proseguono: {0}. Nella bottiglia non c'era molta lozione: la luce basta solo per un pozzo più corto di 5. Quanto è lungo questo pozzo? (due decimali)"
 ],
-"Der Gang von {0} nach {1} ist eingestürzt. Nach zwei Dritteln des Weges von U nach W weht frische Luft durch ein Loch in der Decke. Mit welchem Vektor gelangst du von {2} zu diesem Loch?": [
-"The passage from {0} to {1} has collapsed. Two thirds of the way from U to W fresh air blows through a hole in the ceiling. Which vector takes you from {2} to this hole?",
-"Il passaggio da {0} a {1} è crollato. A due terzi del percorso da U a W entra aria fresca da un buco nel soffitto. Con quale vettore vai da {2} a quel buco?"
+"Der Gang von {0} nach {1} ist eingestürzt. Nach zwei Dritteln des Weges von U nach W weht frische Luft durch einen schmalen Spalt im Fels. Mit welchem Vektor gelangst du von {2} zu diesem Spalt?": [
+"The passage from {0} to {1} has collapsed. Two thirds of the way from U to W fresh air blows through a narrow crack in the rock. Which vector takes you from {2} to this crack?",
+"Il passaggio da {0} a {1} è crollato. A due terzi del percorso da U a W entra aria fresca da una stretta fessura nella roccia. Con quale vettore vai da {2} a quella fessura?"
 ],
 "Ein dünner Lichtstrahl fällt durch eine Ritze. Er streift die Punkte {0} und {1} und läuft geradeaus weiter, bis er die Wand {2} = {3} trifft. Dort ist der nächste Durchgang. Mit welchem Vektor gelangst du von {4} dorthin?": [
 "A thin ray of light falls through a crack. It touches the points {0} and {1} and runs straight on until it hits the wall {2} = {3}. That is where the next passage is. Which vector takes you from {4} there?",
@@ -6779,9 +6779,9 @@
 "<p class=\"verdict no\">There is no hole at ({0}).</p>",
 "<p class=\"verdict no\">In ({0}) non c'è nessun buco.</p>"
 ],
-"Der Gang von {0} nach {1} ist eingestürzt. Nach zwei Dritteln des Weges von U nach W weht frische Luft durch ein Loch in der Decke. Dieser Punkt heisst {2}. Berechne die Koordinaten von {3}.": [
-"The passage from {0} to {1} has collapsed. Two thirds of the way from U to W fresh air blows through a hole in the ceiling. This point is called {2}. Calculate the coordinates of {3}.",
-"Il passaggio da {0} a {1} è crollato. A due terzi del percorso da U a W entra aria fresca da un buco nel soffitto. Questo punto si chiama {2}. Calcola le coordinate di {3}."
+"Der Gang von {0} nach {1} ist eingestürzt. Nach zwei Dritteln des Weges von U nach W weht frische Luft durch einen schmalen Spalt im Fels. Dieser Punkt heisst {2}. Berechne die Koordinaten von {3}.": [
+"The passage from {0} to {1} has collapsed. Two thirds of the way from U to W fresh air blows through a narrow crack in the rock. This point is called {2}. Calculate the coordinates of {3}.",
+"Il passaggio da {0} a {1} è crollato. A due terzi del percorso da U a W entra aria fresca da una stretta fessura nella roccia. Questo punto si chiama {2}. Calcola le coordinate di {3}."
 ],
 "© 2026 Amedeo Primo · erstellt mit Claude (Anthropic) · Drittinhalte siehe Credits": [
 "© 2026 Amedeo Primo · made with Claude (Anthropic) · third-party content see Credits",
