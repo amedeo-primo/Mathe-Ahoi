@@ -102,7 +102,11 @@ let IG_SEE=null;
 function igInPoly(p,poly,m){let inn=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])inn=!inn}if(inn||!m)return inn;
   for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],dx=b[0]-a[0],dy=b[1]-a[1],u=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy)));if(Math.hypot(a[0]+u*dx-p[0],a[1]+u*dy-p[1])<m)return true}return false}
 function igFreiGrid(){const k=igS().irrSeed;if(igFreiGrid.k===k&&igFreiGrid.N===IG_N)return igFreiGrid.G;const N2=144,G=new Uint8Array(N2*N2),ends=new Set();for(const [a,b] of IG_SEG){ends.add(a);ends.add(b)}
+  // Ebene 1: in Kammer F eine tiefe Wandnische für die zerbrochene Statue, auf der Seite, die am weitesten von den Gängen weg ist
+  let NI=null;if((igS().irrEb||1)===1&&IG_N.F&&ends.has('F')){const c=IG_N.F,ws=IG_SEG.filter(([a,b])=>a==='F'||b==='F').map(([a,b])=>{const o=IG_N[a==='F'?b:a];return Math.atan2(o[1]-c[1],o[0]-c[0])});let ba=0,bd=-1;for(let i=0;i<48;i++){const a=i/48*6.283,d=Math.min(...ws.map(w=>{let q=Math.abs(a-w)%6.283;return q>Math.PI?6.283-q:q}));if(d>bd){bd=d;ba=a}}NI={c,a:ba,u:[Math.cos(ba),Math.sin(ba)]}}
+  igFreiGrid.nische=NI;
   for(let j=0;j<N2;j++)for(let i=0;i<N2;i++){const x=(i+.5)/8-9,y=(j+.5)/8-9;let f=IG_SEE&&igInPoly([x,y],IG_SEE)?1:0;for(const n of ends){const p=IG_N[n];if((x-p[0])**2+(y-p[1])**2<.42){f=1;break}}
+    if(!f&&NI){const dx=x-NI.c[0],dy=y-NI.c[1],al=dx*NI.u[0]+dy*NI.u[1],pe=-dx*NI.u[1]+dy*NI.u[0];if(al>.2&&al<1.3&&Math.abs(pe)<.36)f=1}
     if(!f)for(const [a,b] of IG_SEG){const A=IG_N[a],B=IG_N[b],dx=B[0]-A[0],dy=B[1]-A[1],L=dx*dx+dy*dy,u=Math.max(0,Math.min(1,((x-A[0])*dx+(y-A[1])*dy)/L)),qx=A[0]+u*dx-x,qy=A[1]+u*dy-y;if(qx*qx+qy*qy<.1){f=1;break}}
     G[j*N2+i]=f}
   igFreiGrid.k=k;igFreiGrid.N=IG_N;igFreiGrid.G=G;return G}

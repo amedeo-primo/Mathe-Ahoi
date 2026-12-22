@@ -94,7 +94,8 @@ function igEPdeko(G,s){if(igEPdeko.k===IG_N)return igEPdeko.L;const L=[],eb=s.ir
         const frei=(x,y,R)=>{for(let i=0;i<14;i++){const w=i/14*6.283;if(!igFrei(G,x+Math.cos(w)*R,y+Math.sin(w)*R))return false}return igFrei(G,x,y)};let best=null;
         for(const [R,gmin,dmin] of [[.3,.6,.5],[.27,.4,.42],[.25,.3,.36]]){if(best)break;for(let w=0;w<6.283;w+=.05){const gm=Math.min(...gw.map(g=>Math.abs(Math.atan2(Math.sin(w-g),Math.cos(w-g)))),9);if(gm<gmin)continue;for(let d0=dmin;d0<=1.2;d0+=.03){const x=c[0]+Math.cos(w)*d0,y=c[1]+Math.sin(w)*d0;if(!frei(x,y,R))continue;const sc=Math.min(gm,1.4)+Math.min(d0,.75);if(!best||sc>best[0])best=[sc,x,y];break}}}
         if(best)L.push({k,p:[best[1],best[2]],h:.26,w:.52,art:'brunnen',mitte:true,eins:true})}
-      if(k==='F')L.push({k,p:ein(w1,.06),h:.6,w:.5,art:'moenchrest',eins:true});
+      if(k==='F'){// Nische dort, wo die Wand am weitesten weg ist und links und rechts Platz bleibt
+        const wr=a=>{let r=.1;while(r<2.2&&igFrei(G,c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r))r+=.02;return r};let bw=igFreiGrid.nische?igFreiGrid.nische.a:frei[0];const wp=[c[0]+Math.cos(bw)*(wr(bw)-.02),c[1]+Math.sin(bw)*(wr(bw)-.02)];L.push({k,p:wp,h:.6,w:.5,art:'moenchrest',eins:true})}
       if(k==='B')L.push({k,p:w1,h:.62,w:.34,art:'kandelaber',eins:true});
       if(k==='D'){const wr=a=>{let r=.1;while(r<1.3&&igFrei(G,c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r))r+=.02;return r},nah=[a1,a2,a3,...frei].filter(a=>wr(a)<1.2).sort((x,y)=>wr(x)-wr(y));if(nah.length<3)nah.push(...[a1,a2,a3]);const [b1]=nah,b2=nah.find(a=>{let d=Math.abs(a-b1)%6.283;if(d>Math.PI)d=6.283-d;return d>.5})??nah[1],b3=nah.find(a=>{let d1=Math.abs(a-b1)%6.283,d2=Math.abs(a-b2)%6.283;if(d1>Math.PI)d1=6.283-d1;if(d2>Math.PI)d2=6.283-d2;return d1>.5&&d2>.5})??nah[2];for(const a of [b1,b2])L.push({k,p:wand(a),h:.15,w:.11,z0:.4,art:'oellampe',eins:true})}}
     const typ=Math.floor(h*4.99);
