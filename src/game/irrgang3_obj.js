@@ -36,7 +36,9 @@ function igObjekte3(){if(igObjekte3.k===IG_N)return igObjekte3.o;const out=[];le
       // Arme in weiten Ärmeln, Hände halten ein Buch vor der Brust
       for(const sg of [1,-1]){kap(S(sg*.1,0,.69),S(sg*.1,F*.012,.56),.03,'kutte');kap(S(sg*.1,F*.012,.56),S(sg*.045,F*.088,.58),.032,'kutte');K.push({t:'keg',c:S(sg*.04,F*.098,0),z0:zz(.555),z1:zz(.61),r0:.04,r1:.034,m:'kutte',R:.05})}
       kiste(S(0,F*.128,.6),dreh(w+Math.PI/2,0,.25),[.05,.014,.066],'buch');kiste(S(0,F*.125,.6),dreh(w+Math.PI/2,0,.25),[.054,.011,.058],'seiten');
-      for(const sg of [1,-1]){const h0=S(sg*.04,F*.126,.585);ell(h0,ax0,[.02,.014,.024],'statue');if(sg>0)for(let k=0;k<3;k++)kap(S(sg*.028,F*(.14),.605-k*.014),S(-.005,F*.146,.61-k*.014),.0055,'statue');else ell(S(sg*.052,F*.128,.6),ax0,[.012,.01,.012],'bruchkante')}
+      // Hände halten das Buch an den Seiten: Handballen an der Kante, Finger kurz über den Deckelrand, Daumen am Rücken; die linke Hand ist abgebrochen
+      for(const sg of [1,-1]){if(sg>0){ell(S(sg*.062,F*.122,.592),ax0,[.014,.02,.026],'statue');for(let k=0;k<4;k++){const z=.618-k*.013;kap(S(sg*.062,F*.144,z),S(sg*.04,F*.149,z-.003),.0055,'statue')}kap(S(sg*.064,F*.11,.58),S(sg*.05,F*.108,.6),.006,'statue')}
+        else{ell(S(sg*.06,F*.12,.6),ax0,[.012,.016,.018],'bruchkante');kap(S(sg*.058,F*.145,.6),S(sg*.046,F*.149,.598),.005,'bruchkante')}}
       // Rosenkranz am Gürtel, Füsse in Sandalen unter dem Saum
       {let pr=S(-.06,F*.072,.5);for(let k=1;k<=16;k++){const t=k/16,q=-.06-.012*Math.sin(t*Math.PI),a=.078+.012*Math.sin(t*Math.PI),z=.5-.16*Math.sin(t*Math.PI*.9);const nq=S(q-.004*t,F*a,z);K.push({t:'ell',c:nq,ax:ax0,h:[.0065,.0065,.0065],m:'perle',R:.007});pr=nq}}
       for(const sg of [1,-1]){ell(S(sg*.035,F*.1,.232),dreh(w+Math.PI+sg*.15),[.034,.02,.011],'statue');kap(S(sg*.035,F*.09,.236),S(sg*.035,F*.115,.236),.004,'kordel')}
