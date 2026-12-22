@@ -157,9 +157,17 @@ function igSeilStrang(x0,y0,w0,x1,y1,w1,ph,hell){const dx=x1-x0,dy=y1-y0,quer=Ma
 // Linker Arm mit durchgehendem Ärmel: das Ende des gezeichneten Ärmels wird spaltenweise fortgesetzt (Faust bei (330; 40))
 function igArmLangSpr(){if(igArmLangSpr.c)return igArmLangSpr.c;const W=420,H=330,FX=330,FY=40,c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d',{willReadFrequently:true});q.save();q.translate(FX,FY);q.scale(-1,1);q.drawImage(igHandSpr(),-IGH.ox,-IGH.oy);q.restore();
   const im=q.getImageData(0,0,W,H),D=im.data,sp=x=>{let a=-1,b=-1;for(let y=0;y<H;y++)if(D[(y*W+x)*4+3]>128){if(a<0)a=y;b=y}return a<0?null:[a,b]};let e=0;while(e<W&&!sp(e))e++;e+=2;const n=16,A=sp(e),B=sp(e+n),m=((B[0]+B[1])-(A[0]+A[1]))/2/n;
-  for(let x=e-1;x>=0;x--){const k=(e-1-x)%(2*n),src=e+(k<n?k:2*n-1-k),S=sp(src),c0=(S[0]+S[1])/2,hb=(S[1]-S[0]+1)/2,cy=c0+(src-x)*-m,f=1+1.25*Math.pow((e-1-x)/e,.85),t0=Math.max(0,Math.round(cy-hb*f)),t1=Math.min(H-1,Math.round(cy+hb*f));
-    // Ärmel wird zur Schulter hin breiter (Perspektive in der Ich-Sicht)
-    for(let t=t0;t<=t1;t++){const y=Math.max(S[0],Math.min(S[1],Math.round(c0+(t-cy)/f)));for(let j=0;j<4;j++)D[(t*W+x)*4+j]=D[(y*W+src)*4+j]}}
+  // Ärmel neu gezeichnet: zur Schulter hin breiter (Perspektive), runde Schattierung, unregelmässige Falten, Farben vom Ärmel am Handgelenk
+  const px=(x,y)=>{const i=(y*W+x)*4;return[D[i],D[i+1],D[i+2]]},lum=c=>c[0]*.3+c[1]*.59+c[2]*.11,SA=sp(e+4),col=[];for(let y=SA[0]+2;y<=SA[1]-2;y++)col.push(px(e+4,y));col.sort((u,v)=>lum(u)-lum(v));
+  const OL=px(e+4,SA[0]),PAL=[col[0].map(v=>v*.72),col[0],col[Math.floor(col.length*.35)],col[Math.floor(col.length*.7)],col[col.length-1]].map(c=>c.map(Math.round)),
+    cE=(A[0]+A[1])/2,hE=(A[1]-A[0]+1)/2,BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],FA=[];
+  let r=7.3,pp=6;while(pp<e){const z=hsh(r|0,3),z2=hsh(r|0,11),z3=hsh(r|0,17);FA.push({p:pp,c:.1+.45*z,s:-.7+1.1*hsh(r|0,31),w:4+6*z2,a:-1+.7*z3,b:.3+.7*hsh(r|0,23),k:.6+.4*z2});pp+=14+30*hsh(r|0,29);r+=1.7}
+  for(let x=e-1;x>=0;x--){const d=e-1-x,f=1+1.25*Math.pow(d/e,.85),cy=cE+(e-x)*-m,h=hE*f,t0=Math.max(0,Math.round(cy-h)),t1=Math.min(H-1,Math.round(cy+h));
+    for(let t=t0;t<=t1;t++){const v=(t-cy)/h,i=(t*W+x)*4;let c;
+      if(t===t0||t===t1)c=OL;else{let L=.42+.5*Math.cos((v+.35)*Math.PI*.55)-.4*Math.max(0,v-.3);
+        for(const F of FA){if(v<F.a||v>F.b)continue;const vm=v-(F.a+F.b)/2,dd=d-(F.p*f+F.s*h*v+F.c*h*vm*vm),g=Math.exp(-dd*dd/(F.w*F.w)),edge=Math.min(1,(v-F.a)*2.5,(F.b-v)*2.5);L+=(dd<0?-.5:.25)*g*F.k*edge}
+        L=Math.max(0,Math.min(.999,L))*4+(BY[(t&3)*4+(x&3)]/16-.5)*.6;c=PAL[Math.max(0,Math.min(4,Math.round(L)))]}
+      D[i]=c[0];D[i+1]=c[1];D[i+2]=c[2];D[i+3]=255}}
   q.putImageData(im,0,0);return igArmLangSpr.c=c}
 // Eisenhaken in der Felswand von K, neben der Öffnung des Schachts nach L
 function igHaken(){if(igHaken.N===IG_N)return igHaken.p;const K=IG_N.K,L=IG_N.L,th=Math.atan2(L[1]-K[1],L[0]-K[0]);let best=null;
