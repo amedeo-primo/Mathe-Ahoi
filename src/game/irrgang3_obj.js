@@ -1,6 +1,6 @@
 // Irrgang, Ebene 3: wenige echte 3D-Gegenstände in den Kammern (Strahl gegen Grundkörper), damit man sich orientieren kann.
-// A: erloschene Kerzen, K: Tonurne, L: Schädel mit Knochen, M: verfallene Statue eines Mönchs (Gang eingestürzt, kein Loch in der Decke), N: steinernes Grabkreuz
-const IG_OBJ_IN={A:'kerzen',K:'urne',L:'schaedel',M:'schutt',N:'kreuz'};
+// A: erloschene Kerzen, K: Tonurne, L: Schädel mit Knochen, M: verfallene Statue eines Mönchs (Gang eingestürzt, kein Loch in der Decke), N: Beinhaus (Schädel an der Wand gestapelt, Holzkiste mit Schädeln)
+const IG_OBJ_IN={A:'kerzen',K:'urne',L:'schaedel',M:'schutt',N:'beinhaus'};
 function igObjWinkel(n,meide,min){const p=IG_N[n],D=(meide||[]).slice();for(const [a,b] of IG_SEG){if(a!==n&&b!==n)continue;const q=IG_N[a===n?b:a];D.push(Math.atan2(q[1]-p[1],q[0]-p[0]))}
   const c0=igObjWinkel.c||(igObjWinkel.c=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b))));let best=null;for(let i=0;i<48;i++){const w=i*Math.PI/24,f=Math.min(...D.map(d=>c0(w,d)));if(!best||f>best[0]+1e-9)best=[f,w]}return best&&best[0]>=min?best[1]:null}
 function igObjekte3(){if(igObjekte3.k===IG_N)return igObjekte3.o;const out=[];let sd=11;for(const k of 'AKLMN')sd=(sd*31+IG_N[k][0]*7+IG_N[k][1]*3+IG_N[k][2]+400)%99991;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
@@ -30,7 +30,17 @@ function igObjekte3(){if(igObjekte3.k===IG_N)return igObjekte3.o;const out=[];le
       const ua=S(-.24,vo*.2,0);kap([ua[0],ua[1],C[2]+.025],[ua[0]+quer[0]*.13,ua[1]+quer[1]*.13,C[2]+.03],.024,'statue');
       for(let i=0;i<9;i++){const a=rnd()*6.283,d=.18+rnd()*.17,x=C[0]+Math.cos(a)*d,y=C[1]+Math.sin(a)*d,g1=.014+.022*rnd();if(Math.hypot(x-P[0],y-P[1])>.68)continue;K.push({t:'box',c:[x,y,P[2]+g1*.5],ax:dreh(rnd()*3.1,rnd()-.5,rnd()-.5),h:[g1*1.3,g1,g1*.7],m:'bruch',col:Z[i%5],R:g1*2})}
       const M=IG_N.L;for(let i=0;i<9;i++){const u=.16+rnd()*.7,s0=(rnd()-.5)*.5,dx=M[0]-P[0],dy=M[1]-P[1],l=Math.hypot(dx,dy),g1=.02+.035*rnd(),tief=P[2]+(M[2]-P[2])*u;out.push({n:'M',K:[{t:'box',c:[P[0]+dx*u-dy/l*s0,P[1]+dy*u+dx/l*s0,tief+g1*.5],ax:dreh(rnd()*3,rnd()*.5,0),h:[g1*1.4,g1,g1*.8],m:'bruch',col:Z[i%5],R:g1*2}],c:[P[0]+dx*u-dy/l*s0,P[1]+dy*u+dx/l*s0,tief],R:.12,sr:g1*2.4})}}
-    if(art==='kreuz'){kiste(at(0,0,.035),B,[.2,.15,.045],'stein');kiste(at(0,0,.11),B,[.14,.105,.04],'stein');kiste(at(0,0,.42),B,[.042,.034,.29],'kreuz');kiste(at(0,0,.55),B,[.155,.033,.042],'kreuz');for(const q of [-.155,.155])kiste(at(q,0,.55),B,[.02,.04,.054],'kreuz');kiste(at(0,0,.71),B,[.054,.04,.02],'kreuz')}
+    if(art==='beinhaus'){const f=[-aus[0],-aus[1],0],q3=[quer[0],quer[1],0],AX=[f,q3,[0,0,1]];
+      const kopf=(m,dw,kz)=>{const c=Math.cos(dw),sn=Math.sin(dw),ff=[f[0]*c-f[1]*sn,f[0]*sn+f[1]*c,0],qq=[-ff[1],ff[0],0],ax=[ff,qq,[0,0,1]];ell(m,ax,[.092,.074,.08],'schaedel');if(kz){ell([m[0]+ff[0]*.05,m[1]+ff[1]*.05,m[2]-.045],ax,[.045,.05,.045],'kiefer');kiste([m[0]+ff[0]*.058,m[1]+ff[1]*.058,m[2]-.082],ax,[.03,.034,.014],'zaehne')}};
+      const lang=(q,z)=>{const a=at(q,.02,z),b=at(q,.26,z);kap(a,b,.016,'knochen');for(const sg of [1,-1])kap([a[0]+q3[0]*.018*sg,a[1]+q3[1]*.018*sg,a[2]],[a[0]+q3[0]*.018*sg-f[0]*.004,a[1]+q3[1]*.018*sg-f[1]*.004,a[2]],.021,'knochen')};
+      // Wand aus Schädeln, dazwischen Lagen von Langknochen mit den Gelenkenden nach vorn
+      const reihen=[[.075,4,.0],[.24,3,.035],[.405,4,.06],[.57,3,.085]];for(const [z,n,a] of reihen){for(let i=0;i<n;i++){const q=(i-(n-1)/2)*.155;kopf(at(q,a,z),(rnd()-.5)*.35,z<.1)}}
+      for(const [z,n] of [[.165,7],[.33,6],[.495,7]])for(let i=0;i<n;i++)lang((i-(n-1)/2)*.085+(rnd()-.5)*.01,z);
+      // offene Holzkiste mit Schädeln davor, leicht schräg
+      const kw=w+Math.PI/2+.18,KB=dreh(kw),ku=KB[0],kv=KB[1],k0=at(.2,-.24,0),bx=(a,b,z,h)=>kiste([k0[0]+ku[0]*a+kv[0]*b,k0[1]+ku[1]*a+kv[1]*b,C[2]+z],KB,h,'holz');
+      bx(0,0,.008,[.15,.1,.008]);for(const sg of [1,-1]){bx(sg*.142,0,.08,[.008,.1,.072]);bx(0,sg*.092,.08,[.15,.008,.072])}bx(.02,-.1,.158,[.17,.012,.008]);
+      for(let i=0;i<3;i++){const m=[k0[0]+ku[0]*(i-1)*.095,k0[1]+ku[1]*(i-1)*.095,C[2]+.1];kopf(m,(rnd()-.5)*.6+(i-1)*.15,false)}
+      kopf(at(-.27,-.16,.07),.9,true);lang(-.33,.016)}
     const mz=Math.max(...K.map(q=>q.c[2]+q.R))-P[2],c=[C[0],C[1],P[2]+mz/2],R=Math.max(...K.map(q=>Math.hypot(q.c[0]-c[0],q.c[1]-c[1],q.c[2]-c[2])+q.R));out.push({n,art,w,K,c,R,sr:.3,loch:null})}
   // Eisenhaken für das Seil (Schacht K–L): Wandplatte mit Nieten, J-förmiger Haken als Kapseln
   if(IG_N.K&&IG_N.L){const H=igHaken(),P=H.p,w=Math.atan2(IG_N.K[1]-P[1],IG_N.K[0]-P[0]),n=[Math.cos(w),Math.sin(w),0],q=[-n[1],n[0],0],at=(a,b,z)=>[P[0]+n[0]*a+q[0]*b,P[1]+n[1]*a+q[1]*b,P[2]+z],ax=[n,q,[0,0,1]],K=[];
@@ -54,6 +64,7 @@ function igObjTreff(q,e,d,max){const ox=e[0]-q.c[0],oy=e[1]-q.c[1],oz=e[2]-q.c[2
   const p=e.map((v,i)=>v+d[i]*t),u=Math.max(0,Math.min(1,dot(p.map((v,i)=>v-q.a[i]),ba)/bb)),n=p.map((v,i)=>(v-q.a[i]-ba[i]*u)/q.r);return[t,n,[u,0,0]]}
 // Farbe des Körpers an der getroffenen Stelle
 function igObjFarbe(q,T,p){const l=T[2],n=T[1],m=q.m;let c;
+  if(m==='holz'){const f=T[3],l=T[2],k=igKorn(l[(f+1)%3]*3+q.c[0],l[(f+2)%3]*9);let c=[112*k,76*k,46*k];if(((l[(f+1)%3]+l[(f+2)%3])*55%1+1)%1<.15)c=c.map(x=>x*.78);const e=Math.min(...[0,1,2].filter(i=>i!==f).map(i=>q.h[i]-Math.abs(l[i])));if(e<.004)c=c.map(x=>x*.65);return c}
   if(m==='stein'||m==='platte'||m==='bruch'||m==='kreuz'){const f=T[3],a=(f+1)%3,b=(f+2)%3,u=l[a]/q.h[a],v=l[b]/q.h[b],k=igKorn(l[a]*2.6+q.c[0],l[b]*2.6+q.c[1]);c=(q.col||(m==='platte'?[158,146,124]:m==='kreuz'?[150,142,126]:[126,115,98])).map(x=>x*k);
     const ra=(1-Math.abs(u))*q.h[a],rb=(1-Math.abs(v))*q.h[b],e=Math.min(ra,rb),hz=Math.floor(l[a]*70)*31+Math.floor(l[b]*70);if(e<.006)c=c.map(x=>x*1.22);else if(e<.011)c=c.map(x=>x*.72);if(hsh(hz,Math.floor(q.c[0]*37)+f)>.94)c=c.map(x=>x*.74);if(m==='kreuz'&&n[2]<.5&&p[2]-q.c[2]<-q.h[2]*.6&&hsh(hz,5)>.55)c=[c[0]*.7,c[1]*.88,c[2]*.6];return c}
   if(m==='wachs'){const k=igKorn(p[0]*5+p[2],p[2]*4);c=[218*k,204*k,168*k];if(T[3]===9){const r=Math.hypot(l[0],l[1])/q.r1;c=r>.78?[232,220,186]:[176,158,122]}return c}

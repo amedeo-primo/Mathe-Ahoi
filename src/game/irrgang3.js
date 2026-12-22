@@ -102,7 +102,7 @@ function igEP3(t,s,st,pos,besucht){if(bg.width!==960){bg.width=960;bg.height=540
   let pz=0;if(!GI.anim&&GI.blick!=null&&st){const v=igV(st.at,st.to),hl=Math.hypot(v[0],v[1]);pz=st.art==='seil3'?-.32:st.art==='spat3'?0:Math.atan2(v[2],hl)*.6}if(GI.anim){const a=GI.anim.a,b=GI.anim.b,hl=Math.hypot(b[0]-a[0],b[1]-a[1]);if(hl>.01)pz=Math.atan2(b[2]-a[2],hl)*.7;if(GI.anim.seil&&performance.now()>GI.anim.t0-900)pz=-pz*.95}if(GI.hoch)pz=.5;GI.pitch=(GI.pitch||0)+(pz-(GI.pitch||0))*.15;
   const yaw=GI.yaw,pit=GI.pitch,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit),fw=[cy*cp,sy*cp,sp],rt=[sy,-cy,0],up=[-cy*sp,-sy*sp,cp];
   const eye=[pos[0],pos[1],pos[2]+.5-(igTakt()||0)*.022],tm=performance.now()/1000,flk=.88+.08*Math.sin(tm*7.3)+.05*Math.sin(tm*13.1),LAV=!!s.irrNachgef,vio=LAV?.35:0;
-  const LT=((s.irrLicht||st&&st.art==='bedingung3')&&IG_N.T)?IG_N.T:null;
+  const iBd=IG_STEPS.findIndex(q=>q.art==='bedingung3'),LT=((s.irrLicht||st&&st.art==='bedingung3'||iBd>=0&&s.irr>=iBd)&&IG_N.T)?IG_N.T:null;  // Lichtstrahl bleibt auch auf dem Weg von N nach T
   // Schritt 5: der Lichtstrahl durch P und Q quert die Kammer N und trifft dort auf die Wand
   const RY=st&&st.art==='kolli3'?(()=>{const N=IG_N[st.to],w=st.L.map((q,i)=>q-st.K[i]),l=Math.hypot(...w),u=w.map(q=>q/l),A=N.map((q,i)=>q-u[i]*.8+(i===2?.45:0)),V=u.map(q=>q*1.35);return{N,A,V,vv:1.35*1.35,B:A.map((q,i)=>q+V[i])}})():null;
   const OB=igObjNah(eye,fw),lq=[eye[0]+rt[0]*.22-up[0]*.12,eye[1]+rt[1]*.22-up[1]*.12,eye[2]+rt[2]*.22-up[2]*.12],EL=s.irr>=3&&s.irr<=5?igObjekte3().find(o=>o.loch):null,LM=EL?[...EL.loch,IG_N.M[2]]:null;
