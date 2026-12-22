@@ -87,12 +87,23 @@ function igHackDecke(el,cx,cy){g.setTransform(1,0,0,1,0,0);
     if(a>3.2)continue;for(let i=0;i<22;i++){const ang=i*2.4+h0,rr=16+a*120*(.6+.4*hsh(i,h0*10)),x=Math.min(600,cx+Math.cos(ang)*rr*1.5),y=cy+a*90+Math.sin(ang)*rr*.55,R0=30+a*80,al=Math.max(0,.4*(1-a/3.2));const gr=g.createRadialGradient(x,y,0,x,y,R0);gr.addColorStop(0,`rgba(176,164,146,${al.toFixed(3)})`);gr.addColorStop(1,'rgba(176,164,146,0)');g.fillStyle=gr;g.fillRect(x-R0,y-R0,Math.min(2*R0,600-x+R0),2*R0)}}
   if(el>IGDIG.hits[2]+.2)igStaubDecke(Math.min(1,(el-IGDIG.hits[2]-.2)/1.1),el);g.setTransform(3,0,0,3,0,0)}
 // Freiraum in 3D: Kammern und geneigte Gänge, als Gitter vorberechnet (6 je Einheit)
-function igFrei3A(x,y,z){const ends=new Set();for(const [a,b] of IG_SEG){ends.add(a);ends.add(b)}
+function igFrei3A(x,y,z,ohne){const ends=new Set();for(const [a,b] of IG_SEG){ends.add(a);ends.add(b)}
   for(const n of ends){const p=IG_N[n],dz=z-p[2];if(dz>=-.02&&dz<=1&&(x-p[0])**2+(y-p[1])**2<.5)return true}
-  for(const [a,b] of IG_SEG){const A=IG_N[a],B=IG_N[b],dx=B[0]-A[0],dy=B[1]-A[1],L=dx*dx+dy*dy,u=((x-A[0])*dx+(y-A[1])*dy)/L;if(u<0||u>1)continue;const qx=A[0]+u*dx,qy=A[1]+u*dy,qz=A[2]+u*(B[2]-A[2]),dz=z-qz;if(dz>=-.02&&dz<=.9&&(x-qx)**2+(y-qy)**2<.17)return true}
+  for(let si=0;si<IG_SEG.length;si++){if(si===ohne)continue;const [a,b]=IG_SEG[si],A=IG_N[a],B=IG_N[b],dx=B[0]-A[0],dy=B[1]-A[1],L=dx*dx+dy*dy,u=((x-A[0])*dx+(y-A[1])*dy)/L;if(u<0||u>1)continue;const qx=A[0]+u*dx,qy=A[1]+u*dy,qz=A[2]+u*(B[2]-A[2]);if((x-qx)**2+(y-qy)**2>=.17)continue;
+    const st=igStufen(A,B);if(st){const f=st.boden(u);if(z>=f-.02&&z<=Math.max(qz,f)+.9)return true;continue}const dz=z-qz;if(dz>=-.02&&dz<=.9)return true}
   return false}
-function igFrei3(x,y,z){if(igFrei3.k!==IG_N){const G=new Uint8Array(84*84*54);for(let k=0;k<54;k++)for(let j=0;j<84;j++)for(let i=0;i<84;i++)G[(k*84+j)*84+i]=igFrei3A((i+.5)/6-7,(j+.5)/6-7,(k+.5)/6-1)?1:0;igFrei3.G=G;igFrei3.k=IG_N}
-  const i=Math.floor((x+7)*6),j=Math.floor((y+7)*6),k=Math.floor((z+1)*6);return i>=0&&j>=0&&k>=0&&i<84&&j<84&&k<54&&igFrei3.G[(k*84+j)*84+i]===1}
+// Treppe in einem schrägen Gang: gleich hohe Stufen, Kanten quer zum Gang (nicht dem Raster folgend); steile Schächte bleiben ohne Stufen
+function igStufen(A,B){const W=igStufen.W||(igStufen.W=new WeakMap());let m=W.get(A);if(!m){m=new Map();W.set(A,m)}if(m.has(B))return m.get(B);const r=igStufen0(A,B);m.set(B,r);return r}
+function igStufen0(A,B){if(IG_N.K&&IG_N.L&&(A===IG_N.K&&B===IG_N.L||A===IG_N.L&&B===IG_N.K))return null;const Lh=Math.hypot(B[0]-A[0],B[1]-A[1]),Dz=B[2]-A[2];if(Math.abs(Dz)<.05||Lh<1.3||Math.abs(Dz)/Lh>.9)return null;const n=Math.max(2,Math.round(Math.abs(Dz)/.17)),hs=Dz/n,a0=.6/Lh,a1=1-.6/Lh;
+  return{n,hs,A,B,boden:u=>{const t=Math.max(0,Math.min(1,(u-a0)/(a1-a0)));return A[2]+hs*Math.min(n,Math.floor(t*(n+1)))},stufe:(z)=>((z-A[2])/Math.abs(hs)%1+1)%1}}
+function igFrei3(x,y,z){if(igFrei3.k!==IG_N){const G=new Uint8Array(84*84*54),ZS=new Int8Array(84*84*54).fill(-1),ST=[];IG_SEG.forEach(([a,b],si)=>{const A=IG_N[a],B=IG_N[b],st=igStufen(A,B);if(st)ST.push([A,B,si,st])});
+    for(let k=0;k<54;k++)for(let j=0;j<84;j++)for(let i=0;i<84;i++){const x=(i+.5)/6-7,y=(j+.5)/6-7,z=(k+.5)/6-1,id=(k*84+j)*84+i;let zs=-1;for(const [A,B,si] of ST){const dx=B[0]-A[0],dy=B[1]-A[1],u=((x-A[0])*dx+(y-A[1])*dy)/(dx*dx+dy*dy);if(u<-.05||u>1.05)continue;const qz=A[2]+u*(B[2]-A[2]);if(Math.hypot(A[0]+u*dx-x,A[1]+u*dy-y)<.62&&z>qz-.45&&z<qz+1.15){zs=si;break}}
+      if(zs>=0){if(igFrei3A(x,y,z,zs)){G[id]=1;continue}const [A,B,,st]=ST.find(q=>q[2]===zs),sf=(x,y,z)=>{const dx=B[0]-A[0],dy=B[1]-A[1],u=((x-A[0])*dx+(y-A[1])*dy)/(dx*dx+dy*dy);if(u<0||u>1)return false;const qx=A[0]+u*dx-x,qy=A[1]+u*dy-y;if(qx*qx+qy*qy>=.17)return false;const f=st.boden(u),qz=A[2]+u*(B[2]-A[2]);return z>=f-.02&&z<=Math.max(qz,f)+.9};
+        let nf=0;const h=1/12;for(const ax of [-h,h])for(const ay of [-h,h])for(const az of [-h,h])if(sf(x+ax,y+ay,z+az))nf++;if(nf===8)G[id]=1;else if(nf===0)G[id]=0;else ZS[id]=zs}else G[id]=igFrei3A(x,y,z)?1:0}
+    igFrei3.G=G;igFrei3.ZS=ZS;igFrei3.ST=ST.reduce((o,q)=>(o[q[2]]=q,o),{});igFrei3.k=IG_N}
+  const i=Math.floor((x+7)*6),j=Math.floor((y+7)*6),k=Math.floor((z+1)*6);if(!(i>=0&&j>=0&&k>=0&&i<84&&j<84&&k<54))return false;const id=(k*84+j)*84+i;if(igFrei3.G[id]===1)return true;const zs=igFrei3.ZS[id];if(zs<0)return false;
+  const [A,B,,st]=igFrei3.ST[zs],dx=B[0]-A[0],dy=B[1]-A[1],u=((x-A[0])*dx+(y-A[1])*dy)/(dx*dx+dy*dy);if(u<0||u>1)return false;const qx=A[0]+u*dx-x,qy=A[1]+u*dy-y;if(qx*qx+qy*qy>=.17)return false;const f=st.boden(u),qz=A[2]+u*(B[2]-A[2]);return z>=f-.02&&z<=Math.max(qz,f)+.9}
+function igStufeBei(x,y,z){for(const [a,b] of IG_SEG){const A=IG_N[a],B=IG_N[b],st=igStufen(A,B);if(!st)continue;const dx=B[0]-A[0],dy=B[1]-A[1],u=((x-A[0])*dx+(y-A[1])*dy)/(dx*dx+dy*dy);if(u<0||u>1||Math.hypot(A[0]+u*dx-x,A[1]+u*dy-y)>.5)continue;return st}return null}
 // Ich-Perspektive in 3D
 function igEP3(t,s,st,pos,besucht){if(bg.width!==960){bg.width=960;bg.height=540}
   const VW=210,VH=189,tf=Math.tan(.6);igFrei3(0,0,0);if(GI.yaw===undefined)GI.yaw=0;
@@ -119,7 +130,7 @@ function igEP3(t,s,st,pos,besucht){if(bg.width!==960){bg.width=960;bg.height=540
     else if(horiz&&dz<0){col=igBoden(hx,hy,hi,1,false,t);const nose=[[.17,0],[-.17,0],[0,.17],[0,-.17]].some(([a,b])=>igFrei3(hx+a,hy+b,hz-.08));if(nose){const k=igKorn(hx,hy);col=[150*k,138*k,118*k];const ex=Math.min(((hx*6)%1+1)%1,1-((hx*6)%1+1)%1,((hy*6)%1+1)%1,1-((hy*6)%1+1)%1);if(ex<.12)col=[176,164,140]}}
     else if(horiz){const n=igTexAt(igTexWand(),hi<1.4?0:hi<2.8?1:hi<4.5?2:3,(hx*.93+hy*.37)/2,.1+.6*Math.abs((((hy*.93-hx*.37)*.8%2)+2)%2-1));col=[n[0]*.92,n[1]*.88,n[2]*.82]}
     else{const lv=hi<1.4?0:hi<2.8?1:hi<4.5?2:3,stufe=igFrei3(hx+dx*.04,hy+dy*.04,hz+.17)&&!igFrei3(hx+dx*.04,hy+dy*.04,hz);
-      if(stufe){const fv=((hz*6)%1+1)%1,k=igKorn((hx*1.31+hy*1.73)*.5,hz*.5);col=[128*k,116*k,98*k];if(fv>.82)col=[164,150,126];else if(fv<.14)col=[70,62,52]}
+      if(stufe){const sb=igStufeBei(hx,hy,hz),fv=sb?sb.stufe(hz+.001):((hz*6)%1+1)%1,k=igKorn((hx*1.31+hy*1.73)*.9,hz*1.7);col=[124*k,112*k,94*k];if(fv>.86)col=[170*k,158*k,134*k];else if(fv<.16)col=[62*k,55*k,46*k];else col=col.map(v=>v*(.9+.18*fv))}
       else{col=igTexAt(igTexWand(),lv,(hx*1.31+hy*1.73)/2,((hz%1)+1)%1*.999);col=[col[0]*1.04+4,col[1]*1.0+1,col[2]*.92];if(lv<3)col=igLoculi((hx*1.31+hy*1.73)/1.1,((hz%1)+1)%1,col,hi)}}
     // Schatten der Gegenstände auf dem Boden
     if(horiz&&dz<0)for(const o of OB){if(Math.abs(hz-IG_N[o.n][2])>.1&&o.art)continue;const e=Math.hypot(hx-o.c[0],hy-o.c[1]);if(e<o.sr&&Math.abs(hz-o.c[2])<.6){const q=.42+.58*(e/o.sr)**2;col=[col[0]*q,col[1]*q,col[2]*q]}}
