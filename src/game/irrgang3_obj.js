@@ -22,6 +22,12 @@ function igObjekte3(){if(igObjekte3.k===IG_N)return igObjekte3.o;const out=[];le
       kap(at(-.12,-.13,.075),at(.1,-.2,.075),.07,'trommel');const M=IG_N.L;for(let i=0;i<9;i++){const u=.16+rnd()*.7,s0=(rnd()-.5)*.5,dx=M[0]-P[0],dy=M[1]-P[1],l=Math.hypot(dx,dy),g1=.02+.035*rnd(),tief=P[2]+(M[2]-P[2])*u;out.push({n:'M',K:[{t:'box',c:[P[0]+dx*u-dy/l*s0,P[1]+dy*u+dx/l*s0,tief+g1*.5],ax:dreh(rnd()*3,rnd()*.5,0),h:[g1*1.4,g1,g1*.8],m:'bruch',col:Z[i%5],R:g1*2}],c:[P[0]+dx*u-dy/l*s0,P[1]+dy*u+dx/l*s0,tief],R:.12,sr:g1*2.4})}}
     if(art==='kreuz'){kiste(at(0,0,.035),B,[.2,.15,.045],'stein');kiste(at(0,0,.11),B,[.14,.105,.04],'stein');kiste(at(0,0,.42),B,[.042,.034,.29],'kreuz');kiste(at(0,0,.55),B,[.155,.033,.042],'kreuz');for(const q of [-.155,.155])kiste(at(q,0,.55),B,[.02,.04,.054],'kreuz');kiste(at(0,0,.71),B,[.054,.04,.02],'kreuz')}
     const mz=Math.max(...K.map(q=>q.c[2]+q.R))-P[2],c=[C[0],C[1],P[2]+mz/2],R=Math.max(...K.map(q=>Math.hypot(q.c[0]-c[0],q.c[1]-c[1],q.c[2]-c[2])+q.R));out.push({n,art,w,K,c,R,sr:art==='schutt'?.42:.3,loch:art==='schutt'?[C[0]-aus[0]*.12,C[1]-aus[1]*.12]:null})}
+  // Eisenhaken für das Seil (Schacht K–L): Wandplatte mit Nieten, J-förmiger Haken als Kapseln
+  if(IG_N.K&&IG_N.L){const H=igHaken(),P=H.p,w=Math.atan2(IG_N.K[1]-P[1],IG_N.K[0]-P[0]),n=[Math.cos(w),Math.sin(w),0],q=[-n[1],n[0],0],at=(a,b,z)=>[P[0]+n[0]*a+q[0]*b,P[1]+n[1]*a+q[1]*b,P[2]+z],ax=[n,q,[0,0,1]],K=[];
+    K.push({t:'box',c:at(-.012,0,0),ax,h:[.008,.048,.064],m:'eisen',R:.081});for(const [b,z] of [[-.032,.046],[.032,.046],[-.032,-.046],[.032,-.046]])K.push({t:'ell',c:at(-.003,b,z),ax,h:[.007,.009,.009],m:'niete',R:.009});
+    const kp=(a,b)=>K.push({t:'kap',a,b,r:.013,m:'eisen',c:a.map((v,i)=>(v+b[i])/2),R:Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])/2+.013});
+    const pts=[at(-.006,0,.014),at(.054,0,.014),at(.065,0,-.04)];for(let i=0;i<=8;i++){const f=Math.PI*i/8;pts.push(at(.097-.032*Math.cos(f),0,-.04-.032*Math.sin(f)))}pts.push(at(.13,0,.004));for(let i=1;i<pts.length;i++)kp(pts[i-1],pts[i]);
+    const c=at(.02,0,-.01);out.push({n:'K',art:'haken',K,c,R:.16,sr:0})}
   igObjekte3.k=IG_N;return igObjekte3.o=out}
 // Strahl (Auge e, Richtung d mit Länge 1) gegen einen Körper: [t, Normale] oder null
 function igObjTreff(q,e,d,max){const ox=e[0]-q.c[0],oy=e[1]-q.c[1],oz=e[2]-q.c[2],b=ox*d[0]+oy*d[1]+oz*d[2],cc=ox*ox+oy*oy+oz*oz-q.R*q.R;if(b*b<cc||b>0&&cc>0||-b-q.R>max)return null;
@@ -42,6 +48,7 @@ function igObjFarbe(q,T,p){const l=T[2],n=T[1],m=q.m;let c;
     const ra=(1-Math.abs(u))*q.h[a],rb=(1-Math.abs(v))*q.h[b],e=Math.min(ra,rb),hz=Math.floor(l[a]*70)*31+Math.floor(l[b]*70);if(e<.006)c=c.map(x=>x*1.22);else if(e<.011)c=c.map(x=>x*.72);if(hsh(hz,Math.floor(q.c[0]*37)+f)>.94)c=c.map(x=>x*.74);if(m==='kreuz'&&n[2]<.5&&p[2]-q.c[2]<-q.h[2]*.6&&hsh(hz,5)>.55)c=[c[0]*.7,c[1]*.88,c[2]*.6];return c}
   if(m==='wachs'){const k=igKorn(p[0]*5+p[2],p[2]*4);c=[218*k,204*k,168*k];if(T[3]===9){const r=Math.hypot(l[0],l[1])/q.r1;c=r>.78?[232,220,186]:[176,158,122]}return c}
   if(m==='docht')return[34,28,24];
+  if(m==='eisen'||m==='niete'){const k=igKorn(p[0]*6+p[2]*4,p[1]*6-p[2]*3);let c=[86*k,84*k,90*k];if(hsh(Math.floor(p[0]*160)+Math.floor(p[2]*160)*13,Math.floor(p[1]*160))>.88)c=[104*k,66*k,42*k];return m==='niete'?c.map(x=>x*1.35):c}
   if(m==='ton'){const z=q.t==='keg'?p[2]-igObjFarbe.z:0,k=igKorn(Math.atan2(n[1],n[0])*.7,p[2]*3);c=[164*k,100*k,66*k];if(q.innen&&T[3]===9)return Math.hypot(l[0],l[1])>q.r1*.8?[176,112,76]:[26,17,13];if(q.t==='keg'){const th=Math.atan2(l[1],l[0]);if(z>.142&&z<.15||z>.098&&z<.106)c=[70*k,42*k,32*k];else if(z>=.106&&z<=.142){const zz=Math.abs(((th*2.6)%1+1)%1-.5)*2;if(Math.abs((z-.107)/.034-zz)<.24)c=[74*k,44*k,34*k]}const ri=Math.abs(((th+1.9+.5*Math.sin(z*42))%6.283+6.283)%6.283-3);if(ri<.035&&z<.2)c=c.map(x=>x*.4)}return c}
   if(m==='trommel'){const k=igKorn(p[0]*3+p[2],p[1]*3);c=[146*k,134*k,114*k];if(Math.abs(l[0]-.5)<.03||l[0]<.02||l[0]>.98)c=c.map(x=>x*.6);if(((Math.asin(Math.max(-1,Math.min(1,n[2])))*2.4)%1+1)%1<.14)c=c.map(x=>x*.74);return c}
   const k=igKorn(p[0]*4+p[2]*3,p[1]*4-p[2]*2);c=[212*k,198*k,164*k];
