@@ -18,16 +18,27 @@ function igObjekte3(){if(igObjekte3.k===IG_N)return igObjekte3.o;const out=[];le
       kn(at(-.19,.055,.225),at(.18,-.065,.225));kn(at(-.18,-.07,.225+.03),at(.19,.05,.225+.03));
       const f=[-aus[0],-aus[1],0],q3=[quer[0],quer[1],0],m=at(0,0,.36);ell(m,[f,q3,[0,0,1]],[.092,.074,.08],'schaedel');ell([m[0]+f[0]*.05,m[1]+f[1]*.05,m[2]-.045],[f,q3,[0,0,1]],[.045,.05,.045],'kiefer');kiste([m[0]+f[0]*.058,m[1]+f[1]*.058,m[2]-.082],[f,q3,[0,0,1]],[.03,.034,.014],'zaehne')}
     if(art==='schutt'){const Z=[[132,120,102],[118,108,92],[142,130,110],[106,96,82],[124,112,94]];
-      // verfallene Statue eines Mönchs: Sockel mit Riss, Kutte, Kapuze ohne Kopf; der Kopf und ein Unterarm liegen am Boden
-      const vo=-1,S=(q,a,z)=>at(q,a,z),Bv=B;kiste(S(0,0,.075),dreh(w+Math.PI/2+.05),[.15,.12,.075],'stein');kiste(S(0,0,.165),dreh(w+Math.PI/2+.05),[.12,.095,.018],'platte');
-      keg(S(0,0,0),C[2]+.18,C[2]+.6,.1,.066,'statue');for(const q of [-.05,-.018,.018,.05])kap(S(q,vo*.07+Math.abs(q)*.5,.2),S(q*.7,vo*.05+Math.abs(q)*.3,.56),.014,'statue');
-      ell(S(0,0,.62),[[quer[0],quer[1],0],[aus[0],aus[1],0],[0,0,1]],[.1,.075,.045],'statue');ell(S(0,.012,.7),[[quer[0],quer[1],0],[aus[0],aus[1],0],[0,0,1]],[.058,.06,.06],'statue');
-      keg(S(0,vo*.018,0),C[2]+.7,C[2]+.735,.03,.026,'bruchkante');ell(S(0,vo*.042,.69),[[quer[0],quer[1],0],[aus[0],aus[1],0],[0,0,1]],[.036,.025,.045],'gesicht');keg(S(0,0,0),C[2]+.4,C[2]+.42,.093,.091,'kordel');kap(S(.03,vo*.09,.41),S(.045,vo*.1,.27),.007,'kordel');kap(S(.045,vo*.1,.27),S(.05,vo*.105,.24),.012,'kordel');  // Bruchstelle, wo der Kopf war
-      kap(S(-.085,0,.6),S(-.05,vo*.07,.44),.026,'statue');kap(S(-.05,vo*.07,.44),S(.02,vo*.08,.42),.024,'statue');ell(S(.035,vo*.08,.425),dreh(w),[.03,.025,.022],'statue');  // linker Arm, Hand vor der Brust
-      kap(S(.085,0,.6),S(.1,vo*.02,.5),.026,'statue');ell(S(.102,vo*.025,.495),dreh(w),[.028,.028,.02],'bruchkante');  // rechter Arm abgebrochen
-      // am Boden: Kopf mit Kapuze, Unterarm, Splitter
-      const hk=S(.27,vo*.16,0);ell([hk[0],hk[1],C[2]+.055],dreh(w+.9,.5),[.065,.055,.055],'statue');ell([hk[0]-aus[0]*.02*vo,hk[1]-aus[1]*.02*vo,C[2]+.05],dreh(w+.9,.5),[.04,.036,.038],'gesicht');
-      const ua=S(-.24,vo*.2,0);kap([ua[0],ua[1],C[2]+.025],[ua[0]+quer[0]*.13,ua[1]+quer[1]*.13,C[2]+.03],.024,'statue');
+      // verfallene Statue eines Mönchs: profilierter Sockel, Kutte mit Falten, Skapulier, Kordel mit Knoten, Kapuze mit verwittertem Gesicht, Hände mit Buch; Riss, abgeschlagene Stücke, Moos
+      const Z0=C[2],F=-1,ax0=[[quer[0],quer[1],0],[aus[0],aus[1],0],[0,0,1]],Bs=dreh(w+Math.PI/2),S=(q,a,z)=>at(q,a,z),zz=z=>Z0+z;
+      kiste(S(0,0,.02),Bs,[.17,.14,.02],'stein');kiste(S(0,0,.05),Bs,[.155,.125,.012],'platte');kiste(S(0,0,.12),Bs,[.135,.108,.06],'stein');kiste(S(0,0,.19),Bs,[.148,.12,.012],'platte');kiste(S(0,0,.212),Bs,[.14,.112,.01],'stein');
+      kiste(S(.12,F*.1,.2),dreh(w+.7,.3,.2),[.03,.025,.02],'bruch');  // abgeschlagene Ecke des Sockels
+      // Kutte: unten weit, oben schmaler; Falten kommen aus dem Material
+      const ring=[[.222,.108],[.25,.104],[.32,.096],[.4,.088],[.47,.082],[.5,.08],[.56,.078],[.63,.081],[.69,.086]];for(let i=1;i<ring.length;i++)keg(S(0,0,0),zz(ring[i-1][0]),zz(ring[i][0]),ring[i-1][1],ring[i][1],'kutte');
+      for(let k=0;k<9;k++){const th=(k/9)*6.283,r0=.1,x=Math.cos(th),y=Math.sin(th);kap(S(x*r0*.98,y*r0*.98,.235),S(x*.083,y*.083,.45),.012,'kutte')}  // tiefe Falten am Saum
+      // Skapulier vorne (Stoffbahn) und Kordel mit Knoten
+      kiste(S(0,F*.084,.42),dreh(w+Math.PI/2,0,-.06),[.036,.005,.2],'kutte');kiste(S(0,F*.104,.235),dreh(w+Math.PI/2,0,-.05),[.036,.005,.012],'kutte');
+      keg(S(0,0,0),zz(.5),zz(.516),.084,.083,'kordel');let kp=S(.045,F*.078,.5);for(let k=0;k<4;k++){const nq=S(.05+.004*k,F*(.083+.006*k),.5-.055*(k+1));kap(kp,nq,.0055,'kordel');K.push({t:'ell',c:nq,ax:ax0,h:[.011,.011,.012],m:'kordel',R:.012});kp=nq}
+      // Schultern, Kapuzenkragen, Kapuze, Gesicht
+      ell(S(0,0,.705),ax0,[.105,.078,.04],'kutte');keg(S(0,F*.005,0),zz(.7),zz(.75),.072,.052,'kutte');
+      ell(S(0,.008,.815),ax0,[.064,.068,.082],'kutte');ell(S(0,F*.03,.8),ax0,[.042,.03,.056],'schatten');ell(S(0,F*.052,.792),ax0,[.03,.03,.04],'gesicht');
+      ell(S(.003,F*.083,.79),ax0,[.006,.006,.01],'bruchkante');  // abgeschlagene Nase
+      ell(S(-.05,.0,.85),dreh(w,.4),[.03,.024,.028],'bruchkante');  // Stück der Kapuze fehlt
+      // Arme in weiten Ärmeln, Hände halten ein Buch vor der Brust
+      for(const sg of [1,-1]){kap(S(sg*.1,0,.69),S(sg*.1,F*.012,.56),.03,'kutte');kap(S(sg*.1,F*.012,.56),S(sg*.045,F*.088,.58),.032,'kutte');K.push({t:'keg',c:S(sg*.04,F*.098,0),z0:zz(.555),z1:zz(.61),r0:.04,r1:.034,m:'kutte',R:.05})}
+      kiste(S(0,F*.128,.6),dreh(w+Math.PI/2,0,.25),[.05,.014,.066],'buch');kiste(S(0,F*.125,.6),dreh(w+Math.PI/2,0,.25),[.054,.011,.058],'seiten');
+      for(const sg of [1,-1]){const h0=S(sg*.04,F*.126,.585);ell(h0,ax0,[.02,.014,.024],'statue');if(sg>0)for(let k=0;k<3;k++)kap(S(sg*.028,F*(.14),.605-k*.014),S(-.005,F*.146,.61-k*.014),.0055,'statue');else ell(S(sg*.052,F*.128,.6),ax0,[.012,.01,.012],'bruchkante')}
+      // am Boden: abgebrochene Finger, Splitter der Kapuze
+      {const g0=S(-.2,F*.22,0);kap([g0[0],g0[1],Z0+.008],[g0[0]+quer[0]*.03,g0[1]+quer[1]*.03,Z0+.008],.006,'statue');const g1=S(.24,F*.15,0);K.push({t:'box',c:[g1[0],g1[1],Z0+.015],ax:dreh(w+1.3,.3,.2),h:[.03,.022,.015],m:'bruch',col:[140,134,120],R:.04})}
       for(let i=0;i<9;i++){const a=rnd()*6.283,d=.18+rnd()*.17,x=C[0]+Math.cos(a)*d,y=C[1]+Math.sin(a)*d,g1=.014+.022*rnd();if(Math.hypot(x-P[0],y-P[1])>.68)continue;K.push({t:'box',c:[x,y,P[2]+g1*.5],ax:dreh(rnd()*3.1,rnd()-.5,rnd()-.5),h:[g1*1.3,g1,g1*.7],m:'bruch',col:Z[i%5],R:g1*2})}
       const M=IG_N.L;for(let i=0;i<9;i++){const u=.16+rnd()*.7,s0=(rnd()-.5)*.5,dx=M[0]-P[0],dy=M[1]-P[1],l=Math.hypot(dx,dy),g1=.02+.035*rnd(),tief=P[2]+(M[2]-P[2])*u;out.push({n:'M',K:[{t:'box',c:[P[0]+dx*u-dy/l*s0,P[1]+dy*u+dx/l*s0,tief+g1*.5],ax:dreh(rnd()*3,rnd()*.5,0),h:[g1*1.4,g1,g1*.8],m:'bruch',col:Z[i%5],R:g1*2}],c:[P[0]+dx*u-dy/l*s0,P[1]+dy*u+dx/l*s0,tief],R:.12,sr:g1*2.4})}}
     if(art==='beinhaus'){const f=[-aus[0],-aus[1],0],q3=[quer[0],quer[1],0],AX=[f,q3,[0,0,1]];
@@ -69,7 +80,14 @@ function igObjFarbe(q,T,p){const l=T[2],n=T[1],m=q.m;let c;
     const ra=(1-Math.abs(u))*q.h[a],rb=(1-Math.abs(v))*q.h[b],e=Math.min(ra,rb),hz=Math.floor(l[a]*70)*31+Math.floor(l[b]*70);if(e<.006)c=c.map(x=>x*1.22);else if(e<.011)c=c.map(x=>x*.72);if(hsh(hz,Math.floor(q.c[0]*37)+f)>.94)c=c.map(x=>x*.74);if(m==='kreuz'&&n[2]<.5&&p[2]-q.c[2]<-q.h[2]*.6&&hsh(hz,5)>.55)c=[c[0]*.7,c[1]*.88,c[2]*.6];return c}
   if(m==='wachs'){const k=igKorn(p[0]*5+p[2],p[2]*4);c=[218*k,204*k,168*k];if(T[3]===9){const r=Math.hypot(l[0],l[1])/q.r1;c=r>.78?[232,220,186]:[176,158,122]}return c}
   if(m==='docht')return[34,28,24];
-  if(m==='statue'||m==='bruchkante'||m==='gesicht'||m==='kordel'){const k=igKorn(p[0]*4+p[2]*5,p[1]*4-p[2]*3);if(m==='kordel'){const k=igKorn(p[0]*9+p[2]*9,p[1]*9);return[108*k,98*k,84*k]}let c=m==='bruchkante'?[178*k,170*k,152*k]:m==='gesicht'?[96*k,90*k,80*k]:[140*k,134*k,120*k];if(m==='statue'){if(hsh(Math.floor(p[0]*90)+Math.floor(p[2]*90)*7,Math.floor(p[1]*90))>.9)c=c.map(x=>x*.78);if(n[2]>.6)c=[c[0]*.82,c[1]*.94,c[2]*.7]}return c}
+  if(m==='statue'||m==='bruchkante'||m==='gesicht'||m==='kordel'||m==='kutte'||m==='schatten'||m==='buch'||m==='seiten'){const k=igKorn(p[0]*4+p[2]*5,p[1]*4-p[2]*3),zr=p[2]-igObjFarbe.z+.165,dreck=.8+.2*Math.min(1,Math.max(0,zr/.5));
+    if(m==='kordel')return[104*k,96*k,82*k];if(m==='schatten')return[46*k,42*k,38*k];if(m==='bruchkante')return[182*k,174*k,156*k];if(m==='seiten'){return((p[2]*400)%1+1)%1<.4?[150,144,128]:[176,170,152]}if(m==='buch'){const l=T[2],e=Math.min(.05-Math.abs(l[0]),.066-Math.abs(l[2]));return e<.006||e>.012&&e<.016?[136*k,128*k,112*k]:[106*k,98*k,86*k]}
+    let c=[142*k,136*k,122*k].map(x=>x*dreck);
+    if(m==='kutte'){const th=Math.atan2(p[1]-q.c[1],p[0]-q.c[0]),f=Math.cos(th*8+Math.sin(p[2]*20)*.8);c=c.map(x=>x*(.84+.2*f*f*Math.sign(f)*.5+.08))}
+    if(m==='gesicht'){const l=T[2],y=l[1],z=l[2];if(l[0]>.005){for(const sg of [1,-1])if(((y-sg*.012)/.008)**2+((z-.008)/.006)**2<1)return[58*k,54*k,48*k];if(Math.abs(z+.019)<.0025&&Math.abs(y)<.011)return[70*k,64*k,56*k]}c=c.map(x=>x*1.04)}
+    // Riss quer über die Figur und Moos auf den oberen Flächen
+    const rs=(p[0]*.7+p[1]*.7)*0+((p[2]-igObjFarbe.z)*1)+Math.sin((p[0]+p[1])*40)*.006;if(Math.abs(rs-(.2+(p[0]-p[1])*.35))<.0035&&m!=='gesicht')c=c.map(x=>x*.45);
+    if(n[2]>.55&&hsh(Math.floor(p[0]*120)+Math.floor(p[1]*120)*7,Math.floor(p[2]*120))>.45)c=[c[0]*.72,c[1]*.9,c[2]*.6];if(hsh(Math.floor(p[0]*90)+Math.floor(p[2]*90)*7,Math.floor(p[1]*90))>.92)c=c.map(x=>x*.8);return c}
   if(m==='eisen'||m==='niete'){const k=igKorn(p[0]*6+p[2]*4,p[1]*6-p[2]*3);let c=[86*k,84*k,90*k];if(hsh(Math.floor(p[0]*160)+Math.floor(p[2]*160)*13,Math.floor(p[1]*160))>.88)c=[104*k,66*k,42*k];return m==='niete'?c.map(x=>x*1.35):c}
   if(m==='ton'){const z=q.t==='keg'?p[2]-igObjFarbe.z:0,k=igKorn(Math.atan2(n[1],n[0])*.7,p[2]*3);c=[164*k,100*k,66*k];if(q.innen&&T[3]===9)return Math.hypot(l[0],l[1])>q.r1*.8?[176,112,76]:[26,17,13];if(q.t==='keg'){const th=Math.atan2(l[1],l[0]);if(z>.142&&z<.15||z>.098&&z<.106)c=[70*k,42*k,32*k];else if(z>=.106&&z<=.142){const zz=Math.abs(((th*2.6)%1+1)%1-.5)*2;if(Math.abs((z-.107)/.034-zz)<.24)c=[74*k,44*k,34*k]}const ri=Math.abs(((th+1.9+.5*Math.sin(z*42))%6.283+6.283)%6.283-3);if(ri<.035&&z<.2)c=c.map(x=>x*.4)}return c}
   if(m==='trommel'){const k=igKorn(p[0]*3+p[2],p[1]*3);c=[146*k,134*k,114*k];if(Math.abs(l[0]-.5)<.03||l[0]<.02||l[0]>.98)c=c.map(x=>x*.6);if(((Math.asin(Math.max(-1,Math.min(1,n[2])))*2.4)%1+1)%1<.14)c=c.map(x=>x*.74);return c}
