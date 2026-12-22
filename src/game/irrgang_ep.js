@@ -87,7 +87,7 @@ function igEPdeko(G,s){if(igEPdeko.k===IG_N)return igEPdeko.L;const L=[],eb=s.ir
     L.push(k==='S'?{k,p:wand(a2),h:.2,w:.46,z0:.4,art:'kreide',txt:'E.R.'}:{k,p:wand(a2),h:.34,w:.26,z0:.36,art:'kreide',txt:k,ring:true});
     // Ebene 1: je Ort ein eigener Gegenstand
     if(eb===1){const ein=(q,d)=>[q[0]+(c[0]-q[0])*d,q[1]+(c[1]-q[1])*d],w1=wand(a1);
-      if(k==='S')L.push({k,p:w1,h:.52,w:.17,z0:.36,art:'fackel0',eins:true});
+      if(k==='S')L.push({k,p:w1,h:.56,w:.23,z0:.34,art:'fackel0',eins:true});
       if(k==='A')L.push({k,p:ein(w1,.3),h:.3,w:.5,art:'brunnen',eins:true});
       if(k==='F')L.push({k,p:ein(w1,.3),h:.28,w:.62,art:'krone0',eins:true});
       if(k==='B')L.push({k,p:w1,h:.62,w:.34,art:'kandelaber',eins:true});
@@ -121,7 +121,14 @@ const IGSPDEF={
    if(y>h-7){const hw=y>h-3?8:y>h-5?7:5.6;if(Math.abs(c)>hw)return null;if(y===h-1||Math.abs(c)>hw-1)return sp('k');return sp(y===h-6||y===h-4?'U':c<0?'T':'S')}
    if(Math.abs(c)>5)return null;if(Math.abs(c)>4.2)return sp('k');const f=c/4.2,sh=[-.62,0,.62].map(m=>Math.abs(f-m));const m=Math.min(...sh);if(m>.25)return sp('s');return sp(f<-.3?'U':f<.2?'T':'S')}},
  leiter:{w:10,h:34,f:(x,y,w,h)=>{if(x===1||x===8)return sp(x===1?'L':'w');if(x===0||x===9)return sp('k');if(y%5===2&&x>1&&x<8)return sp('W');if(y%5===3&&x>1&&x<8)return sp('w');return null}},
- fackel0:{w:7,h:20,f:(x,y,w,h)=>{if(y>=17&&y<19&&x>=1&&x<=5)return sp('i');if(y>=9&&y<17&&(x===3||x===4))return sp(x===3?'L':'w');if(y>=7&&y<9&&x>=2&&x<=5)return sp('i');if(y>=4&&y<7&&x>=3&&x<=4)return sp(y===4?'s':'k');return null}},
+ fackel0:{w:14,h:34,f:(x,y,w,h)=>{  // erloschene Fackel: Holzstiel (rund schattiert), Eisenkorb, verkohlter Lappen, Wandhalter mit Ring
+   const sh=(xs,cols)=>cols[Math.max(0,Math.min(cols.length-1,Math.floor((x-xs[0])/(xs[1]-xs[0]+1)*cols.length)))];
+   if(y>=24&&y<=29&&x>=2&&x<=11){if(y===24)return sp(x===2||x===11?'i':'J');if(y===29)return sp('k');if((x===3||x===10)&&(y===26||y===27))return sp(y===26?'U':'s');return sp(x<5?'I':x>9?'s':'i')}  // Wandplatte
+   if(y>=19&&y<=21&&x>=3&&x<=10)return sp(y===19?'J':y===21?'k':sh([3,10],['I','J','J','I','i','i','s','k']));  // Ring
+   if(y>=12&&y<=31&&x>=5&&x<=8)return sp(y===31?'k':sh([5,8],['l','L','W','w']));  // Stiel
+   if(y>=6&&y<=11){const r=3.6-(y-6)*.32,dx=x+.5-7;if(Math.abs(dx)<=r){if(y===6)return sp(Math.abs(dx)>r-1?'i':'J');if(y===11)return sp('i');if(Math.abs(dx)>r-.8)return sp('k');if(Math.round(dx+.5)%2===0&&y>6&&y<10)return sp('k');return sp(dx<-1?'J':dx<1?'I':'i')}}  // Eisenkorb
+   if(y>=1&&y<=5){const r=2.8-Math.max(0,1.5-y)*.8,dx=x+.5-7;if(Math.abs(dx)<=r){if((x+y*2)%5===0)return sp('S');if(y===1)return sp('s');return sp(dx<0?'s':'k')}}  // verkohlter Lappen
+   return null}},
  brunnen:{w:24,h:16,f:(x,y,w,h)=>{const dx=x+.5-12,cy=4.6,ry=4.2,rx=11.4,ro=Math.hypot(dx/rx,(y+.5-cy)/ry),ri=Math.hypot(dx/8.8,(y+.5-cy)/2.9),bot=h-1-ry*(1-Math.sqrt(Math.max(0,1-(dx/rx)**2)))*.9;
    if(ri<1){if(ri>.84)return sp('k');return sp((x%3===1||y===Math.round(cy))?(y<cy?'I':'J'):'k')}  // Gitter über dem dunklen Schacht
    if(ro<1&&y<cy+1)return sp(ro>.93?'k':hsh(Math.floor(Math.atan2(y+.5-cy,dx)*4),3)>.5?'U':'T');
@@ -206,8 +213,6 @@ function igEP(t,s,st,pos,besucht,first){
         if(spr){const px=spr.px[Math.min(spr.h-1,Math.floor(v*spr.h))*spr.w+Math.min(spr.w-1,Math.floor(u*spr.w))];if(px){col=px.c;em=px.e}
           if(bl.art==='flamm'){const f=igFlamme(u,v,tm*7+bl.ph);if(f){col=f;em=true}}
           if(bl.art==='fackel'&&v<.36){const f=igFlamme(u,v/.36,tm*6+bl.p[0]);if(f){col=f;em=true}}
-          if(bl.art==='kandelaber'&&v<.13)for(const c0 of [.167,.5,.833])if(Math.abs(u-c0)<.09){const f=igFlamme((u-c0)/.18+.5,v/.13,tm*6+bl.p[1]+c0*9);if(f){col=f;em=true}}
-          if(bl.art==='oellampe'&&v<.5&&Math.abs(u-.62)<.2){const f=igFlamme((u-.62)/.4+.5,v/.5,tm*7+bl.p[0]);if(f){col=f;em=true}}
           if(bl.art==='leuchter'&&v<.16){const f=igFlamme(u,v/.16,tm*6+bl.p[1]);if(f){col=f;em=true}}
           }
         else if(bl.art==='kreide'){if(igGlyph7(bl.txt,u,v,bl.ring)){if(hsh(cx*7+y,Math.floor(u*31))>.08){col=[222,218,206];em=.5*O}}}
