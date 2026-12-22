@@ -361,7 +361,7 @@ function igLaterneAus(){const s=igS();$('task').classList.remove('show');
     say(_`Erzähler`,_`Die Flamme deiner Laterne wird immer kleiner. Dann erlischt sie. Stockdunkel. Ohne Licht kommst du nicht weiter.`,opt)},2600)}
 // Lotion in die Laterne: Lavendelblitz, dann läuft das Feuer durch die Rinne im Boden
 if(typeof USE_ON!=='undefined')USE_ON.lotion=()=>{if(scene!=='irrgang'||igOelSoll()!==0)return false;const s=igS();s.lotion=false;s.lotionWeg=true;save();typeof hud==='function'&&hud();say(me_(),_`Essig und Lavendelöl... Öl brennt!`);igKryptaLicht();return true};
-function igKryptaLicht(){const s=igS();s.irrNachgef=true;save();quest&&quest();GI.rev=performance.now();GI.oel=1;
+function igKryptaLicht(){const s=igS();s.irrNachgef=true;save();quest&&quest();GI.rev=performance.now();GI.oel=1;try{typeof splay==='function'&&splay('flamme',.8)}catch(e){}
   const Qn=IG_N.Q,Rn=IG_N.R,mx=Qn[0]*.7+Rn[0]*.3,my=Qn[1]*.7+Rn[1]*.3;GI.blick=Math.atan2(my-GI.pos[1],mx-GI.pos[0]);GI.blickFuer=s.irr+'/'+s.irrSeed;
   if(typeof splay==='function')try{splay('feuer',.5)}catch(e){}
   setTimeout(()=>{if(scene!=='irrgang')return;say(_`Erzähler`,_`Die Flamme brennt heller als je zuvor und riecht nach Lavendel. Jetzt siehst du eine Krypta mit Spitzbögen und steinernen Särgen. Drei Säulen stehen noch. Ein Teil des Gewölbes ist eingestürzt, und Trümmer bedecken einen grossen Teil der Krypta. Von der vierten Säule ist nichts mehr zu sehen. Bis hierher ist Elias gekommen.`,[[_`Weiter`,igAufgabe]])},4200)}
