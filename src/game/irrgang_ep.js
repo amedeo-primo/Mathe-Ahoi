@@ -90,8 +90,10 @@ function igEPdeko(G,s){if(igEPdeko.k===IG_N)return igEPdeko.L;const L=[],eb=s.ir
       if(k==='S')L.push({k,p:w1,h:.56,w:.23,z0:.34,art:'fackel0',eins:true});
       if(k==='A'){  // Brunnen seitlich: weg von den Gängen, in die tiefste Nische, nie dort, wo die Figur steht
         const gw=[];for(const [u1,u2] of IG_SEG){if(u1!==k&&u2!==k)continue;const o=IG_N[u1===k?u2:u1];gw.push(Math.atan2(o[1]-c[1],o[0]-c[0]))}
-        let best=null;for(let w=0;w<6.283;w+=.08){if(gw.some(g=>Math.abs(Math.atan2(Math.sin(w-g),Math.cos(w-g)))<.75))continue;let r=.1;while(r<2.2&&igFrei(G,c[0]+Math.cos(w)*r,c[1]+Math.sin(w)*r))r+=.02;if(!best||r>best[0])best=[r,w]}
-        if(best){const d0=Math.max(.6,Math.min(best[0]-.24,1.1));L.push({k,p:[c[0]+Math.cos(best[1])*d0,c[1]+Math.sin(best[1])*d0],h:.26,w:.52,art:'brunnen',mitte:true,eins:true})}}
+        // Mittelpunkt so wählen, dass der ganze Brunnen (Radius ~0.21) frei steht und Abstand zur Figur hat
+        const frei=(x,y,R)=>{for(let i=0;i<14;i++){const w=i/14*6.283;if(!igFrei(G,x+Math.cos(w)*R,y+Math.sin(w)*R))return false}return igFrei(G,x,y)};let best=null;
+        for(const [R,gmin,dmin] of [[.25,.6,.5],[.23,.4,.42],[.22,.3,.36]]){if(best)break;for(let w=0;w<6.283;w+=.05){const gm=Math.min(...gw.map(g=>Math.abs(Math.atan2(Math.sin(w-g),Math.cos(w-g)))),9);if(gm<gmin)continue;for(let d0=dmin;d0<=1.2;d0+=.03){const x=c[0]+Math.cos(w)*d0,y=c[1]+Math.sin(w)*d0;if(!frei(x,y,R))continue;const sc=Math.min(gm,1.4)+Math.min(d0,.75);if(!best||sc>best[0])best=[sc,x,y];break}}}
+        if(best)L.push({k,p:[best[1],best[2]],h:.26,w:.52,art:'brunnen',mitte:true,eins:true})}
       if(k==='F')L.push({k,p:ein(w1,.3),h:.28,w:.62,art:'krone0',eins:true});
       if(k==='B')L.push({k,p:w1,h:.62,w:.34,art:'kandelaber',eins:true});
       if(k==='D'){const wr=a=>{let r=.1;while(r<1.3&&igFrei(G,c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r))r+=.02;return r},nah=[a1,a2,a3,...frei].filter(a=>wr(a)<1.2).sort((x,y)=>wr(x)-wr(y));if(nah.length<3)nah.push(...[a1,a2,a3]);const [b1]=nah,b2=nah.find(a=>{let d=Math.abs(a-b1)%6.283;if(d>Math.PI)d=6.283-d;return d>.5})??nah[1],b3=nah.find(a=>{let d1=Math.abs(a-b1)%6.283,d2=Math.abs(a-b2)%6.283;if(d1>Math.PI)d1=6.283-d1;if(d2>Math.PI)d2=6.283-d2;return d1>.5&&d2>.5})??nah[2];for(const a of [b1,b2])L.push({k,p:wand(a),h:.15,w:.11,z0:.4,art:'oellampe',eins:true})}}
