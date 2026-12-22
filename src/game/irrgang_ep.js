@@ -94,7 +94,7 @@ function igEPdeko(G,s){if(igEPdeko.k===IG_N)return igEPdeko.L;const L=[],eb=s.ir
         const frei=(x,y,R)=>{for(let i=0;i<14;i++){const w=i/14*6.283;if(!igFrei(G,x+Math.cos(w)*R,y+Math.sin(w)*R))return false}return igFrei(G,x,y)};let best=null;
         for(const [R,gmin,dmin] of [[.3,.6,.5],[.27,.4,.42],[.25,.3,.36]]){if(best)break;for(let w=0;w<6.283;w+=.05){const gm=Math.min(...gw.map(g=>Math.abs(Math.atan2(Math.sin(w-g),Math.cos(w-g)))),9);if(gm<gmin)continue;for(let d0=dmin;d0<=1.2;d0+=.03){const x=c[0]+Math.cos(w)*d0,y=c[1]+Math.sin(w)*d0;if(!frei(x,y,R))continue;const sc=Math.min(gm,1.4)+Math.min(d0,.75);if(!best||sc>best[0])best=[sc,x,y];break}}}
         if(best)L.push({k,p:[best[1],best[2]],h:.26,w:.52,art:'brunnen',mitte:true,eins:true})}
-      if(k==='F')L.push({k,p:ein(w1,.3),h:.28,w:.62,art:'krone0',eins:true});
+      if(k==='F')L.push({k,p:ein(w1,.06),h:.6,w:.5,art:'moenchrest',eins:true});
       if(k==='B')L.push({k,p:w1,h:.62,w:.34,art:'kandelaber',eins:true});
       if(k==='D'){const wr=a=>{let r=.1;while(r<1.3&&igFrei(G,c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r))r+=.02;return r},nah=[a1,a2,a3,...frei].filter(a=>wr(a)<1.2).sort((x,y)=>wr(x)-wr(y));if(nah.length<3)nah.push(...[a1,a2,a3]);const [b1]=nah,b2=nah.find(a=>{let d=Math.abs(a-b1)%6.283;if(d>Math.PI)d=6.283-d;return d>.5})??nah[1],b3=nah.find(a=>{let d1=Math.abs(a-b1)%6.283,d2=Math.abs(a-b2)%6.283;if(d1>Math.PI)d1=6.283-d1;if(d2>Math.PI)d2=6.283-d2;return d1>.5&&d2>.5})??nah[2];for(const a of [b1,b2])L.push({k,p:wand(a),h:.15,w:.11,z0:.4,art:'oellampe',eins:true})}}
     const typ=Math.floor(h*4.99);
@@ -208,7 +208,7 @@ function igEP(t,s,st,pos,besucht,first){
       for(const k of ['P','R','Q'])bills.push({p:ein(IG_N[k],.3),h:.42,w:.42,z0:.58,art:'spinne'});
       {const G=igKrGeo();if(G){const cc=[G.Pc[0]+G.U[0]*.5+G.V[0]*.5,G.Pc[1]+G.U[1]*.5+G.V[1]*.5];bills.push({p:cc,h:.95,w:.62,z0:.95,art:'krone'})}}}if(s.irr===igKr()){for(const [a,b,f] of rinne){const L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let q=.15;q<L*f;q+=.32)bills.push({p:[a[0]+(b[0]-a[0])*q/L,a[1]+(b[1]-a[1])*q/L],h:.16+.08*hsh(Math.floor(q*10),3),w:.09,art:'flamm',ph:q*5})}}
     const cxk=(IG_SEE[0][0]+IG_SEE[2][0])/2,cyk=(IG_SEE[0][1]+IG_SEE[2][1])/2;0}
-  const fx=Math.cos(yaw),fy=Math.sin(yaw);let ZP=igSargZeichnen(SARG,D,pos,fx,fy,VW,VH,tf,hz,zb,licht,cx=>0,igTon);if(IG_SEE&&s.irr>=igKr()&&eb===1){const KO=igKrObjekte(s);if(KO){if(!ZP)ZP=new Float32Array(VW*VH).fill(1e9);igKr3D(KO,D,ZP,pos,fx,fy,VW,VH,tf,hz,zb,licht,[lqx,lqy])}}if(eb===1){const OB=igObj1(s);if(OB.length){if(!ZP)ZP=new Float32Array(VW*VH).fill(1e9);igObj1Zeichnen(OB,D,ZP,pos,fx,fy,VW,VH,tf,hz,zb,licht,[lqx,lqy])}}bills.sort((a,b)=>Math.hypot(b.p[0]-pos[0],b.p[1]-pos[1])-Math.hypot(a.p[0]-pos[0],a.p[1]-pos[1]));
+  const fx=Math.cos(yaw),fy=Math.sin(yaw);let ZP=igSargZeichnen(SARG,D,pos,fx,fy,VW,VH,tf,hz,zb,licht,cx=>0,igTon);if(IG_SEE&&s.irr>=igKr()&&eb===1){const KO=igKrObjekte(s);if(KO){if(!ZP)ZP=new Float32Array(VW*VH).fill(1e9);igKr3D(KO,D,ZP,pos,fx,fy,VW,VH,tf,hz,zb,licht,[lqx,lqy])}}if(eb===1){const OB=igObj1(s);if(igObj1.bog&&igObj1.bog.length){if(!ZP)ZP=new Float32Array(VW*VH).fill(1e9);igZwickel(igObj1.bog,D,ZP,pos,fx,fy,VW,VH,tf,hz,zb,licht)}if(OB.length){if(!ZP)ZP=new Float32Array(VW*VH).fill(1e9);igObj1Zeichnen(OB,D,ZP,pos,fx,fy,VW,VH,tf,hz,zb,licht,[lqx,lqy])}}bills.sort((a,b)=>Math.hypot(b.p[0]-pos[0],b.p[1]-pos[1])-Math.hypot(a.p[0]-pos[0],a.p[1]-pos[1]));
   for(const bl of bills){const rx=bl.p[0]-pos[0],ry=bl.p[1]-pos[1],dep=rx*fx+ry*fy,lat=rx*fy-ry*fx;if(dep<.15)continue;const sx=VW/2+lat/dep*(VW/2)/tf,sc=VH*.72/dep,wpx=bl.w*sc*1.4,hpx=bl.h*sc,base=hz+sc/2,b2=base-(bl.z0||0)*sc,L=licht(bl.p[0],bl.p[1],dep);
     const spr=(IGSPDEF[bl.art]||IGSPC[bl.art])?igSpr(bl.art):null,x0=Math.floor(sx-wpx/2),x1=Math.ceil(sx+wpx/2);
     // Schatten am Boden unter stehenden Dingen
@@ -281,8 +281,8 @@ function igArmHacke(O,fl){const el=IGDIG.t0?(performance.now()-IGDIG.t0)/1000:-1
   const rise=Math.max(0,1-el/.45),py=rise*rise*90;g.setTransform(2.1,0,0,2.1,0,0);g.imageSmoothingEnabled=false;const px0=-30,py0=230;g.save();g.translate(px0,py0+py);g.rotate(an);g.drawImage(q,(70-px0)-FX,(140-py0)-FY);g.restore();g.setTransform(3,0,0,3,0,0)}
 // Staub, der die Sicht verschluckt (Ende Krypta) und sich auf der nächsten Ebene wieder auflöst
 let IGSTAUB=0,IGSTAUBT=0,IGSTAUBL=0;const IGSTAUBD=6.5;// Dauer des Auflösens in Sekunden
-function igStaubDecke(a,tm){if(a<=0)return;g.setTransform(1,0,0,1,0,0);g.fillStyle=`rgba(150,140,124,${Math.min(1,a*1.05).toFixed(3)})`;g.fillRect(0,0,600,540);
-  for(let i=0;i<26;i++){const ai=Math.max(0,Math.min(1,a*1.6-hsh(i,11)*.6)),al=.5*ai;if(al<.004)continue;const x=(i*.618034+.11)%1*600+Math.sin(tm*.6+i)*40,y=(i+.5)/26*540+Math.cos(tm*.5+i*1.7)*30-tm*6+30,R=(70+hsh(i,9)*90)*(1.25-.25*ai);const gr=g.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,`rgba(${i%2?196:122},${i%2?184:112},${i%2?166:98},${al.toFixed(3)})`);gr.addColorStop(1,'rgba(150,140,124,0)');g.fillStyle=gr;g.fillRect(x-R,y-R,2*R,2*R)}}
+function igStaubDecke(a,tm){if(a<=0)return;g.setTransform(1,0,0,1,0,0);g.fillStyle=`rgba(150,140,124,${Math.min(1,Math.pow(a,1.7)*1.08).toFixed(3)})`;g.fillRect(0,0,600,540);
+  for(let i=0;i<26;i++){const ai=Math.max(0,Math.min(1,a*1.5-hsh(i,11)*.5)),al=.55*Math.sqrt(ai);if(al<.004)continue;const x=(i*.618034+.11)%1*600+Math.sin(tm*.6+i)*40,y=(i+.5)/26*540+Math.cos(tm*.5+i*1.7)*30-tm*6+30,R=(70+hsh(i,9)*90)*(1.25-.25*ai);const gr=g.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,`rgba(${i%2?196:122},${i%2?184:112},${i%2?166:98},${al.toFixed(3)})`);gr.addColorStop(1,'rgba(150,140,124,0)');g.fillStyle=gr;g.fillRect(x-R,y-R,2*R,2*R)}}
 // Schrift 5×7 für Kreide (mit Kreis) und Inschriften
 const IGF7={A:['01110','10001','10001','11111','10001','10001','10001'],B:['11110','10001','11110','10001','10001','10001','11110'],C:['01111','10000','10000','10000','10000','10000','01111'],D:['11110','10001','10001','10001','10001','10001','11110'],E:['11111','10000','11110','10000','10000','10000','11111'],F:['11111','10000','11110','10000','10000','10000','10000'],G:['01111','10000','10000','10011','10001','10001','01111'],I:['11111','00100','00100','00100','00100','00100','11111'],L:['10000','10000','10000','10000','10000','10000','11111'],M:['10001','11011','10101','10001','10001','10001','10001'],N:['10001','11001','10101','10011','10001','10001','10001'],O:['01110','10001','10001','10001','10001','10001','01110'],P:['11110','10001','10001','11110','10000','10000','10000'],Q:['01110','10001','10001','10001','10101','10010','01101'],R:['11110','10001','10001','11110','10100','10010','10001'],S:['01111','10000','10000','01110','00001','00001','11110'],T:['11111','00100','00100','00100','00100','00100','00100'],U:['10001','10001','10001','10001','10001','10001','01110'],V:['10001','10001','10001','10001','01010','01010','00100'],X:['10001','01010','00100','00100','00100','01010','10001'],'.':['00000','00000','00000','00000','00000','01100','01100'],' ':['00000','00000','00000','00000','00000','00000','00000']};
 Object.assign(IGF7,{'2':['01110','10001','00001','00110','01000','10000','11111'],'3':['11110','00001','00001','01110','00001','00001','11110'],'4':['00010','00110','01010','10010','11111','00010','00010'],'7':['11111','00001','00010','00100','01000','01000','01000'],'=':['00000','00000','11111','00000','11111','00000','00000'],'+':['00000','00100','00100','11111','00100','00100','00000'],'?':['01110','10001','00001','00110','00100','00000','00100']});
@@ -615,12 +615,12 @@ if(typeof USE_ON!=='undefined')USE_ON.spitzhacke=Object.assign(()=>{if(scene!=='
     if(L-d0>.15){GI.anim={a,b,t0:performance.now(),d:Math.min(2200,(L-d0)*650),cb:()=>{GI.pos=b;GI.anim=null;los()}}}else los();return true}
   say(me_(),s.irrEb===3?_`Hier ist überall fester Fels. Ich weiss nicht, wo ich hacken soll.`:_`Mit der Spitzhacke komme ich hier nicht weiter.`);return true},{nur:'irrgang'});
 // Ebene 1: echte 3D-Gegenstände (je Ort einer), gleiche Körper wie in der 3D-Ebene (Kiste, Kapsel, Kegel, Ellipsoid)
-function igObj1(s){const L=(igEPdeko.L||[]).filter(d=>d.eins),key=IG_N&&(L.map(d=>d.art+d.p).join()+'|'+(IG_SEE&&s.irr>=igKr()?1:0));if(igObj1.k===key)return igObj1.o;
+function igObj1(s){const L=(igEPdeko.L||[]).filter(d=>d.eins),key=IG_N&&(L.map(d=>d.art+d.p).join()+'|'+(IG_SEE&&s.irr>=igKr()?1:0));if(igObj1.k===key)return igObj1.o;const BOG=[];
   let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},out=[];
   const grp=(C,aus,fn)=>{const quer=[-aus[1],aus[0]],K=[],at=(q,a,z)=>[C[0]+quer[0]*q+aus[0]*a,C[1]+quer[1]*q+aus[1]*a,z],A=[[aus[0],aus[1],0],[quer[0],quer[1],0],[0,0,1]],
       kiste=(c,ax,h,m,col)=>K.push({t:'box',c,ax,h,m,col,R:Math.hypot(...h)}),kap=(a,b,r,m)=>K.push({t:'kap',a,b,r,m,c:a.map((q,i)=>(q+b[i])/2),R:Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])/2+r}),
       keg=(c,z0,z1,r0,r1,m,innen)=>K.push({t:'keg',c:[c[0],c[1],(z0+z1)/2],z0,z1,r0,r1,m,innen,R:Math.hypot((z1-z0)/2,Math.max(r0,r1))}),ell=(c,ax,h,m)=>K.push({t:'ell',c,ax,h,m,R:Math.max(...h)});
-    fn({at,A,quer,kiste,kap,keg,ell});if(!K.length)return null;const c=[0,1,2].map(i=>K.reduce((t,q)=>t+q.c[i],0)/K.length),R=Math.max(...K.map(q=>Math.hypot(q.c[0]-c[0],q.c[1]-c[1],q.c[2]-c[2])+q.R)),o={K,c,R,boden:['brunnen','krone0','grube'].includes(grp.art)};out.push(o);return o};
+    fn({at,A,quer,kiste,kap,keg,ell});if(!K.length)return null;const c=[0,1,2].map(i=>K.reduce((t,q)=>t+q.c[i],0)/K.length),R=Math.max(...K.map(q=>Math.hypot(q.c[0]-c[0],q.c[1]-c[1],q.c[2]-c[2])+q.R)),o={K,c,R,boden:['brunnen','grube'].includes(grp.art)};out.push(o);return o};
   const rot=(a,b)=>[[Math.cos(a),Math.sin(a),0],[-Math.sin(a),Math.cos(a),0],[0,0,1]];
   for(const d of L){const c0=IG_N[d.k];if(!c0)continue;grp.art=d.art;const vx=c0[0]-d.p[0],vy=c0[1]-d.p[1],vl=Math.hypot(vx,vy)||1,aus=[vx/vl,vy/vl],P=d.p;
     if(d.art==='fackel0')grp(P,aus,({at,A,kiste,kap,keg,ell})=>{  // erloschene Fackel im Wandhalter
@@ -629,10 +629,28 @@ function igObj1(s){const L=(igEPdeko.L||[]).filter(d=>d.eins),key=IG_N&&(L.map(d
       kap(at(0,.085,.46),at(0,.11,.8),.016,'holz');keg(at(0,.112,0),.77,.84,.022,.04,'eisen',true);for(let i=0;i<6;i++){const w=i*1.047,q=Math.cos(w)*.036,a=.112+Math.sin(w)*.036;kap(at(q*.6,.112+Math.sin(w)*.022,.775),at(q,a,.84),.004,'eisen')}
       ell(at(0,.112,.85),A,[.032,.032,.04],'kohle')});
     if(d.art==='brunnen')grp(d.mitte?P:[P[0]+aus[0]*.36,P[1]+aus[1]*.36],aus,({at,A,quer,kiste,keg})=>{  // Brunnen mit Eisengitter
-      const C=at(0,0,0),n=9;keg(C,-.02,.26,.09,.09,'schacht',true);
-      for(let i=0;i<n;i++){const w=i/n*6.283+.2,cx=C[0]+Math.cos(w)*.115,cy=C[1]+Math.sin(w)*.115,ax=rot(w),j=(rnd()-.5)*.014;kiste([cx,cy,.13],ax,[.026,.039,.13+j],'stein',[126+18*rnd(),115+16*rnd(),98+12*rnd()]);kiste([cx,cy,.275+j],ax,[.033,.043,.016],'platte')}
+      const C=at(0,0,0),n=18;keg(C,-.02,.26,.09,.09,'schacht',true);
+      for(let i=0;i<n;i++){const w=i/n*6.283+.2,cx=C[0]+Math.cos(w)*.115,cy=C[1]+Math.sin(w)*.115,ax=rot(w),j=(rnd()-.5)*.014;kiste([cx,cy,.13],ax,[.026,.021,.13+j],'stein',[126+18*rnd(),115+16*rnd(),98+12*rnd()]);kiste([C[0]+Math.cos(w)*.12,C[1]+Math.sin(w)*.12,.275+j*.3],ax,[.036,.023,.016],'platte')}
       for(let j=-2;j<=2;j++){const o=j*.032,l=Math.sqrt(Math.max(0,.1*.1-o*o));kiste([C[0]+aus[0]*o,C[1]+aus[1]*o,.28],[[quer[0],quer[1],0],[aus[0],aus[1],0],[0,0,1]],[l,.006,.007],'eisen')}
       for(const o of [-.045,.045]){const l=Math.sqrt(.1*.1-o*o);kiste([C[0]+quer[0]*o,C[1]+quer[1]*o,.287],A,[l,.008,.006],'eisen')}});
+    if(d.art==='moenchrest')grp([P[0]+aus[0]*.2,P[1]+aus[1]*.2],aus,({at,A,quer,kiste,kap,keg,ell})=>{  // Unterteil einer zerbrochenen Mönchsstatue in einer Wandnische
+      const Q=[quer[0],quer[1],0],U=[aus[0],aus[1],0],Z=[0,0,1],B=[Q,U,Z],nc=[108,98,84],S=at,zz=z=>z;
+      // Nische: dunkle Rückwand, Laibungen mit Säulchen, Spitzbogen und Mauer darüber
+      kiste(at(0,-.2,.5),B,[.22,.012,.5],'stein',[62,56,48]);for(const sg of [1,-1]){kiste(at(sg*.25,-.12,.5),B,[.035,.09,.5],'stein',nc);const pc=at(sg*.205,-.05,0);keg(pc,0,.04,.04,.04,'saeulek');keg(pc,.04,.6,.026,.026,'saeule');keg(pc,.6,.63,.027,.04,'saeulek')}
+      {const a=.22,Rr=a*1.25,zs=.64;for(const sg of [1,-1]){const th1=Math.acos((Rr-a)/Rr),N=7;let p0=null;for(let k=0;k<=N;k++){const th=th1*k/N,q=sg*(a-Rr+Rr*Math.cos(th)),z=zs+Rr*Math.sin(th);if(p0){const dq=q-p0[0],dz=z-p0[1],ln=Math.hypot(dq,dz),ux=[Q[0]*dq/ln,Q[1]*dq/ln,dz/ln],wz=[-Q[0]*dz/ln,-Q[1]*dz/ln,dq/ln];kiste(at((q+p0[0])/2,-.07,(z+p0[1])/2),[ux,U,wz],[ln/2+.005,.07,.022],'stein',[138,126,106])}p0=[q,z]}}
+       kiste(at(0,-.12,.97),B,[.29,.09,.04],'stein',nc);for(const sg of [1,-1])kiste(at(sg*.2,-.12,.86),B,[.09,.09,.08],'stein',nc)}
+      // Sockel
+      kiste(S(0,0,.02),B,[.15,.12,.02],'stein');kiste(S(0,0,.05),B,[.138,.108,.012],'platte');kiste(S(0,0,.12),B,[.12,.094,.06],'sockel');kiste(S(0,0,.19),B,[.132,.104,.012],'platte');kiste(S(0,0,.212),B,[.124,.098,.01],'stein');
+      // Kutte nur bis zur Hüfte, oben abgebrochen
+      const ring=[[.222,.098],[.25,.094],[.32,.087],[.4,.08],[.44,.077]];for(let i=1;i<ring.length;i++)keg(S(0,0,0),ring[i-1][0],ring[i][0],ring[i-1][1],ring[i][1],'kutte');
+      for(let k=0;k<9;k++){const th=(k/9)*6.283,x=Math.cos(th),y=Math.sin(th);kap(S(x*.09,y*.09,.235),S(x*.076,y*.076,.42),.011,'kutte')}
+      kiste(S(0,.077,.33),[Q,U,Z],[.033,.005,.1],'kutte');
+      for(let k=0;k<9;k++){const th=k/9*6.283,hh=.035*Math.abs(Math.sin(th*2.3+1))+.015*Math.abs(Math.sin(th*5)),r=.058;kiste(S(Math.cos(th)*r,Math.sin(th)*r,.44+hh/2),rot(th+.4),[.026,.022,hh/2+.004],k%2?'bruchkante':'statue')}
+      kiste(S(0,0,.446),rot(.3),[.05,.05,.008],'bruchkante');
+      for(const sg of [1,-1]){ell(S(sg*.032,.09,.232),rot(Math.atan2(aus[1],aus[0])+sg*.15),[.03,.018,.011],'statue');kap(S(sg*.032,.08,.236),S(sg*.032,.105,.236),.004,'kordel')}
+      // Trümmer des Oberkörpers am Boden: Kapuze, Arm, Buch, Splitter
+      ell(S(.2,.18,.06),rot(1.1),[.07,.06,.06],'kutte');ell(S(.19,.235,.07),rot(1.1),[.035,.02,.035],'schatten');kap(S(-.18,.16,.03),S(-.05,.26,.035),.03,'kutte');kiste(S(-.02,.33,.012),rot(.6),[.05,.064,.012],'buch');
+      for(let i=0;i<10;i++){const a2=rnd()*6.283,r=.15+rnd()*.2,g1=.012+.02*rnd();kiste(S(Math.cos(a2)*r,.12+Math.abs(Math.sin(a2))*r,g1*.5),rot(rnd()*3),[g1*1.3,g1,g1*.6],'bruch',[140,134,120])}});
     if(d.art==='krone0')grp([P[0]+aus[0]*.42,P[1]+aus[1]*.42],aus,({at,A,kap,keg,ell})=>{  // gestürzter Radleuchter
       const C=at(0,0,0),z=w=>.015+.04*Math.max(0,Math.cos(w-.6)),pt=w=>[C[0]+Math.cos(w)*.2,C[1]+Math.sin(w)*.2,z(w)];
       for(let i=0;i<16;i++){const w0=i/16*6.283,w1=(i+1)/16*6.283;kap(pt(w0),pt(w1),.011,'eisen')}
@@ -655,13 +673,23 @@ function igObj1(s){const L=(igEPdeko.L||[]).filter(d=>d.eins),key=IG_N&&(L.map(d
   // Gänge: ab und zu ein Spitzbogen über dem Gang, dazu kleiner Schutt am Rand
   IG_SEG.forEach(([na,nb],si)=>{const A=IG_N[na],B=IG_N[nb];if(!A||!B)return;const L=Math.hypot(B[0]-A[0],B[1]-A[1]);if(L<1)return;const d=[(B[0]-A[0])/L,(B[1]-A[1])/L],h0=hsh(si*13+Math.round(A[0]*7),Math.round(B[1]*11)+5);
     const M=[(A[0]+B[0])/2,(A[1]+B[1])/2];if(IG_SEE&&igInPoly(M,IG_SEE,.2))return;
-    if(h0<.55&&L>1.5)for(const uu of L>3.2?[.33,.67]:[.5]){const C=[A[0]+(B[0]-A[0])*uu,A[1]+(B[1]-A[1])*uu];(grp(C,d,({at,quer,kiste})=>{const Q=[quer[0],quer[1],0],U=[d[0],d[1],0],Z=[0,0,1],a=.31,Rr=a*1.3,zs=.56,col=[128+10*h0,116+8*h0,98+6*h0];
-      for(const sg of [1,-1]){kiste(at(sg*(a+.012),0,.28),[Q,U,Z],[.034,.05,.28],'stein',col);kiste(at(sg*(a+.005),0,zs-.012),[Q,U,Z],[.046,.06,.016],'platte');
+    if(h0<.55&&L>1.5)for(const uu of L>3.2?[.33,.67]:[.5]){const C=[A[0]+(B[0]-A[0])*uu,A[1]+(B[1]-A[1])*uu];(grp(C,d,({at,quer,kiste,keg})=>{const Q=[quer[0],quer[1],0],U=[d[0],d[1],0],Z=[0,0,1],a=.31,Rr=a*1.3,zs=.56,col=[128+10*h0,116+8*h0,98+6*h0];
+      BOG.push({C,Q:[Q[0],Q[1]],a,Rr,zs,col});
+      for(const sg of [1,-1]){const pc=at(sg*(a+.03),0,0);keg(pc,0,.05,.078,.078,'saeulek');keg(pc,.05,.085,.066,.06,'saeulek');keg(pc,.085,zs-.055,.05,.05,'saeule');keg(pc,zs-.055,zs-.03,.052,.07,'saeulek');kiste(at(sg*(a+.005),0,zs-.016),[Q,U,Z],[.05,.075,.016],'platte');
         const th1=Math.acos((Rr-a)/Rr),N=9;let p0=null;for(let k=0;k<=N;k++){const th=th1*k/N,q=sg*(a-Rr+Rr*Math.cos(th)),z=zs+Rr*Math.sin(th);if(p0){const dq=q-p0[0],dz=z-p0[1],ln=Math.hypot(dq,dz),ux=[Q[0]*dq/ln,Q[1]*dq/ln,dz/ln],wz=[-Q[0]*dz/ln,-Q[1]*dz/ln,dq/ln];kiste(at((q+p0[0])/2,0,(z+p0[1])/2),[ux,U,wz],[ln/2+.006,.045,.03],'stein',col)}p0=[q,z]}}})||{}).klein=true;}
+    if(!(h0<.55&&L>1.5)&&L>1.6)(grp(M,d,({at,keg,kiste,quer})=>{const Q=[quer[0],quer[1],0],U=[d[0],d[1],0],Z=[0,0,1];for(const sg of [1,-1]){const pc=at(sg*.34,0,0);keg(pc,0,.05,.078,.078,'saeulek');keg(pc,.05,.085,.066,.06,'saeulek');keg(pc,.085,.72,.05,.05,'saeule');keg(pc,.72,.76,.052,.072,'saeulek');kiste(at(sg*.315,0,.77),[Q,U,Z],[.05,.08,.012],'platte')}})||{}).klein=true;
     const n=Math.floor(L*2.2);if(n)(grp(M,d,({at,kiste})=>{for(let k=0;k<n;k++){const r1=hsh(si*31+k*7,3),r2=hsh(si*17+k*5,9),r3=hsh(si*7+k*11,1),u=(.18+.64*r1-.5)*L,sg=r2<.5?1:-1,off=.17+.11*r3,sz=.016+.03*hsh(k*3+si,7),w2=hsh(k,si)*3;
       kiste(at(sg*off,u,sz*.55),rot(w2),[sz*1.2,sz,sz*.55],'bruch',[118+20*r3,108+16*r1,92+12*r2])}})||{}).klein=true});
   // Bögen und Schutt in einzelne kleine Gruppen teilen, damit jeder Körper nur seinen eigenen Bildausschnitt kostet
-  const fein=[];for(const o of out)for(const q of o.K)fein.push({K:[q],c:q.c,R:q.R});igObj1.boden=out.filter(o=>o.boden);
+  // schief hängender Radleuchter im längsten Gang ausserhalb der Krypta: zwei Ketten halten, eine ist gerissen
+  {let best=null,bl=0;IG_SEG.forEach(([na,nb],si)=>{const A2=IG_N[na],B2=IG_N[nb];if(!A2||!B2)return;const L=Math.hypot(B2[0]-A2[0],B2[1]-A2[1]),M=[(A2[0]+B2[0])/2,(A2[1]+B2[1])/2];if(IG_SEE&&igInPoly(M,IG_SEE,.2))return;if(L>bl){bl=L;best=[A2,B2,si]}});
+   if(best&&bl>2){const [A2,B2]=best,d=[(B2[0]-A2[0])/bl,(B2[1]-A2[1])/bl],uu=bl>3.2?.5:.72,C=[A2[0]+(B2[0]-A2[0])*uu,A2[1]+(B2[1]-A2[1])*uu];(grp(C,d,({at,A,kap,keg,ell})=>{
+     const zc=.66,ti=.09,ph=.8,R0=.17,pt=w=>{const p=at(Math.cos(w)*R0,Math.sin(w)*R0,0);return[p[0],p[1],zc+ti*Math.cos(w-ph)]};
+     for(let i=0;i<18;i++)kap(pt(i/18*6.283),pt((i+1)/18*6.283),.009,'eisen');const hub=at(0,0,0);hub[2]=zc+.01;ell(hub,A,[.022,.022,.03],'eisen');for(let i=0;i<4;i++)kap(pt(i*1.571+.4),hub,.006,'eisen');
+     const top=at(0,0,0);top[2]=.995;ell(top,A,[.02,.02,.012],'eisen');for(const w of [ph+Math.PI,ph+Math.PI*.4])kap(pt(w),top,.004,'eisen');
+     {let q=pt(ph+Math.PI*1.6);for(let i=0;i<6;i++){const nq=[q[0]+(i%2?.006:-.006),q[1],q[2]-.035];kap(q,nq,.004,'eisen');q=nq}}
+     for(let i=0;i<6;i++){const w=i*1.047+.2,p=pt(w);keg(p,p[2]+.004,p[2]+.016,.012,.012,'eisen');keg(p,p[2]+.016,p[2]+.016+.015+.03*hsh(i,3),.009,.008,'wachs')}})||{}).klein=true}}
+  igObj1.bog=BOG;const fein=[];for(const o of out)for(const q of o.K)fein.push({K:[q],c:q.c,R:q.R});igObj1.boden=out.filter(o=>o.boden);
   igObj1.k=key;return igObj1.o=fein}
 const aus2=(a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y)||1;return[x/l,y/l]};
 function igObjFarbe1(q,T,p){const m=q.m,n=T[1];
@@ -673,6 +701,13 @@ function igObjFarbe1(q,T,p){const m=q.m,n=T[1];
   if(m==='erde'){const k=igKorn(p[0]*5+p[2],p[1]*5);return[98*k,80*k,60*k]}
   if(m==='ton'&&q.t!=='keg'){const k=igKorn(p[0]*5+p[2]*3,p[1]*5);return[160*k,98*k,64*k]}
   return igObjFarbe(q,T,p)}
+// Zwickel über den Bögen: senkrechte Mauerfläche quer zum Gang, von der Bogenoberkante bis zur Decke (pro Spalte ein Schnitt, billig)
+function igZwickel(BOG,D,ZP,pos,fx,fy,VW,VH,tf,hz,zb,licht){const K=VH*.72;for(const b of BOG){const W=b.a+.06,P0=[b.C[0]-b.Q[0]*W,b.C[1]-b.Q[1]*W],ex=[2*W*b.Q[0],2*W*b.Q[1]],c0=b.a-b.Rr,top=q=>{const t=Math.abs(q),v=b.Rr*b.Rr-(t-c0)*(t-c0);return b.zs+(v>0?Math.sqrt(v):0)+.03};
+  const dep=(b.C[0]-pos[0])*fx+(b.C[1]-pos[1])*fy;if(dep<.08||dep>6)continue;
+  for(let cx=0;cx<VW;cx++){const sg=(cx+.5-VW/2)*tf/(VW/2),dx=fx+sg*fy,dy=fy-sg*fx,den=dx*ex[1]-dy*ex[0];if(Math.abs(den)<1e-9)continue;const rx=P0[0]-pos[0],ry=P0[1]-pos[1],t=(rx*ex[1]-ry*ex[0])/den,u=(rx*dy-ry*dx)/den;if(u<0||u>1||t<.08||t>=zb[cx])continue;
+    const q=(u-.5)*2*W,z0=top(q),yT=Math.max(0,Math.ceil(hz+(.5-1.0)*K/t)),yB=Math.min(VH-1,Math.floor(hz+(.5-z0)*K/t)),px=pos[0]+dx*t,py=pos[1]+dy*t,L=licht(px,py,t)*.9;
+    for(let y=yT;y<=yB;y++){const i=y*VW+cx;if(ZP[i]<t)continue;const z=.5+(hz-y-.5)*t/K,row=Math.floor((z-z0)/.07),fq=((q+(row%2)*.05)/.1%1+1)%1,fz=((z-z0)/.07)%1,n=hsh(Math.floor((q+(row%2)*.05)/.1)+7,row+3),kk=igKorn(q*3+b.C[0],z*3);
+      let c=[(b.col[0]*.9+n*14)*kk,(b.col[1]*.9+n*12)*kk,(b.col[2]*.9+n*10)*kk];if(fq<.07||fz<.1)c=c.map(v=>v*.55);if(z-z0<.02)c=c.map(v=>v*.7);const o=igTon(c,L,cx,y),k=i*4;D[k]=o[0];D[k+1]=o[1];D[k+2]=o[2];ZP[i]=t}}}}
 function igObj1Zeichnen(OB,D,ZP,pos,fx,fy,VW,VH,tf,hz,zb,licht,lq){const K=VH*.72,e=[pos[0],pos[1],.5],lz=.42;
   for(const o of OB){const vx=o.c[0]-pos[0],vy=o.c[1]-pos[1],dep=vx*fx+vy*fy;if(dep<-o.R||dep-o.R>5.2)continue;const dn=dep-o.R;const lat=vx*fy-vy*fx;let x0=0,x1=VW-1,y0=0,y1=VH-1;
     if(dep>o.R+.05){const d0=dep-o.R,d1=dep+o.R,mn=(v,f)=>Math.min(f(v,d0),f(v,d1)),mx=(v,f)=>Math.max(f(v,d0),f(v,d1)),sx=(v,d)=>v/d,sy=(v,d)=>v*K/d;x0=Math.max(0,Math.floor(mn(lat-o.R,sx)*(VW/2)/tf+VW/2-1));x1=Math.min(VW-1,Math.ceil(mx(lat+o.R,sx)*(VW/2)/tf+VW/2+1));y0=Math.max(0,Math.floor(hz+mn(.5-o.c[2]-o.R,sy)-1));y1=Math.min(VH-1,Math.ceil(hz+mx(.5-o.c[2]+o.R,sy)+1))}
