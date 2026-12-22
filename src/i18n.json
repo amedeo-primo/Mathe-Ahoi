@@ -5703,14 +5703,6 @@
 "A tricky inscription. Tip: replace the expressions containing <i>x</i> and <i>y</i> with new unknowns. Then the system becomes linear.",
 "Un'iscrizione complicata. Suggerimento: sostituisci le espressioni con <i>x</i> e <i>y</i> con nuove incognite. Così il sistema diventa lineare."
 ],
-"Nur das letzte Rätsel habe ich nie lösen können.": [
-"Only the last riddle I could never solve.",
-"Solo l'ultimo enigma non sono mai riuscito a risolverlo."
-],
-"«Nur das letzte Rätsel habe ich nie lösen können.» Den ganzen Zettel kannst du noch einmal lesen.": [
-"“Only the last riddle I could never solve.” You can read the whole note again.",
-"«Solo l'ultimo enigma non sono mai riuscito a risolverlo.» Puoi rileggere tutto il biglietto."
-],
 "Inschrift an der Wand": [
 "Inscription on the wall",
 "Iscrizione sul muro"
@@ -6882,5 +6874,13 @@
 "<b>Auftrag:</b> Du brauchst einen Plan der Stollen. War da nicht ein Zettel beim Skelett?": [
 "<b>Task:</b> You need a plan of the tunnels. Wasn't there a note next to the skeleton?",
 "<b>Missione:</b> ti serve una pianta dei cunicoli. Non c'era un biglietto vicino allo scheletro?"
+],
+"Den Weg bis in die Krypta habe ich gefunden. Für den Ausgang haben mir die Kräfte nicht mehr gereicht.": [
+"I found the way down to the crypt. But I no longer had the strength to find the way out.",
+"Ho trovato la strada fino alla cripta. Ma per trovare l'uscita non mi sono bastate le forze."
+],
+"«Für den Ausgang haben mir die Kräfte nicht mehr gereicht.» Den ganzen Zettel kannst du noch einmal lesen.": [
+"«I no longer had the strength to find the way out.» You can read the whole note again.",
+"«Per trovare l'uscita non mi sono bastate le forze.» Puoi rileggere tutto il biglietto."
 ]
 }
