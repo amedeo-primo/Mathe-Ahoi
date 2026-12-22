@@ -33,7 +33,7 @@ jobs:
           exit 1
       # GitHub schaltet geplante Abläufe nach 60 Tagen ohne Änderungen im Repository ab.
       # Darum wird am Monatsanfang eine kleine Datei aktualisiert.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: ${{ github.event_name == 'schedule' }}
       - name: Repository aktiv halten
         if: ${{ github.event_name == 'schedule' }}
