@@ -6103,6 +6103,10 @@
 "An arrow {0} is drawn on Elias' map. It points into the right tunnel. Read off the components of {1}.",
 "Sulla carta di Elias è disegnata una freccia {0}. Indica il cunicolo giusto. Leggi le componenti di {1}."
 ],
+"Katakomben": [
+"Catacombs",
+"Catacombe"
+],
 "Elias' Karte": [
 "Elias' map",
 "La carta di Elias"

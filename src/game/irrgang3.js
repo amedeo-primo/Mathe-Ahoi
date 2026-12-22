@@ -180,7 +180,7 @@ function igSeilBild(eye,fw,rt,up,tf,VW,VH,flk){const A=GI.anim&&GI.anim.seil?GI.
   g.setTransform(1,0,0,1,0,0)}
 // Karte in Kavalierperspektive: x schräg nach vorne, y nach rechts, z nach oben
 function igEP3karte(t,s,st,pos,besucht,yaw){IGLB=[];IGLBX=[];g.setTransform(1,0,0,1,0,0);const X0=600,BW=360;g.fillStyle='#ead9b0';g.fillRect(X0,0,BW,540);g.fillStyle='#6a4424';g.fillRect(X0,0,6,540);
-  g.fillStyle='#4a3018';g.font='bold 26px "STIX Two Text",serif';g.fillText(_`Ebene 2`,X0+24,40);
+  g.fillStyle='#4a3018';g.font='bold 26px "STIX Two Text",serif';g.fillText(_`Katakomben`,X0+24,40);
   const k=.5*Math.SQRT1_2,pr=(x,y,z)=>[y-x*k,-z+x*k],pts=[[0,0,0],pos];for(const kk of besucht)if(IG_N[kk])pts.push(IG_N[kk]);
   const SPAT=!!st&&st.art==='spat3';if(SPAT)pts.length=0;
   if(st){pts.push(IG_N[st.at]);if(st.art==='spat3')for(const q of 'BCDEFGHK')pts.push(IG_N[q]);for(const q of [st.U,st.W,st.K,st.L,st.bd&&st.bd.F,st.bd&&st.bd.G])if(q)pts.push(q,[q[0],q[1],0]);if(st.art==='ablesen3')pts.push(IG_N[st.to])}

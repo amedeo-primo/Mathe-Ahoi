@@ -300,7 +300,7 @@ function igLabelsDraw(x0,x1,y0,y1,extra){const boxes=[],dots=[...IGLB.map(l=>[l.
     boxes.push(best);igHalo(l.tx,best[0]+2,best[1]+13,l.col)}IGLB=[];IGLBX=[]}
 function igEPkarte(t,s,st,pos,besucht,yaw){IGLB=[];IGLBX=[];g.setTransform(1,0,0,1,0,0);const X0=600,BW=360;
   g.fillStyle='#ead9b0';g.fillRect(X0,0,BW,540);g.fillStyle='#6a4424';g.fillRect(X0,0,6,540);
-  g.fillStyle='#4a3018';g.font='bold 26px "STIX Two Text",serif';g.fillText(_`Elias' Karte`+(s.irrEb===2?' · '+_`Ebene 2`:''),X0+24,40);
+  g.fillStyle='#4a3018';g.font='bold 26px "STIX Two Text",serif';g.fillText(_`Elias' Karte`,X0+24,40);
   const sc=17.2,cx=X0+180,cy=250,M=(x,y)=>[cx+x*sc,cy-y*sc];
   g.lineWidth=1;g.strokeStyle='rgba(150,120,80,.35)';g.beginPath();for(let k=-9;k<=9;k++){g.moveTo(...M(k,-9));g.lineTo(...M(k,9));g.moveTo(...M(-9,k));g.lineTo(...M(9,k))}g.stroke();
   const pfeil=(a,b,col,w,dash)=>{const [x0,y0]=M(...a),[x1,y1]=M(...b),an=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<2)return;if(w>=3)for(let f=0;f<=1;f+=Math.min(1,8/L))IGLBX.push([x0+(x1-x0)*f,y0+(y1-y0)*f]);g.strokeStyle=g.fillStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1-Math.cos(an)*w*2.5,y1-Math.sin(an)*w*2.5);g.stroke();g.setLineDash([]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-Math.cos(an-.42)*w*4.5,y1-Math.sin(an-.42)*w*4.5);g.lineTo(x1-Math.cos(an+.42)*w*4.5,y1-Math.sin(an+.42)*w*4.5);g.fill()};
