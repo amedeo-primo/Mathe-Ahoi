@@ -191,6 +191,8 @@ $('reqList').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)
   try{await trpc('t_request_action',{p_id:id,p_action:a});toast(a==='approve'?'Zugelassen.':'Abgelehnt.');loadRequests();loadStudents()}catch(err){toast('Fehler: '+(err.message==='name_exists'?'Diesen Namen gibt es in der Klasse schon.':err.message))}};
 function chapIds(){const ids=new Set(Object.keys(CHAP).filter(k=>k!=='irr'||curClass&&curClass.k7_enabled));students.forEach(s=>Object.keys(s.chapters||{}).forEach(k=>{if(!OHNE.has(k))ids.add(k)}));return[...ids]}
 async function loadStudents(){try{students=await trpc('t_students',{p_class:curClass.id})}catch(e){$('tStudents').innerHTML=`<tr><td>${esc(e.message)}</td></tr>`;return}
+  // zuletzt aktive zuerst, nie Eingeloggte am Schluss
+  students.sort((u,v)=>(v.last_seen?Date.parse(v.last_seen):0)-(u.last_seen?Date.parse(u.last_seen):0)||String(u.name).localeCompare(String(v.name),'de'));
   const ids=chapIds();
   $('hStudents').innerHTML=`<tr><th>Pseudonym</th><th class="noprint">Aktionen</th><th>Letzter Zugriff</th><th class="num">Dublonen</th><th class="num">Rang</th><th class="num">Aufgaben</th><th class="num">Orte</th>${ids.map(k=>`<th>${esc(CHAP[k]||k)}<div class="small">${esc(THEMA[k]||'')}</div><div class="small muted">Fortschritt · richtig</div></th>`).join('')}</tr>`;
   $('tStudents').innerHTML=students.length?students.map(s=>{const ch=s.chapters||{},open=Object.values(ch).filter(x=>x.open).length;
