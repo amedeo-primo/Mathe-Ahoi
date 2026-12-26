@@ -368,7 +368,7 @@ function ship(sx,sy,s,hull,sail,flag='#140a04'){R(sx,sy,28*s,6*s,hull);R(sx+2*s,
   R(sx+13*s,sy-24*s,2*s,24*s,'#3a2414');R(sx+4*s,sy-20*s,8*s,14*s,sail);R(sx+16*s,sy-22*s,9*s,16*s,sail);R(sx+13*s,sy-28*s,6*s,4*s,flag);R(sx+15*s,sy-27*s,2*s,2*s,'#fff')}
 function sea(y,h,a,b,c){R(0,y,320,h,a);for(let i=0;i<h*3;i++)R(rnd()*310,y+2+rnd()*(h-3),6+rnd()*6,1,rnd()<.5?b:c)}
 function planks(y,h,a,b){R(0,y,320,h,a);for(let yy=y+5;yy<y+h;yy+=6)R(0,yy,320,1,b);for(let i=0;i<40;i++)R(rnd()*316,y+rnd()*h,1,4,b);for(let i=0;i<30;i++)R(rnd()*316,y+rnd()*h,1,1,'#2a190c')}
-let dorfChurchGlass=[],dorfShut=null,dorfPud=null,dorfCat=250,dorfPole=null,tavTimer=0,tavBG=null,dorfTimer=0,dorfWins=[],dorfBG=null,dorfSky=null,dorfGlow=[],dorfLamps=[],dorfBox={},strandTimer=0,strandFG=null,strandBG=null,turmBG=null,galBG=null,hafenBG=null,hafenFG=null,hafenTimer=0,turmTimer=0,turmFG=null,galTimer=0,galFG=null;const RM=false;
+let DORF_VON_KIRCHE=false,dorfChurchGlass=[],dorfShut=null,dorfPud=null,dorfCat=250,dorfPole=null,tavTimer=0,tavBG=null,dorfTimer=0,dorfWins=[],dorfBG=null,dorfSky=null,dorfGlow=[],dorfLamps=[],dorfBox={},strandTimer=0,strandFG=null,strandBG=null,turmBG=null,galBG=null,hafenBG=null,hafenFG=null,hafenTimer=0,turmTimer=0,turmFG=null,galTimer=0,galFG=null;const RM=false;
 const SCN={
  karte(){drawMap()},
  hafen(t){const first=t===undefined;t=t||0;sd=9;
@@ -934,8 +934,8 @@ const SCN={
    if(first&&!RM){clearInterval(tavTimer);let k=0;tavTimer=setInterval(()=>{if(scene!=='taverne'){clearInterval(tavTimer);fireBed(false);return}SCN.taverne(++k)},90)}
   },
  dorf(t){const first=t===undefined;t=t||0;sd=41;
-   if(dorfBG&&dorfBG._open!==!!S().taverne)dorfBG=null;
-   if(!dorfBG){const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},c=mk(320,180);dorfBG=c;c._open=!!S().taverne;const M=c.getContext('2d');M.imageSmoothingEnabled=false;G=M;dorfBox={};dorfWins=[];
+   if(dorfBG&&(dorfBG._open!==!!S().taverne||dorfBG._ki!==!!S().irrFrei))dorfBG=null;
+   if(!dorfBG){const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},c=mk(320,180);dorfBG=c;c._open=!!S().taverne;c._ki=!!S().irrFrei;const M=c.getContext('2d');M.imageSmoothingEnabled=false;G=M;dorfBox={};dorfWins=[];
     // Strasse biegt nach links ab und wird hinten schmal; vorne ein unregelmässiger Platz
     const VY=72,H0=100,ZF=4.2,cx=z=>150-7*(z-1)**2,sx=(X,z)=>cx(z)+X/z,sy=z=>VY+H0/z,sm=u=>u<0?0:u>1?1:u*u*(3-2*u);
     const EL=z=>-168+64*sm((z-1)/1.4)+6*Math.sin(z*5),ER=z=>36-40*sm((z-1.3)/1.6)+5*Math.sin(z*4+1);
@@ -1008,7 +1008,9 @@ const SCN={
      // Okulus, Portal mit Dreiecksgiebel, Seitenfenster
      {const ox=Cx-.5,oy=FT+7;for(let y=-3;y<=3;y++)for(let x=-3;x<=3;x++){const d=Math.hypot(x+.5,y);if(d>3.2)continue;const X=Math.round(ox+x),Y=oy+y;if(d>2.2)P(X,Y,'#c8c0b4');else{P(X,Y,'#000001');GL.push([X,Y,0])}}}
      for(let r=0;r<4;r++)R(Cx-8+r*2,FT+15-r,16-r*4,1,r===0?'#c8c0b4':'#e0d8cc');
-     rarch(Cx-6,FT+16,12,yb-FT-19,(x,y)=>P(x,y,'#c8c0b4'));rarch(Cx-5,FT+17,10,yb-FT-20,(x,y)=>P(x,y,(x-Cx+5)%3===0?'#3a2414':'#5e3a1a'));R(Cx,FT+22,1,yb-FT-25,'#2a160a');P(Cx-2,yb-10,'#d9a441');P(Cx+2,yb-10,'#d9a441');
+     rarch(Cx-6,FT+16,12,yb-FT-19,(x,y)=>P(x,y,'#c8c0b4'));if(dorfBG._ki){  // nach der Flucht steht das Portal offen: dunkles Kirchenschiff, unten warmes Kerzenlicht, Türflügel an den Seiten
+      const hT=yb-FT-20;rarch(Cx-5,FT+17,10,hT,(x,y)=>{const f=(y-FT-17)/hT;P(x,y,f<.45?'#120a06':f<.7?'#2a160c':f<.88?'#4a2812':'#6a3a16')});R(Cx-5,FT+22,1,hT-5,'#5e3a1a');R(Cx+4,FT+22,1,hT-5,'#5e3a1a');P(Cx-2,yb-8,'#ffd27a');P(Cx+1,yb-7,'#ffd27a');P(Cx-2,yb-9,'#fff0b0');P(Cx+1,yb-8,'#fff0b0');R(Cx-3,yb-3,6,1,'#8a5420')}
+     else{rarch(Cx-5,FT+17,10,yb-FT-20,(x,y)=>P(x,y,(x-Cx+5)%3===0?'#3a2414':'#5e3a1a'));R(Cx,FT+22,1,yb-FT-25,'#2a160a');P(Cx-2,yb-10,'#d9a441');P(Cx+2,yb-10,'#d9a441')}
      for(const wx of [Cx-17,Cx+13]){rarch(wx-1,FT+8,6,13,(x,y)=>P(x,y,'#c8c0b4'));rarch(wx,FT+9,4,11,(x,y)=>{P(x,y,'#000001');GL.push([x,y,(y-FT)%4===0?3:0])})}
      for(const wx of [Cx-9,Cx+6])rarch(wx,FT+5,3,5,(x,y)=>{P(x,y,'#000001');GL.push([x,y,0])});
      R(Cx-9,yb-1,18,1,'#a8a0a8');
@@ -1699,7 +1701,7 @@ const layer=$('layer'),status=$('status');
 function hot(x,y,w,h,label,fn,locked){const b=document.createElement('button');b.dataset.k=label;label=tr(label);b.className='hs'+(locked?' locked':'');b.style.cssText=`left:${x/3.2}%;top:${y/1.8}%;width:${w/3.2}%;height:${h/1.8}%`;b.setAttribute('aria-label',label);
   b.onmouseenter=b.onfocus=()=>status.textContent=label;b.onmouseleave=b.onblur=()=>status.textContent='';b.onclick=()=>{if(!busy)fn()};layer.appendChild(b);return b}
 function tag(x,y,t,lock){const s=document.createElement('span');s.className='tag'+(lock?' lock':'');s.style.left=x/3.2+'%';s.style.top=y/1.8+'%';s.textContent=t;layer.appendChild(s)}
-function say(who,txt,opts=[]){if(typeof S==='function'&&P()&&S().verhaftet&&scene!=='gefaengnis'){const NO=[_`Zurück ins Dorf`,_`Zur Karte`,_`Zum Dorf gehen`,_`Zum Dorf`,_`Zum Leuchtturm gehen`];opts=opts.filter(o=>!NO.includes(o[0]))}$('dWho').textContent=who;$('dTxt').innerHTML=txt;$('dOpts').innerHTML='';for(const [l,fn] of opts){const b=document.createElement('button');b.textContent=l;b.onclick=fn;$('dOpts').appendChild(b)}}
+function say(who,txt,opts=[]){if(typeof S==='function'&&P()&&S().verhaftet&&scene!=='gefaengnis'){const NO=S().irrFrei?[_`Zur Karte`,_`Zum Leuchtturm gehen`]:[_`Zurück ins Dorf`,_`Zur Karte`,_`Zum Dorf gehen`,_`Zum Dorf`,_`Zum Leuchtturm gehen`];opts=opts.filter(o=>!NO.includes(o[0]))}$('dWho').textContent=who;$('dTxt').innerHTML=txt;$('dOpts').innerHTML='';for(const [l,fn] of opts){const b=document.createElement('button');b.textContent=l;b.onclick=fn;$('dOpts').appendChild(b)}}
 function hud(){quest();const p=P();if(p&&$('logBtn')&&typeof chaptersDone==='function')$('logBtn').classList.toggle('new',chaptersDone()>(p.logSeen||0));$('tokens').textContent=p?p.t:'–';$('lvlTxt').textContent=rankName(p?lvlOf(p):0);if(LPC.ok)$('avHeadImg').innerHTML=avatar(p?p.eq:{});$('who').textContent=(CONFIG.url||CONFIG.rest)?(p?_`Abmelden`:_`Anmelden`):_`Profil`;$('pnm').textContent=p?db.cur:'–';
   const s=S();$('inv').innerHTML=_`<span>Beutel</span>`+(s.kamm&&!s.kammWeg&&!s.brutusWeg?`<img src="${ICON.kamm}" alt="" title="${_`Läusekamm`}">`:'')+(s.zettel?`<img src="${ICON.zettel}" alt="" title="${_`Zettel`}">`:'')+(s.lotion&&!s.irrNachgef?`<img src="${ICON.lotion}" alt="" title="${_`Lotion`}">`:'')+(s.spitzhacke&&ICON.spitzhacke?`<img src="${ICON.spitzhacke}" alt="" title="${_`Spitzhacke`}">`:'')+(hatSeil()&&ICON.seil?`<img src="${ICON.seil}" alt="" title="${_`Seil`}">`:'')+(hatLineal()?`<img src="${ICON.lineal}" alt="${_`Lineal`}" title="${_`Lineal`}">`:'')+(s.zirkel?`<img src="${ICON.zirkel}" alt="${_`Zirkel`}" title="${_`Zirkel`}">`:'')+(s.fernrohr?`<img src="${ICON.fernrohr}" alt="${_`Fernrohr`}" title="${_`Fernrohr`}">`:'')+(s.fackel&&!s.licht?`<img src="${ICON.fackel}" alt="${_`Fackel`}" title="${_`Fackel`}">`:'')+(s.laterne&&!s.laterneKaputt?`<img src="${ICON.laterne}" alt="${_`Laterne`}" title="${_`Laterne`}">`:'')+(mapPieces()?`<img src="${ICON.karte}" alt="${_`Schatzkarte`}" title="${_`Schatzkarte`}">`:'')+(s.kompass?`<img src="${ICON.kompass}" alt="${_`Goldkompass`}" title="${_`Goldkompass`}">`:'')+(!s.kamm&&!s.zirkel&&!s.fernrohr&&!(s.fackel&&!s.licht)&&!s.kompass&&!(s.laterne&&!s.laterneKaputt)&&!mapPieces()?'<small style="opacity:.7">'+_`leer`+'</small>':'');fitInv()}
 // Beutel in der Kopfleiste: was nicht Platz hat, wird ausgeblendet und als «+n» angezeigt (alles bleibt im Beutel sichtbar)
@@ -1722,7 +1724,9 @@ const orb=a=>[ORB.cx+ORB.rx*Math.cos(a*Math.PI/180),ORB.cy-ORB.ry*Math.sin(a*Mat
 const POS={hafen:orb(ANG.hafen),grotte:orb(ANG.grotte),turm:orb(ANG.turm)};
 let boatAt='hafen';
 const boatImg=pix(24,24,R=>{R(3,15,18,4,'#7a4a24');R(5,19,14,2,'#5e3a1a');R(11,3,2,12,'#3a2414');R(5,5,6,8,'#f4ecd6');R(13,4,7,9,'#f4ecd6');R(11,1,5,3,'#140a04');R(13,2,1,1,'#fff')});
-function go(sc){try{useEnd()}catch(e){}for(const i of ['fWall','zZet']){const e=$(i);if(e){e.remove();if(i==='fWall')try{FWS=null;busy=false}catch(x){}}}scene=sc;$('stage').dataset.sc=sc;$('dTxt').classList.toggle('noph',['zelle','geheimgang','irrgang'].includes(sc));if(bg.width!==320){bg.width=320;bg.height=180}layer.innerHTML='';layer.classList.remove('night','warm');status.textContent='';$('task').classList.remove('show','igT');$('task').innerHTML='';CUR=null;$('dark').style.background='none';SCN[sc]();(ENTER[sc]||(()=>{}))();try{quest()}catch(e){}if(P()&&S().verhaftet&&!['gefaengnis','zelle','geheimgang','irrgang','bahn','fluss'].includes(sc)){const EX=['Zurück zur Karte','Zur Karte','Zurück ins Dorf','Zum Dorf','Zum Hafen','Zum Leuchtturm','Zur Schatzhöhle'];layer.querySelectorAll('.hs').forEach(h=>{if(EX.includes(h.dataset.k))h.remove()});layer.querySelectorAll('.tag').forEach(e=>{if(/^←|→$/.test(e.textContent.trim()))e.remove()});const kb=document.createElement('button');kb.className='kerkerBtn';const stol=S().gangOffen;kb.dataset.k=stol?'Zurück in den Stollen':'Zurück in den Kerker';kb.textContent=stol?_`⛏ Zurück in den Stollen`:_`⛓ Zurück in den Kerker`;kb.onclick=()=>{if(busy)return;if(stol){if(typeof GL!=='undefined')GL.unten=true;go('geheimgang')}else go('gefaengnis')};layer.appendChild(kb)}musicPlay(sc)}
+function go(sc){try{useEnd()}catch(e){}for(const i of ['fWall','zZet']){const e=$(i);if(e){e.remove();if(i==='fWall')try{FWS=null;busy=false}catch(x){}}}scene=sc;$('stage').dataset.sc=sc;$('dTxt').classList.toggle('noph',['zelle','geheimgang','irrgang'].includes(sc));if(bg.width!==320){bg.width=320;bg.height=180}layer.innerHTML='';layer.classList.remove('night','warm');status.textContent='';$('task').classList.remove('show','igT');$('task').innerHTML='';CUR=null;$('dark').style.background='none';SCN[sc]();(ENTER[sc]||(()=>{}))();try{quest()}catch(e){}if(P()&&S().verhaftet&&!['gefaengnis','zelle','geheimgang','irrgang','bahn','fluss'].includes(sc)){const frei=!!S().irrFrei,EX=['Zurück zur Karte','Zur Karte','Zum Hafen','Zum Leuchtturm','Zur Schatzhöhle'].concat(frei?[]:['Zurück ins Dorf','Zum Dorf']);layer.querySelectorAll('.hs').forEach(h=>{if(EX.includes(h.dataset.k))h.remove()});layer.querySelectorAll('.tag').forEach(e=>{const t=e.textContent.trim();if(/^←|→$/.test(t)&&!(frei&&t===_`← Dorf`))e.remove()});
+   // nach der Flucht (irrFrei) bewegt man sich frei im Dorf, aber nicht weiter; zurück in die Stollen nur über das Logbuch
+   if(!frei){const kb=document.createElement('button');kb.className='kerkerBtn';const stol=S().gangOffen;kb.dataset.k=stol?'Zurück in den Stollen':'Zurück in den Kerker';kb.textContent=stol?_`⛏ Zurück in den Stollen`:_`⛓ Zurück in den Kerker`;kb.onclick=()=>{if(busy)return;if(stol){if(typeof GL!=='undefined')GL.unten=true;go('geheimgang')}else go('gefaengnis')};layer.appendChild(kb)}}musicPlay(sc)}
 const ENTER={
  karte(){
   if(P()&&!S().strand){go('strand');return}
@@ -1798,10 +1802,10 @@ const ENTER={
     const st=S();if(!st.slotSeen){st.slotSeen=true;save();say(W,_`Spiel ruhig, wenn du willst. Aber meine Gäste haben den Kopf zu sehr im Nebel, um daraus schlau zu werden. Eine Drehung kostet eine Dublone, und mehr als ${SLOT_CAP} am Tag spuckt die alte Kiste nicht aus.`,[[_`Spielen`,openSlot],[_`Lieber nicht`,()=>say(W,_`Wie du willst.`)]]);return}openSlot()}));tag(80,58,_`Spielautomat`);
   hot(0,40,22,120,'Zurück ins Dorf',()=>walkTo(14,()=>go('dorf')));tag(20,24,_`← Dorf`);
   const ground=hot(0,150,320,30,'Hierhin gehen',()=>{});ground.classList.add('ground');layer.insertBefore(ground,layer.firstChild);ground.addEventListener('click',e=>{const r=ground.getBoundingClientRect();walkTo(Math.max(14,Math.min(150,(e.clientX-r.left)/r.width*320)))});
-  if(!s.tavBesucht){setTimeout(()=>{if(scene!=='taverne')return;walkTo(150,()=>{talk();s.tavBesucht=true;save();quest()})},1600)}else if(s.barbFertig)say(_`Erzähler`,_`Die Taverne ist brechend voll. Es wird gesungen, getrunken und gestritten.`);else say(_`Erzähler`,_`Die Taverne ist fast leer. Nur der Wirt poliert seine Krüge.`);
+  if(!s.tavBesucht){setTimeout(()=>{if(scene!=='taverne')return;walkTo(150,()=>{talk();s.tavBesucht=true;save();quest()})},1600)}else if(s.barbFertig&&!s.verhaftet)say(_`Erzähler`,_`Die Taverne ist brechend voll. Es wird gesungen, getrunken und gestritten.`);else say(_`Erzähler`,_`Die Taverne ist fast leer. Nur der Wirt poliert seine Krüge.`);
  },
  dorf(){
-  const s=S();boatAt='dorf';PL=player(100,176);PL._x=100;layer.classList.add('night');
+  const s=S();boatAt='dorf';const vk=DORF_VON_KIRCHE?(dorfBox.kirche?Math.max(14,Math.min(306,dorfBox.kirche[0]+dorfBox.kirche[2]/2)):188):100;const vonK=DORF_VON_KIRCHE;DORF_VON_KIRCHE=false;if(vonK){PL=sprite(P()?P().eq:{},vk,176,'big');layer.appendChild(PL)}else PL=player(vk,176);PL._x=vk;layer.classList.add('night');
   const N=_`Erzähler`,me=()=>P()?esc(db.cur):_`Du`;
   const at=(x,fn)=>()=>walkTo(x,fn);
   const ground=hot(0,140,320,40,'Hierhin gehen',()=>{});ground.classList.add('ground');ground.addEventListener('click',e=>{const r=ground.getBoundingClientRect();walkTo(Math.max(14,Math.min(306,(e.clientX-r.left)/r.width*320)))});
@@ -1810,7 +1814,7 @@ const ENTER={
   hb(B.taverne,'Zur Taverne',at(250,()=>S().taverne?go('taverne'):say(N,_`Die <b>Taverne «Zum Rostigen Anker»</b> ist noch geschlossen. Versuch es später noch einmal.`)));
   {const z=B.zimmerei,bb=B.barbier,f=at(cxm(z),()=>say(N,_`Die <b>Zimmerei</b> ist noch geschlossen. Versuch es später noch einmal.`));
    if(bb&&bb[0]>z[0]&&bb[0]<z[0]+z[2]){hot(z[0],z[1],bb[0]-z[0],z[3],'Zur Zimmerei',f);const r0=bb[0]+Math.max(10,bb[2]);if(z[0]+z[2]-r0>4)hot(r0,z[1],z[0]+z[2]-r0,z[3],'Zur Zimmerei',f)}else hb(z,'Zur Zimmerei',f)}
-  hb(B.kirche,'Zur Kirche',at(cxm(B.kirche),()=>say(N,_`Die <b>Kirche</b> ist noch geschlossen. Versuch es später noch einmal.`)));
+  hb(B.kirche,'Zur Kirche',at(cxm(B.kirche),()=>S().irrFrei?go('kirche'):say(N,_`Die <b>Kirche</b> ist noch geschlossen. Versuch es später noch einmal.`)));
   B.laden=[B.laden[0],Math.max(0,B.laden[1]),B.laden[2],Math.min(B.laden[3],140-Math.max(0,B.laden[1]))];
   hb(B.laden,'Zum Kartenladen',at(22,()=>say(N,_`Der <b>Kartenladen</b> ist noch geschlossen. Versuch es später noch einmal.`)));
   const alley=x=>at(x,()=>say(N,later));
