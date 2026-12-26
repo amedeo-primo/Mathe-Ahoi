@@ -47,7 +47,7 @@ function kircheMalen(){const c=document.createElement('canvas');c.width=320;c.he
   // Obergaden-Fenster (Glas wird nach dem Lichtdurchgang gemalt)
   KBAY.forEach(([a,b],k)=>{const cx=Math.round((a+b)/2);kFenster(cx-9,17,18,23,k*2,false)});
   // Seitenschiff-Fenster, gedämpft
-  KBAY.forEach(([a,b],k)=>{if(k===0)return;const cx=Math.round((a+b)/2);kFenster(cx-4,90,8,16,k+3,true)});  // im ersten Joch ist hinten das Westportal
+  KBAY.forEach(([a,b],k)=>{const cx=Math.round((a+b)/2);kFenster(cx-4,90,8,16,k+3,true)});
   // Apsis: Triumphbogen, Chorraum, drei Lanzetten
   {for(let x=212;x<226;x++){const u=(x-212)/14;R(x,0,1,128,u<.2?'#948690':u<.65?'#76686e':'#5a4e56')}R(210,120,18,8,'#76686e');R(210,120,18,1,'#9a8c94');R(210,69,18,5,'#9a8c94');
     kSpitz(226,320,52,48,'#9a8c94');kSpitz(229,317,52,45,'#6e6068');kSpitz(232,314,52,42,'#3a2e36');R(229,52,88,76,'#6e6068');R(232,52,82,76,'#3a2e36');
@@ -96,15 +96,9 @@ function kircheMalen(){const c=document.createElement('canvas');c.width=320;c.he
     G.putImageData(im,0,0)}
   // Leuchtendes Glas über den Lichtdurchgang
   KBAY.forEach(([a,b],k)=>{const cx=Math.round((a+b)/2);kFenster(cx-9,17,18,23,k*2,false)});kFenster(266,20,14,50,1,false);kFenster(242,30,10,44,4,false);kFenster(294,30,10,44,0,false);
-  // Westportal hinten im Seitenschiff: nach der Flucht offen (Mondnacht draussen, kühles Licht auf dem Boden), sonst geschlossen
-  {const x0=19,x1=35,yb=99,yt=120;kSpitz(x0-2,x1+2,yb,8,'#6a5c64');R(x0-2,yb,x1-x0+4,yt-yb+1,'#6a5c64');kSpitz(x0,x1,yb,7,'#1a1418');R(x0,yb,x1-x0,yt-yb,'#1a1418');
-    const inn=(x,y)=>{if(x<x0||x>=x1||y>=yt)return false;if(y>=yb)return true;const u=(x+.5-x0)/(x1-x0),uu=Math.min(u,1-u),h=Math.sqrt(Math.max(0,1-(1-uu)*(1-uu)))/.866;return y>=yb-7*h};
-    if(c._frei){for(let y=yb-8;y<yt;y++)for(let x=x0;x<x1;x++){if(!inn(x,y))continue;const f=(y-(yb-8))/(yt-yb+8);let col=f<.62?(f<.3?'#16223e':'#1e2c4c'):(f<.72?'#2a3448':'#343c4e');if(f>.72&&(x+y)%5===0)col='#2a3242';if(f<.62&&hsh(x,y)<.03)col='#c8d4f0';R(x,y,1,1,col)}
-      R(x0+5,yb+4,3,4,'#3a4256');R(x0+6,yb+2,1,2,'#3a4256');R(x0+9,yb+6,4,2,'#3a4256');  // ferne Dächer
-      for(let y=yb-4;y<yt;y++)R(x0,y,2,1,y%5===0?'#2a160a':'#5e3a1a');R(x1-2,yb-2,2,yt-yb+2,'#4a2c14');  // Türflügel aufgeschwenkt
-      G.fillStyle='rgba(150,180,255,.12)';G.beginPath();G.moveTo(x0+1,yt);G.lineTo(x1-1,yt);G.lineTo(x1+24,150);G.lineTo(x0-14,150);G.closePath();G.fill();
-      G.fillStyle='rgba(150,180,255,.08)';G.beginPath();G.moveTo(x0+3,yt);G.lineTo(x1-3,yt);G.lineTo(x1+10,138);G.lineTo(x0-4,138);G.closePath();G.fill()}
-    else{for(let y=yb-8;y<yt;y++)for(let x=x0;x<x1;x++){if(!inn(x,y))continue;R(x,y,1,1,(x-x0)%4===0?'#2a160a':y%9===0?'#3a2414':'#4a2c14')}R(x0,yb+4,x1-x0,1,'#1a1410');R(x0,yt-6,x1-x0,1,'#1a1410');R((x0+x1)/2-1,yb+9,1,2,'#a07424');R((x0+x1)/2+1,yb+9,1,2,'#a07424')}}
+  // nach der Flucht steht das Westportal am Ende des Langhauses (links ausserhalb des Bildes) offen: kühles Mondlicht fällt von links herein
+  if(c._frei){const gr=G.createLinearGradient(0,0,130,0);gr.addColorStop(0,'rgba(150,180,255,.22)');gr.addColorStop(.45,'rgba(150,180,255,.08)');gr.addColorStop(1,'rgba(150,180,255,0)');G.fillStyle=gr;G.beginPath();G.moveTo(0,60);G.lineTo(40,118);G.lineTo(130,180);G.lineTo(0,180);G.closePath();G.fill();
+    const g2=G.createLinearGradient(0,0,60,0);g2.addColorStop(0,'rgba(170,195,255,.18)');g2.addColorStop(1,'rgba(170,195,255,0)');G.fillStyle=g2;G.fillRect(0,20,60,160)}
   {const ov=m=>{const o=mk(),x=o.getContext('2d');x.drawImage(m,0,0);x.globalCompositeOperation='source-in';x.drawImage(c,0,0);return o};KIRCHE_OV={b:ov(mb),f:ov(mf)}}
   G=g;return c}
 // Grabplatte beim Beben: das beleuchtete Stück des Hintergrunds verschoben, mit Fuge und Rissen
@@ -145,22 +139,22 @@ function kircheEnde(){if(scene!=='kirche'||KI.done)return;KI.done=true;const s=S
 let KIRCHE_NEU=false,KIRCHE_SOFORT=false;  // SOFORT: direkt nach dem ersten Schlag von unten, die Stösse gehen in der Kirche weiter
 ENTER.kirche=function(){const neu=KIRCHE_NEU||!S().irrFrei;KIRCHE_NEU=false;{const s=S();if(s.seil){s.seil=false;s.seilWeg=true}s.laterneKaputt=true;s.irrUeb=false;save();typeof hud==='function'&&hud()}  // das Seil hängt noch unten im Schacht, die Laterne ist beim Durchbruch zerbrochen (s.laterne bleibt, daran hängt der Fortschritt)
   layer.querySelectorAll('.spr').forEach(e=>e.style.display='none');layer.classList.remove('night');const vor=neu&&KIRCHE_SOFORT?1.25:0;KIRCHE_SOFORT=false;KI={t0:performance.now()-(neu?vor*1000:20000),parts:[],staub:[],pl:!neu,done:!neu,bruch:!neu};if(!neu){PL=sprite(P()?P().eq:{},196,160,'big');layer.appendChild(PL);kircheOV();if(KIRCHE_VON_DORF){KIRCHE_VON_DORF=false;kircheGang(false,()=>{})}if(typeof musicPlay==='function')setTimeout(()=>{if(scene==='kirche')try{musicPlay('kircheOrgel')}catch(e){}},400)}['dWho','dTxt','dOpts'].forEach(i=>{const e=$(i);if(e)e.innerHTML=''});try{quest()}catch(e){}
-  hot(14,84,26,40,'Hinausgehen',()=>{if(!KI.done||busy||!S().irrFrei)return;kircheGang(true,()=>{DORF_VON_KIRCHE=true;go('dorf')})});if(S().irrFrei)tag(27,80,_`← Dorf`);
+  hot(0,100,26,70,'Hinausgehen',()=>{if(!KI.done||busy||!S().irrFrei)return;kircheGang(true,()=>{DORF_VON_KIRCHE=true;go('dorf')})});if(S().irrFrei)tag(18,112,_`← Dorf`);
   hot(236,70,76,58,'Altar',()=>say(me_(),_`Ein Altar mit einem goldenen Kreuz. Die Kerzen brennen, also war vor kurzem jemand hier.`));
   hot(10,14,196,28,'Fenster',()=>say(me_(),_`Bunte Glasfenster. Sie erzählen die Geschichte von Anselm, einem Einsiedler, der als Erster auf dieser Insel lebte. Auf dem letzten Bild baut er mit eigenen Händen eine kleine Kapelle.`))};
 
 // Bankreihen als Vordergrund über der Figur (vorne immer, hinten nur solange die Figur hinter der hinteren Reihe ist)
 function kircheOV(){if(!KIRCHE_OV)return;layer.querySelectorAll('.kOV').forEach(e=>e.remove());for(const k of ['b','f']){const o=document.createElement('canvas');o.width=320;o.height=180;o.getContext('2d').drawImage(KIRCHE_OV[k],0,0);o.className='kOV';o.dataset.k=k;o.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated'+(k==='b'?';display:none':'');layer.appendChild(o)}}
-// Weg zwischen Portal und Standplatz: aus dem Seitenschiff durch die hintere Bankreihe, im Gang zwischen den Reihen hinter der Grabplatte vorbei, dann nach vorn
-const KGANG=[[27,121],[31,147],[196,147],[196,160]];
-function kircheGang(raus,cb){if(!PL)return cb();busy=true;const W=raus?KGANG.slice().reverse():KGANG,sc=y=>Math.min(1,.36+Math.max(0,y-121)/39*.64),front=PL.style.backgroundImage;
+// Weg zwischen Portal (links ausserhalb des Bildes) und Standplatz: im Gang zwischen den Bankreihen hinter der Grabplatte vorbei, dann nach vorn
+const KGANG=[[-16,147],[196,147],[196,160]];
+function kircheGang(raus,cb){if(!PL)return cb();busy=true;const W=raus?KGANG.slice().reverse():KGANG,sc=y=>Math.min(1,(y-80)/80),front=PL.style.backgroundImage;
   let L=[0];for(let i=1;i<W.length;i++)L.push(L[i-1]+Math.hypot(W[i][0]-W[i-1][0],(W[i][1]-W[i-1][1])*2.2));const tot=L[L.length-1],v=72;
   if(P()&&LPC.ok){const e=Object.assign({},DEF,P().eq);let u;if(LPC.okR){for(const [cat,,items] of SHOP)if(!items.some(it=>it[0]===e[cat]))e[cat]=DEF[cat];u=stripR(e)}else u=strip(e);PL.style.backgroundImage=`url(${u})`}
   PL.dataset.noanim=1;PL.classList.add('walk');PL.style.transformOrigin='50% 100%';PL.style.transition='none';const ob=layer.querySelector('.kOV[data-k=b]');
   let d=0,t0=performance.now();const st=()=>{if(scene!=='kirche'){busy=false;return}const now=performance.now();d=Math.min(tot,d+(now-t0)/1000*v*sc(PL._y||W[0][1]));t0=now;
     let i=1;while(i<W.length-1&&L[i]<d)i++;const u=(d-L[i-1])/Math.max(1e-6,L[i]-L[i-1]),x=W[i-1][0]+(W[i][0]-W[i-1][0])*u,y=W[i-1][1]+(W[i][1]-W[i-1][1])*u,dx=W[i][0]-W[i-1][0];PL._y=y;
     PL.style.left=(x/3.2)+'%';PL.style.bottom=((180-y)/1.8)+'%';const k=sc(y).toFixed(3);PL.style.transform=`translateX(-50%) scale(${dx<-.5?'-':''}${k},${k})`;
-    const hell=Math.min(1,.5+Math.max(0,y-121)/28);PL.style.filter=hell<1?`brightness(${hell.toFixed(2)})`:'';PL.style.opacity=raus&&d>tot-6?String(Math.max(0,(tot-d)/6)):!raus&&d<6?String(d/6):'1';
+    
     if(ob)ob.style.display=y<145.5?'':'none';
     if(d<tot)requestAnimationFrame(st);else{PL.classList.remove('walk');PL.style.backgroundImage=front;PL.style.backgroundPosition='0 0';PL.style.transform='';PL.style.filter='';PL.style.opacity='';delete PL.dataset.noanim;PL._y=0;busy=false;cb&&cb()}};
   requestAnimationFrame(st)}
