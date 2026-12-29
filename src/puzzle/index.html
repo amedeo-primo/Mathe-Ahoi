@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grenzwert-Puzzle</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<style>
+:root{--ink:#1d2433;--line:#d8dce3;--acc:#1f3a93;--bg:#f6f4ef}
+*{box-sizing:border-box}body{margin:0;font-family:"STIX Two Text","Cambria","Georgia",serif;color:var(--ink);background:var(--bg);font-size:18px}
+button{font:inherit;padding:8px 16px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer;min-height:44px}button:hover{border-color:#999}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+input,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}textarea{width:100%}
+.center{max-width:640px;margin:40px auto}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+h1{margin:0 0 10px}.row{display:flex;gap:8px;margin:12px 0}.row input{flex:1}.small{font-size:15px;color:#555}.warn{background:#fff4d6;border:1px solid #e9c46a;padding:8px 12px;border-radius:8px;font-size:15px}
+.err{color:#b00020}hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+/* Beamer */
+.beamer{display:flex;gap:18px;padding:14px;height:100vh}.board{position:relative;flex:1;aspect-ratio:4/3;max-height:calc(100vh - 28px);align-self:center;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.board img{position:absolute;inset:0;width:100%;height:100%}
+.grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(6,1fr)}
+.tile{position:relative;background:linear-gradient(135deg,#2c3e70,#1f2a4d);border:1.5px solid #fff3;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity 1.2s ease, transform 1.2s ease;cursor:default}
+.tile:nth-child(odd){background:linear-gradient(135deg,#34497f,#243259)}
+.tile .num{font-size:clamp(14px,2.4vw,34px);font-weight:bold}.tile .who{font-size:clamp(9px,.9vw,14px);opacity:.75;max-width:95%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile.open{background:transparent!important;border-color:transparent}.tile.open .num{display:none}.tile.open .who{opacity:0;transition:opacity 1s 6s}
+.tile.open.flash{animation:pop 1.2s ease}.tile.open.flash .who{opacity:1;background:#fffd;color:#111;padding:2px 8px;border-radius:6px;font-size:clamp(11px,1.2vw,18px);transition:none}
+@keyframes pop{0%{background:#ffd34d;transform:scale(.6)}60%{background:#ffd34d55;transform:scale(1.08)}100%{background:transparent;transform:scale(1)}}
+aside{width:300px;flex:none;background:#fff;border-radius:12px;padding:14px 16px;overflow:auto;border:1px solid var(--line)}aside h2{margin:0 0 8px;font-size:24px}aside h3{margin:14px 0 4px;font-size:18px}
+.qr svg{width:100%;height:auto}.url{font-size:12px;word-break:break-all;color:#555;margin:4px 0}.code{font-size:28px;letter-spacing:3px}
+.prog{height:14px;background:#eee;border-radius:7px;overflow:hidden}#pbar{height:100%;width:0;background:linear-gradient(90deg,#2ecc71,#27ae60);transition:width .8s}
+#last{padding-left:18px;margin:4px 0;font-size:15px}
+#conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}#conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:900px){.beamer{flex-direction:column;height:auto}aside{width:auto}}
+/* Schueler */
+.stud{max-width:760px;margin:0 auto;padding:14px}.stud header{padding:8px 0 4px;font-size:20px}
+.names{display:flex;flex-wrap:wrap;gap:8px}.nb{font-size:18px}
+.task{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0}.task.ok{border-color:#2ecc71;background:#f3fcf6}
+.th{display:flex;justify-content:space-between;align-items:center}.tn{font-weight:bold}.okb{color:#1e8449;font-size:15px}
+.tex{font-size:20px;overflow-x:auto;overflow-y:hidden}
+.inp{display:grid;grid-template-columns:1fr;gap:8px}.ai{font-size:22px;text-align:center}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pad button{font-size:20px;padding:6px 0}
+.fb{min-height:1.2em;font-size:16px}.fb.good{color:#1e8449;font-weight:bold}.fb.bad{color:#b00020}
+.piece{width:200px;aspect-ratio:1/1;border-radius:8px;border:2px solid #2ecc71;margin:8px auto 2px}
+.help{background:#fffbe9;border:1px solid #e9c46a;border-radius:12px;padding:10px 16px}
+</style></head><body>
+<div id="app"></div>
+<script>
+const CONFIG={{CONFIG}}; /* wird von build.py eingesetzt (öffentlicher anon-Schlüssel) */
+</script>
+<script type="text/plain" id="bildsvg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa9e6"/><stop offset="0.6" stop-color="#bfe3f7"/><stop offset="1" stop-color="#fdf1d6"/></linearGradient>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fc4"/><stop offset="1" stop-color="#1f5f8f"/></linearGradient>
+<linearGradient id="mead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd16a"/><stop offset="1" stop-color="#4f9a3a"/></linearGradient>
+<linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f8fa6"/><stop offset="1" stop-color="#55657d"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fff6b0"/><stop offset="0.6" stop-color="#ffd34d"/><stop offset="1" stop-color="#ffb020"/></radialGradient>
+<linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2a65a"/><stop offset="1" stop-color="#b8612a"/></linearGradient>
+</defs>
+<rect width="800" height="600" fill="url(#sky)"/>
+<!-- Sonne -->
+<g transform="translate(680,95)">
+<g stroke="#ffcf40" stroke-width="5" stroke-linecap="round">
+<line x1="0" y1="-62" x2="0" y2="-82"/><line x1="0" y1="62" x2="0" y2="82"/><line x1="-62" y1="0" x2="-82" y2="0"/><line x1="62" y1="0" x2="82" y2="0"/>
+<line x1="44" y1="44" x2="58" y2="58"/><line x1="-44" y1="44" x2="-58" y2="58"/><line x1="44" y1="-44" x2="58" y2="-58"/><line x1="-44" y1="-44" x2="-58" y2="-58"/></g>
+<circle r="48" fill="url(#sun)"/>
+<circle cx="-15" cy="-8" r="5" fill="#7a4a10"/><circle cx="15" cy="-8" r="5" fill="#7a4a10"/>
+<path d="M-18 12 Q0 28 18 12" stroke="#7a4a10" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+<!-- Wolken -->
+<g fill="#ffffff" opacity="0.95">
+<ellipse cx="150" cy="80" rx="60" ry="22"/><ellipse cx="190" cy="66" rx="42" ry="26"/><ellipse cx="115" cy="70" rx="34" ry="20"/>
+<ellipse cx="450" cy="120" rx="50" ry="17"/><ellipse cx="480" cy="108" rx="34" ry="20"/>
+</g>
+<!-- Berge hinten -->
+<path d="M0 330 L70 250 L130 290 L210 200 L280 270 L330 235 L420 300 L520 215 L600 280 L680 230 L800 300 L800 360 L0 360Z" fill="#9db1c9"/>
+<!-- Hauptberg -->
+<path d="M240 360 L360 175 L385 150 L400 120 L415 160 L460 215 L560 360Z" fill="url(#mt)"/>
+<path d="M360 175 L385 150 L400 120 L415 160 L432 182 L415 192 L402 176 L388 196 L372 184 Z" fill="#ffffff"/>
+<path d="M520 360 L610 250 L650 275 L700 225 L800 330 L800 360Z" fill="#6f819a"/>
+<path d="M690 236 L700 225 L716 242 L706 248 L698 240Z" fill="#fff"/>
+<path d="M0 360 L60 300 L120 335 L170 300 L250 360Z" fill="#6f819a"/>
+<!-- See -->
+<rect x="0" y="352" width="800" height="70" fill="url(#lake)"/>
+<g stroke="#bfe4ff" stroke-width="3" stroke-linecap="round" opacity="0.7">
+<line x1="60" y1="372" x2="120" y2="372"/><line x1="300" y1="385" x2="380" y2="385"/><line x1="520" y1="370" x2="600" y2="370"/><line x1="660" y1="398" x2="730" y2="398"/><line x1="170" y1="402" x2="230" y2="402"/>
+</g>
+<!-- Segelboot -->
+<g transform="translate(560,372)"><path d="M-28 6 L28 6 L20 16 L-20 16Z" fill="#c0392b"/><path d="M0 4 L0 -46 L26 2Z" fill="#fff" stroke="#999" stroke-width="1"/><path d="M-2 2 L-2 -38 L-22 2Z" fill="#f7dc6f"/></g>
+<!-- Wiese -->
+<path d="M0 410 Q200 392 400 412 T800 405 L800 600 L0 600Z" fill="url(#mead)"/>
+<!-- Tannen -->
+<g fill="#2e6b2f">
+<path d="M40 470 L70 400 L100 470Z"/><path d="M48 430 L70 380 L92 430Z"/><rect x="66" y="470" width="8" height="14" fill="#6b4226"/>
+<path d="M110 480 L135 420 L160 480Z"/><path d="M116 445 L135 400 L154 445Z"/><rect x="131" y="480" width="8" height="12" fill="#6b4226"/>
+<path d="M720 470 L748 405 L776 470Z"/><path d="M726 432 L748 385 L770 432Z"/><rect x="744" y="470" width="8" height="14" fill="#6b4226"/>
+</g>
+<!-- Asymptote -->
+<line x1="0" y1="458" x2="800" y2="458" stroke="#c0392b" stroke-width="4" stroke-dasharray="16 10"/>
+<g transform="translate(30,428)"><rect x="0" y="0" width="92" height="26" rx="6" fill="#fff" stroke="#c0392b" stroke-width="2"/><text x="46" y="19" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#c0392b" font-style="italic">y = 3</text></g>
+<!-- Kurve, die sich der Asymptote naehert -->
+<path d="M150 600 C185 470 230 395 300 398 C380 402 470 444 560 452 C640 456 720 457.5 800 457.8" fill="none" stroke="#1f3a93" stroke-width="7" stroke-linecap="round"/>
+<!-- Blumen -->
+<g>
+<g transform="translate(230,540)"><circle r="7" fill="#ff7eb3"/><circle cx="9" r="7" fill="#ff7eb3"/><circle cx="4.5" cy="-8" r="7" fill="#ff7eb3"/><circle cx="4.5" cy="-3" r="4" fill="#ffd34d"/></g>
+<g transform="translate(420,560)"><circle r="7" fill="#fff"/><circle cx="9" r="7" fill="#fff"/><circle cx="4.5" cy="-8" r="7" fill="#fff"/><circle cx="4.5" cy="-3" r="4" fill="#ffd34d"/></g>
+<g transform="translate(620,540)"><circle r="7" fill="#b388ff"/><circle cx="9" r="7" fill="#b388ff"/><circle cx="4.5" cy="-8" r="7" fill="#b388ff"/><circle cx="4.5" cy="-3" r="4" fill="#ffd34d"/></g>
+<g transform="translate(330,505)"><circle r="6" fill="#ffd34d"/><circle cx="8" r="6" fill="#ffd34d"/><circle cx="4" cy="-7" r="6" fill="#ffd34d"/><circle cx="4" cy="-2" r="3.5" fill="#e67e22"/></g>
+<g transform="translate(720,580)"><circle r="6" fill="#ff7eb3"/><circle cx="8" r="6" fill="#ff7eb3"/><circle cx="4" cy="-7" r="6" fill="#ff7eb3"/><circle cx="4" cy="-2" r="3.5" fill="#ffd34d"/></g>
+</g>
+<!-- Schnecke auf der Kurve -->
+<g transform="translate(640,452) rotate(1.5)">
+<path d="M-48 2 Q-44 -6 -30 -6 L30 -6 Q46 -6 50 -24 Q52 -36 46 -40" fill="none" stroke="#e8c07a" stroke-width="0"/>
+<path d="M-50 4 L34 4 Q52 4 56 -14 Q58 -26 50 -30 L44 -6 L-40 -6 Q-50 -4 -50 4Z" fill="#f3d39a" stroke="#b88a3a" stroke-width="2"/>
+<line x1="44" y1="-28" x2="40" y2="-52" stroke="#b88a3a" stroke-width="3"/><line x1="52" y1="-26" x2="58" y2="-50" stroke="#b88a3a" stroke-width="3"/>
+<circle cx="40" cy="-54" r="5" fill="#333"/><circle cx="58" cy="-52" r="5" fill="#333"/>
+<circle cx="-6" cy="-28" r="27" fill="url(#shell)" stroke="#8a4a1a" stroke-width="2.5"/>
+<path d="M-6 -28 m0 -18 a18 18 0 1 1 -1 0 m1 6 a12 12 0 1 0 1 0 m-1 5 a7 7 0 1 1 -1 0" fill="none" stroke="#8a4a1a" stroke-width="2.5"/>
+<path d="M50 -12 Q54 -8 50 -6" stroke="#7a4a10" stroke-width="2" fill="none"/>
+</g>
+<!-- Sprechblase -->
+<g transform="translate(470,250)">
+<path d="M0 0 H260 Q275 0 275 15 V75 Q275 90 260 90 H180 L205 130 L150 90 H15 Q0 90 0 75 V15 Q0 0 15 0Z" fill="#fff" stroke="#333" stroke-width="2.5"/>
+<text x="137" y="36" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#222">Ich komme immer näher</text>
+<text x="137" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#222">und erreiche dich nie!</text>
+</g>
+<!-- Banner -->
+<g transform="translate(40,150)">
+<path d="M0 0 H300 L285 28 L300 56 H0 L15 28Z" fill="#c0392b"/>
+<text x="150" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="bold" fill="#fff">Bravo, {{KLASSE}}!</text>
+</g>
+<text x="400" y="585" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="#123" font-style="italic">lim f(x) = 3 für x → +∞</text>
+</svg>
+</script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script>
+/* ============ Grenzwert-Puzzle ============ */
+const COLS=8,ROWS=6,NT=COLS*ROWS;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K=(t,d)=>{try{return katex.renderToString(t,{throwOnError:false,displayMode:!!d})}catch(e){return esc(t)}};
+/* ---------- Zufall (deterministisch) ---------- */
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const nz=(r,a,b)=>{let v=0;while(!v)v=ri(r,a,b);return v};
+const pick=(r,A)=>A[Math.floor(r()*A.length)];
+function shuffle(A,r){A=A.slice();for(let i=A.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[A[i],A[j]]=[A[j],A[i]]}return A}
+/* ---------- Tex-Helfer ---------- */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+function fracT(p,q){if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;if(q===1)return String(p);return(p<0?'-':'')+'\\frac{'+Math.abs(p)+'}{'+q+'}'}
+/* Polynom: Liste [koeff, exponent], absteigend */
+function polyT(terms,v){v=v||'x';let s='';for(const [c,e] of terms){if(!c)continue;const a=Math.abs(c);let t=e===0?String(a):(a===1?'':String(a))+(e===1?v:v+'^{'+e+'}');s+=(c<0?'-':(s?'+':''))+t}return s||'0'}
+const INF='+\\infty',NINF='-\\infty';
+/* ---------- Aufgaben-Generator ---------- */
+const TYPES=['poly','gleich','kleiner','groesser','exp','expquot','exppot','summe','wurzel','kubik','potexp'];
+const HINTS={
+ poly:'Bei einem Polynom bestimmt die höchste Potenz das Verhalten. Achten Sie für x → −∞ auf das Vorzeichen.',
+ gleich:'Klammern Sie in Zähler und Nenner die höchste Potenz von x aus und kürzen Sie.',
+ kleiner:'Klammern Sie in Zähler und Nenner die höchste Potenz aus. Welche Potenz bleibt im Nenner?',
+ groesser:'Klammern Sie aus und kürzen Sie. Es bleibt eine Potenz von x im Zähler: Achten Sie auf das Vorzeichen.',
+ exp:'Für a > 1 gilt: aˣ → +∞ für x → +∞ und aˣ → 0 für x → −∞. Für 0 < a < 1 ist es umgekehrt.',
+ expquot:'Für x → +∞: die Exponentialfunktion in Zähler und Nenner ausklammern. Für x → −∞: die Exponentialfunktion strebt gegen 0.',
+ exppot:'Eine Exponentialfunktion wächst für x → +∞ schneller als jede Potenz. Für x → −∞ strebt sie gegen 0.',
+ summe:'Betrachten Sie jeden Summanden einzeln: Welcher Summand strebt gegen 0?',
+ wurzel:'Klammern Sie unter der Wurzel in Zähler und Nenner die höchste Potenz aus.',
+ kubik:'Klammern Sie in der Klammer die höchste Potenz aus. Was ist die dritte Wurzel des Resultats?',
+ potexp:'Eine Exponentialfunktion wächst schneller als jede Potenz. Für x → −∞ strebt sie gegen 0.'};
+function lowTerms(r,deg,n){/* n zufällige tiefere Terme */const out=[];const es=shuffle([...Array(deg).keys()],r).slice(0,n).sort((a,b)=>b-a);for(const e of es)out.push([nz(r,-9,9),e]);return out}
+function typeOf(seed,tile,N){N=Math.max(1,N||1);const order=shuffle([...Array(NT).keys()],rng(seed+99)),p=order.indexOf(tile),k=Math.floor(p/N),i=p%N;return TYPES[(i+k*4+seed)%TYPES.length]}
+function genTask(seed,tile,N){const r=rng(seed*7919+tile*104729+13);const type=typeOf(seed,tile,N);const s=r()<0.5?-1:1;let f,ans;
+  const sgnInf=v=>v>0?Infinity:-Infinity;
+  switch(type){
+   case'poly':{const n=ri(r,3,5),a=nz(r,-4,4);f=polyT([[a,n],...lowTerms(r,n,2)]);ans=sgnInf(a*(s<0&&n%2?-1:1));break}
+   case'gleich':{const n=ri(r,1,3),d=ri(r,1,5),a=nz(r,-9,9);f='\\dfrac{'+polyT([[a,n],...lowTerms(r,n,ri(r,1,2))])+'}{'+polyT([[d,n],...lowTerms(r,n,1)])+'}';ans=a/d;break}
+   case'kleiner':{const m=ri(r,0,2),n=m+ri(r,1,2),a=nz(r,-9,9),d=ri(r,1,5);f='\\dfrac{'+polyT([[a,m],...lowTerms(r,m,m?1:0)])+'}{'+polyT([[d,n],...lowTerms(r,n,1)])+'}';ans=0;break}
+   case'groesser':{const m=ri(r,1,2),n=m+ri(r,1,2),a=nz(r,-6,6),d=ri(r,1,4);f='\\dfrac{'+polyT([[a,n],...lowTerms(r,n,1)])+'}{'+polyT([[d,m],...lowTerms(r,m,1)])+'}';ans=sgnInf(a/d*(s<0&&(n-m)%2?-1:1));break}
+   case'exp':{const B=pick(r,[[2,'2'],[3,'3'],[5,'5'],[0.5,'0.5']]),k=nz(r,-5,5),c=nz(r,-9,9);
+     f=(k===1?'':k===-1?'-':k+'\\cdot ')+B[1]+'^{x}'+(c>0?'+':'')+c;ans=((B[0]>1&&s>0)||(B[0]<1&&s<0))?sgnInf(k):c;break}
+   case'expquot':{const b=pick(r,[2,3]),a=nz(r,-6,6),c=nz(r,-9,9),d=nz(r,-5,5),e=nz(r,-9,9);
+     const t=(k,o)=>(k===1?'':k===-1?'-':k+'\\cdot ')+b+'^{x}'+(o>0?'+':'')+o;f='\\dfrac{'+t(a,c)+'}{'+t(d,e)+'}';ans=s>0?a/d:c/e;break}
+   case'exppot':{const b=pick(r,[2,3]),n=ri(r,2,4),p=nz(r,-3,3),q=nz(r,-3,3);
+     f=polyT([[p,n]])+(q>0?'+':'-')+(Math.abs(q)===1?'':Math.abs(q)+'\\cdot ')+b+'^{x}';ans=s>0?sgnInf(q):sgnInf(p*(n%2?-1:1));break}
+   case'summe':{const a=nz(r,-9,9),p=nz(r,-6,6),c=nz(r,-9,9),sq=r()<0.5;const den='x'+(p>0?'+':'')+p;
+     f='\\dfrac{'+a+'}{'+(sq?'('+den+')^{2}':den)+'}'+(c>0?'+':'')+c;ans=c;break}
+   case'wurzel':{const k=ri(r,2,5),b=ri(r,1,9),c=ri(r,1,9),n=pick(r,[2,4]);f='\\sqrt{\\dfrac{'+polyT([[k*k,n],[b,0]])+'}{'+polyT([[1,n],[c,0]])+'}}';ans=k;break}
+   case'kubik':{const m=pick(r,[2,3]),b=nz(r,-9,9),c=ri(r,1,9);f='\\left(\\dfrac{'+polyT([[m*m*m,3],[b,0]])+'}{'+polyT([[1,3],[c,1]])+'}\\right)^{\\frac13}';ans=m;break}
+   case'potexp':{const b=pick(r,[2,3]),n=ri(r,1,3),a=nz(r,-4,4);f='\\dfrac{'+polyT([[a,n]])+'}{'+b+'^{x}}';ans=s>0?0:sgnInf(a*(n%2?-1:1));break}
+  }
+  return{type,s,tex:'\\lim\\limits_{x\\to '+(s>0?INF:NINF)+'}\\;'+f,ans,hint:HINTS[type]}}
+function ansTex(v){if(v===Infinity)return INF;if(v===-Infinity)return NINF;for(let q=1;q<=50;q++){const p=Math.round(v*q);if(Math.abs(p/q-v)<1e-9)return fracT(p,q)}return String(+v.toFixed(4))}
+function parseAns(str){let s=String(str).trim().replace(/\s/g,'').replace(/−/g,'-').replace(/,/g,'.').toLowerCase();
+  if(/^(\+?(∞|inf|unendlich))$/.test(s))return Infinity;if(/^-(∞|inf|unendlich)$/.test(s))return-Infinity;
+  let m=s.match(/^([+-]?\d+(?:\.\d+)?)\/([+-]?\d+(?:\.\d+)?)$/);if(m){const q=+m[2];return q?+m[1]/q:NaN}
+  if(/^[+-]?\d+(\.\d+)?$/.test(s))return+s;return NaN}
+const same=(a,b)=>a===b||(isFinite(a)&&isFinite(b)&&Math.abs(a-b)<1e-6);
+/* ---------- Kachel-Zuteilung ---------- */
+function assign(names,seed){const order=shuffle([...Array(NT).keys()],rng(seed+99));const map={};names.forEach(n=>map[n]=[]);order.forEach((t,i)=>{if(names.length)map[names[i%names.length]].push(t)});for(const n in map)map[n].sort((a,b)=>a-b);return map}
+/* ---------- Bild ---------- */
+let SVGTPL='';
+const imgURL=k=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(SVGTPL.replace('{{KLASSE}}',esc(k||'Klasse')));
+/* ---------- Verbindung (Supabase Realtime Broadcast, keine Tabellen) ---------- */
+const ONLINE=!!(CONFIG.url&&CONFIG.anon&&window.supabase);
+function transport(room){const H={};const on=(ev,cb)=>{(H[ev]=H[ev]||[]).push(cb)};const fire=(ev,p)=>(H[ev]||[]).forEach(f=>{try{f(p)}catch(e){console.error(e)}});
+  let status='offline';const setStatus=v=>{status=v;fire('_status',v)};
+  if(ONLINE){const sb=supabase.createClient(CONFIG.url,CONFIG.anon,{auth:{persistSession:false},realtime:{params:{eventsPerSecond:30}}});
+    const ch=sb.channel('gwpuzzle-'+room,{config:{broadcast:{self:false}}});ch.on('broadcast',{event:'*'},m=>fire(m.event,m.payload));
+    ch.subscribe(st=>setStatus(st==='SUBSCRIBED'?'online':'offline'));
+    return{on,send:(ev,p)=>ch.send({type:'broadcast',event:ev,payload:p}).catch(()=>{}),get status(){return status}}}
+  const bc='BroadcastChannel'in window?new BroadcastChannel('gwpuzzle-'+room):null;if(bc)bc.onmessage=e=>fire(e.data.ev,e.data.p);setTimeout(()=>setStatus('demo'),50);
+  return{on,send:(ev,p)=>{if(bc)bc.postMessage({ev,p})},get status(){return status}}}
+const LS={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ---------- Routing ---------- */
+const params=new URLSearchParams(location.search);const ROOM=(params.get('r')||'').toUpperCase();
+const baseURL=()=>location.href.split('?')[0].split('#')[0];
+function newId(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=A[Math.floor(Math.random()*A.length)];return s}
+const dot=st=>'<span class="dot '+st+'" title="'+(st==='online'?'verbunden':st==='demo'?'Demo-Modus':'nicht verbunden')+'"></span>';
+/* ---------- Startseite ---------- */
+function viewStart(){const last=localStorage.getItem('gwp-last');$('app').innerHTML=`<div class="center card"><h1>Grenzwert-Puzzle</h1>
+ <p>Grenzwerte im Unendlichen lösen und gemeinsam ein Bild aufdecken.</p>
+ <div class="row"><input id="jc" placeholder="Code der Runde, z. B. K4M7Q" maxlength="5" style="text-transform:uppercase"><button id="jb" class="pri">Beitreten</button></div>
+ <hr><p class="small">Für die Lehrperson:</p><button id="tb">Neue Runde erstellen</button>${last&&LS.get('gwp-state-'+last)?' <button id="lb">Letzte Runde ('+esc(last)+') am Beamer öffnen</button>':''}
+ ${ONLINE?'':'<p class="warn">Demo-Modus: keine Serververbindung eingetragen. Die Runde funktioniert nur in mehreren Tabs desselben Browsers.</p>'}
+ <p class="small" style="margin-top:18px">Autor: Amedeo Primo · erstellt mit Claude (Anthropic)</p></div>`;
+ $('jb').onclick=()=>{const c=$('jc').value.trim().toUpperCase();if(c)location.href=baseURL()+'?r='+c};
+ $('jc').onkeydown=e=>{if(e.key==='Enter')$('jb').click()};
+ $('tb').onclick=viewCreate;if($('lb'))$('lb').onclick=()=>location.href=baseURL()+'?r='+last+'#beamer'}
+function viewCreate(){$('app').innerHTML=`<div class="center card"><h1>Neue Runde</h1>
+ <label>Klasse <input id="kl" value="5b" style="width:6em"></label>
+ <p>Namen der Schülerinnen und Schüler (ein Name pro Zeile, Vornamen genügen):</p><textarea id="nm" rows="14" placeholder="Anna&#10;Ben&#10;…"></textarea>
+ <p class="small">Die ${NT} Kacheln werden gleichmässig verteilt. Die Namen werden nur auf diesem Computer gespeichert und während der Runde an die Geräte der Klasse übermittelt.</p><button id="go" class="pri">Runde starten</button> <span id="err" class="err"></span></div>`;
+ $('go').onclick=()=>{const names=[...new Set($('nm').value.split('\n').map(s=>s.trim()).filter(Boolean))].slice(0,NT);if(!names.length){$('err').textContent='Bitte Namen eingeben.';return}
+  const id=newId();LS.set('gwp-state-'+id,{names,seed:Math.floor(Math.random()*1e6),klasse:$('kl').value.trim()||'Klasse',solved:{}});localStorage.setItem('gwp-last',id);location.href=baseURL()+'?r='+id+'#beamer'}}
+/* ---------- Beamer ---------- */
+function viewBeamer(){const st=LS.get('gwp-state-'+ROOM);if(!st){$('app').innerHTML='<div class="center card"><h1>Runde nicht gefunden</h1><p>Diese Runde wurde auf einem anderen Computer erstellt.</p><a href="'+baseURL()+'">Zur Startseite</a></div>';return}
+ const map=assign(st.names,st.seed),owner={};for(const n in map)for(const t of map[n])owner[t]=n;
+ const url=baseURL()+'?r='+ROOM;const T=transport(ROOM);
+ $('app').innerHTML=`<div class="beamer"><div class="board" id="board"><img src="${imgURL(st.klasse)}" alt="" id="bimg"><div id="grid" class="grid"></div><div id="conf"></div></div>
+ <aside><h2>Grenzwert-Puzzle <span id="cs"></span></h2><div id="qr" class="qr"></div><p class="url">${esc(url)}</p><p>Code: <b class="code">${esc(ROOM)}</b></p>
+ <div class="prog"><div id="pbar"></div></div><p id="ptxt"></p><h3>Zuletzt gelöst</h3><ul id="last"></ul>
+ <p class="small"><label><input type="checkbox" id="tm"> Lehrer-Modus (Kachel antippen = aufdecken)</label></p>
+ <p class="small"><button id="fs">⛶ Vollbild</button> <button id="nr">Neue Runde</button></p></aside></div>`;
+ try{const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){}
+ const pub=()=>T.send('state',{names:st.names,seed:st.seed,klasse:st.klasse,solved:st.solved});
+ const order=[];
+ const upd=()=>{const n=Object.keys(st.solved).length;$('pbar').style.width=(100*n/NT)+'%';$('ptxt').textContent=n+' von '+NT+' Kacheln aufgedeckt';
+   $('last').innerHTML=order.slice(-8).reverse().map(t=>'<li>Kachel '+(t+1)+': <b>'+esc(st.solved[t])+'</b></li>').join('');if(n===NT&&!upd.done){upd.done=true;celebrate()}};
+ const show=(t,flash)=>{const d=$('t'+t);if(!d)return;d.classList.add('open');d.querySelector('.who').textContent=st.solved[t];if(flash){d.classList.add('flash');setTimeout(()=>d.classList.remove('flash'),2500)}};
+ const solve=(t,who)=>{t=+t;if(!(t>=0&&t<NT)||st.solved[t]!==undefined)return;st.solved[t]=String(who).slice(0,40);LS.set('gwp-state-'+ROOM,st);order.push(t);show(t,true);upd();pub()};
+ const grid=$('grid');for(let t=0;t<NT;t++){const d=document.createElement('div');d.className='tile';d.id='t'+t;d.style.gridColumn=(t%COLS+1);d.style.gridRow=(Math.floor(t/COLS)+1);
+  d.innerHTML='<span class="num">'+(t+1)+'</span><span class="who">'+esc(owner[t]||'')+'</span>';d.onclick=()=>{if($('tm').checked&&st.solved[t]===undefined&&confirm('Kachel '+(t+1)+' aufdecken?'))solve(t,'Lehrperson')};grid.appendChild(d)}
+ for(const t in st.solved){order.push(+t);show(+t,false)}upd();
+ T.on('solve',p=>{if(p&&st.names.includes(p.student))solve(p.tile,p.student)});T.on('hello',pub);
+ T.on('_status',v=>{$('cs').innerHTML=dot(v);if(v==='online'||v==='demo')pub()});setInterval(pub,8000);
+ $('fs').onclick=()=>{const e=document.documentElement;document.fullscreenElement?document.exitFullscreen():e.requestFullscreen&&e.requestFullscreen()};
+ $('nr').onclick=()=>{location.href=baseURL()}}
+function celebrate(){const c=$('conf');const cols=['#e74c3c','#f1c40f','#2ecc71','#3498db','#9b59b6','#e67e22'];for(let i=0;i<120;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDelay=Math.random()*1.5+'s';p.style.animationDuration=(2.5+Math.random()*2)+'s';c.appendChild(p)}
+  document.querySelectorAll('.tile .who').forEach(w=>w.style.opacity=0)}
+/* ---------- Schüler ---------- */
+function viewStudent(){const T=transport(ROOM);let st=LS.get('gwp-cache-'+ROOM);const mine=new Set(LS.get('gwp-mine-'+ROOM)||[]);
+ const tries={},vals={};let extra=LS.get('gwp-extra-'+ROOM)||[];let me=localStorage.getItem('gwp-me-'+ROOM);
+ const save=()=>{LS.set('gwp-mine-'+ROOM,[...mine]);LS.set('gwp-extra-'+ROOM,extra)};
+ const resend=()=>{if(!st||!me)return;for(const t of mine)if(st.solved[t]===undefined)T.send('solve',{tile:t,student:me})};
+ const render=()=>{document.querySelectorAll('.task[data-t] .ai').forEach(i=>vals[i.closest('.task').dataset.t]=i.value);
+  if(!st){$('app').innerHTML='<div class="center card"><h1>Grenzwert-Puzzle '+dot(T.status)+'</h1><p>Verbinde mit dem Beamer … (Runde '+esc(ROOM)+')</p><p class="small">Die Lehrperson muss die Runde am Beamer geöffnet haben.</p><p><a href="'+baseURL()+'">Anderen Code eingeben</a></p></div>';return}
+  const map=assign(st.names,st.seed);
+  if(!me||!map[me]){$('app').innerHTML=`<div class="center card"><h1>Grenzwert-Puzzle</h1><p>Wählen Sie Ihren Namen:</p><div class="names">${st.names.map(n=>'<button class="nb" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('')}</div></div>`;
+   document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>{me=b.dataset.n;localStorage.setItem('gwp-me-'+ROOM,me);render()});return}
+  const my=map[me],isS=t=>st.solved[t]!==undefined,done=my.filter(isS).length;
+  const open=[...Array(NT).keys()].filter(t=>!isS(t)&&!my.includes(t)&&!extra.includes(t));
+  $('app').innerHTML=`<div class="stud"><header><b>${esc(me)}</b> ${dot(T.status)} <span class="small">· Runde ${esc(ROOM)} · <a href="#" id="sw">Name wechseln</a></span></header>
+   <p>Ihre Kacheln: <b>${done} von ${my.length}</b> gelöst. Bestimmen Sie den Grenzwert und tippen Sie das Resultat ein (z. B. <code>-3/4</code>, <code>2.5</code>, <code>+∞</code>).</p>
+   <div id="tasks"></div>
+   ${done===my.length?`<div class="help"><h3>Fertig! Helfen Sie mit</h3><p>Diese Kacheln sind noch offen. Übernehmen Sie eine:</p><div class="names">${open.slice(0,12).map(t=>'<button class="xb" data-t="'+t+'">Kachel '+(t+1)+'</button>').join('')||'<i>Keine offenen Kacheln mehr.</i>'}</div></div>`:''}</div>`;
+  $('sw').onclick=e=>{e.preventDefault();me=null;localStorage.removeItem('gwp-me-'+ROOM);render()};
+  document.querySelectorAll('.xb').forEach(b=>b.onclick=()=>{extra.push(+b.dataset.t);save();render()});
+  const box=$('tasks');for(const t of [...my,...extra]){const Tk=genTask(st.seed,t,st.names.length),ok=isS(t),pend=!ok&&mine.has(t);const d=document.createElement('div');d.className='task'+(ok?' ok':'');d.dataset.t=t;
+   const bp=`background-image:url('${imgURL(st.klasse)}');background-size:${COLS*100}% ${ROWS*100}%;background-position:${(t%COLS)/(COLS-1)*100}% ${Math.floor(t/COLS)/(ROWS-1)*100}%`;
+   d.innerHTML=`<div class="th"><span class="tn">Kachel ${t+1}</span>${ok?'<span class="okb">✓ aufgedeckt'+(st.solved[t]!==me?' von '+esc(st.solved[t]):'')+'</span>':pend?'<span class="okb">✓ richtig, wird übermittelt …</span>':''}</div>
+    <div class="tex">${K(Tk.tex+(ok||pend?'='+ansTex(Tk.ans):''),true)}</div>
+    ${ok?`<div class="piece" style="${bp}"></div>`:pend?'':`<div class="inp"><input class="ai" inputmode="none" autocomplete="off" placeholder="Resultat"><div class="pad">${['7','8','9','/','4','5','6','−','1','2','3','.','0','+∞','−∞','⌫'].map(k=>'<button data-k="'+k+'">'+k+'</button>').join('')}</div><button class="pri chk">Prüfen</button><div class="fb"></div></div>`}`;
+   box.appendChild(d);if(ok||pend)continue;
+   const inp=d.querySelector('.ai'),fb=d.querySelector('.fb');if(vals[t])inp.value=vals[t];
+   d.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫')inp.value=inp.value.slice(0,-1);else if(k.includes('∞'))inp.value=k;else{if(inp.value.includes('∞'))inp.value='';inp.value+=k}});
+   const check=()=>{const v=parseAns(inp.value);if(isNaN(v)){fb.className='fb bad';fb.textContent='Bitte eine Zahl, einen Bruch oder ±∞ eingeben.';return}
+    if(same(v,Tk.ans)){mine.add(t);save();T.send('solve',{tile:t,student:me});fb.className='fb good';fb.textContent='Richtig! Ihre Kachel wird aufgedeckt …';setTimeout(render,700)}
+    else{tries[t]=(tries[t]||0)+1;fb.className='fb bad';fb.innerHTML='Falsch. Versuchen Sie es nochmals.'+(tries[t]>=2?'<br><b>Tipp:</b> '+esc(Tk.hint):'')+(tries[t]>=4?'<br>Kontrollieren Sie Ihre Rechnung mit der Analysis-App (Rechenschritte).':'')}};
+   d.querySelector('.chk').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()}}};
+ T.on('state',p=>{if(!p||!Array.isArray(p.names))return;const first=!st;const before=st?JSON.stringify(st.solved):'';st={names:p.names,seed:p.seed,klasse:p.klasse,solved:p.solved||{}};LS.set('gwp-cache-'+ROOM,st);
+   resend();if(first||before!==JSON.stringify(st.solved))render()});
+ T.on('_status',()=>{T.send('hello',{});render()});
+ setInterval(()=>{if(!st)T.send('hello',{});else resend()},3000);
+ render()}
+/* ---------- Start ---------- */
+function main(){SVGTPL=document.getElementById('bildsvg').textContent;
+ if(!ROOM){viewStart();return}
+ if(location.hash==='#beamer')viewBeamer();else viewStudent()}
+main();
+
+</script>
+</body></html>

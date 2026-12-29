@@ -78,6 +78,15 @@ def main():
             with open(os.path.join(DIST, page), 'w', encoding='utf-8') as f:
                 f.write(html)
     open(os.path.join(DIST, '.nojekyll'), 'w').close()
+    # Grenzwert-Puzzle (eigenständige Unterrichts-App, nutzt nur Realtime-Broadcast, keine Tabellen)
+    pz = os.path.join(SRC, 'puzzle')
+    if os.path.isdir(pz):
+        out = os.path.join(DIST, 'grenzwert-puzzle')
+        shutil.copytree(pz, out)
+        with open(os.path.join(out, 'index.html'), encoding='utf-8') as f:
+            html = f.read().replace('{{CONFIG}}', config)
+        with open(os.path.join(out, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(html)
     shutil.copy(os.path.join(SRC, 'fonts', 'STIX-OFL-LICENSE.txt'), DIST)
     shutil.copy(os.path.join(SRC, 'fonts', 'HomemadeApple-Apache-LICENSE.txt'), DIST)
     mode = 'online (' + (rest or url) + ')' if (url or rest) else 'nur lokal'
